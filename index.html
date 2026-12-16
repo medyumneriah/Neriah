@@ -2622,6 +2622,17 @@ window.addEventListener("load", function () {
 });
 </script>
 <script>
+document.addEventListener("DOMContentLoaded", function () {
+  const kayitliUye = localStorage.getItem("neriah_uye_adi");
+  if (kayitliUye) {
+    const rozet = document.createElement("div");
+    rozet.textContent = "Hoş geldin, " + kayitliUye;
+    rozet.style.cssText =
+      "position:fixed;top:14px;right:14px;z-index:9999;background:#1e1633;color:#f5d78e;border:1px solid rgba(245,215,142,0.4);padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.25);";
+    document.body.appendChild(rozet);
+  }
+});
+
 document.addEventListener("click", function (e) {
   const tiklanan = e.target.innerText || e.target.value || "";
   if (!tiklanan.toLowerCase().includes("tamamla")) return;
@@ -2630,6 +2641,11 @@ document.addEventListener("click", function (e) {
     (el) => el.offsetParent !== null
   );
   const degerler = kutular.map((i) => (i.value || "").trim());
+  const isim = degerler[0] || "";
+
+  if (isim) {
+    localStorage.setItem("neriah_uye_adi", isim);
+  }
 
   fetch("https://api.web3forms.com/submit", {
     method: "POST",
@@ -2639,7 +2655,7 @@ document.addEventListener("click", function (e) {
       access_key: "ec9940e8-36a4-49d6-9909-da14db4d1a7c",
       subject: "NERİAH Yeni Üye",
       "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
-      "İsim Soyisim": degerler[0] || "-",
+      "İsim Soyisim": isim || "-",
       "E-posta": degerler[1] || "-",
       "Cep Numarası": degerler[2] || "-",
       "Doğum Tarihi": degerler[3] || "-"
