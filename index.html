@@ -4136,6 +4136,459 @@ window.addEventListener("load", function () {
   }, true);
 })();
 </script>
+<script>
+(function () {
+  var kilitli = false;
+  var TOPLAM_HAK = 3;
+  var HAK_ANAHTARI = "neriah_hak_v4";
+
+  function gizleUyelik() {
+    var all = document.querySelectorAll("button, a, div, span, li");
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (t === "Üyelik") {
+        all[i].style.setProperty("display", "none", "important");
+      }
+    }
+  }
+
+  function hakOku() {
+    try {
+      var v = localStorage.getItem(HAK_ANAHTARI);
+      if (v === null) {
+        localStorage.setItem(HAK_ANAHTARI, String(TOPLAM_HAK));
+        return TOPLAM_HAK;
+      }
+      var n = parseInt(v, 10);
+      return isNaN(n) ? TOPLAM_HAK : n;
+    } catch (e) {
+      return TOPLAM_HAK;
+    }
+  }
+
+  function hakHarca() {
+    var kalan = hakOku();
+    if (kalan <= 0) return false;
+    try {
+      localStorage.setItem(HAK_ANAHTARI, String(kalan - 1));
+    } catch (e) {}
+    return true;
+  }
+
+  function krediSekmesineGit() {
+    var all = document.querySelectorAll("button, a, div, span, li");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      if (el.children.length === 0) {
+        var t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+        if (t === "kredi" || t === "krediler" || t === "kredi yükle" || t === "kredi al") {
+          try {
+            el.click();
+            return;
+          } catch (e) {}
+        }
+      }
+    }
+  }
+
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
+  }
+
+  function indirge(n) {
+    var x = Math.abs(parseInt(n, 10) || 0);
+    while (x > 9 && x !== 11 && x !== 22 && x !== 33) {
+      var sum = 0;
+      var st = String(x);
+      for (var i = 0; i < st.length; i++) sum += parseInt(st[i], 10) || 0;
+      x = sum;
+    }
+    return x || 7;
+  }
+
+  function ebcedDegeri(metin) {
+    var tablo = {
+      a: 1, b: 2, c: 3, ç: 3, d: 4, e: 5, f: 80, g: 3, ğ: 900, h: 8,
+      ı: 10, i: 10, j: 3, k: 20, l: 30, m: 40, n: 50, o: 6, ö: 6, p: 80,
+      q: 100, r: 200, s: 60, ş: 300, t: 400, u: 6, ü: 6, v: 6, w: 6, x: 60, y: 10, z: 7
+    };
+    var top = 0;
+    var s = (metin || "").toLowerCase();
+    for (var i = 0; i < s.length; i++) {
+      if (tablo[s[i]]) top += tablo[s[i]];
+    }
+    return top || 42;
+  }
+
+  function dogumVerisi() {
+    var raw = "";
+    try {
+      var ks = Object.keys(localStorage || {});
+      for (var i = 0; i < ks.length; i++) {
+        if (ks[i].indexOf("neriah_hak") === 0) continue;
+        var val = localStorage.getItem(ks[i]) || "";
+        var m = val.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})/);
+        if (m) {
+          raw = m[0];
+          break;
+        }
+      }
+    } catch (e) {}
+
+    var gun = 17, ay = 6, yil = 1996;
+    if (raw) {
+      var p = raw.split(/[./-]/);
+      if (p.length === 3) {
+        if (p[0].length === 4) {
+          yil = parseInt(p[0], 10) || yil;
+          ay = parseInt(p[1], 10) || ay;
+          gun = parseInt(p[2], 10) || gun;
+        } else {
+          gun = parseInt(p[0], 10) || gun;
+          ay = parseInt(p[1], 10) || ay;
+          yil = parseInt(p[2], 10) || yil;
+        }
+      }
+    }
+
+    var digits = (String(gun) + String(ay) + String(yil)).replace(/\D/g, "");
+    var sum = 0;
+    for (var j = 0; j < digits.length; j++) sum += parseInt(digits[j], 10) || 0;
+    var yasamYolu = indirge(sum);
+    var kisiselYil = indirge(indirge(gun) + indirge(ay) + 2 + 0 + 2 + 6);
+    var kisiselAy = indirge(kisiselYil + 12);
+
+    var element = "Toprak";
+    if ((ay === 3 && gun >= 21) || (ay === 4 && gun <= 19) || (ay === 7 && gun >= 23) || (ay === 8 && gun <= 22) || (ay === 11 && gun >= 22) || (ay === 12 && gun <= 21)) {
+      element = "Ateş";
+    } else if ((ay === 5 && gun >= 21) || (ay === 6 && gun <= 20) || (ay === 9 && gun >= 23) || (ay === 10 && gun <= 22) || (ay === 1 && gun >= 20) || (ay === 2 && gun <= 18)) {
+      element = "Hava";
+    } else if ((ay === 6 && gun >= 21) || (ay === 7 && gun <= 22) || (ay === 10 && gun >= 23) || (ay === 11 && gun <= 21) || (ay === 2 && gun >= 19) || (ay === 3 && gun <= 20)) {
+      element = "Su";
+    }
+
+    return {
+      gun: gun,
+      ay: ay,
+      yil: yil,
+      yasamYolu: yasamYolu,
+      kisiselYil: kisiselYil,
+      kisiselAy: kisiselAy,
+      element: element
+    };
+  }
+
+  function soruKutusuBul() {
+    var inputs = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      if (el.offsetParent !== null && typeof el.value === "string") {
+        var ph = (el.placeholder || "").toLowerCase();
+        var ctx = ((el.getAttribute("aria-label") || "") + " " + ((el.parentElement && el.parentElement.innerText) || "")).toLowerCase();
+        if (
+          ph.indexOf("isim") === -1 &&
+          ph.indexOf("mail") === -1 &&
+          ph.indexOf("05xx") === -1 &&
+          ctx.indexOf("niyet") === -1 &&
+          ctx.indexOf("odakland") === -1
+        ) {
+          return el;
+        }
+      }
+    }
+    return null;
+  }
+
+  function degnekSorusuAl() {
+    var inp = soruKutusuBul();
+    if (inp && inp.value && inp.value.trim().length > 0) {
+      return inp.value.trim();
+    }
+    var all = document.querySelectorAll("div, p, span");
+    for (var i = 0; i < all.length; i++) {
+      var tx = (all[i].innerText || "").trim();
+      if (tx === "Sorun" && all[i].nextElementSibling) {
+        var nextTx = (all[i].nextElementSibling.innerText || "").replace(/^["“]+|["”]+$/g, "").trim();
+        if (nextTx.length > 1) return nextTx;
+      }
+    }
+    return "";
+  }
+
+  function kahveNiyetiAl() {
+    var inputs = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      if (el.offsetParent !== null && typeof el.value === "string" && el.value.trim().length > 0) {
+        var ph = (el.placeholder || "").toLowerCase();
+        if (ph.indexOf("isim") === -1 && ph.indexOf("mail") === -1 && ph.indexOf("05xx") === -1) {
+          return el.value.trim();
+        }
+      }
+    }
+    return "";
+  }
+
+  function kahveMetniUret(niyetHam) {
+    var soru = (niyetHam && niyetHam.trim().length > 0) ? niyetHam.trim() : "içinden geçirdiğin bu konu";
+    var k = soru.toLowerCase();
+    var d = dogumVerisi();
+    var cifir = indirge(ebcedDegeri(soru) + d.gun + d.ay);
+    var seed = hash(soru + "|" + d.gun + "|" + d.ay + "|" + d.yil + "|" + cifir);
+
+    var p1 = [
+      "Fincanının dört farklı açısını yan yana koyup telvenin duvar boyunca nasıl tırmandığına baktığımda, ağız kenarına doğru uzanan ince ama dirençli bir açıklık dikkatimi çekiyor. \"" + soru + "\" diyerek önüme bıraktığın bu meselenin dışarıdan bakıldığında çok da karmaşık görünmese bile senin iç dünyanda uzun süredir katman katman biriktiğini, sessizce tartıldığını ve artık bir kırılma noktasına yaklaştığını görüyorum.",
+      "Telvenin fincan duvarına yayılma biçimine baktığımda, bazı yerlerde ağırlaşan koyu kümelerin hemen yanı başında berrak porselen yolların yukarı doğru süzüldüğünü görüyorum. \"" + soru + "\" niyetiyle kapattığın bu fincan, geçmişte yarım kalmış ya da cevabı gecikmiş bir sürecin artık kendi içinde düğümlenip kalmayacağını; aksine görünür ve somut bir dönüşüme yöneldiğini gösteriyor."
+    ];
+
+    var p2 = [
+      "Ağız kenarına yakın bölgede, konuşulan sözleri ve yakın zamanda yaşanacak temasları temsil eden alanda birbirine dönük duran iki ince çizgi ve aralarında parlayan küçük bir boşluk seçiliyor. Kulp tarafında ise kıvrımlı bir yolun ucunda duran küçük bir kuş figürü belirmiş; bu iz, beklemediğin bir anda gelecek bir sözün ya da kısa bir karşılaşmanın zihnindeki sis perdesini ilk kıran şey olacağına işaret ediyor.",
+      "Üst çeperde telvenin kıvrılarak oluşturduğu dalgalı hat ve kulp yanındaki ince iz, yakın çevrenden gelecek bir işaretin veya senin ağzından çıkacak net bir cümlenin dengeleri değiştireceğini gösteriyor. Fincanın tutma yerine yakın kısımda koyu telvenin ince bir iplik gibi uzanıp yukarıda düğümlenmesi ise konunun kuruntularla ağırlaştırıldığını anlatıyor."
+    ];
+
+    var p3 = [
+      "Orta gövdeye indiğimde tablo çok daha derinleşiyor; burada kökleri aşağı uzanan yaşlı bir ağaç silüeti ve dallarının arasında belirginleşen yarım bir ay şekli görülüyor. Ağacın hemen karşısında duran anahtar biçimindeki koyu iz ise, uzun süredir kilitli kaldığını sandığın bir kapının tam olarak senin elindeki bilinçli bir hamleyle aralanacağını müjdeliyor.",
+      "Fincanın orta kısmında iki yüksek tepenin arasından süzülen dar bir patika ve patikanın sonunda genişleyen açık bir alan seçiliyor. Şu an içinde bulunduğun sıkışıklık hissi kalıcı bir duvar değil; aksine dar bir boğazdan geniş bir düzlüğe çıkarken hissedilen geçici bir geçiş eşiği."
+    ];
+
+    var p4 = "";
+    if (/(ev al|evlen|nikah|nikâh|yuva|eş|nişan|düğün|birliktelik|evlilik)/.test(k)) {
+      p4 = "\"" + soru + "\" sorusuna odaklandığımda fincan duvarında birbirine doğru uzanan iki temiz çizginin üst bölümde tek bir yatay bağla birleştiğini ve yanında sağlam bir çerçeve izinin belirdiğini görüyorum. Kalıcı bir düzen ve yerleşik bir adım meselesinde bekleyişi yalnızca dış koşullara bağlamak yerine netleşen bir kararın veya görüşmenin açıldığı anda sürecin çok daha görünür bir yöne evrildiğini göreceksin.";
+    } else if (/(para|kazan|borç|rızık|maaş|maddi|gelir|zengin|birikim|param)/.test(k)) {
+      p4 = "\"" + soru + "\" soruna odaklandığımda fincanın tabanından yukarı doğru yükselen basamaklı telve izleri ve sağ üst bölgede beliren bereketli bir başak izi dikkatimi çekiyor. Zamanlamanın ve maddi akışın birikmiş emeğin ve doğru adımın bir araya gelmesine bağlı olduğunu, ilk somut kıpırdanmanın yakın zamanda gelecek bir haber veya fırsat hareketiyle görünür olmaya başlayacağını görüyorum.";
+    } else if (/(sev|aşk|ilişki|sevgili|eski|barış|kalp|hoşlan|flört|özle|dönecek)/.test(k)) {
+      p4 = "\"" + soru + "\" niyetine baktığımda fincan duvarında birbirine uzanan ama ortada ince bir çizgiyle ayrılan iki silüet ve yanlarında ayna gibi duran bir açıklık görünüyor. Duygularını sade, net ve kendi değerini koruyan bir dille ifade ettiğinde gerçek tutumu çok daha açık göreceksin.";
+    } else {
+      p4 = "\"" + soru + "\" diyerek açtığın bu fincanda, sağ duvardaki yuvarlak halka ve içinden geçen çizgi yönünü tamamen kaybetmediğini, yalnızca zihnindeki gürültünün biraz fazla yükseldiğini gösteriyor. Önüne düşecek küçük bir ayrıntı veya konuşma bu niyetin hangi yöne evrildiğini ilk bakışta belli edecek.";
+    }
+
+    return [
+      p1[seed % p1.length],
+      p2[(seed >> 2) % p2.length],
+      p3[(seed >> 4) % p3.length],
+      p4
+    ].join("\n");
+  }
+
+  function degnekUzunParagrafUret(soru) {
+    var k = soru.toLowerCase();
+    var d = dogumVerisi();
+    var cifir = indirge(ebcedDegeri(soru) + d.gun + d.ay);
+    var s = hash(soru + "|" + d.gun + "|" + d.ay + "|" + d.yil + "|" + cifir);
+
+    var zaman =
+      d.kisiselAy <= 3 || cifir <= 3
+        ? "önümüzdeki birkaç haftalık ilk eşikte ve ay dönümünü takip eden kısa pencere içinde"
+        : d.kisiselAy <= 6 || cifir <= 6
+        ? "önümüzdeki bir iki aylık süreçte, özellikle ilk somut karşılaşmanın veya net konuşmanın ardından"
+        : "kısa vadeli tereddütlerin geride kalıp ritmin oturduğu önümüzdeki haftalarda ve yeni dönem başlangıcında";
+
+    var odak =
+      d.element === "Toprak"
+        ? "somut karşılık, emek, güven ve adım adım oturmuş birikim çizgisinde"
+        : d.element === "Ateş"
+        ? "harekete geçtiğin anda tetiklenen karar ve fırsat çizgisinde"
+        : d.element === "Hava"
+        ? "doğru iletişim, haberleşme, anlaşma ve bağlantı kanalları üzerinden"
+        : "sezgilerinle doğru zamanlamayı buluşturduğun, içsel sıkışıklığın çözülüp akışın açıldığı noktada";
+
+    if (/(para|kazan|gelir|borç|maaş|maddi|rızık|zengin|birikim|param|ne zaman)/.test(k)) {
+      return (
+        "\"" + soru + "\" sorusuna baktığımda, senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifir + " yankısı bir araya geldiğinde maddi kazanım kapısının tamamen kapalı olmadığını, aksine " + zaman + " " + odak + " görünür olmaya başladığını görüyorum. Şu ana kadar seni yoran bekleme ve belirsizlik halinin temelinde, karar ve kaynak dengelerine yansıyan ertelemeler, değerini tam koyamama ya da dağınık ihtimaller arasında kararsız kalma eğilimi yatıyor; ancak birikmiş emeğin karşılık bulduğu o eşik yaklaştığında hem eline geçecek ilk somut kaynağın hem de devamını getirecek bağlantının netleştiğini fark edeceksin. Bu süreçte parayı yalnızca dışarıdan gelecek mucizevi bir an gibi beklemek yerine emeğinin karşılığını net belirlediğinde, gereksiz dağılmaları kestiğinde ve önüne düşen ilk gerçekçi teklifi doğru zamanda değerlendirdiğinde maddi akışının adım adım toparlanıp güçlendiğini göreceksin."
+      );
+    }
+
+    if (/(ev al|evlen|nikah|nikâh|yuva|eş|nişan|düğün|evlilik)/.test(k)) {
+      return (
+        "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifir + " yankısı bir araya geldiğinde, kalıcı bir birliktelik ve yuva kapısının " + zaman + " " + odak + " çok daha görünür bir eşiğe taşındığını görüyorum. Şu ana kadar süreci ağırlaştıran veya zamanlamanın belirsiz görünmesine yol açan şey, ilişki ve yerleşim dengelerine yansıyan temkinli duruş, geçmiş kırgınlıkların bıraktığı ince çekinceler ya da beklentilerin tam karşılık bulup bulmayacağına dair içsel tartımlar olabilir; ancak kendi çizgini koruyup duygularını gizlemeden açık ve samimi bir tutum sergilediğinde, karşındaki kişinin niyetinin ya da önündeki adımın çok daha net ortaya çıktığını, doğru iletişim kurulduğunda beklediğin yakınlaşmanın ve düzenin önünün açıldığını göreceksin."
+      );
+    }
+
+    var tamamlama = [
+      "önündeki süreçte zihnindeki dağınık kuruntuları ayıklayıp tek bir net yöne odaklandığında, aradığın cevabın ve somut gelişmenin çok daha hızlı görünür hale geldiğini göreceksin",
+      "sabrının sınandığı bu eşikte aceleci çıkışlar yerine doğru zamanlamayı ve somut işareti beklediğinde, tereddüt ettiğin tablonun adım adım netleştiğini göreceksin"
+    ];
+
+    return (
+      "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " titreşimin, " + d.kisiselYil + ". yıl enerjin, " + d.kisiselAy + ". ay ritmin ve " + cifir + " yankısı ışığında baktığımda, şu an karşılaştığın belirsizliğin rastgele olmadığını ve " + zaman + " " + odak + " yeni bir netlik aşamasına geçildiğini görüyorum. Dışarıdaki gürültüye kapılmak yerine kendi çizgini, sınırlarını ve sezgilerini doğru hizada tuttuğunda olayların senin lehine dönmeye başladığını görecek; üstelik " + tamamlama[s % tamamlama.length] + "."
+    );
+  }
+
+  function kahveFotolariniGizle() {
+    var labels = document.querySelectorAll("div, p, span, label");
+    for (var i = 0; i < labels.length; i++) {
+      var tx = (labels[i].innerText || "").trim();
+      if (tx === "+ Fotoğrafı Yükle") {
+        var kutu = labels[i].closest("div");
+        if (kutu && kutu.parentElement && kutu.parentElement.children.length <= 6) {
+          kutu.parentElement.style.setProperty("display", "none", "important");
+        } else if (kutu) {
+          kutu.style.setProperty("display", "none", "important");
+        }
+      }
+    }
+  }
+
+  function kahveGuncelle() {
+    var metin = kahveMetniUret(kahveNiyetiAl());
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    var yazildi = false;
+
+    while ((node = walker.nextNode())) {
+      var val = node.nodeValue || "";
+      var parent = node.parentElement;
+      if (!parent) continue;
+      var chain = (parent.parentElement && parent.parentElement.innerText) || parent.innerText || "";
+      if (
+        chain.indexOf("4 Açılı Kahve Analizi") === -1 &&
+        chain.indexOf("4 Açıdan Kahve Falı") === -1 &&
+        chain.indexOf("Kahve falınızın yorumu..") === -1
+      ) {
+        continue;
+      }
+
+      var tr = val.trim();
+      if (
+        tr === "4 Açılı Kahve Analizi (4/4 Açı)" ||
+        tr === "4 Açılı Kahve Analizi" ||
+        tr === "4 Açıdan Kahve Falı"
+      ) {
+        node.nodeValue = "Kahve falınızın yorumu..";
+        continue;
+      }
+
+      if (tr.length > 25 && tr.indexOf("Kahve falınızın yorumu..") === -1) {
+        if (!yazildi) {
+          node.nodeValue = metin;
+          parent.style.whiteSpace = "pre-line";
+          parent.style.lineHeight = "1.55";
+          parent.style.fontSize = "14.5px";
+          parent.style.margin = "0";
+          yazildi = true;
+        } else {
+          node.nodeValue = "";
+        }
+      }
+    }
+
+    kahveFotolariniGizle();
+  }
+
+  function degnekGuncelle() {
+    var soru = degnekSorusuAl();
+    if (!soru) return;
+    var tekParagraf = degnekUzunParagrafUret(soru);
+
+    var kartlar = document.querySelectorAll("div, section");
+    for (var i = 0; i < kartlar.length; i++) {
+      var k = kartlar[i];
+      var kTx = k.innerText || "";
+      if (kTx.indexOf("Detaylı Yanıt") !== -1 && kTx.indexOf("Sorun") !== -1 && k.children.length >= 2) {
+        var cocuklar = Array.prototype.slice.call(k.children);
+        var baslikYazildi = false;
+        var paragrafYazildi = false;
+
+        for (var j = 0; j < cocuklar.length; j++) {
+          var c = cocuklar[j];
+          var cTx = (c.innerText || "").trim();
+
+          if (cTx.indexOf("Sorun") === 0) {
+            c.style.setProperty("display", "none", "important");
+            continue;
+          }
+
+          if (!baslikYazildi) {
+            c.innerText = "NERİAH PERİ SORUNUZU CEVAPLADI..";
+            c.style.setProperty("color", "#facc15", "important");
+            c.style.setProperty("font-weight", "700", "important");
+            c.style.setProperty("font-size", "18px", "important");
+            c.style.setProperty("margin-bottom", "10px", "important");
+            c.style.removeProperty("display");
+            baslikYazildi = true;
+            continue;
+          }
+
+          if (!paragrafYazildi) {
+            c.style.whiteSpace = "normal";
+            c.style.lineHeight = "1.65";
+            c.style.fontSize = "14.5px";
+            c.style.removeProperty("display");
+            c.innerText = tekParagraf;
+            paragrafYazildi = true;
+            continue;
+          }
+
+          c.style.setProperty("display", "none", "important");
+        }
+        break;
+      }
+    }
+  }
+
+  function uygula(degnekIzni, kahveIzni) {
+    if (kilitli) return;
+    kilitli = true;
+    try {
+      gizleUyelik();
+      if (kahveIzni) kahveGuncelle();
+      if (degnekIzni) degnekGuncelle();
+    } finally {
+      kilitli = false;
+    }
+  }
+
+  window.addEventListener("load", function () {
+    hakOku();
+    setTimeout(function () {
+      uygula(false, false);
+    }, 200);
+  });
+
+  document.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("button, a, [role='button']") : e.target;
+    var el = btn || e.target;
+    var txt = ((el && (el.innerText || el.value)) || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (!txt) return;
+
+    var kahveTik = txt.indexOf("kahve falımı yorumla") !== -1 || txt === "yorumla";
+    var degnekButonGibi =
+      txt.indexOf("değnek") !== -1 ||
+      txt.indexOf("degnek") !== -1 ||
+      txt.indexOf("sihir") !== -1 ||
+      txt.indexOf("peri") !== -1 ||
+      txt.indexOf("soru") !== -1 ||
+      txt.indexOf("gönder") !== -1 ||
+      txt.indexOf("cevap") !== -1 ||
+      txt.indexOf("yanıt") !== -1;
+
+    if (!kahveTik && !degnekButonGibi) return;
+
+    if (degnekButonGibi && !kahveTik) {
+      var inp = soruKutusuBul();
+      if (inp && (!inp.value || inp.value.trim().length === 0)) {
+        return;
+      }
+    }
+
+    if (!hakHarca()) {
+      krediSekmesineGit();
+      return;
+    }
+
+    [150, 450, 900, 1600, 2500].forEach(function (ms) {
+      setTimeout(function () {
+        uygula(degnekButonGibi, kahveTik);
+      }, ms);
+    });
+  }, true);
+})();
+</script>
 
 </body>
 </html>
