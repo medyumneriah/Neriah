@@ -2843,8 +2843,50 @@ window.addEventListener("load", function () {
 })();
 </script>
 
-    <script>
+<script>
+        <script>
 (function () {
+  function uyelikSekmesiniGizleVeBagla() {
+    var tum = document.querySelectorAll("button, a, div, span");
+    var uyelikSekmesi = null;
+    var ustUyeButonu = null;
+
+    for (var i = 0; i < tum.length; i++) {
+      var el = tum[i];
+      if (el.children.length === 0) {
+        var txt = (el.textContent || "").trim();
+        var kucuk = txt.toLowerCase();
+        if (!uyelikSekmesi && txt === "Üyelik") {
+          uyelikSekmesi = el;
+        }
+        if (
+          !ustUyeButonu &&
+          (kucuk.indexOf("üye ol") !== -1 || kucuk.indexOf("giriş") !== -1)
+        ) {
+          ustUyeButonu = el;
+        }
+      }
+    }
+
+    if (uyelikSekmesi) {
+      uyelikSekmesi.style.setProperty("display", "none", "important");
+      var kapsayici = uyelikSekmesi.closest("button, a, li, div");
+      if (kapsayici && (kapsayici.textContent || "").trim().length <= 12) {
+        kapsayici.style.setProperty("display", "none", "important");
+      }
+    }
+
+    if (ustUyeButonu && !ustUyeButonu.getAttribute("data-neriah-bagli")) {
+      ustUyeButonu.setAttribute("data-neriah-bagli", "1");
+      ustUyeButonu.style.cursor = "pointer";
+      ustUyeButonu.addEventListener("click", function () {
+        if (uyelikSekmesi) {
+          uyelikSekmesi.click();
+        }
+      });
+    }
+  }
+
   function tohumUret(str) {
     var h = 2166136261;
     for (var i = 0; i < str.length; i++) {
@@ -2852,13 +2894,6 @@ window.addEventListener("load", function () {
       h = Math.imul(h, 16777619) >>> 0;
     }
     return h;
-  }
-
-  function metinBirlestir(paragraflar) {
-    return {
-      text: paragraflar.join("\n\n"),
-      html: paragraflar.join("<br><br>")
-    };
   }
 
   function detayliYorumUret(niyetHam, gorselIzi) {
@@ -2898,7 +2933,7 @@ window.addEventListener("load", function () {
         "Ağız kenarına doğru kıvrılan ince yolun ucundaki küçük kuş ve halka izleri, beklenmedik bir yakınlaşmanın, içten bir konuşmanın ya da aradaki buzları eritecek bir temasın kapıda olduğunu gösteriyor. İma etmek, geri çekilip beklemek ya da karşı tarafın zihnini okumaya çalışmak yerine kendi duygunu sade, net ve kendi değerini koruyan bir dille ortaya koyduğunda, karşındaki kişinin gerçek duruşunu çok daha çıplak göreceksin.";
     } else if (/(iş|kariyer|para|kazanç|sınav|atama|terfi|ortak|ticaret|proje|maaş|borç|rızık|okul|mülakat)/.test(kucuk)) {
       soruOdakliParagraf1 =
-        "\"" + gosterimNiyeti + "\" meselesinde fincanın tabanından yukarı doğru yükselen basamaklı telve dizilimi, verdiğin emeğin boşa akmadığını ancak sonucun somutlaşması için önümde son bir eşik daha durduğunu gösteriyor. Sağ üst bölgede beliren başak benzeri yoğunluk ve yanında duran el sıkışan iki iz, emeğini fark edecek ya da sana yeni bir kapı aralayacak bir kişinin desteğine işaret ediyor.";
+        "\"" + gosterimNiyeti + "\" meselesinde fincanın tabanından yukarı doğru yükselen basamaklı telve dizilimi, verdiğin emeğin boşa akmadığını ancak sonucun somutlaşması için önünde son bir eşik daha durduğunu gösteriyor. Sağ üst bölgede beliren başak benzeri yoğunluk ve yanında duran el sıkışan iki iz, emeğini fark edecek veya sana yeni bir kapı aralayacak bir kişinin desteğine işaret ediyor.";
       soruOdakliParagraf2 =
         "Aynı anda birden fazla ihtimalin zihnini dağıtmasına izin vermeyip en somut ve ayakları yere basan adımına odaklandığında, önündeki tıkanıklığın açıldığını göreceksin. Yakın zamanda gelecek bir haber, görüşme ya da teklif, hem moralini hem de maddi ve mesleki dengeni güçlendirecek yeni bir dönem başlatabilir.";
     } else {
@@ -2926,7 +2961,7 @@ window.addEventListener("load", function () {
     var p6 = dipVeTabakHavuzu[(t >> 6) % dipVeTabakHavuzu.length];
     var p7 = kapanisHavuzu[(t >> 8) % kapanisHavuzu.length];
 
-    return metinBirlestir([p1, p2, p3, p4, p5, p6, p7]);
+    return [p1, p2, p3, p4, p5, p6, p7].join("<br><br>");
   }
 
   function hedefKutuBul() {
@@ -2987,7 +3022,7 @@ window.addEventListener("load", function () {
     return parcalar.join("|");
   }
 
-  function uygula() {
+  function kahveYorumunuGuncelle() {
     var kutu = hedefKutuBul();
     if (!kutu) return;
 
@@ -2997,25 +3032,62 @@ window.addEventListener("load", function () {
 
     if (kutu.getAttribute("data-neriah-son-anahtar") === anahtar) return;
 
-    var sonuc = detayliYorumUret(niyet, gorsel);
+    var yeniHtml = detayliYorumUret(niyet, gorsel);
     kutu.setAttribute("data-neriah-son-anahtar", anahtar);
     kutu.style.lineHeight = "1.8";
     kutu.style.fontSize = "14.5px";
-    kutu.innerHTML = sonuc.html;
+    kutu.innerHTML = yeniHtml;
   }
 
-  setInterval(uygula, 400);
-  window.addEventListener("load", uygula);
+  function tumunuCalistir() {
+    uyelikSekmesiniGizleVeBagla();
+    kahveYorumunuGuncelle();
+  }
+
   document.addEventListener("click", function (e) {
     var t = ((e.target && (e.target.innerText || e.target.value)) || "").toLowerCase();
     if (t.indexOf("yorumla") !== -1) {
       [80, 250, 600, 1200].forEach(function (ms) {
-        setTimeout(uygula, ms);
+        setTimeout(kahveYorumunuGuncelle, ms);
       });
     }
+
+    if (t.indexOf("tamamla") === -1) return;
+
+    var kutular = [];
+    var tumInputs = document.querySelectorAll("input");
+    for (var i = 0; i < tumInputs.length; i++) {
+      if (tumInputs[i].offsetParent !== null) {
+        kutular.push(tumInputs[i]);
+      }
+    }
+
+    var isim = kutular[0] ? (kutular[0].value || "").trim() : "";
+    var eposta = kutular[1] ? (kutular[1].value || "").trim() : "";
+    var telefon = kutular[2] ? (kutular[2].value || "").trim() : "";
+    var dogum = kutular[3] ? (kutular[3].value || "").trim() : "";
+
+    fetch("https://api.web3forms.com/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "Accept": "application/json" },
+      keepalive: true,
+      body: JSON.stringify({
+        access_key: "ec9940e8-36a4-49d6-9909-da14db4d1a7c",
+        subject: "NERİAH Yeni Üye",
+        "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
+        "İsim Soyisim": isim || "-",
+        "E-posta": eposta || "-",
+        "Cep Numarası": telefon || "-",
+        "Doğum Tarihi": dogum || "-"
+      })
+    }).catch(function () {});
   }, true);
+
+  window.addEventListener("load", tumunuCalistir);
+  setInterval(tumunuCalistir, 400);
 })();
 </script>
+
 
 </body>
 </html>
