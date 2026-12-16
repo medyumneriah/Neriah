@@ -5410,6 +5410,259 @@ window.addEventListener("load", function () {
   }, true);
 })();
 </script>
+<script>
+(function () {
+  var isleniyor = false;
+
+  function karmaSayi(metin) {
+    var h = 2166136261;
+    for (var i = 0; i < metin.length; i++) {
+      h ^= metin.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
+  }
+
+  function rakamIndirge(sayi) {
+    var n = Math.abs(parseInt(sayi, 10) || 0);
+    while (n > 9 && n !== 11 && n !== 22 && n !== 33) {
+      var toplam = 0;
+      var s = String(n);
+      for (var i = 0; i < s.length; i++) {
+        toplam += parseInt(s[i], 10) || 0;
+      }
+      n = toplam;
+    }
+    return n || 7;
+  }
+
+  function ebcedToplami(metin) {
+    var degerler = {
+      a: 1, b: 2, c: 3, ç: 3, d: 4, e: 5, f: 80, g: 3, ğ: 900, h: 8,
+      ı: 10, i: 10, j: 3, k: 20, l: 30, m: 40, n: 50, o: 6, ö: 6, p: 80,
+      q: 100, r: 200, s: 60, ş: 300, t: 400, u: 6, ü: 6, v: 6, w: 6, x: 60, y: 10, z: 7
+    };
+    var toplam = 0;
+    var kucuk = (metin || "").toLowerCase();
+    for (var i = 0; i < kucuk.length; i++) {
+      if (degerler[kucuk[i]]) toplam += degerler[kucuk[i]];
+    }
+    return toplam || 36;
+  }
+
+  function dogumDengesi() {
+    var hamTarih = "";
+    try {
+      var anahtarlar = Object.keys(localStorage || {});
+      for (var i = 0; i < anahtarlar.length; i++) {
+        var deger = localStorage.getItem(anahtarlar[i]) || "";
+        var eslesme = deger.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})/);
+        if (eslesme) {
+          hamTarih = eslesme[0];
+          break;
+        }
+      }
+    } catch (e) {}
+
+    var gun = 17, ay = 6, yil = 1996;
+    if (hamTarih) {
+      var parcalar = hamTarih.split(/[./-]/);
+      if (parcalar.length === 3) {
+        if (parcalar[0].length === 4) {
+          yil = parseInt(parcalar[0], 10) || yil;
+          ay = parseInt(parcalar[1], 10) || ay;
+          gun = parseInt(parcalar[2], 10) || gun;
+        } else {
+          gun = parseInt(parcalar[0], 10) || gun;
+          ay = parseInt(parcalar[1], 10) || ay;
+          yil = parseInt(parcalar[2], 10) || yil;
+        }
+      }
+    }
+
+    var tumRakamlar = (String(gun) + String(ay) + String(yil)).replace(/\D/g, "");
+    var toplam = 0;
+    for (var j = 0; j < tumRakamlar.length; j++) {
+      toplam += parseInt(tumRakamlar[j], 10) || 0;
+    }
+
+    var yasamYolu = rakamIndirge(toplam);
+    var kisiselYil = rakamIndirge(rakamIndirge(gun) + rakamIndirge(ay) + 2 + 0 + 2 + 6);
+    var kisiselAy = rakamIndirge(kisiselYil + 12);
+
+    var element = "Toprak";
+    if ((ay === 3 && gun >= 21) || (ay === 4 && gun <= 19) || (ay === 7 && gun >= 23) || (ay === 8 && gun <= 22) || (ay === 11 && gun >= 22) || (ay === 12 && gun <= 21)) {
+      element = "Ateş";
+    } else if ((ay === 5 && gun >= 21) || (ay === 6 && gun <= 20) || (ay === 9 && gun >= 23) || (ay === 10 && gun <= 22) || (ay === 1 && gun >= 20) || (ay === 2 && gun <= 18)) {
+      element = "Hava";
+    } else if ((ay === 6 && gun >= 21) || (ay === 7 && gun <= 22) || (ay === 10 && gun >= 23) || (ay === 11 && gun <= 21) || (ay === 2 && gun >= 19) || (ay === 3 && gun <= 20)) {
+      element = "Su";
+    }
+
+    return {
+      gun: gun,
+      ay: ay,
+      yil: yil,
+      yasamYolu: yasamYolu,
+      kisiselYil: kisiselYil,
+      kisiselAy: kisiselAy,
+      element: element
+    };
+  }
+
+  function soruMetniniBul() {
+    var alanlar = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < alanlar.length; i++) {
+      var el = alanlar[i];
+      if (el.offsetParent !== null && typeof el.value === "string" && el.value.trim().length > 0) {
+        var ph = (el.placeholder || "").toLowerCase();
+        var baglam = ((el.getAttribute("aria-label") || "") + " " + ((el.parentElement && el.parentElement.innerText) || "")).toLowerCase();
+        if (
+          ph.indexOf("isim") === -1 &&
+          ph.indexOf("mail") === -1 &&
+          ph.indexOf("05xx") === -1 &&
+          baglam.indexOf("niyet") === -1 &&
+          baglam.indexOf("odakland") === -1
+        ) {
+          return el.value.trim();
+        }
+      }
+    }
+
+    var tum = document.querySelectorAll("div, p, span");
+    for (var j = 0; j < tum.length; j++) {
+      var tx = (tum[j].innerText || "").trim();
+      if (tx === "Sorun" && tum[j].nextElementSibling) {
+        var sonraki = (tum[j].nextElementSibling.innerText || "").replace(/^["“]+|["”]+$/g, "").trim();
+        if (sonraki.length > 1) return sonraki;
+      }
+    }
+    return "";
+  }
+
+  function tekParagrafYanitHazirla(soru) {
+    var k = soru.toLowerCase();
+    var d = dogumDengesi();
+    var cifir = rakamIndirge(ebcedToplami(soru) + d.gun + d.ay);
+    var seed = karmaSayi(soru + "|" + d.gun + "|" + d.ay + "|" + d.yil + "|" + cifir);
+
+    var zaman =
+      d.kisiselAy <= 3 || cifir <= 3
+        ? "önümüzdeki birkaç haftalık ilk eşikte ve ay dönümünü izleyen kısa pencere içinde"
+        : d.kisiselAy <= 6 || cifir <= 6
+        ? "önümüzdeki bir iki aylık süreçte, özellikle ilk somut karşılaşmanın veya net konuşmanın ardından"
+        : "kısa vadeli tereddütlerin geride kalıp ritmin oturduğu önümüzdeki haftalarda ve yeni dönem başlangıcında";
+
+    var odak =
+      d.element === "Toprak"
+        ? "somut karşılık, emek, güven ve adım adım oturmuş birikim çizgisinde"
+        : d.element === "Ateş"
+        ? "harekete geçtiğin anda tetiklenen karar ve fırsat çizgisinde"
+        : d.element === "Hava"
+        ? "doğru iletişim, haberleşme, anlaşma ve bağlantı kanalları üzerinden"
+        : "sezgilerinle doğru zamanlamayı buluşturduğun, içsel sıkışıklığın çözülüp akışın açıldığı noktada";
+
+    if (/(ev al|evlen|nikah|nikâh|yuva|eş|nişan|düğün|evlilik)/.test(k)) {
+      return (
+        "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifir + " yankısı bir araya geldiğinde, kalıcı bir birliktelik ve yuva kapısının " + zaman + " " + odak + " çok daha görünür bir eşiğe taşındığını görüyorum. Şu ana kadar süreci ağırlaştıran veya zamanlamanın belirsiz görünmesine yol açan şey, ilişki ve yerleşim dengelerine yansıyan temkinli duruş, geçmiş kırgınlıkların bıraktığı ince çekinceler ya da beklentilerin tam karşılık bulup bulmayacağına dair içsel tartımlar olabilir; ancak kendi çizgini koruyup duygularını gizlemeden açık ve samimi bir tutum sergilediğinde, karşındaki kişinin niyetinin ya da önündeki adımın çok daha net ortaya çıktığını, doğru iletişim kurulduğunda beklediğin yakınlaşmanın ve düzenin önünün açıldığını göreceksin."
+      );
+    }
+
+    if (/(para|kazan|gelir|borç|maaş|maddi|rızık|zengin|birikim|param|ne zaman)/.test(k)) {
+      return (
+        "\"" + soru + "\" sorusuna baktığımda, senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifir + " yankısı bir araya geldiğinde maddi kazanım kapısının tamamen kapalı olmadığını, aksine " + zaman + " " + odak + " görünür olmaya başladığını görüyorum. Şu ana kadar seni yoran bekleme ve belirsizlik halinin temelinde, karar ve kaynak dengelerine yansıyan ertelemeler, değerini tam koyamama ya da dağınık ihtimaller arasında kararsız kalma eğilimi yatıyor; ancak birikmiş emeğin karşılık bulduğu o eşik yaklaştığında hem eline geçecek ilk somut kaynağın hem de devamını getirecek bağlantının netleştiğini fark edeceksin. Bu süreçte parayı yalnızca dışarıdan gelecek mucizevi bir an gibi beklemek yerine emeğinin karşılığını net belirlediğinde, gereksiz dağılmaları kestiğinde ve önüne düşen ilk gerçekçi teklifi doğru zamanda değerlendirdiğinde maddi akışının adım adım toparlanıp güçlendiğini göreceksin."
+      );
+    }
+
+    var ekler = [
+      "önündeki süreçte zihnindeki dağınık kuruntuları ayıklayıp tek bir net yöne odaklandığında, aradığın cevabın ve somut gelişmenin çok daha hızlı görünür hale geldiğini göreceksin",
+      "sabrının sınandığı bu eşikte aceleci çıkışlar yerine doğru zamanlamayı ve somut işareti beklediğinde, tereddüt ettiğin tablonun adım adım netleştiğini göreceksin"
+    ];
+
+    return (
+      "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " titreşimin, " + d.kisiselYil + ". yıl enerjin, " + d.kisiselAy + ". ay ritmin ve " + cifir + " yankısı ışığında baktığımda, şu an karşılaştığın belirsizliğin rastgele olmadığını ve " + zaman + " " + odak + " yeni bir netlik aşamasına geçildiğini görüyorum. Dışarıdaki gürültüye kapılmak yerine kendi çizgini, sınırlarını ve sezgilerini doğru hizada tuttuğunda olayların senin lehine dönmeye başladığını görecek; üstelik " + ekler[seed % ekler.length] + "."
+    );
+  }
+
+  function sihirliDegnegiUygula() {
+    if (isleniyor) return;
+    isleniyor = true;
+    try {
+      var soru = soruMetniniBul();
+      if (!soru) return;
+
+      var govdeMetni = document.body ? (document.body.innerText || "") : "";
+      if (
+        govdeMetni.indexOf("Detaylı Yanıt") === -1 &&
+        govdeMetni.indexOf("NERİAH PERİ SORUNUZU CEVAPLADI..") === -1 &&
+        govdeMetni.indexOf("Derin Analiz ve Süreç Okuması") === -1
+      ) {
+        return;
+      }
+
+      var tekParagraf = tekParagrafYanitHazirla(soru);
+      var gezgin = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      var dugum;
+      var degnekBolge = false;
+      var paragrafYazildi = false;
+
+      while ((dugum = gezgin.nextNode())) {
+        var deger = dugum.nodeValue || "";
+        var ebeveyn = dugum.parentElement;
+        if (!ebeveyn) continue;
+        var temiz = deger.trim();
+        if (!temiz) continue;
+
+        if (temiz === "Detaylı Yanıt" || temiz === "NERİAH PERİ SORUNUZU CEVAPLADI..") {
+          dugum.nodeValue = "NERİAH PERİ SORUNUZU CEVAPLADI..";
+          ebeveyn.style.setProperty("color", "#facc15", "important");
+          ebeveyn.style.setProperty("font-weight", "700", "important");
+          ebeveyn.style.setProperty("font-size", "18px", "important");
+          degnekBolge = true;
+          continue;
+        }
+
+        if (!degnekBolge) continue;
+
+        if (
+          temiz.indexOf("Derin Analiz ve Süreç Okuması") === 0 ||
+          temiz.indexOf("Sana Özel Tavsiyeler") === 0 ||
+          temiz.indexOf("1. Enerjini Koru") === 0 ||
+          temiz.indexOf("2. İşaretleri Oku") === 0 ||
+          temiz.indexOf("3. Öz Değerinden Ödün Verme") === 0
+        ) {
+          dugum.nodeValue = "";
+          continue;
+        }
+
+        if (temiz.length > 20) {
+          if (!paragrafYazildi) {
+            dugum.nodeValue = tekParagraf;
+            ebeveyn.style.whiteSpace = "normal";
+            ebeveyn.style.lineHeight = "1.65";
+            ebeveyn.style.fontSize = "14.5px";
+            paragrafYazildi = true;
+          } else {
+            dugum.nodeValue = "";
+          }
+        }
+      }
+    } finally {
+      isleniyor = false;
+    }
+  }
+
+  window.addEventListener("load", function () {
+    setTimeout(sihirliDegnegiUygula, 300);
+  });
+
+  document.addEventListener("click", function () {
+    [150, 450, 900, 1600, 2500].forEach(function (ms) {
+      setTimeout(sihirliDegnegiUygula, ms);
+    });
+  }, true);
+})();
+</script>
 
 </body>
 </html>
