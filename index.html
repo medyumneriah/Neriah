@@ -2569,5 +2569,48 @@
         buildTarotDeck();
         updateMembershipUI();
     </script>
+    <script>
+(function () {
+  const imgUrl = "https://i.ibb.co/cXhrsjjh/1797426778775.jpg";
+
+  function makePng(img, size) {
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d");
+    ctx.drawImage(img, 0, 0, size, size);
+    return c.toDataURL("image/png");
+  }
+
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.onload = function () {
+    const png192 = makePng(img, 192);
+    const png512 = makePng(img, 512);
+
+    const apple = document.createElement("link");
+    apple.rel = "apple-touch-icon";
+    apple.href = png192;
+    document.head.appendChild(apple);
+
+    const manifestLink = document.querySelector('link[rel="manifest"]');
+    if (!manifestLink) return;
+
+    fetch(manifestLink.href)
+      .then((r) => r.json())
+      .then((m) => {
+        m.icons = [
+          { src: png192, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: png512, sizes: "512x512", type: "image/png", purpose: "any" }
+        ];
+        const blob = new Blob([JSON.stringify(m)], { type: "application/manifest+json" });
+        manifestLink.href = URL.createObjectURL(blob);
+      })
+      .catch(() => {});
+  };
+  img.src = imgUrl;
+})();
+</script>
+
 </body>
 </html>
