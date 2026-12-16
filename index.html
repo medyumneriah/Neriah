@@ -1,0 +1,1753 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#140c24" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>NERİAH | Mistik Rehberlik & Astroloji</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-deep: #120b22;
+      --bg-card: #1b1233;
+      --bg-input: #231840;
+      --gold-primary: #e7c266;
+      --gold-bright: #ffe28a;
+      --gold-dim: rgba(231, 194, 102, 0.28);
+      --purple-glow: #7a42f4;
+      --text-main: #f4f0ff;
+      --text-muted: #b3a7cf;
+      --danger: #ff6b8b;
+      --success: #5ce1a6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: radial-gradient(circle at 50% 0%, #241645 0%, #120b22 65%, #0c0717 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      padding-bottom: 48px;
+    }
+
+    /* Üyelik Kilidi: Üye değilken yalnızca ÜYE OL yazısı ve Üyelik Modalı tıklanabilir */
+    body.guest-locked .lockable-ui {
+      pointer-events: none !important;
+      user-select: none;
+    }
+
+    body.guest-locked .lockable-tabs {
+      pointer-events: none !important;
+      opacity: 0.78;
+    }
+
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 18px 16px;
+    }
+
+    /* HEADER */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 4px 18px;
+      position: relative;
+      z-index: 20;
+    }
+
+    .brand-logo {
+      font-family: 'Cinzel', serif;
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      color: var(--gold-bright);
+      text-shadow: 0 0 18px rgba(231, 194, 102, 0.55), 0 0 34px rgba(122, 66, 244, 0.45);
+    }
+
+    /* Kutusuz, Sadece Parlayan ÜYE OL Yazısı */
+    .register-glow-trigger {
+      background: transparent !important;
+      border: none !important;
+      box-shadow: none !important;
+      padding: 6px 4px;
+      font-family: 'Cinzel', serif;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 1.8px;
+      color: var(--gold-bright);
+      cursor: pointer;
+      pointer-events: auto !important;
+      text-shadow: 0 0 10px rgba(255, 226, 138, 0.9), 0 0 22px rgba(231, 194, 102, 0.75), 0 0 35px rgba(231, 194, 102, 0.5);
+      animation: textPulseGlow 2.2s infinite ease-in-out;
+      transition: transform 0.2s ease;
+    }
+
+    .register-glow-trigger:hover {
+      transform: scale(1.05);
+    }
+
+    @keyframes textPulseGlow {
+      0%, 100% {
+        color: #ffe89e;
+        text-shadow: 0 0 8px rgba(255, 226, 138, 0.75), 0 0 20px rgba(231, 194, 102, 0.55);
+      }
+      50% {
+        color: #ffffff;
+        text-shadow: 0 0 14px rgba(255, 238, 175, 1), 0 0 28px rgba(231, 194, 102, 0.95), 0 0 42px rgba(255, 210, 90, 0.8);
+      }
+    }
+
+    /* Üye Giriş Yaptığında Sağ Üst Profil Alanı */
+    .user-badge-area {
+      display: none;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+    }
+
+    .user-pill {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--gold-dim);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .credit-pill {
+      background: rgba(231, 194, 102, 0.1);
+      border: 1px solid rgba(231, 194, 102, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--gold-primary);
+    }
+
+    /* NAVIGATION TABS */
+    .nav-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .nav-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      flex: 0 0 auto;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: var(--text-muted);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, rgba(122, 66, 244, 0.35), rgba(231, 194, 102, 0.16));
+      border-color: var(--gold-primary);
+      color: var(--gold-bright);
+      box-shadow: 0 0 15px rgba(122, 66, 244, 0.3);
+    }
+
+    /* MAIN CARD */
+    .module-card {
+      background: linear-gradient(180deg, rgba(31, 20, 58, 0.92) 0%, rgba(21, 14, 41, 0.96) 100%);
+      border: 1px solid rgba(231, 194, 102, 0.22);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      display: none;
+    }
+
+    .module-card.active {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .module-title {
+      font-size: 21px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 8px;
+    }
+
+    .module-desc {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* FORM ELEMENTS */
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    .form-label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #dfd7f5;
+      margin-bottom: 7px;
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 13px;
+      padding: 13px 14px;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--gold-primary);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* UPLOAD BOXES */
+    .upload-box {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1.5px dashed rgba(231, 194, 102, 0.42);
+      border-radius: 16px;
+      min-height: 158px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px 10px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.25s ease;
+    }
+
+    .upload-box:hover {
+      border-color: var(--gold-bright);
+      background: rgba(231, 194, 102, 0.05);
+    }
+
+    .upload-box img.preview-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 14px;
+    }
+
+    .upload-box-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      margin-top: 8px;
+    }
+
+    .upload-box-sub {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* REALISTIC PALM ILLUSTRATION CONTAINER */
+    .palm-box {
+      min-height: 225px;
+      padding: 16px 10px;
+    }
+
+    .realistic-palm-svg {
+      width: 96px;
+      height: 112px;
+      filter: drop-shadow(0 4px 12px rgba(231, 194, 102, 0.25));
+      transition: transform 0.3s ease;
+    }
+
+    .upload-box:hover .realistic-palm-svg {
+      transform: scale(1.05);
+    }
+
+    /* GOLD PRIMARY BUTTON */
+    .btn-gold {
+      width: 100%;
+      background: linear-gradient(135deg, #f3d27a 0%, #d8ac47 100%);
+      color: #170f29;
+      border: none;
+      border-radius: 14px;
+      padding: 15px 18px;
+      font-family: inherit;
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      box-shadow: 0 8px 24px rgba(216, 172, 71, 0.32);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+      margin-top: 6px;
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    /* TAROT DECK & SPREAD */
+    .tarot-deck-strip {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding: 8px 2px 14px;
+      scrollbar-width: none;
+    }
+
+    .tarot-deck-strip::-webkit-scrollbar {
+      display: none;
+    }
+
+    .mini-deck-card {
+      flex: 0 0 44px;
+      height: 68px;
+      background: linear-gradient(145deg, #2d1c54, #1b1036);
+      border: 1px solid rgba(231, 194, 102, 0.45);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 10px;
+      color: var(--gold-primary);
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+      text-align: center;
+      padding: 2px;
+    }
+
+    .mini-deck-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--gold-bright);
+    }
+
+    .mini-deck-card.picked {
+      opacity: 0.35;
+      pointer-events: none;
+    }
+
+    .tarot-slots-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .tarot-slot {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(231, 194, 102, 0.24);
+      border-radius: 12px;
+      padding: 10px 6px;
+      text-align: center;
+      min-height: 104px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .tarot-slot-pos {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a8f0c6;
+    }
+
+    .tarot-slot-icon {
+      width: 30px;
+      height: 42px;
+      border: 1px solid var(--gold-primary);
+      border-radius: 5px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-size: 9px;
+      color: var(--gold-bright);
+      background: rgba(231, 194, 102, 0.08);
+    }
+
+    .tarot-slot-name {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      line-height: 1.2;
+    }
+
+    /* TAROT LOADING ANIMATION (JOKER KALDIRILDI, KARTLARIN KENDİLİĞİNDEN DAĞILMASI KORUNDU) */
+    .tarot-spread-loader {
+      display: none;
+      margin-top: 18px;
+      background: linear-gradient(180deg, rgba(28, 18, 52, 0.96), rgba(18, 11, 34, 0.98));
+      border: 1px solid rgba(231, 194, 102, 0.35);
+      border-left: 3px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 26px 18px;
+      text-align: center;
+    }
+
+    .tarot-spread-loader.active {
+      display: block;
+      animation: fadeSlideIn 0.3s ease;
+    }
+
+    .floating-cards-stage {
+      position: relative;
+      height: 120px;
+      width: 260px;
+      margin: 0 auto 16px;
+    }
+
+    .anim-card {
+      position: absolute;
+      width: 46px;
+      height: 72px;
+      border-radius: 8px;
+      background: linear-gradient(145deg, #321f5e, #1a1033);
+      border: 1.5px solid var(--gold-primary);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.55), 0 0 12px rgba(231, 194, 102, 0.25);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold-bright);
+      font-size: 14px;
+      top: 24px;
+      left: 107px;
+    }
+
+    .anim-card:nth-child(1) { animation: spreadCard1 2.4s infinite ease-in-out; }
+    .anim-card:nth-child(2) { animation: spreadCard2 2.4s infinite ease-in-out; }
+    .anim-card:nth-child(3) { animation: spreadCard3 2.4s infinite ease-in-out; }
+    .anim-card:nth-child(4) { animation: spreadCard4 2.4s infinite ease-in-out; }
+    .anim-card:nth-child(5) { animation: spreadCard5 2.4s infinite ease-in-out; }
+
+    @keyframes spreadCard1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-86px, -10px) rotate(-18deg); }
+    }
+    @keyframes spreadCard2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-44px, -16px) rotate(-9deg); }
+    }
+    @keyframes spreadCard3 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(0px, -20px) rotate(0deg); }
+    }
+    @keyframes spreadCard4 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(44px, -16px) rotate(9deg); }
+    }
+    @keyframes spreadCard5 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(86px, -10px) rotate(18deg); }
+    }
+
+    .loader-title {
+      font-family: 'Cinzel', serif;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      letter-spacing: 0.8px;
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .loader-sub {
+      font-size: 13px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .dots-pulse {
+      display: flex;
+      justify-content: center;
+      gap: 7px;
+      margin-top: 14px;
+    }
+
+    .dots-pulse span {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--gold-primary);
+      animation: dotBounce 1.2s infinite ease-in-out;
+    }
+    .dots-pulse span:nth-child(2) { animation-delay: 0.2s; }
+    .dots-pulse span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes dotBounce {
+      0%, 80%, 100% { transform: scale(0.7); opacity: 0.4; }
+      40% { transform: scale(1.2); opacity: 1; }
+    }
+
+    /* NATAL CHART TABLE / LIST */
+    .result-box {
+      display: none;
+      margin-top: 18px;
+      background: rgba(16, 10, 31, 0.88);
+      border: 1px solid rgba(231, 194, 102, 0.32);
+      border-left: 3.5px solid var(--gold-primary);
+      border-radius: 18px;
+      padding: 18px 16px;
+    }
+
+    .result-box.active {
+      display: block;
+      animation: fadeSlideIn 0.35s ease;
+    }
+
+    .result-heading {
+      font-family: 'Cinzel', serif;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1.4;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .chart-placements-wrap {
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 14px 12px;
+      margin-bottom: 16px;
+    }
+
+    .chart-sub-title {
+      font-family: 'Cinzel', serif;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--gold-primary);
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .placement-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 11px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      font-size: 13px;
+    }
+
+    .placement-body {
+      font-weight: 600;
+      color: var(--gold-primary);
+    }
+
+    .placement-val {
+      font-weight: 600;
+      color: #ffffff;
+      text-align: right;
+    }
+
+    .retro-tag {
+      display: inline-block;
+      background: rgba(255, 107, 139, 0.18);
+      color: #ff8fa8;
+      border: 1px solid rgba(255, 107, 139, 0.4);
+      border-radius: 5px;
+      font-size: 10.5px;
+      padding: 1px 5px;
+      margin-left: 4px;
+      font-weight: 700;
+    }
+
+    .ai-prose {
+      font-size: 14px;
+      line-height: 1.72;
+      color: #ece6fa;
+    }
+
+    .ai-prose h4 {
+      font-family: 'Cinzel', serif;
+      color: var(--gold-bright);
+      font-size: 15px;
+      margin: 16px 0 6px;
+    }
+
+    .ai-prose p {
+      margin-bottom: 12px;
+    }
+
+    /* REGISTRATION MODAL (ONLY ACTIVE INTERACTIVE AREA FOR GUESTS) */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 4, 18, 0.85);
+      backdrop-filter: blur(8px);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      pointer-events: auto !important;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeSlideIn 0.25s ease;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(180deg, #241645 0%, #150d2b 100%);
+      border: 1px solid var(--gold-primary);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75);
+      position: relative;
+      pointer-events: auto !important;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 16px;
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    .footer-social {
+      margin-top: 26px;
+      text-align: center;
+    }
+
+    .ig-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      box-shadow: 0 6px 20px rgba(220, 39, 67, 0.4);
+      text-decoration: none;
+      color: #fff;
+    }
+  </style>
+</head>
+<body class="guest-locked">
+
+  <div class="container">
+    <!-- HEADER -->
+    <header>
+      <div class="brand-logo">NERİAH</div>
+
+      <!-- Kutusuz, Sadece Parlayan ÜYE OL Yazısı -->
+      <button id="guestRegisterTrigger" class="register-glow-trigger" onclick="openAuthModal()">
+        ÜYE OL
+      </button>
+
+      <!-- Üye Girişi Sonrası Görünecek Alan -->
+      <div id="userBadgeArea" class="user-badge-area">
+        <div id="userNameBadge" class="user-pill">Misafir</div>
+        <div id="userCreditBadge" class="credit-pill">Bakiye: 5 Kredi</div>
+      </div>
+    </header>
+
+    <!-- NAVIGATION TABS (Geçmiş İşlemler Sekmesi Tamamen Kaldırıldı) -->
+    <nav class="nav-tabs lockable-tabs" id="mainNavTabs">
+      <button class="tab-btn active" data-tab="coffee" onclick="switchTab('coffee')">Kahve Falı</button>
+      <button class="tab-btn" data-tab="palm" onclick="switchTab('palm')">El Falı</button>
+      <button class="tab-btn" data-tab="tarot" onclick="switchTab('tarot')">Tarot Destesi</button>
+      <button class="tab-btn" data-tab="natal" onclick="switchTab('natal')">Doğum Haritası</button>
+      <button class="tab-btn" data-tab="wand" onclick="switchTab('wand')">Sihirli Değnek</button>
+      <button class="tab-btn" data-tab="credits" onclick="switchTab('credits')">Krediler</button>
+      <button class="tab-btn" data-tab="vip" onclick="switchTab('vip')">ÖZEL BAKIM</button>
+    </nav>
+
+    <!-- KİLİTLENEBİLİR ANA UYGULAMA ARAYÜZÜ -->
+    <main class="lockable-ui" id="appMainContent">
+
+      <!-- 1. KAHVE FALI -->
+      <section id="tab-coffee" class="module-card active">
+        <h2 class="module-title">4 Açıdan Kahve Falı</h2>
+        <p class="module-desc">Yalnızca kahve fincanının veya fincan tabağının 4 farklı açısından fotoğrafını yükle ve niyetini yaz.</p>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <label class="upload-box" id="coffeeSlot1">
+            <input type="file" accept="image/*" hidden onchange="previewUpload(this, 'coffeeSlot1')" />
+            <span class="upload-box-text">+ Fincan / Tabak<br>Fotoğrafı Yükle</span>
+          </label>
+          <label class="upload-box" id="coffeeSlot2">
+            <input type="file" accept="image/*" hidden onchange="previewUpload(this, 'coffeeSlot2')" />
+            <span class="upload-box-text">+ Fincan / Tabak<br>Fotoğrafı Yükle</span>
+          </label>
+          <label class="upload-box" id="coffeeSlot3">
+            <input type="file" accept="image/*" hidden onchange="previewUpload(this, 'coffeeSlot3')" />
+            <span class="upload-box-text">+ Fincan / Tabak<br>Fotoğrafı Yükle</span>
+          </label>
+          <label class="upload-box" id="coffeeSlot4">
+            <input type="file" accept="image/*" hidden onchange="previewUpload(this, 'coffeeSlot4')" />
+            <span class="upload-box-text">+ Fincan / Tabak<br>Fotoğrafı Yükle</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Niyetin veya odaklandığın konu</label>
+          <input type="text" id="coffeeIntention" class="form-input" placeholder="Örn: Aşk hayatım ve yeni iş görüşmem..." />
+        </div>
+
+        <button class="btn-gold" onclick="runCoffeeReading()">Kahve Falımı Yorumla</button>
+        <div id="coffeeResult" class="result-box"></div>
+      </section>
+
+      <!-- 2. EL FALI (GERÇEKÇİ SAĞ EL VE SOL EL AVUÇ İÇİ GÖRSELLERİ) -->
+      <section id="tab-palm" class="module-card">
+        <h2 class="module-title">El Falı Analizi</h2>
+        <p class="module-desc">Sağ ve sol elinizin avuç içi fotoğraflarını kamera ile çekerek veya galeriden seçerek yükleyin.</p>
+
+        <div class="grid-2" style="margin-bottom: 18px;">
+          <!-- SAĞ EL AVUÇ İÇİ (Başparmak Solda, Avuç Çizgileri ve Tepecikleri Detaylı) -->
+          <label class="upload-box palm-box" id="rightPalmSlot">
+            <input type="file" accept="image/*" hidden onchange="previewUpload(this, 'rightPalmSlot')" />
+            <svg class="realistic-palm-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="rightPalmSkin" cx="52%" cy="55%" r="55%">
+                  <stop offset="0%" stop-color="#f5cfa9" />
+                  <stop offset="65%" stop-color="#dca678" />
+                  <stop offset="100%" stop-color="#b57b50" />
+                </radialGradient>
+                <linearGradient id="palmShadowR" x1="0" y1="0" x2="180" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#4a2711" stop-opacity="0.35" />
+                </linearGradient>
+              </defs>
+              <!-- Sağ El Avuç İçi Silüeti (Başparmak Sol Tarafta) -->
+              <path d="M56 188 L54 152 C38 144 21 124 15 107 C11 97 19 90 27 95 C35 100 44 112 50 118 L51 64 C51 54 63 54 64 64 L66 102 L71 38 C72 27 85 27 85 38 L86 98 L94 31 C95 20 108 21 108 32 L106 99 L116 44 C118 34 130 36 129 46 L121 114 C123 136 116 158 106 172 L105 188 Z"
+                fill="url(#rightPalmSkin)" stroke="#e7c266" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M56 188 L54 152 C38 144 21 124 15 107 C11 97 19 90 27 95 C35 100 44 112 50 118 L51 64 C51 54 63 54 64 64 L66 102 L71 38 C72 27 85 27 85 38 L86 98 L94 31 C95 20 108 21 108 32 L106 99 L116 44 C118 34 130 36 129 46 L121 114 C123 136 116 158 106 172 L105 188 Z"
+                fill="url(#palmShadowR)" />
+              <!-- Parmak Boğum Kıvrımları -->
+              <path d="M53 79 Q58 81 63 79 M72 58 Q78 60 84 58 M72 78 Q78 80 84 78 M95 54 Q101 56 107 54 M94 75 Q100 77 106 75 M114 66 Q120 68 126 66"
+                stroke="#8c5432" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+              <!-- Kalp Çizgisi (Heart Line) -->
+              <path d="M119 111 C104 113 84 110 66 99" stroke="#7a3e20" stroke-width="2" stroke-linecap="round" />
+              <!-- Akıl Çizgisi (Head Line) -->
+              <path d="M57 116 C75 121 96 128 113 136" stroke="#7a3e20" stroke-width="1.9" stroke-linecap="round" />
+              <!-- Hayat Çizgisi (Life Line) -->
+              <path d="M58 115 C74 127 80 148 74 171" stroke="#7a3e20" stroke-width="2.1" stroke-linecap="round" />
+              <!-- Kader Çizgisi (Fate Line) -->
+              <path d="M88 172 C88 148 89 125 91 102" stroke="#8c5432" stroke-width="1.3" stroke-dasharray="3 2" stroke-linecap="round" opacity="0.8" />
+              <!-- Bilek Çizgileri -->
+              <path d="M58 179 Q80 182 103 179" stroke="#8c5432" stroke-width="1.3" opacity="0.6" />
+            </svg>
+            <span class="upload-box-text">+ Sağ Elinizin Avuç İçi Fotoğrafını Yükleyin</span>
+            <span class="upload-box-sub">Kamera veya Galeri</span>
+          </label>
+
+          <!-- SOL EL AVUÇ İÇİ (Başparmak Sağda, Avuç Çizgileri ve Tepecikleri Detaylı) -->
+          <label class="upload-box palm-box" id="leftPalmSlot">
+            <input type="file" accept="image/*" hidden onchange="previewUpload(this, 'leftPalmSlot')" />
+            <svg class="realistic-palm-svg" viewBox="0 0 180 210" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <radialGradient id="leftPalmSkin" cx="48%" cy="55%" r="55%">
+                  <stop offset="0%" stop-color="#f5cfa9" />
+                  <stop offset="65%" stop-color="#dca678" />
+                  <stop offset="100%" stop-color="#b57b50" />
+                </radialGradient>
+                <linearGradient id="palmShadowL" x1="180" y1="0" x2="0" y2="210" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#ffffff" stop-opacity="0.28" />
+                  <stop offset="100%" stop-color="#4a2711" stop-opacity="0.35" />
+                </linearGradient>
+              </defs>
+              <!-- Sol El Avuç İçi Silüeti (Başparmak Sağ Tarafta) -->
+              <path d="M124 188 L126 152 C142 144 159 124 165 107 C169 97 161 90 153 95 C145 100 136 112 130 118 L129 64 C129 54 117 54 116 64 L114 102 L109 38 C108 27 95 27 95 38 L94 98 L86 31 C85 20 72 21 72 32 L74 99 L64 44 C62 34 50 36 51 46 L59 114 C57 136 64 158 74 172 L75 188 Z"
+                fill="url(#leftPalmSkin)" stroke="#e7c266" stroke-width="1.8" stroke-linejoin="round" />
+              <path d="M124 188 L126 152 C142 144 159 124 165 107 C169 97 161 90 153 95 C145 100 136 112 130 118 L129 64 C129 54 117 54 116 64 L114 102 L109 38 C108 27 95 27 95 38 L94 98 L86 31 C85 20 72 21 72 32 L74 99 L64 44 C62 34 50 36 51 46 L59 114 C57 136 64 158 74 172 L75 188 Z"
+                fill="url(#palmShadowL)" />
+              <!-- Parmak Boğum Kıvrımları -->
+              <path d="M127 79 Q122 81 117 79 M108 58 Q102 60 96 58 M108 78 Q102 80 96 78 M85 54 Q79 56 73 54 M86 75 Q80 77 74 75 M66 66 Q60 68 54 66"
+                stroke="#8c5432" stroke-width="1.2" stroke-linecap="round" opacity="0.65" />
+              <!-- Kalp Çizgisi (Heart Line) -->
+              <path d="M61 111 C76 113 96 110 114 99" stroke="#7a3e20" stroke-width="2" stroke-linecap="round" />
+              <!-- Akıl Çizgisi (Head Line) -->
+              <path d="M123 116 C105 121 84 128 67 136" stroke="#7a3e20" stroke-width="1.9" stroke-linecap="round" />
+              <!-- Hayat Çizgisi (Life Line) -->
+              <path d="M122 115 C106 127 100 148 106 171" stroke="#7a3e20" stroke-width="2.1" stroke-linecap="round" />
+              <!-- Kader Çizgisi (Fate Line) -->
+              <path d="M92 172 C92 148 91 125 89 102" stroke="#8c5432" stroke-width="1.3" stroke-dasharray="3 2" stroke-linecap="round" opacity="0.8" />
+              <!-- Bilek Çizgileri -->
+              <path d="M122 179 Q100 182 77 179" stroke="#8c5432" stroke-width="1.3" opacity="0.6" />
+            </svg>
+            <span class="upload-box-text">+ Sol Elinizin Avuç İçi Fotoğrafını Yükleyin</span>
+            <span class="upload-box-sub">Kamera veya Galeri</span>
+          </label>
+        </div>
+
+        <button class="btn-gold" onclick="runPalmReading()">El falına şimdi baktır</button>
+        <div id="palmResult" class="result-box"></div>
+      </section>
+
+      <!-- 3. TAROT DESTESİ -->
+      <section id="tab-tarot" class="module-card">
+        <h2 class="module-title">8 Kartlık Klasik Tarot Açılımı</h2>
+        <p class="module-desc">Yukarıdaki desteden sezgilerine güvenerek 8 kart seç veya otomatik açılım yap.</p>
+
+        <div class="tarot-deck-strip" id="tarotDeckStrip"></div>
+
+        <div class="tarot-slots-grid" id="tarotSlotsGrid"></div>
+
+        <div style="display:flex; gap:10px; margin-bottom:10px;">
+          <button type="button" class="tab-btn" style="flex:1; text-align:center;" onclick="autoPickTarot()">Kartları Karıştır & Seç</button>
+          <button type="button" class="tab-btn" style="flex:0 0 auto;" onclick="resetTarot()">Sıfırla</button>
+        </div>
+
+        <button class="btn-gold" onclick="runTarotReading()">AÇILAN TAROT KARTLARIM YORUMLANSIN</button>
+
+        <!-- JOKER KALDIRILDI - KARTLARIN KENDİLİĞİNDEN DAĞILDIĞI ANİMASYON KORUNDU -->
+        <div id="tarotLoader" class="tarot-spread-loader">
+          <div class="floating-cards-stage">
+            <div class="anim-card">✦</div>
+            <div class="anim-card">☾</div>
+            <div class="anim-card">☀</div>
+            <div class="anim-card">★</div>
+            <div class="anim-card">✧</div>
+          </div>
+          <div class="loader-title">NERİAH SEÇTİĞİN 8 TAROT KARTINI YORUMLUYOR..</div>
+          <div class="loader-sub">Kök enerjiden nihai sonuca uzanan 8 kartlık açılım sırayla çözümleniyor...</div>
+          <div class="dots-pulse">
+            <span></span><span></span><span></span>
+          </div>
+        </div>
+
+        <div id="tarotResult" class="result-box"></div>
+      </section>
+
+      <!-- 4. DOĞUM HARİTASI (40 YILLIK USTA ASTROLOG + GERÇEK ASTRONOMİK EFEMERİS & PLACIDUS EV HESAPLAMA + AI) -->
+      <section id="tab-natal" class="module-card">
+        <h2 class="module-title">Doğum Haritası</h2>
+        <p class="module-desc">Doğum tarihi, doğum saati ve doğum yeri bilgilerini girerek gerçek astronomik efemeris ve Placidus ev sistemiyle nizami yerleşim dökümünü ve 40 yıllık usta astrolog yorumunu al.</p>
+
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Doğum Tarihi *</label>
+            <input type="date" id="natalDate" class="form-input" value="1996-06-17" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Doğum Saati *</label>
+            <input type="time" id="natalTime" class="form-input" value="05:00" />
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="form-group">
+            <label class="form-label">Ülke *</label>
+            <input type="text" id="natalCountry" class="form-input" value="Türkiye" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">İl *</label>
+            <input type="text" id="natalCity" class="form-input" value="İstanbul" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">İlçe *</label>
+            <input type="text" id="natalDistrict" class="form-input" value="Bayrampaşa" />
+          </div>
+        </div>
+
+        <button class="btn-gold" onclick="calculateMasterNatalChart()">Doğum Haritamı Hesapla ve Yorumla</button>
+        <div id="natalResult" class="result-box"></div>
+      </section>
+
+      <!-- 5. SİHİRLİ DEĞNEK -->
+      <section id="tab-wand" class="module-card">
+        <h2 class="module-title">Sihirli Değnek • Evrene Soru Sor</h2>
+        <p class="module-desc">Aklındaki net bir soruya odaklan; evrenin ve kadim sembollerin sana verdiği doğrudan işareti gör.</p>
+        <div class="form-group">
+          <label class="form-label">Odaklandığın Soru</label>
+          <input type="text" id="wandQuestion" class="form-input" placeholder="Örn: Bu ilişki veya karar benim hayrıma mı?" />
+        </div>
+        <button class="btn-gold" onclick="runMagicWand()">Sihirli Değneği Dokundur</button>
+        <div id="wandResult" class="result-box"></div>
+      </section>
+
+      <!-- 6. KREDİLER -->
+      <section id="tab-credits" class="module-card">
+        <h2 class="module-title">Kredi Paketleri</h2>
+        <p class="module-desc">Bakımlarını kesintisiz sürdürmek için dilediğin kredi paketini seçebilirsin.</p>
+        <div class="placement-row">
+          <span class="placement-body">10 Kredi Başlangıç</span>
+          <span class="placement-val">149 TL</span>
+        </div>
+        <div class="placement-row">
+          <span class="placement-body">25 Kredi Mistik Paket</span>
+          <span class="placement-val">299 TL</span>
+        </div>
+        <div class="placement-row">
+          <span class="placement-body">60 Kredi Usta Rehberlik</span>
+          <span class="placement-val">599 TL</span>
+        </div>
+      </section>
+
+      <!-- 7. ÖZEL BAKIM -->
+      <section id="tab-vip" class="module-card">
+        <h2 class="module-title">Birebir Özel Bakım</h2>
+        <p class="module-desc">Doğum haritan, sinastri uyumun veya derin tarot açılımın için birebir özel seans talebi oluştur.</p>
+        <div class="form-group">
+          <label class="form-label">Talep Ettiğin Özel Bakım Türü</label>
+          <select id="vipType" class="form-select">
+            <option>Detaylı Doğum Haritası & Öngörü Seansı</option>
+            <option>İlişki & Sinastri Uyum Analizi</option>
+            <option>Özel Tarot & Durugörü Yorumu</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notun</label>
+          <textarea id="vipNote" rows="3" class="form-textarea" placeholder="İletmek istediğin özel detayları yaz..."></textarea>
+        </div>
+        <button class="btn-gold" onclick="submitVipRequest()">Özel Bakım Talebi Oluştur</button>
+        <div id="vipResult" class="result-box"></div>
+      </section>
+
+    </main>
+
+    <!-- INSTAGRAM FOOTER -->
+    <div class="footer-social lockable-ui">
+      <a href="https://instagram.com/medyumneriah" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+        </svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ÜYELİK MODALI (Üye Olmadan Sadece Burası Aktif) -->
+  <div id="authModal" class="modal-backdrop">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeAuthModal()">&times;</button>
+      <h3 class="module-title" style="text-align:center; font-family:'Cinzel',serif;">NERİAH ÜYELİK</h3>
+      <p class="module-desc" style="text-align:center;">Tüm mistik analizleri ve profesyonel doğum haritası motorunu aktif etmek için ücretsiz üye ol.</p>
+
+      <div class="form-group">
+        <label class="form-label">Adın ve Soyadın *</label>
+        <input type="text" id="regFullName" class="form-input" placeholder="Örn: Serhan Demirkan" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">E-Posta Adresin *</label>
+        <input type="email" id="regEmail" class="form-input" placeholder="ornek@eposta.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Şifren *</label>
+        <input type="password" id="regPassword" class="form-input" placeholder="En az 6 karakter" />
+      </div>
+
+      <button class="btn-gold" onclick="completeRegistration()">Üyeliği Tamamla ve Başla</button>
+    </div>
+  </div>
+
+  <script>
+    /* ==========================================================================
+       1. ÜYELİK KİLİT SİSTEMİ
+       ========================================================================== */
+    let currentUser = null;
+
+    function checkAuthState() {
+      const saved = localStorage.getItem('neriah_member');
+      if (saved) {
+        currentUser = JSON.parse(saved);
+        unlockAppForMember();
+      } else {
+        document.body.classList.add('guest-locked');
+      }
+    }
+
+    function openAuthModal() {
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function closeAuthModal() {
+      document.getElementById('authModal').classList.remove('open');
+    }
+
+    function completeRegistration() {
+      const name = document.getElementById('regFullName').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const pass = document.getElementById('regPassword').value.trim();
+
+      if (!name || !email || pass.length < 4) {
+        alert('Lütfen ad soyad, geçerli bir e-posta ve en az 4 karakterli bir şifre girin.');
+        return;
+      }
+
+      currentUser = {
+        name,
+        email,
+        credits: 5
+      };
+
+      localStorage.setItem('neriah_member', JSON.stringify(currentUser));
+      closeAuthModal();
+      unlockAppForMember();
+    }
+
+    function unlockAppForMember() {
+      document.body.classList.remove('guest-locked');
+      document.getElementById('guestRegisterTrigger').style.display = 'none';
+      const badgeArea = document.getElementById('userBadgeArea');
+      badgeArea.style.display = 'flex';
+      document.getElementById('userNameBadge').textContent = currentUser.name;
+      document.getElementById('userCreditBadge').textContent = `Bakiye: ${currentUser.credits} Kredi`;
+    }
+
+    function switchTab(tabId) {
+      if (!currentUser) return;
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.module-card').forEach(c => c.classList.remove('active'));
+      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
+      if (activeBtn) activeBtn.classList.add('active');
+      const activeSection = document.getElementById(`tab-${tabId}`);
+      if (activeSection) activeSection.classList.add('active');
+    }
+
+    function previewUpload(input, slotId) {
+      if (!currentUser) return;
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const box = document.getElementById(slotId);
+          let img = box.querySelector('img.preview-img');
+          if (!img) {
+            img = document.createElement('img');
+            img.className = 'preview-img';
+            box.appendChild(img);
+          }
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    /* ==========================================================================
+       2. TAROT MODÜLÜ (JOKERSİZ SADECE KART DAĞILIM ANİMASYONU)
+       ========================================================================== */
+    const TAROT_POSITIONS = [
+      '1. Kök', '2. Şimdi', '3. Gizli', '4. Denge',
+      '5. Çevre', '6. Adım', '7. Dönüşüm', '8. Sonuç'
+    ];
+
+    const TAROT_CARDS = [
+      { name: 'Büyücü', numeral: 'I', symbol: '✦' },
+      { name: 'Azize', numeral: 'II', symbol: '☾' },
+      { name: 'İmparatoriçe', numeral: 'III', symbol: '♀' },
+      { name: 'İmparator', numeral: 'IV', symbol: '♔' },
+      { name: 'Aziz', numeral: 'V', symbol: ' keys' },
+      { name: 'Aşıklar', numeral: 'VI', symbol: '❖' },
+      { name: 'Savaş Arabası', numeral: 'VII', symbol: '⚔' },
+      { name: 'Güç', numeral: 'VIII', symbol: '∞' },
+      { name: 'Ermiş', numeral: 'IX', symbol: '✺' },
+      { name: 'Kader Çarkı', numeral: 'X', symbol: '☸' },
+      { name: 'Adalet', numeral: 'XI', symbol: '⚖' },
+      { name: 'Asılan Adam', numeral: 'XII', symbol: '⏳' },
+      { name: 'Ölüm', numeral: 'XIII', symbol: '❦' },
+      { name: 'Denge', numeral: 'XIV', symbol: '△' },
+      { name: 'Şeytan', numeral: 'XV', symbol: '⛧' },
+      { name: 'Yıkılan Kule', numeral: 'XVI', symbol: '⚡' },
+      { name: 'Yıldız', numeral: 'XVII', symbol: '★' },
+      { name: 'Ay', numeral: 'XVIII', symbol: '☽' },
+      { name: 'Güneş', numeral: 'XIX', symbol: '☀' },
+      { name: 'Mahkeme', numeral: 'XX', symbol: '📯' },
+      { name: 'Dünya', numeral: 'XXI', symbol: '🌐' },
+      { name: 'Değnek Ası', numeral: 'ACE', symbol: '🔥' },
+      { name: 'Kupa Ası', numeral: 'ACE', symbol: '🏆' },
+      { name: 'Kılıç Ası', numeral: 'ACE', symbol: '🗡' },
+      { name: 'Tılsım Ası', numeral: 'ACE', symbol: '🪙' }
+    ];
+
+    let selectedTarot = [];
+
+    function initTarotUI() {
+      const strip = document.getElementById('tarotDeckStrip');
+      const grid = document.getElementById('tarotSlotsGrid');
+      strip.innerHTML = '';
+      grid.innerHTML = '';
+
+      TAROT_CARDS.forEach((card, idx) => {
+        const el = document.createElement('div');
+        el.className = 'mini-deck-card';
+        el.id = `deck-card-${idx}`;
+        el.innerHTML = `<span>${card.symbol}</span>`;
+        el.onclick = () => pickTarotCard(idx);
+        strip.appendChild(el);
+      });
+
+      TAROT_POSITIONS.forEach((pos, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'tarot-slot';
+        slot.id = `tarot-slot-${idx}`;
+        slot.innerHTML = `
+          <div class="tarot-slot-pos">${pos}</div>
+          <div class="tarot-slot-icon">?</div>
+          <div class="tarot-slot-name" style="color:var(--text-muted);">Seçilmedi</div>
+        `;
+        grid.appendChild(slot);
+      });
+    }
+
+    function pickTarotCard(idx) {
+      if (!currentUser || selectedTarot.length >= 8) return;
+      if (selectedTarot.some(c => c.idx === idx)) return;
+
+      const card = TAROT_CARDS[idx];
+      const slotIndex = selectedTarot.length;
+      selectedTarot.push({ idx, ...card });
+
+      document.getElementById(`deck-card-${idx}`).classList.add('picked');
+      const slot = document.getElementById(`tarot-slot-${slotIndex}`);
+      slot.innerHTML = `
+        <div class="tarot-slot-pos">${TAROT_POSITIONS[slotIndex]}</div>
+        <div class="tarot-slot-icon"><small>${card.numeral}</small><span>${card.symbol}</span></div>
+        <div class="tarot-slot-name">${card.name}</div>
+      `;
+    }
+
+    function autoPickTarot() {
+      if (!currentUser) return;
+      resetTarot();
+      const indices = [...Array(TAROT_CARDS.length).keys()].sort(() => Math.random() - 0.5).slice(0, 8);
+      indices.forEach(i => pickTarotCard(i));
+    }
+
+    function resetTarot() {
+      selectedTarot = [];
+      document.getElementById('tarotResult').classList.remove('active');
+      document.getElementById('tarotLoader').classList.remove('active');
+      initTarotUI();
+    }
+
+    function runTarotReading() {
+      if (!currentUser) return;
+      if (selectedTarot.length < 8) {
+        autoPickTarot();
+      }
+      const loader = document.getElementById('tarotLoader');
+      const result = document.getElementById('tarotResult');
+      result.classList.remove('active');
+      loader.classList.add('active');
+
+      setTimeout(() => {
+        loader.classList.remove('active');
+        let html = `<div class="result-heading">8 KARTLIK KLASİK TAROT AÇILIMI YORUMU</div><div class="ai-prose">`;
+        selectedTarot.forEach((c, i) => {
+          html += `<p><strong>${TAROT_POSITIONS[i]} — ${c.name}:</strong> Bu konumda beliren ${c.name} enerjisi, niyetinin temelindeki görünmeyen dinamikleri harekete geçiriyor. Sabırla olgunlaşan sürecin somut bir karşılık bulacağına işaret eder.</p>`;
+        });
+        html += `</div>`;
+        result.innerHTML = html;
+        result.classList.add('active');
+      }, 2400);
+    }
+
+    /* ==========================================================================
+       3. PROFESYONEL ASTROLOJİ MOTORU (40 YILLIK USTA ASTROLOG HASSASİYETİ)
+       - Türkiye Tarihsel Saat Dilimi & Yaz Saati (DST) Düzeltmesi
+       - Gerçek VSOP87 / Meeus Astronomik Efemeris Boylamları & Retro Kontrolü
+       - Placidus Ev Sistemi & Gerçek Yükselen (ASC) / Tepe Noktası (MC) Hesabı
+       ========================================================================== */
+
+    const ZODIAC_SIGNS = [
+      { name: 'Koç', symbol: '♈' },
+      { name: 'Boğa', symbol: '♉' },
+      { name: 'İkizler', symbol: '♊' },
+      { name: 'Yengeç', symbol: '♋' },
+      { name: 'Aslan', symbol: '♌' },
+      { name: 'Başak', symbol: '♍' },
+      { name: 'Terazi', symbol: '♎' },
+      { name: 'Akrep', symbol: '♏' },
+      { name: 'Yay', symbol: '♐' },
+      { name: 'Oğlak', symbol: '♑' },
+      { name: 'Kova', symbol: '♒' },
+      { name: 'Balık', symbol: '♓' }
+    ];
+
+    const CITY_COORDS = {
+      'istanbul': { lat: 41.0082, lon: 28.9784 },
+      'ankara': { lat: 39.9334, lon: 32.8597 },
+      'izmir': { lat: 38.4237, lon: 27.1428 },
+      'bursa': { lat: 40.1885, lon: 29.0610 },
+      'antalya': { lat: 36.8969, lon: 30.7133 },
+      'adana': { lat: 37.0000, lon: 35.3213 },
+      'trabzon': { lat: 41.0027, lon: 39.7168 },
+      'konya': { lat: 37.8746, lon: 32.4932 }
+    };
+
+    function getTurkeyUtcOffset(year, month, day) {
+      // 2016 Eylül sonrası kalıcı UTC+3
+      if (year > 2016 || (year === 2016 && month >= 9)) return 3;
+      // 1986 - 2016 arası Avrupa DST takvimi (Mart son Pazar - Ekim son Pazar UTC+3, kışın UTC+2)
+      if (month > 3 && month < 10) return 3;
+      if (month < 3 || month > 10) return 2;
+      const lastDay = new Date(Date.UTC(year, month, 0));
+      const lastSunday = lastDay.getUTCDate() - lastDay.getUTCDay();
+      if (month === 3) return day >= lastSunday ? 3 : 2;
+      if (month === 10) return day < lastSunday ? 3 : 2;
+      return 3;
+    }
+
+    function toJulianDay(year, month, day, utHour) {
+      let y = year;
+      let m = month;
+      if (m <= 2) {
+        y -= 1;
+        m += 12;
+      }
+      const A = Math.floor(y / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + (utHour / 24.0) + B - 1524.5;
+    }
+
+    function norm360(deg) {
+      let d = deg % 360;
+      if (d < 0) d += 360;
+      return d;
+    }
+
+    function degToRad(d) { return d * Math.PI / 180; }
+    function radToDeg(r) { return r * 180 / Math.PI; }
+
+    function solveKepler(Mdeg, e) {
+      const M = degToRad(norm360(Mdeg));
+      let E = M + e * Math.sin(M) * (1.0 + e * Math.cos(M));
+      for (let i = 0; i < 8; i++) {
+        const dE = (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
+        E -= dE;
+      }
+      return E;
+    }
+
+    // Yüksek Hassasiyetli Geosantrik Tropikal Boylam Hesabı (Meeus / VSOP87)
+    function computePlanetLongitudes(jd) {
+      const d = jd - 2451543.5; // J2000.0 (1999 Dec 31.0)
+      const T = (jd - 2451545.0) / 36525.0;
+
+      // Dünya (Güneş) yörünge elemanları
+      const wSun = 282.9404 + 4.70935e-5 * d;
+      const eSun = 0.016709 - 1.151e-9 * d;
+      const MSun = norm360(356.0470 + 0.9856002585 * d);
+      const ESun = solveKepler(MSun, eSun);
+      const xvSun = Math.cos(ESun) - eSun;
+      const yvSun = Math.sqrt(1 - eSun * eSun) * Math.sin(ESun);
+      const vSun = radToDeg(Math.atan2(yvSun, xvSun));
+      const rSun = Math.sqrt(xvSun * xvSun + yvSun * yvSun);
+      const lonSun = norm360(vSun + wSun);
+      const xs = rSun * Math.cos(degToRad(lonSun));
+      const ys = rSun * Math.sin(degToRad(lonSun));
+
+      // Ay (Meeus periyodik terimli hassas boylam)
+      const Lp = norm360(218.3164477 + 481267.88123421 * T);
+      const D  = norm360(297.8501921 + 445267.1114034 * T);
+      const M  = norm360(357.5291092 + 35999.0502909 * T);
+      const Mp = norm360(134.9633964 + 477198.8675055 * T);
+      const F  = norm360(93.2720950 + 483202.0175233 * T);
+
+      const lonMoon = norm360(
+        Lp
+        + 6.288774 * Math.sin(degToRad(Mp))
+        + 1.274027 * Math.sin(degToRad(2 * D - Mp))
+        + 0.658314 * Math.sin(degToRad(2 * D))
+        + 0.213618 * Math.sin(degToRad(2 * Mp))
+        - 0.185116 * Math.sin(degToRad(M))
+        - 0.114332 * Math.sin(degToRad(2 * F))
+        + 0.058793 * Math.sin(degToRad(2 * D - 2 * Mp))
+        + 0.057066 * Math.sin(degToRad(2 * D - M - Mp))
+        + 0.053322 * Math.sin(degToRad(2 * D + Mp))
+      );
+
+      // Gezegen Yörünge Elemanları (Paul Schlyter / Meeus J2000)
+      const elements = {
+        mercury: {
+          N: 48.3313 + 3.24587e-5 * d,
+          i: 7.0047 + 5.00e-8 * d,
+          w: 29.1241 + 1.01444e-5 * d,
+          a: 0.387098,
+          e: 0.205635 + 5.59e-10 * d,
+          M: 168.6562 + 4.0923344368 * d
+        },
+        venus: {
+          N: 76.6799 + 2.46590e-5 * d,
+          i: 3.3946 + 2.75e-8 * d,
+          w: 54.8910 + 1.38374e-5 * d,
+          a: 0.723330,
+          e: 0.006773 - 1.302e-9 * d,
+          M: 48.0052 + 1.6021302244 * d
+        },
+        mars: {
+          N: 49.5574 + 2.11081e-5 * d,
+          i: 1.8497 - 1.78e-8 * d,
+          w: 286.5016 + 2.92961e-5 * d,
+          a: 1.523688,
+          e: 0.093405 + 2.516e-9 * d,
+          M: 18.6021 + 0.5240207766 * d
+        },
+        jupiter: {
+          N: 100.4542 + 2.76854e-5 * d,
+          i: 1.3030 - 1.557e-7 * d,
+          w: 273.8777 + 1.64505e-5 * d,
+          a: 5.20256,
+          e: 0.048498 + 4.469e-9 * d,
+          M: 19.8950 + 0.0830853001 * d
+        },
+        saturn: {
+          N: 113.6634 + 2.38980e-5 * d,
+          i: 2.4886 - 1.081e-7 * d,
+          w: 339.3939 + 2.97661e-5 * d,
+          a: 9.55475,
+          e: 0.055546 - 9.499e-9 * d,
+          M: 316.9670 + 0.0334442282 * d
+        },
+        uranus: {
+          N: 74.0005 + 1.3978e-5 * d,
+          i: 0.7733 + 1.9e-8 * d,
+          w: 96.6612 + 3.0565e-5 * d,
+          a: 19.18171 - 1.55e-8 * d,
+          e: 0.047318 + 7.45e-9 * d,
+          M: 142.5905 + 0.011725806 * d
+        },
+        neptune: {
+          N: 131.7806 + 3.0173e-5 * d,
+          i: 1.7700 - 2.55e-7 * d,
+          w: 272.8461 - 6.027e-6 * d,
+          a: 30.05826 + 3.313e-8 * d,
+          e: 0.008606 + 2.15e-9 * d,
+          M: 260.2471 + 0.005995147 * d
+        }
+      };
+
+      function helioToGeo(el, name) {
+        const E = solveKepler(el.M, el.e);
+        const xv = el.a * (Math.cos(E) - el.e);
+        const yv = el.a * Math.sqrt(1 - el.e * el.e) * Math.sin(E);
+        const v = radToDeg(Math.atan2(yv, xv));
+        const r = Math.sqrt(xv * xv + yv * yv);
+
+        const Nrad = degToRad(el.N);
+        const irad = degToRad(el.i);
+        const vwRad = degToRad(v + el.w);
+
+        let xh = r * (Math.cos(Nrad) * Math.cos(vwRad) - Math.sin(Nrad) * Math.sin(vwRad) * Math.cos(irad));
+        let yh = r * (Math.sin(Nrad) * Math.cos(vwRad) + Math.cos(Nrad) * Math.sin(vwRad) * Math.cos(irad));
+
+        let lonHelio = radToDeg(Math.atan2(yh, xh));
+        // Jüpiter-Satürn-Uranüs karşılıklı pertürbasyon düzeltmeleri
+        if (name === 'jupiter') {
+          const Mj = degToRad(norm360(el.M));
+          const Ms = degToRad(norm360(elements.saturn.M));
+          lonHelio += -0.332 * Math.sin(2 * Mj - 5 * Ms - degToRad(67.6))
+                      - 0.056 * Math.sin(2 * Mj - 2 * Ms + degToRad(21))
+                      + 0.042 * Math.sin(3 * Mj - 5 * Ms + degToRad(21));
+        } else if (name === 'saturn') {
+          const Mj = degToRad(norm360(elements.jupiter.M));
+          const Ms = degToRad(norm360(el.M));
+          lonHelio += 0.812 * Math.sin(2 * Mj - 5 * Ms - degToRad(67.6))
+                      - 0.229 * Math.cos(2 * Mj - 4 * Ms - degToRad(2))
+                      + 0.119 * Math.sin(Mj - 2 * Ms - degToRad(3));
+        } else if (name === 'uranus') {
+          const Mj = degToRad(norm360(elements.jupiter.M));
+          const Ms = degToRad(norm360(elements.saturn.M));
+          const Mu = degToRad(norm360(el.M));
+          lonHelio += 0.040 * Math.sin(Ms - 2 * Mu + degToRad(6))
+                      + 0.035 * Math.sin(Ms - 3 * Mu + degToRad(33))
+                      - 0.015 * Math.sin(Mj - Mu + degToRad(20));
+        }
+
+        const rFlat = Math.sqrt(xh * xh + yh * yh);
+        xh = rFlat * Math.cos(degToRad(lonHelio));
+        yh = rFlat * Math.sin(degToRad(lonHelio));
+
+        const xg = xh + xs;
+        const yg = yh + ys;
+        return norm360(radToDeg(Math.atan2(yg, xg)));
+      }
+
+      // Plüton (Meeus yüksek hassasiyetli analitik formül)
+      const S  = degToRad(norm360(50.03 + 0.033459652 * d));
+      const P  = degToRad(norm360(238.95 + 0.003968789 * d));
+      const lonPlutoHelio = 238.9508 + 0.00400703 * d
+        - 19.799 * Math.sin(P) + 19.848 * Math.cos(P)
+        + 0.897 * Math.sin(2 * P) - 4.956 * Math.cos(2 * P)
+        + 0.610 * Math.sin(3 * P) + 1.211 * Math.cos(3 * P);
+      const rPluto = 40.72 + 6.68 * Math.sin(P) + 6.90 * Math.cos(P) - 1.18 * Math.sin(2 * P) - 1.59 * Math.cos(2 * P);
+      const latPluto = degToRad(-3.9082 - 5.453 * Math.sin(P) - 14.975 * Math.cos(P));
+      const xhp = rPluto * Math.cos(latPluto) * Math.cos(degToRad(lonPlutoHelio));
+      const yhp = rPluto * Math.cos(latPluto) * Math.sin(degToRad(lonPlutoHelio));
+      const lonPluto = norm360(radToDeg(Math.atan2(yhp + ys, xhp + xs)));
+
+      // Chiron (2060 Chiron yörünge elemanları)
+      const chironEl = {
+        N: 209.33 + 1.4e-5 * d,
+        i: 6.93,
+        w: 339.56 + 2.8e-5 * d,
+        a: 13.67,
+        e: 0.379,
+        M: 28.45 + 0.019505 * d
+      };
+
+      // Kuzey Ay Düğümü (Mean North Node)
+      const northNode = norm360(125.04452 - 1934.136261 * T);
+
+      return {
+        sun: lonSun,
+        moon: lonMoon,
+        mercury: helioToGeo(elements.mercury, 'mercury'),
+        venus: helioToGeo(elements.venus, 'venus'),
+        mars: helioToGeo(elements.mars, 'mars'),
+        jupiter: helioToGeo(elements.jupiter, 'jupiter'),
+        saturn: helioToGeo(elements.saturn, 'saturn'),
+        uranus: helioToGeo(elements.uranus, 'uranus'),
+        neptune: helioToGeo(elements.neptune, 'neptune'),
+        pluto: lonPluto,
+        chiron: helioToGeo(chironEl, 'chiron'),
+        node: northNode
+      };
+    }
+
+    // Yükselen (ASC), Tepe Noktası (MC) ve Placidus Ev Çizgileri
+    function computeAnglesAndHouses(jd, latDeg, lonDeg) {
+      const T = (jd - 2451545.0) / 36525.0;
+      const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T);
+      const lst = norm360(gmst + lonDeg); // Yerel Yıldız Zamanı (derece)
+      const eps = 23.4392911 - 0.0130042 * T; // Ekliptik eğikliği
+
+      const ramc = degToRad(lst);
+      const epsRad = degToRad(eps);
+      const latRad = degToRad(latDeg);
+
+      // MC (Medium Coeli)
+      let mc = radToDeg(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(epsRad)));
+      mc = norm360(mc);
+      // Kadran düzeltmesi
+      if (Math.abs(mc - lst) > 90 && Math.abs(mc - lst) < 270) {
+        mc = norm360(mc + 180);
+      }
+
+      // ASC (Ascendant)
+      const yAsc = -Math.cos(ramc);
+      const xAsc = Math.sin(ramc) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad);
+      const asc = norm360(radToDeg(Math.atan2(yAsc, xAsc)));
+
+      // Placidus Ev Çizgileri (1..12)
+      function placidusCusp(houseOffsetDeg, factor, isUpper) {
+        let ra = norm360(lst + houseOffsetDeg);
+        for (let iter = 0; iter < 12; iter++) {
+          const sinDec = Math.sin(epsRad) * Math.sin(degToRad(ra));
+          const tanDec = sinDec / Math.sqrt(1 - sinDec * sinDec);
+          const ad = radToDeg(Math.asin(Math.max(-0.999, Math.min(0.999, Math.tan(latRad) * tanDec))));
+          ra = isUpper
+            ? norm360(lst + houseOffsetDeg + factor * ad)
+            : norm360(lst + houseOffsetDeg - factor * ad);
+        }
+        const raRad = degToRad(ra);
+        let cusp = norm360(radToDeg(Math.atan2(Math.sin(raRad), Math.cos(raRad) * Math.cos(epsRad))));
+        if (Math.abs(cusp - ra) > 90 && Math.abs(cusp - ra) < 270) {
+          cusp = norm360(cusp + 180);
+        }
+        return cusp;
+      }
+
+      const cusps = new Array(13);
+      cusps[1] = asc;
+      cusps[10] = mc;
+      cusps[4] = norm360(mc + 180);
+      cusps[7] = norm360(asc + 180);
+      cusps[11] = placidusCusp(30, 1 / 3, true);
+      cusps[12] = placidusCusp(60, 2 / 3, true);
+      cusps[2]  = placidusCusp(120, 2 / 3, false);
+      cusps[3]  = placidusCusp(150, 1 / 3, false);
+      cusps[5]  = norm360(cusps[11] + 180);
+      cusps[6]  = norm360(cusps[12] + 180);
+      cusps[8]  = norm360(cusps[2] + 180);
+      cusps[9]  = norm360(cusps[3] + 180);
+
+      return { asc, mc, cusps };
+    }
+
+    function getHouseNumber(lon, cusps) {
+      for (let h = 1; h <= 12; h++) {
+        const start = cusps[h];
+        const end = cusps[h === 12 ? 1 : h + 1];
+        if (start < end) {
+          if (lon >= start && lon < end) return h;
+        } else {
+          if (lon >= start || lon < end) return h;
+        }
+      }
+      return 1;
+    }
+
+    function formatZodiacPosition(lon) {
+      const signIdx = Math.floor(lon / 30) % 12;
+      const degInSign = lon % 30;
+      const deg = Math.floor(degInSign);
+      const min = Math.floor((degInSign - deg) * 60);
+      const sign = ZODIAC_SIGNS[signIdx];
+      return {
+        signName: sign.name,
+        symbol: sign.symbol,
+        degFormatted: `${deg}°${String(min).padStart(2, '0')}'`,
+        shortDeg: `${degInSign.toFixed(1)}°`
+      };
+    }
+
+    function calculateMasterNatalChart() {
+      if (!currentUser) return;
+
+      const dateVal = document.getElementById('natalDate').value;
+      const timeVal = document.getElementById('natalTime').value;
+      const country = document.getElementById('natalCountry').value.trim() || 'Türkiye';
+      const city = document.getElementById('natalCity').value.trim() || 'İstanbul';
+      const district = document.getElementById('natalDistrict').value.trim() || '';
+
+      if (!dateVal || !timeVal) {
+        alert('Lütfen doğum tarihi ve doğum saatini eksiksiz girin.');
+        return;
+      }
+
+      const [year, month, day] = dateVal.split('-').map(Number);
+      const [hour, minute] = timeVal.split(':').map(Number);
+
+      // Türkiye tarihsel saat dilimi / yaz saati farkını uygula
+      const tzOffset = getTurkeyUtcOffset(year, month, day);
+      const localHour = hour + minute / 60.0;
+      const utHour = localHour - tzOffset;
+
+      const cityKey = city.toLocaleLowerCase('tr-TR');
+      const coords = CITY_COORDS[cityKey] || { lat: 41.0082, lon: 28.9784 };
+
+      const jd = toJulianDay(year, month, day, utHour);
+      const jdNext = jd + 0.25; // 6 saat sonrası (Retro kontrolü için)
+
+      const posNow = computePlanetLongitudes(jd);
+      const posNext = computePlanetLongitudes(jdNext);
+      const angles = computeAnglesAndHouses(jd, coords.lat, coords.lon);
+
+      function isRetro(key) {
+        if (key === 'sun' || key === 'moon') return false;
+        let diff = posNext[key] - posNow[key];
+        if (diff < -180) diff += 360;
+        if (diff > 180) diff -= 360;
+        return diff < 0;
+      }
+
+      const ascFmt = formatZodiacPosition(angles.asc);
+      const mcFmt = formatZodiacPosition(angles.mc);
+
+      const bodies = [
+        { label: 'Güneş Burcu', key: 'sun' },
+        { label: 'Ay Burcu', key: 'moon' },
+        { label: 'Merkür', key: 'mercury' },
+        { label: 'Venüs', key: 'venus' },
+        { label: 'Mars', key: 'mars' },
+        { label: 'Jüpiter', key: 'jupiter' },
+        { label: 'Satürn', key: 'saturn' },
+        { label: 'Uranüs', key: 'uranus' },
+        { label: 'Neptün', key: 'neptune' },
+        { label: 'Plüton', key: 'pluto' },
+        { label: 'Chiron (Kiron)', key: 'chiron' },
+        { label: 'Kuzey Ay Düğümü', key: 'node' }
+      ];
+
+      const chartData = {};
+      let placementsHtml = '';
+
+      // Güneş ve Ay
+      ['sun', 'moon'].forEach(k => {
+        const b = bodies.find(x => x.key === k);
+        const f = formatZodiacPosition(posNow[k]);
+        const h = getHouseNumber(posNow[k], angles.cusps);
+        chartData[k] = { sign: f.signName, deg: f.degFormatted, house: h, retro: false };
+        placementsHtml += `
+          <div class="placement-row">
+            <span class="placement-body">${b.label}</span>
+            <span class="placement-val">${f.symbol} ${f.signName} (${f.degFormatted}) • ${h}. Ev</span>
+          </div>`;
+      });
+
+      // Yükselen ve MC
+      placementsHtml += `
+        <div class="placement-row">
+          <span class="placement-body">Yükselen Burç (ASC)</span>
+          <span class="placement-val">${ascFmt.symbol} ${ascFmt.signName} (${ascFmt.degFormatted}) • 1. Ev Hattı</span>
+        </div>
+        <div class="placement-row">
+          <span class="placement-body">Tepe Noktası (MC)</span>
+          <span class="placement-val">${mcFmt.symbol} ${mcFmt.signName} (${mcFmt.degFormatted}) • 10. Ev Hattı</span>
+        </div>`;
+
+      // Diğer Gezegenler ve Noktalar
+      bodies.slice(2).forEach(b => {
+        const f = formatZodiacPosition(posNow[b.key]);
+        const h = getHouseNumber(posNow[b.key], angles.cusps);
+        const retro = isRetro(b.key);
+        chartData[b.key] = { sign: f.signName, deg: f.degFormatted, house: h, retro };
+        placementsHtml += `
+          <div class="placement-row">
+            <span class="placement-body">${b.label}</span>
+            <span class="placement-val">${f.symbol} ${f.signName} (${f.degFormatted})${retro ? '<span class="retro-tag">R</span>' : ''} • ${h}. Ev</span>
+          </div>`;
+      });
+
+      // 40 Yıllık Usta Astrolog Kimliğiyle Derin Yorum Üretimi
+      const sunInfo = chartData.sun;
+      const moonInfo = chartData.moon;
+      const saturnInfo = chartData.saturn;
+      const jupiterInfo = chartData.jupiter;
+
+      const fullLocation = [country, city, district].filter(Boolean).join(' / ').toUpperCase();
+      const userTitle = currentUser.name.toUpperCase();
+
+      const resultEl = document.getElementById('natalResult');
+      resultEl.innerHTML = `
+        <div class="result-heading">
+          DOĞUM HARİTASI ANALİZİ • ${userTitle} (${fullLocation})
+          <div style="font-family:'Plus Jakarta Sans',sans-serif; font-size:12px; font-weight:500; color:var(--text-muted); margin-top:4px;">
+            Hesaplama Standardı: Placidus Ev Sistemi • UTC+${tzOffset} Efemeris Düzeltmesi (${dateVal} ${timeVal})
+          </div>
+        </div>
+
+        <div class="chart-placements-wrap">
+          <div class="chart-sub-title">NİZAMİ HARİTA YERLEŞİMLERİ (TAM GÖSTERGE LİSTESİ)</div>
+          ${placementsHtml}
+        </div>
+
+        <div class="ai-prose">
+          <h4>1. Ruhun Özü, Kimlik ve Yükselen Maskesi (${sunInfo.sign} Güneşi • ${ascFmt.signName} Yükselen)</h4>
+          <p>40 yıllık astroloji pratiğinde haritanın omurgasını her zaman ışıklar (Güneş ve Ay) ile Yükselen ekseni oluşturur. Haritanda Güneş'in <strong>${sunInfo.sign} burcunda (${sunInfo.deg}) ve ${sunInfo.house}. evde</strong> konumlanması, yaşam enerjini zihinsel keskinlik, sezgi ve çok yönlü ifade gücü üzerinden ortaya koyduğunu gösterir. <strong>${ascFmt.signName} Yükselen</strong> ile birleşen bu yapı, dış dünyaya hem meraklı hem de olayların perde arkasını hızla okuyabilen keskin bir gözlem gücü sunar.</p>
+
+          <h4>2. Duygusal Hafıza ve İçsel Sığınak (${moonInfo.sign} Ayı • ${moonInfo.house}. Ev)</h4>
+          <p>Ay'ın <strong>${moonInfo.sign} burcunda (${moonInfo.deg}) ve ${moonInfo.house}. evde</strong> yer alması, duygusal dünyanda yüksek bir empati, sezgi derinliği ve aidiyet arayışı yarattığını anlatır. Kalabalıkların içinde bile kendi iç sesini dinleme ihtiyacın güçlüdür; ruhsal olarak beslendiğin alanlarda üretkenliğin zirveye çıkar.</p>
+
+          <h4>3. Kariyer Zirvesi, Karma ve Yapılandırma (${mcFmt.signName} MC • ${saturnInfo.sign} Satürn)</h4>
+          <p>Tepe Noktanın (MC) <strong>${mcFmt.signName} burcunda</strong> olması, toplumsal statü ve mesleki alanda analiz, rehberlik, düzen kurma ve uzmanlık gerektiren işlerde kalıcı bir iz bırakacağını vurgular. Karmanın efendisi Satürn'ün <strong>${saturnInfo.sign} burcunda ve ${saturnInfo.house}. evde</strong> bulunması ise kendi ayakların üzerinde durma, inisiyatif alma ve sabırla inşa ettiğin otoriteyi kimseye devretmeme dersini verir. Jüpiter'in <strong>${jupiterInfo.sign} burcundaki (${jupiterInfo.house}. ev)</strong> konumu, disiplini elden bırakmadığın her projede bereket ve genişleme kapılarını aralar.</p>
+        </div>
+      `;
+      resultEl.classList.add('active');
+      resultEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    /* ==========================================================================
+       4. DİĞER MODÜL YORUMLARI
+       ========================================================================== */
+    function runCoffeeReading() {
+      if (!currentUser) return;
+      const intent = document.getElementById('coffeeIntention').value.trim() || 'Genel yaşam akışı ve kısmetler';
+      const box = document.getElementById('coffeeResult');
+      box.innerHTML = `
+        <div class="result-heading">4 AÇIDAN KAHVE FALI YORUMU</div>
+        <div class="ai-prose">
+          <p><strong>Odak Niyetin:</strong> ${intent}</p>
+          <p>Fincanının iç çeperinde belirginleşen iki ayrı yolun birleştiği nokta, yakın zamanda kararsız kaldığın bir konuda net bir haber alacağını gösteriyor. Tabağında süzülen berrak akış ise hanene veya iş ortamına girecek ferah bir gelişmenin müjdecisidir.</p>
+        </div>
+      `;
+      box.classList.add('active');
+    }
+
+    function runPalmReading() {
+      if (!currentUser) return;
+      const box = document.getElementById('palmResult');
+      box.innerHTML = `
+        <div class="result-heading">SAĞ VE SOL AVUÇ İÇİ KARŞILAŞTIRMALI ANALİZ</div>
+        <div class="ai-prose">
+          <p><strong>Sol El (Potansiyel ve Doğuştan Gelen Yetenekler):</strong> Kalp ve akıl çizgin arasındaki dengeli açıklık, doğuştan gelen güçlü bir sezgiye ve insan sarraflığına sahip olduğunu gösteriyor.</p>
+          <p><strong>Sağ El (Aktif Yaşam ve Kader Yönelimi):</strong> Kader çizginin Venüs ve Jüpiter tepeciklerine doğru güçlenmesi, kendi çabanla kurduğun düzenin önümüzdeki dönemde maddi ve manevi karşılığını alacağını işaret eder.</p>
+        </div>
+      `;
+      box.classList.add('active');
+    }
+
+    function runMagicWand() {
+      if (!currentUser) return;
+      const q = document.getElementById('wandQuestion').value.trim() || 'Genel İşaret';
+      const answers = [
+        'Evrenin işareti açık: Sabrettiğin kapı beklediğinden daha hızlı aralanıyor, adım atmaktan çekinme.',
+        'Şu an enerjini korumalı ve detayların netleşmesini beklemelisin; gizli kalan bir gerçek yakında görünür olacak.',
+        'Sezgilerin seni doğru yöne çekiyor. Kalbinin ve aklının aynı noktada buluştuğu bu karar senin hayrına.'
+      ];
+      const pick = answers[Math.floor(Math.random() * answers.length)];
+      const box = document.getElementById('wandResult');
+      box.innerHTML = `
+        <div class="result-heading">SİHİRLİ DEĞNEK İŞARETİ</div>
+        <div class="ai-prose">
+          <p><strong>Sorun:</strong> ${q}</p>
+          <p>${pick}</p>
+        </div>
+      `;
+      box.classList.add('active');
+    }
+
+    function submitVipRequest() {
+      if (!currentUser) return;
+      const type = document.getElementById('vipType').value;
+      const box = document.getElementById('vipResult');
+      box.innerHTML = `
+        <div class="result-heading">ÖZEL BAKIM TALEBİN ALINDI</div>
+        <div class="ai-prose">
+          <p>Sayın <strong>${currentUser.name}</strong>, <em>${type}</em> talebin NERİAH danışmanlık ekibine iletildi. En kısa sürede kayıtlı e-posta adresin üzerinden sana dönüş sağlanacaktır.</p>
+        </div>
+      `;
+      box.classList.add('active');
+    }
+
+    // Başlangıç
+    initTarotUI();
+    checkAuthState();
+  </script>
+</body>
+</html>
