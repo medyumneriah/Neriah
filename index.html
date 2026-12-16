@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>NERİAH — Astroloji, Tarot, Kahve ve El Falı Platformu</title>
+    <meta name="description" content="NERİAH: Doğum haritası, 8 kartlık tarot açılımı, kahve falı, el falı, sihirli değnek ve özel bakım.">
+    <meta name="theme-color" content="#1a0f3c">
+    <link rel="manifest" href="./manifest.json">
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-top: #1a0f3c;
+            --bg-mid: #120a2c;
+            --bg-bottom: #0b061d;
+            --card-bg: rgba(24, 15, 54, 0.9);
+            --slot-bg: rgba(27, 17, 62, 0.92);
+            --note-bg: rgba(29, 18, 66, 0.95);
+            --gold: #e5c158;
+            --gold-soft: #f3dc8a;
+            --border-subtle: rgba(229, 193, 88, 0.25);
+            --border-active: rgba(168, 125, 255, 0.85);
+            --text-main: #f5f3ff;
+            --text-muted: #b4adc9;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+            color: var(--text-main);
+            min-height: 100vh;
+            padding: 18px 16px 88px;
+            overflow-x: hidden;
+        }
+
+        body.guest-locked .locked-content { pointer-events: none !important; user-select: none; }
+        body.guest-locked .tabs-row .pill-tab { pointer-events: none !important; opacity: 0.45; }
+
+        .app-shell { max-width: 980px; width: 100%; margin: 0 auto; overflow-x: hidden; }
+
+        .top-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 18px; gap: 10px; }
+
+        .brand-logo {
+            display: inline-block;
+            font-family: 'Cinzel', serif;
+            font-size: 1.86rem;
+            font-weight: 900;
+            letter-spacing: 6px;
+            background: linear-gradient(110deg, #cfa33a 0%, #f5df8d 28%, #ffffff 50%, #f5df8d 72%, #cfa33a 100%);
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            animation: lettersInnerShimmer 2.8s linear infinite;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        @keyframes lettersInnerShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+
+        .user-pill {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+            color: var(--gold-soft);
+            padding: 7px 16px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .user-pill.register-cta {
+            background: transparent !important;
+            border: none !important;
+            color: #f6dc88;
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            font-weight: 900;
+            letter-spacing: 1.6px;
+        }
+
+        .tabs-row { display: flex; gap: 10px; overflow-x: auto; padding-bottom: 6px; margin-bottom: 18px; scrollbar-width: none; }
+        .tabs-row::-webkit-scrollbar { display: none; }
+
+        .pill-tab {
+            flex: 0 0 auto;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            color: var(--text-main);
+            padding: 9px 17px;
+            border-radius: 999px;
+            font-size: 0.84rem;
+            font-weight: 500;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .pill-tab.active { border-color: var(--border-active); background: rgba(110, 72, 200, 0.24); color: #ffffff; }
+        .pill-tab.locked { opacity: 0.42; cursor: not-allowed; }
+
+        .main-card {
+            width: 100%;
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: 18px;
+            padding: 22px 20px;
+            margin-bottom: 16px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+        }
+
+        /* PROFESYONEL ÜYELİK KARTI + KUTU ÇEVRESİNDE IŞILTILAR */
+        .welcome-member-card {
+            position: relative;
+            background: radial-gradient(circle at 80% 10%, rgba(192, 132, 252, 0.22) 0%, rgba(229, 193, 88, 0.12) 40%, rgba(20, 12, 48, 0.96) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.52);
+            border-radius: 22px;
+            padding: 24px 20px;
+            margin-bottom: 18px;
+            box-shadow: 0 16px 38px rgba(0, 0, 0, 0.48), 0 0 28px rgba(229, 193, 88, 0.16);
+        }
+
+        .sparkle-border-star {
+            position: absolute;
+            color: #fff3b0;
+            font-size: var(--sp-size, 14px);
+            pointer-events: none;
+            z-index: 4;
+            text-shadow: 0 0 10px #fde047, 0 0 20px #d8b4fe;
+            animation: sparkleTwinkle var(--sp-dur, 2.2s) ease-in-out infinite;
+            animation-delay: var(--sp-delay, 0s);
+        }
+
+        @keyframes sparkleTwinkle {
+            0%, 100% { opacity: 0.25; transform: scale(0.75) rotate(0deg); }
+            50% { opacity: 1; transform: scale(1.25) rotate(25deg); }
+        }
+
+        .welcome-hero-banner {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.26) 0%, rgba(229, 193, 88, 0.14) 100%);
+            border: 1px solid rgba(243, 220, 138, 0.36);
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .welcome-moving-copy {
+            font-size: 0.85rem;
+            color: #ece6ff;
+            line-height: 1.55;
+            display: inline-block;
+            animation: subtleTextDrift 3.6s ease-in-out infinite;
+        }
+
+        @keyframes subtleTextDrift {
+            0%, 100% { transform: translateX(0px) translateY(0px); opacity: 0.92; }
+            50% { transform: translateX(5px) translateY(-2px); opacity: 1; }
+        }
+
+        .welcome-pills-strip { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 18px; }
+        .welcome-mini-tag {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(243, 220, 138, 0.28);
+            color: #f3dc8a;
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 5px 11px;
+            border-radius: 999px;
+        }
+
+        .card-title { font-size: 1.24rem; font-weight: 700; color: var(--gold); margin-bottom: 8px; }
+        .card-sub { font-size: 0.88rem; color: var(--text-muted); line-height: 1.6; margin-bottom: 20px; }
+
+        .field { display: flex; flex-direction: column; margin-bottom: 16px; }
+        .field label { font-size: 0.85rem; color: var(--text-main); margin-bottom: 7px; font-weight: 600; }
+        .field input, .field select {
+            width: 100%;
+            height: 46px;
+            background: rgba(17, 10, 42, 0.96);
+            border: 1px solid rgba(155, 130, 235, 0.36);
+            border-radius: 13px;
+            padding: 0 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            color-scheme: dark;
+        }
+
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; }
+
+        .btn-gold {
+            width: 100%;
+            background: linear-gradient(180deg, #e7c35a 0%, #c8a037 100%);
+            border: none;
+            color: #160e2e;
+            padding: 14px 18px;
+            border-radius: 13px;
+            font-size: 0.95rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 18px;
+        }
+
+        /* IŞILDAYAN ÜYELİK TAMAMLAMA BUTONU */
+        .btn-shining-complete {
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+            background: linear-gradient(120deg, #cfa02c 0%, #fff0a8 25%, #e5c158 50%, #ffffff 75%, #c89b2d 100%);
+            background-size: 240% auto;
+            border: 1.5px solid #fff6c2;
+            color: #150b2e;
+            padding: 15px 18px;
+            border-radius: 14px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 900;
+            letter-spacing: 0.8px;
+            cursor: pointer;
+            margin-bottom: 4px;
+            box-shadow: 0 0 24px rgba(253, 224, 71, 0.55), 0 8px 24px rgba(0, 0, 0, 0.4);
+            animation: buttonShineFlow 2.6s linear infinite;
+        }
+
+        @keyframes buttonShineFlow {
+            0% { background-position: 0% center; }
+            100% { background-position: 240% center; }
+        }
+
+        .info-callout {
+            background: var(--note-bg);
+            border: 1px solid rgba(155, 130, 235, 0.24);
+            border-left: 3.5px solid var(--gold);
+            border-radius: 14px;
+            padding: 20px 18px;
+            font-size: 0.9rem;
+            color: var(--text-main);
+            line-height: 1.72;
+        }
+
+        .reading-paragraph { font-size: 0.9rem; color: var(--text-main); line-height: 1.78; margin-bottom: 12px; }
+        .reading-paragraph:last-child { margin-bottom: 0; }
+
+        .natal-ledger-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 10px; }
+        @media (max-width: 620px) { .natal-ledger-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; } }
+
+        .natal-ledger-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            background: rgba(28, 16, 66, 0.75);
+            border: 1px solid rgba(168, 125, 255, 0.24);
+            border-radius: 9px;
+            padding: 8px 11px;
+            font-size: 0.82rem;
+        }
+
+        .view-panel { display: none; }
+        .view-panel.active { display: block; }
+        .badge-ok {
+            display: inline-block;
+            background: rgba(84, 214, 154, 0.16);
+            border: 1px solid rgba(84, 214, 154, 0.45);
+            color: #9df7cb;
+            border-radius: 999px;
+            padding: 4px 12px;
+            font-size: 0.76rem;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body class="guest-locked">
+    <div class="app-shell">
+        <header class="top-bar">
+            <div class="brand-logo" onclick="handleLogoClick()">NERİAH</div>
+            <div>
+                <button type="button" class="user-pill register-cta" id="headerUserPill" onclick="openTab('membership')">ÜYE OL</button>
+            </div>
+        </header>
+
+        <nav class="tabs-row" id="mainTabsRow" aria-label="Ana Bölümler">
+            <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')">Kahve Falı</button>
+            <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')">El Falı</button>
+            <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')">Tarot Destesi</button>
+            <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')">Doğum Haritası</button>
+            <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')">Sihirli Değnek</button>
+        </nav>
+
+        <!-- ÜYELİK EKRANI -->
+        <section id="view-membership" class="view-panel active">
+            <div class="welcome-member-card">
+                <span class="sparkle-border-star" style="top:-7px; left:14px; --sp-size:15px; --sp-dur:2.1s; --sp-delay:0s;">✦</span>
+                <span class="sparkle-border-star" style="top:18px; right:-7px; --sp-size:17px; --sp-dur:2.5s; --sp-delay:0.4s;">✧</span>
+                <span class="sparkle-border-star" style="top:46%; left:-8px; --sp-size:14px; --sp-dur:2.3s; --sp-delay:0.8s;">✦</span>
+                <span class="sparkle-border-star" style="bottom:22px; right:-7px; --sp-size:16px; --sp-dur:2.7s; --sp-delay:0.2s;">✧</span>
+                <span class="sparkle-border-star" style="bottom:-7px; left:24%; --sp-size:15px; --sp-dur:2.2s; --sp-delay:0.6s;">✦</span>
+                <span class="sparkle-border-star" style="bottom:-7px; right:18%; --sp-size:14px; --sp-dur:2.4s; --sp-delay:1s;">✧</span>
+
+                <div id="memberStatusBadge" class="badge-ok" style="display:none;">✦ Üyelik Aktif</div>
+
+                <div id="guestWelcomeHero" class="welcome-hero-banner">
+                    <div style="font-family:'Cinzel',serif; font-size:1.08rem; font-weight:900; color:#fde047; margin-bottom:6px; letter-spacing:0.6px;">
+                        NERİAH DÜNYASINA HOŞ GELDİN ✨
+                    </div>
+                    <div class="welcome-moving-copy">
+                        Sana özel yıldız haritanı, kahve ve el falını açmak için üyeliğini oluştur.
+                    </div>
+                </div>
+
+                <div id="guestFeaturePills" class="welcome-pills-strip">
+                    <span class="welcome-mini-tag">☕ Kahve Falı</span>
+                    <span class="welcome-mini-tag">✋ El Falı</span>
+                    <span class="welcome-mini-tag">🃏 Tarot Destesi</span>
+                    <span class="welcome-mini-tag">✦ Doğum Haritası</span>
+                    <span class="welcome-mini-tag">🪄 Sihirli Değnek</span>
+                </div>
+
+                <div class="card-title" id="memberTitle" style="font-family:'Cinzel',serif; font-size:1.12rem;">NERİAH Üyelik Kaydı</div>
+                <div class="card-sub" id="memberMeta" style="margin-bottom:16px;">Üyeliğini tamamladığında tüm bölümler erişime açılır.</div>
+
+                <div id="memberFormBox">
+                    <div class="field">
+                        <label for="regFullName">✦ İsim Soyisim *</label>
+                        <input type="text" id="regFullName" placeholder="Adın ve Soyadın" autocomplete="name">
+                    </div>
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="regEmail">✦ E-posta Adresi *</label>
+                            <input type="email" id="regEmail" placeholder="ornek@mail.com" autocomplete="email">
+                        </div>
+                        <div class="field">
+                            <label for="regBirthDate">✦ Doğum Tarihi *</label>
+                            <input type="date" id="regBirthDate">
+                        </div>
+                    </div>
+                    <button type="button" class="btn-shining-complete" onclick="registerMember()">ÜYELİĞİ TAMAMLA VE KEŞFETMEYE BAŞLA</button>
+                </div>
+
+                <div id="memberActiveBox" style="display:none;">
+                    <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px;"></div>
+                    <button type="button" class="btn-gold" onclick="logoutMember()">Üyelikten Çıkış Yap</button>
+                </div>
+            </div>
+        </section>
+
+        <div class="locked-content">
+            <section id="view-coffee" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Kahve Falı</div>
+                    <div class="card-sub">Kahve falı modülü aktif.</div>
+                </div>
+            </section>
+
+            <section id="view-palm" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">El Falı</div>
+                    <div class="card-sub">El falı modülü aktif.</div>
+                </div>
+            </section>
+
+            <section id="view-tarot" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Tarot Destesi</div>
+                    <div class="card-sub">Tarot destesi modülü aktif.</div>
+                </div>
+            </section>
+
+            <!-- DOĞUM HARİTASI (SUNUCU SWISS EPHEMERIS + IANA SAAT DİLİMİ + AI YORUM) -->
+            <section id="view-natal" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Doğum Haritası (Gerçek Ephemeris Altyapısı)</div>
+                    <div class="card-sub">Doğum tarihi, saati, ülke/il/ilçe ve IANA saat dilimiyle sunucuda Swiss Ephemeris hesaplaması yapılır; yapay zeka yalnızca hesaplanan JSON verisini yorumlar.</div>
+
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="natDate">Doğum Tarihi *</label>
+                            <input type="date" id="natDate">
+                        </div>
+                        <div class="field">
+                            <label for="natTime">Doğum Saati *</label>
+                            <input type="time" id="natTime">
+                        </div>
+                        <div class="field">
+                            <label for="natTimezone">Saat Dilimi (IANA) *</label>
+                            <input type="text" id="natTimezone" value="Europe/Istanbul" placeholder="Örn: Europe/Istanbul">
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="natCountry">Ülke *</label>
+                            <input type="text" id="natCountry" placeholder="Örn: Türkiye">
+                        </div>
+                        <div class="field">
+                            <label for="natCity">İl *</label>
+                            <input type="text" id="natCity" placeholder="Örn: İstanbul">
+                        </div>
+                        <div class="field">
+                            <label for="natDistrict">İlçe *</label>
+                            <input type="text" id="natDistrict" placeholder="Örn: Bakırköy">
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn-gold" id="btnAnalyzeNatal" onclick="analyzeNatalServer()">Doğum Haritamı Hesapla ve Yorumla</button>
+
+                    <div class="info-callout" id="natalResult">
+                        Doğum saati ve konum bilgilerini eksiksiz girerek gerçek ephemeris yerleşimlerini ve yapay zeka yorumunu alabilirsin.
+                    </div>
+                </div>
+            </section>
+
+            <section id="view-wand" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Sihirli Değnek</div>
+                    <div class="card-sub">Sihirli değnek modülü aktif.</div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script>
+        const MEMBER_KEY = 'neriah_member_v2';
+        const NATAL_API_URL = '/api/natal-chart';
+
+        function getMember() {
+            try { return JSON.parse(localStorage.getItem(MEMBER_KEY) || 'null'); } catch (e) { return null; }
+        }
+
+        function isMemberRegistered() {
+            const m = getMember();
+            return Boolean(m && m.fullName && m.email && m.birthDate);
+        }
+
+        function syncTabLocks() {
+            const ok = isMemberRegistered();
+            document.body.classList.toggle('guest-locked', !ok);
+            document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.toggle('locked', !ok));
+        }
+
+        function handleLogoClick() { if (isMemberRegistered()) openTab('coffee'); }
+        function tryOpenTab(tab) { if (isMemberRegistered()) openTab(tab); }
+
+        function openTab(tab) {
+            if (tab !== 'membership' && !isMemberRegistered()) return;
+            document.querySelectorAll('.pill-tab').forEach(b => b.classList.remove('active'));
+            document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+            const btn = document.querySelector(`.pill-tab[data-tab="${tab}"]`);
+            const panel = document.getElementById(`view-${tab}`);
+            if (btn) btn.classList.add('active');
+            if (panel) panel.classList.add('active');
+        }
+
+        function updateMembershipUI() {
+            const m = getMember();
+            const pill = document.getElementById('headerUserPill');
+            const badge = document.getElementById('memberStatusBadge');
+            const formBox = document.getElementById('memberFormBox');
+            const activeBox = document.getElementById('memberActiveBox');
+            const summaryCard = document.getElementById('memberSummaryCard');
+            const hero = document.getElementById('guestWelcomeHero');
+            const pills = document.getElementById('guestFeaturePills');
+            const title = document.getElementById('memberTitle');
+            const meta = document.getElementById('memberMeta');
+
+            syncTabLocks();
+
+            if (isMemberRegistered()) {
+                pill.textContent = m.fullName;
+                pill.classList.remove('register-cta');
+                badge.style.display = 'inline-block';
+                if (hero) hero.style.display = 'none';
+                if (pills) pills.style.display = 'none';
+                if (meta) meta.style.display = 'none';
+                title.textContent = `Hoş Geldin, ${m.fullName}`;
+                formBox.style.display = 'none';
+                activeBox.style.display = 'block';
+                summaryCard.innerHTML = `
+                    <p class="reading-paragraph"><strong>Ad Soyad:</strong> ${escapeHtml(m.fullName)}</p>
+                    <p class="reading-paragraph"><strong>E-posta:</strong> ${escapeHtml(m.email)}</p>
+                    <p class="reading-paragraph"><strong>Doğum Tarihi:</strong> ${escapeHtml(m.birthDate)}</p>
+                `;
+                openTab('coffee');
+            } else {
+                pill.textContent = 'ÜYE OL';
+                pill.classList.add('register-cta');
+                badge.style.display = 'none';
+                if (hero) hero.style.display = 'block';
+                if (pills) pills.style.display = 'flex';
+                if (meta) meta.style.display = 'block';
+                title.textContent = 'NERİAH Üyelik Kaydı';
+                formBox.style.display = 'block';
+                activeBox.style.display = 'none';
+            }
+        }
+
+        function registerMember() {
+            const fullName = document.getElementById('regFullName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const birthDate = document.getElementById('regBirthDate').value;
+
+            if (!fullName || !email || !birthDate) {
+                alert('Lütfen İsim Soyisim, E-posta ve Doğum Tarihi alanlarını doldurun.');
+                return;
+            }
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                alert('Lütfen geçerli bir e-posta adresi girin.');
+                return;
+            }
+            localStorage.setItem(MEMBER_KEY, JSON.stringify({ fullName, email, birthDate }));
+            updateMembershipUI();
+            openTab('coffee');
+        }
+
+        function logoutMember() {
+            localStorage.removeItem(MEMBER_KEY);
+            updateMembershipUI();
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        async function analyzeNatalServer() {
+            if (!isMemberRegistered()) return;
+            const birthDate = document.getElementById('natDate').value;
+            const birthTime = document.getElementById('natTime').value;
+            const timezone = document.getElementById('natTimezone').value.trim();
+            const country = document.getElementById('natCountry').value.trim();
+            const city = document.getElementById('natCity').value.trim();
+            const district = document.getElementById('natDistrict').value.trim();
+            const box = document.getElementById('natalResult');
+            const btn = document.getElementById('btnAnalyzeNatal');
+
+            if (!birthDate || !birthTime || !country || !city || !district) {
+                box.innerHTML = '<strong>Uyarı:</strong> Doğum tarihi, doğum saati ve doğum yeri (Ülke, İl, İlçe) eksik. Lütfen tüm alanları doldurun.';
+                return;
+            }
+
+            const member = getMember();
+            btn.disabled = true;
+            box.innerHTML = 'Swiss Ephemeris ile gökyüzü yerleşimleri ve ev başlangıçları hesaplanıyor...';
+
+            try {
+                const res = await fetch(NATAL_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        fullName: member.fullName,
+                        birthDate,
+                        birthTime,
+                        timezone: timezone || 'Europe/Istanbul',
+                        country,
+                        city,
+                        district
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok || !data.ok || !data.chart) {
+                    throw new Error(data.error || 'Hesaplama motoru yanıt vermedi.');
+                }
+
+                const c = data.chart;
+                const rowsHtml = c.placements.map(p => `
+                    <div class="natal-ledger-item">
+                        <strong>${escapeHtml(p.name)}${p.retrograde ? ' (R)' : ''}</strong>
+                        <span>${escapeHtml(p.sign)} ${p.degreeInSign}° • ${p.house}. Ev</span>
+                    </div>
+                `).join('');
+
+                const aspectsHtml = c.aspects.length
+                    ? c.aspects.map(a => `${escapeHtml(a.from)} ${escapeHtml(a.aspect)} ${escapeHtml(a.to)} (${a.orb}° orb)`).join(' • ')
+                    : 'Belirlenen orb aralığında açı bulunmadı.';
+
+                const aiBlock = data.ai && data.ai.interpretation
+                    ? `<div style="margin-top:14px; padding-top:12px; border-top:1px solid rgba(229,193,88,0.25);">
+                        <div style="font-weight:700; color:#f3dc8a; margin-bottom:6px;">Yapay Zeka Yorumu (Hesaplanan Veriye Dayalı)</div>
+                        <p class="reading-paragraph">${escapeHtml(data.ai.interpretation).replace(/\n/g, '<br>')}</p>
+                       </div>`
+                    : `<p class="reading-paragraph" style="margin-top:10px; color:#f3dc8a;">${escapeHtml(data.ai?.note || '')}</p>`;
+
+                box.innerHTML = `
+                    <div style="font-weight:700; color:#fde047; margin-bottom:8px;">
+                        Doğum Haritası • Seçilen Ev Sistemi: ${escapeHtml(c.houseSystem)}
+                    </div>
+                    <p class="reading-paragraph">
+                        <strong>UTC Zamanı:</strong> ${escapeHtml(c.utcTime)} |
+                        <strong>Yükselen (ASC):</strong> ${escapeHtml(c.angles.ascendant.sign)} ${c.angles.ascendant.degreeInSign}° |
+                        <strong>MC:</strong> ${escapeHtml(c.angles.mc.sign)} ${c.angles.mc.degreeInSign}°
+                    </p>
+                    <div class="natal-ledger-grid">${rowsHtml}</div>
+                    <p class="reading-paragraph" style="margin-top:12px;"><strong>Açılar:</strong> ${escapeHtml(aspectsHtml)}</p>
+                    ${aiBlock}
+                `;
+            } catch (err) {
+                box.innerHTML = `<strong>Hesaplama Uyarısı:</strong> ${escapeHtml(err.message)} (Sahte harita üretilmedi.)`;
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        updateMembershipUI();
+    </script>
+</body>
+</html>
