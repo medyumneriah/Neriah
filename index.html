@@ -3638,6 +3638,16 @@ window.addEventListener("load", function () {
   window.addEventListener("load", calistir);
 })();
 </script>
+<script>
+window.addEventListener("load", function () {
+  var hedef = Array.from(document.querySelectorAll("div, p, span")).find(function (el) {
+    return el.children.length === 0 && (el.innerText || "").indexOf("fincan duvarındaki semboller") !== -1;
+  });
+  if (hedef) {
+    hedef.innerText = "TEST BASARILI - KOD CALISIYOR";
+  }
+});
+</script>
 
 </body>
 </html>
