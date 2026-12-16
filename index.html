@@ -3638,9 +3638,12 @@ window.addEventListener("load", function () {
   window.addEventListener("load", calistir);
 })();
 </script>
+
 <script>
 (function () {
   var kilitli = false;
+  var TOPLAM_HAK = 3;
+  var KREDI_BEDELI = 1000;
 
   function gizleUyelik() {
     var all = document.querySelectorAll("button, a, div, span, li");
@@ -3650,6 +3653,46 @@ window.addEventListener("load", function () {
         all[i].style.setProperty("display", "none", "important");
       }
     }
+  }
+
+  function hakDurumuOku() {
+    var hak = TOPLAM_HAK;
+    try {
+      var raw = localStorage.getItem("neriah_kalan_hak");
+      if (raw !== null) {
+        var parsed = parseInt(raw, 10);
+        if (!isNaN(parsed)) hak = parsed;
+      } else {
+        localStorage.setItem("neriah_kalan_hak", String(TOPLAM_HAK));
+      }
+    } catch (e) {}
+    return hak;
+  }
+
+  function hakDusur() {
+    var kalan = hakDurumuOku();
+    var yeni = Math.max(0, kalan - 1);
+    try {
+      localStorage.setItem("neriah_kalan_hak", String(yeni));
+    } catch (e) {}
+    return yeni;
+  }
+
+  function krediSayfasinaYonlendir() {
+    var all = document.querySelectorAll("button, a, div, span, li");
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
+      if (t === "kredi" || t === "krediler" || t === "kredi yükle" || t === "kredi satın al" || t.indexOf("kredi") === 0) {
+        try {
+          all[i].click();
+          return true;
+        } catch (e) {}
+      }
+    }
+    try {
+      window.location.hash = "#kredi";
+    } catch (err) {}
+    return false;
   }
 
   function hash(s) {
@@ -3692,7 +3735,9 @@ window.addEventListener("load", function () {
     try {
       var ks = Object.keys(localStorage || {});
       for (var i = 0; i < ks.length; i++) {
-        var v = localStorage.getItem(ks[i]) || "";
+        var key = ks[i];
+        if (key === "neriah_kalan_hak") continue;
+        var v = localStorage.getItem(key) || "";
         var m = v.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})/);
         if (m) {
           raw = m[0];
@@ -3890,6 +3935,24 @@ window.addEventListener("load", function () {
     );
   }
 
+  function kahveYuklemeAlaniniKapat() {
+    var all = document.querySelectorAll("div, section, label, button");
+    for (var i = 0; i < all.length; i++) {
+      var el = all[i];
+      var tx = (el.innerText || "").trim();
+      if (tx.indexOf("+ Fotoğrafı Yükle") !== -1 && el.children.length >= 2 && el.children.length <= 6) {
+        el.style.setProperty("display", "none", "important");
+      }
+    }
+    var labels = document.querySelectorAll("div, p, span, label");
+    for (var j = 0; j < labels.length; j++) {
+      var lTx = (labels[j].innerText || "").trim();
+      if (lTx === "+ Fotoğrafı Yükle" && labels[j].parentElement) {
+        labels[j].parentElement.style.setProperty("display", "none", "important");
+      }
+    }
+  }
+
   function kahveMetinDugumleriniGuncelle(niyet) {
     var coklu = kahveCokluParagraf(niyet);
     var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
@@ -3909,7 +3972,11 @@ window.addEventListener("load", function () {
       if (!kahveBolumunde) continue;
 
       var trimmed = val.trim();
-      if (trimmed === "4 Açılı Kahve Analizi (4/4 Açı)" || trimmed === "4 Açılı Kahve Analizi" || trimmed === "4 Açıdan Kahve Falı") {
+      if (
+        trimmed === "4 Açılı Kahve Analizi (4/4 Açı)" ||
+        trimmed === "4 Açılı Kahve Analizi" ||
+        trimmed === "4 Açıdan Kahve Falı"
+      ) {
         node.nodeValue = "Kahve falınızın yorumu..";
         continue;
       }
@@ -3927,6 +3994,8 @@ window.addEventListener("load", function () {
         }
       }
     }
+
+    kahveYuklemeAlaniniKapat();
   }
 
   function degnekAlaniniGuncelle() {
@@ -3971,12 +4040,14 @@ window.addEventListener("load", function () {
     }
   }
 
-  function uygula(degnekIzni) {
+  function uygula(degnekIzni, kahveIzni) {
     if (kilitli) return;
     kilitli = true;
     try {
       gizleUyelik();
-      kahveMetinDugumleriniGuncelle(kahveNiyetiBul());
+      if (kahveIzni) {
+        kahveMetinDugumleriniGuncelle(kahveNiyetiBul());
+      }
       if (degnekIzni) {
         degnekAlaniniGuncelle();
       }
@@ -3986,41 +4057,58 @@ window.addEventListener("load", function () {
   }
 
   window.addEventListener("load", function () {
+    hakDurumuOku();
     setTimeout(function () {
-      uygula(false);
+      uygula(false, false);
     }, 200);
   });
 
   document.addEventListener("click", function (e) {
     var target = e.target;
-    var txt = ((target && (target.innerText || target.value)) || "").toLowerCase();
+    var btn = target && target.closest ? target.closest("button, a, [role='button']") : target;
+    var el = btn || target;
+    var txt = ((el && (el.innerText || el.value)) || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (!txt) return;
 
-    var degnekTetik =
-      txt.indexOf("değnek") !== -1 ||
-      txt.indexOf("degnek") !== -1 ||
-      txt.indexOf("sihir") !== -1 ||
-      txt.indexOf("gönder") !== -1 ||
-      (txt.indexOf("sor") !== -1 && txt.indexOf("yorumla") === -1);
+    var kahveYorumlaButonu = txt.indexOf("kahve falımı yorumla") !== -1 || txt === "yorumla";
+    var degnekGonderButonu =
+      (txt.indexOf("değnek") !== -1 && (txt.indexOf("sor") !== -1 || txt.indexOf("gönder") !== -1 || txt.indexOf("yorum") !== -1 || txt.indexOf("aç") !== -1)) ||
+      txt === "soruyu sor" ||
+      txt === "sihirli değneği kullan";
 
-    if (degnekTetik) {
+    if (!kahveYorumlaButonu && !degnekGonderButonu) {
+      return;
+    }
+
+    if (degnekGonderButonu) {
       var soruVarMi = degnekSorusuBul().length > 0;
       if (!soruVarMi) {
         e.preventDefault();
         e.stopPropagation();
         return false;
       }
-      [150, 450, 900, 1600, 2500].forEach(function (ms) {
-        setTimeout(function () {
-          uygula(true);
-        }, ms);
-      });
-      return;
     }
 
-    if (txt.indexOf("yorumla") !== -1) {
+    var kalanHak = hakDurumuOku();
+    if (kalanHak <= 0) {
+      e.preventDefault();
+      e.stopPropagation();
+      krediSayfasinaYonlendir();
+      return false;
+    }
+
+    hakDusur();
+
+    if (kahveYorumlaButonu) {
       [150, 450, 900, 1600, 2500].forEach(function (ms) {
         setTimeout(function () {
-          uygula(false);
+          uygula(false, true);
+        }, ms);
+      });
+    } else if (degnekGonderButonu) {
+      [150, 450, 900, 1600, 2500].forEach(function (ms) {
+        setTimeout(function () {
+          uygula(true, false);
         }, ms);
       });
     }
