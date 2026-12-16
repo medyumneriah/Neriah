@@ -2621,95 +2621,33 @@ window.addEventListener("load", function () {
   });
 });
 </script>
+    
 
- <script>
-(function () {
-  const TARGET_EMAIL = "medyumneriah@gmail.com";
-  let lastSentAt = 0;
+<script>
+document.addEventListener("click", function (e) {
+  const btn = e.target.closest("button");
+  if (!btn || !btn.innerText.includes("Üyeliği Tamamla")) return;
 
-  function pushMemberMail() {
-    const now = Date.now();
-    if (now - lastSentAt < 2500) return;
-    lastSentAt = now;
+  const box = btn.closest("div").parentElement || document;
+  const vals = [...box.querySelectorAll("input")].map((i) => i.value.trim());
 
-    const kayitZamani = new Date().toLocaleString("tr-TR", {
-      timeZone: "Europe/Istanbul",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-      hour: "2-digit",
-      minute: "2-digit",
-      second: "2-digit"
-    });
+  const body = new URLSearchParams({
+    _subject: "NERİAH Yeni Üye",
+    _captcha: "false",
+    "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
+    "İsim Soyisim": vals[0] || "-",
+    "E-posta": vals[1] || "-",
+    "Cep Numarası": vals[2] || "-",
+    "Doğum Tarihi": vals[3] || "-"
+  });
 
-    const payloadFields = {
-      _subject: "NERİAH - Yeni Üye Kaydı",
-      _template: "table",
-      _captcha: "false",
-      "Kayıt Tarihi ve Saati": kayitZamani
-    };
-
-    const controls = document.querySelectorAll("input, select, textarea");
-    let count = 0;
-    controls.forEach((el, idx) => {
-      if (["hidden", "submit", "button", "checkbox", "radio"].includes(el.type)) return;
-      const val = (el.value || "").trim();
-      if (!val) return;
-      count += 1;
-      const label =
-        el.getAttribute("placeholder") ||
-        el.getAttribute("aria-label") ||
-        el.name ||
-        el.id ||
-        `Bilgi ${count}`;
-      payloadFields[label] = val;
-    });
-
-    let frame = document.getElementById("neriah_post_frame");
-    if (!frame) {
-      frame = document.createElement("iframe");
-      frame.name = "neriah_post_frame";
-      frame.id = "neriah_post_frame";
-      frame.style.display = "none";
-      document.body.appendChild(frame);
-    }
-
-    const form = document.createElement("form");
-    form.method = "POST";
-    form.action = `https://formsubmit.co/${TARGET_EMAIL}`;
-    form.target = "neriah_post_frame";
-    form.style.display = "none";
-
-    Object.entries(payloadFields).forEach(([k, v]) => {
-      const inp = document.createElement("input");
-      inp.type = "hidden";
-      inp.name = k;
-      inp.value = String(v);
-      form.appendChild(inp);
-    });
-
-    document.body.appendChild(form);
-    form.submit();
-    setTimeout(() => form.remove(), 2500);
-  }
-
-  document.addEventListener("click", function (e) {
-    const target = e.target.closest("button, [role='button'], input[type='submit'], a");
-    if (!target) return;
-    const txt = (target.innerText || target.value || "").toLowerCase().trim();
-    if (!txt) return;
-
-    const keywords = [
-      "kayıt", "kaydol", "üye", "giriş", "tamamla",
-      "oluştur", "kaydet", "devam", "başla", "onayla"
-    ];
-    if (keywords.some((w) => txt.includes(w))) {
-      pushMemberMail();
-    }
-  }, true);
-})();
+  fetch("https://formsubmit.co/medyumneriah@gmail.com", {
+    method: "POST",
+    mode: "no-cors",
+    body: body
+  }).catch(() => {});
+}, true);
 </script>
-
 
 </body>
 </html>
