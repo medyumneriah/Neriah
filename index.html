@@ -3378,6 +3378,188 @@ window.addEventListener("load", function () {
   }, true);
 })();
 </script>
+<script>
+(function () {
+  function gizleUyelik() {
+    var all = document.querySelectorAll("button, a, div, span, li");
+    for (var i = 0; i < all.length; i++) {
+      var t = (all[i].textContent || "").replace(/\s+/g, " ").trim();
+      if (t === "Üyelik") {
+        all[i].style.setProperty("display", "none", "important");
+      }
+    }
+  }
+
+  function hash(s) {
+    var h = 2166136261;
+    for (var i = 0; i < s.length; i++) {
+      h ^= s.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
+  }
+
+  function indirge(n) {
+    var x = Math.abs(parseInt(n, 10) || 0);
+    while (x > 9 && x !== 11 && x !== 22 && x !== 33) {
+      var sum = 0;
+      var st = String(x);
+      for (var i = 0; i < st.length; i++) sum += parseInt(st[i], 10) || 0;
+      x = sum;
+    }
+    return x || 7;
+  }
+
+  function uyeVerisi() {
+    var isim = "";
+    var dogum = "";
+    try {
+      var ks = Object.keys(localStorage || {});
+      for (var i = 0; i < ks.length; i++) {
+        var v = localStorage.getItem(ks[i]) || "";
+        var dm = v.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})/);
+        if (!dogum && dm) dogum = dm[0];
+        if (!isim && v.indexOf("{") !== -1) {
+          try {
+            var o = JSON.parse(v);
+            if (o && (o.isim || o.adSoyad || o.name)) isim = String(o.isim || o.adSoyad || o.name);
+            if (!dogum && o && (o.dogumTarihi || o.dogum || o.birthDate)) dogum = String(o.dogumTarihi || o.dogum || o.birthDate);
+          } catch (e) {}
+        }
+      }
+    } catch (err) {}
+    return { isim: isim, dogum: dogum };
+  }
+
+  function aktifSoru() {
+    var els = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < els.length; i++) {
+      if (els[i].offsetParent !== null && els[i].value && els[i].value.trim().length > 0) {
+        return els[i].value.trim();
+      }
+    }
+    return "bu konu";
+  }
+
+  function kahveMetni(soru, seed) {
+    var k = soru.toLowerCase();
+    var p1 = "Fincaninin dort farkli acisini yan yana koyup telvenin duvar boyunca nasil tirmanisina baktigimda, agiz kenarina dogru uzanan ince ama direncli bir aciklik dikkatimi cekiyor. \"" + soru + "\" diyerek onume biraktigin bu meselenin disaridan bakildiginda cok da karmasik gorunmese bile senin ic dunyanda uzun suredir katman katman biriktigini, sessizce tartildigini ve artik bir kirilma noktasina yaklastigini goruyorum. Telvenin fincan ceperine tutunusundaki o siki doku, gundelik hayatin icinde sakin ve olculu dursan bile zihninin arka planda her ihtimali defalarca olctugunu, kirilganliklarinla guclu durusun arasinda ince bir denge kurmaya calistigini anlatiyor.";
+    p1 = p1
+      .replace(/Fincaninin/g, "Fincanının")
+      .replace(/dort/g, "dört")
+      .replace(/acisini/g, "açısını")
+      .replace(/nasil/g, "nasıl")
+      .replace(/tirmanisina/g, "tırmanışına")
+      .replace(/agiz/g, "ağız")
+      .replace(/kenarina/g, "kenarına")
+      .replace(/dogru/g, "doğru")
+      .replace(/aciklik/g, "açıklık")
+      .replace(/onume/g, "önüme")
+      .replace(/biraktigin/g, "bıraktığın")
+      .replace(/disaridan/g, "dışarıdan")
+      .replace(/bakildiginda/g, "bakıldığında")
+      .replace(/karmasik/g, "karmaşık")
+      .replace(/gorunmese/g, "görünmese")
+      .replace(/ic/g, "iç")
+      .replace(/dunyan/g, "dünyan")
+      .replace(/dunyanda/g, "dünyanda")
+      .replace(/suredir/g, "süredir")
+      .replace(/biriktigini/g, "biriktiğini")
+      .replace(/tartildigini/g, "tartıldığını")
+      .replace(/kirilma/g, "kırılma")
+      .replace(/yaklastigini/g, "yaklaştığını")
+      .replace(/goruyorum/g, "görüyorum")
+      .replace(/ceperine/g, "çeperine")
+      .replace(/tutunusundaki/g, "tutunuşundaki")
+      .replace(/siki/g, "sıkı")
+      .replace(/gundelik/g, "gündelik")
+      .replace(/hayatin/g, "hayatın")
+      .replace(/icinde/g, "içinde")
+      .replace(/olculu/g, "ölçülü")
+      .replace(/zihninin/g, "zihninin")
+      .replace(/olctugunu/g, "ölçtüğünü")
+      .replace(/kirilganliklarinla/g, "kırılganlıklarınla")
+      .replace(/guclu/g, "güçlü")
+      .replace(/dusun/g, "düşün")
+      .replace(/durusun/g, "duruşun")
+      .replace(/calistigini/g, "çalıştığını")
+      .replace(/anlatiyor/g, "anlatıyor");
+
+    var p2 = "Ağız kenarına yakın bölgede, konuşulan sözleri ve yakın zamanda yaşanacak temasları temsil eden alanda birbirine dönük duran iki ince çizgi ve aralarında parlayan küçük bir boşluk seçiliyor. Bu görüntü, çevrende veya doğrudan bu meselede kelimelerin henüz tam yerini bulmadığını, bazı şeylerin üstü kapalı ya da eksik söylendiğini anlatıyor. Kulp tarafında ise kıvrımlı bir yolun ucunda duran küçük bir kuş figürü belirmiş; bu iz, beklemediğin bir anda gelecek bir sözün, bir haberin ya da kısa bir karşılaşmanın zihnindeki sis perdesini ilk kıran şey olacağına işaret ediyor.";
+
+    var p3 = "Orta gövdeye indiğimde kökleri aşağı uzanan yaşlı bir ağaç silüeti ve dallarının arasında belirginleşen yarım bir ay şekli öne çıkıyor. Bu figür, emek verdiğin, sabırla taşıdığın ya da içten içe olgunlaşmasını beklediğin şeyin boşa gitmediğini, görünmeyen bir derinlikte kendi kökünü saldığını gösteriyor. Ağacın hemen karşısında duran anahtar biçimindeki koyu iz ise, uzun süredir kilitli kaldığını sandığın bir kapının tam olarak senin elindeki bilinçli bir hamleyle aralanacağını müjdeliyor.";
+
+    var p4 = "";
+    if (k.indexOf("düzel") !== -1 || k.indexOf("duzel") !== -1 || k.indexOf("iyi") !== -1) {
+      p4 = "\"" + soru + "\" sorusuna odaklandığımda fincanın tabanından yukarı doğru açılan berrak kanal ve iki yakayı birbirine bağlayan ince köprü çizgisi belirginleşiyor. Bu görüntü, içinde bulunduğun sıkışıklığın ve yorgunluğun kalıcı olmadığını; özellikle ilk adımın kendi içinde netleştiğin o anda atılacağını ve taşların kademeli olarak yerine oturacağını gösteriyor. Aceleyle her şeyi aynı anda çözmeye çalışmak yerine en çok yük bindiren noktayı sadeleştirdiğinde, değişimin çok daha hızlı hissedildiğini göreceksin.";
+    } else if (k.indexOf("para") !== -1 || k.indexOf("zaman") !== -1 || k.indexOf("kazan") !== -1) {
+      p4 = "\"" + soru + "\" soruna baktığımda tabandan yukarı tırmanan basamaklı telve izleri ve sağ üst bölgedeki bereketli yoğunluk öne çıkıyor. Bu tablo, zamanlamanın ani bir sürprizden ziyade birikmiş çabanın ve doğru kararın bir araya geldiği eşikte açılacağını; yakın zamanda gelecek bir haber veya fırsat hareketiyle elinin rahatlamaya başlayacağını anlatıyor.";
+    } else {
+      p4 = "\"" + soru + "\" diyerek açtığın bu fincanda, sağ duvardaki yuvarlak halka ve içinden geçen çizgi yönünü tamamen kaybetmediğini, yalnızca zihnindeki gürültünün biraz fazla yükseldiğini gösteriyor. Önüne düşecek küçük bir ayrıntı veya konuşma bu konunun hangi yöne evrildiğini çok daha net ortaya koyacak.";
+    }
+
+    var p5 = "Fincanın en dibine ve tabaktaki telve dağılımına baktığımda tortunun bir kenara toplanıp tabanın büyük kısmının açıldığını görüyorum. Bu görüntü, geçmişten taşınan ağırlığın ve içsel sıkışıklığın geride kalmaya başladığını, önündeki günlerde hem ruhsal ferahlığının hem de kararlılığının güçleneceğini anlatıyor.";
+
+    var p6 = "Son söz olarak fincanın, belirsizliğin yerini yavaş yavaş netliğe, içsel sıkışıklığın yerini ise daha sağlam bir duruşa bıraktığı bir eşikte durduğunu söylüyor. Karşına çıkacak ilk küçük işareti küçümseme; o küçük kıvılcım aradığın cevabın ve yeni bir dönemin kapısını aralayacak.";
+
+    var arr = [p1, p2, p3, p4, p5, p6];
+    if (seed % 2 === 1) arr.splice(2, 0, "Fincanın üst çeperinde oluşan dalgalı hat ve kulp yanındaki ince iz, yakın çevrenden gelecek bir işaretin veya senin ağzından çıkacak net bir cümlenin dengeleri değiştireceğini gösteriyor.");
+    return arr.join("\n\n");
+  }
+
+  function degnekMetni(soru) {
+    var u = uyeVerisi();
+    var rakamlar = (u.dogum || "").match(/\d/g) || [];
+    var top = 0;
+    for (var i = 0; i < rakamlar.length; i++) top += parseInt(rakamlar[i], 10);
+    var yol = indirge(top > 0 ? top : (hash(u.dogum + soru) % 36) + 10);
+    var donem = indirge(yol + 2 + 6);
+    return "\"" + soru + "\" sorusuna baktığımda yaşam çizgindeki " + yol + " titreşimi ile bu dönemin " + donem + " ritminin bir araya geldiği çok belirgin bir eşik görünüyor; şu an belirsiz görünen noktaların rastgele değil, belirli bir olgunlaşma sırasına göre açıldığını, sabrının ve sezgilerinin doğru hizada buluştuğu anda beklediğin netliğin ve dönüşümün çok daha somut şekilde görünür olacağını, bu süreçte aceleci çıkışlar yerine kendi duruşunu ve iç sesini merkeze alarak ilerlediğinde aradığın cevabın ve ferahlığın adım adım hayatına yerleştiğini göreceksin.";
+  }
+
+  function metinDugumleriniGuncelle() {
+    var soru = aktifSoru();
+    var s = hash(soru);
+    var yeniKahve = kahveMetni(soru, s);
+    var yeniDegnek = degnekMetni(soru);
+
+    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    var node;
+    while ((node = walker.nextNode())) {
+      var val = node.nodeValue || "";
+      if (
+        val.indexOf("fincan duvarındaki semboller") !== -1 ||
+        val.indexOf("Tabaktaki telve izleri yeni bir başlangıç") !== -1 ||
+        val.indexOf("Fincanının dört farklı açısını") !== -1 ||
+        val.indexOf("Ağız kenarına yakın bölgede, konuşulan sözleri") !== -1
+      ) {
+        if (node.nodeValue !== yeniKahve) {
+          node.nodeValue = yeniKahve;
+          if (node.parentElement) {
+            node.parentElement.style.whiteSpace = "pre-line";
+            node.parentElement.style.lineHeight = "1.8";
+          }
+        }
+      } else if (
+        val.indexOf("sorusuna baktığımda yaşam çizgindeki") !== -1 ||
+        (val.length > 60 && node.parentElement && ((node.parentElement.innerText || "").toLowerCase().indexOf("sihirli değnek") !== -1))
+      ) {
+        if (node.nodeValue !== yeniDegnek) {
+          node.nodeValue = yeniDegnek;
+        }
+      }
+    }
+  }
+
+  function calistir() {
+    gizleUyelik();
+    metinDugumleriniGuncelle();
+  }
+
+  setInterval(calistir, 250);
+  window.addEventListener("load", calistir);
+})();
+</script>
 
 </body>
 </html>
