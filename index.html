@@ -2611,6 +2611,17 @@
   img.src = imgUrl;
 })();
 </script>
+    <script>
+window.addEventListener("load", function () {
+  const iconUrl = "https://i.ibb.co/cXhrsjjh/1797426778775.jpg";
+  document.querySelectorAll("img").forEach((img) => {
+    if (!img.complete || img.naturalWidth === 0) {
+      img.src = iconUrl;
+    }
+  });
+});
+</script>
+
 
 </body>
 </html>
