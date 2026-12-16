@@ -2622,16 +2622,7 @@ window.addEventListener("load", function () {
 });
 </script>
 <script>
-document.addEventListener("DOMContentLoaded", function () {
-  const kayitliUye = localStorage.getItem("neriah_uye_adi");
-  if (kayitliUye) {
-    const rozet = document.createElement("div");
-    rozet.textContent = "Hoş geldin, " + kayitliUye;
-    rozet.style.cssText =
-      "position:fixed;top:14px;right:14px;z-index:9999;background:#1e1633;color:#f5d78e;border:1px solid rgba(245,215,142,0.4);padding:8px 14px;border-radius:999px;font-size:13px;box-shadow:0 6px 20px rgba(0,0,0,0.25);";
-    document.body.appendChild(rozet);
-  }
-});
+    
 
 document.addEventListener("click", function (e) {
   const tiklanan = e.target.innerText || e.target.value || "";
