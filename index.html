@@ -2843,6 +2843,179 @@ window.addEventListener("load", function () {
 })();
 </script>
 
-    
+    <script>
+(function () {
+  function tohumUret(str) {
+    var h = 2166136261;
+    for (var i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h;
+  }
+
+  function metinBirlestir(paragraflar) {
+    return {
+      text: paragraflar.join("\n\n"),
+      html: paragraflar.join("<br><br>")
+    };
+  }
+
+  function detayliYorumUret(niyetHam, gorselIzi) {
+    var niyet = (niyetHam || "").trim();
+    var gosterimNiyeti = niyet.length > 0 ? niyet : "içinden geçirdiğin bu konu";
+    var kucuk = gosterimNiyeti.toLowerCase();
+    var t = tohumUret(gosterimNiyeti + "||" + (gorselIzi || ""));
+
+    var acilisHavuzu = [
+      "Fincanının dört farklı açısını yan yana koyup telvenin duvar boyunca nasıl tırmandığına baktığımda, ilk dikkatimi çeken şey ağız kenarına yakın yerde oluşan ince ama keskin bir aydınlık yarık oldu. Bu iz, \"" + gosterimNiyeti + "\" diyerek önüme bıraktığın bu meselenin dışarıdan bakıldığında çok da karmaşık görünmese bile senin iç dünyanda uzun süredir katman katman biriktiğini gösteriyor. Telvenin fincan çeperine tutunuşundaki o sıkı dokunuş, gündelik hayatın akışı içinde gülümsesen ve yoluna devam etsen bile arka planda zihninin hiç susmadığını, her ayrıntıyı sessizce tarttığını ele veriyor.",
+      "Telvenin fincan duvarına yayılma biçimine baktığımda, koyu yoğunlukların bazı noktalarda ağır kümeler halinde toplandığını, hemen yanlarında ise porselenin berrak yüzeyinin ince bir nehir gibi yukarı doğru aktığını görüyorum. \"" + gosterimNiyeti + "\" niyetiyle kapattığın bu fincan, geçmişte yaşanan ya da yarım bırakılmış bir sayfanın artık kendi başına kapanmadığını; tam tersine yeni bir anlam ve yeni bir yön arayışına dönüştüğünü anlatıyor. Özellikle fincanın üst kısmında beliren o ince çizgi, uzun süredir içinde tuttuğun bir sorunun cevabının dış dünyada da görünür olmaya başladığını fısıldıyor.",
+      "Fincanının dört açısında da ortak bir ritim var: telve tabandan yukarı çıkarken birden dağılmıyor, aksine belirli duraklarda yoğunlaşıp aralarında dar geçitler bırakıyor. \"" + gosterimNiyeti + "\" sorusuyla baktığın bu tabloda, olayların bir anda değil ama birbirine bağlı halkalar halinde çözüldüğünü fark ediyorsun. Kulpun hemen sağ tarafında biriken koyu gölge, bugüne kadar tek başına göğüslediğin bir yükü; onun hemen üstündeki açık açıklık ise o yükün altından çıkma isteğinin artık çok güçlendiğini gösteriyor."
+    ];
+
+    var agizVeKulpHavuzu = [
+      "Fincanın ağız kenarına yakın bölgede, konuşulan sözleri ve yakın zamanda yaşanacak temasları temsil eden alanda, birbirine dönük duran iki ince çizgi ve aralarında parlayan küçük bir boşluk seçiliyor. Bu görüntü, çevrende veya doğrudan bu meselede kelimelerin henüz tam yerini bulmadığını, bazı şeylerin üstü kapalı ya da eksik söylendiğini anlatır. Kulp tarafında ise kıvrımlı bir yolun ucunda duran küçük bir kuş figürü belirmiş; bu iz, beklemediğin bir anda gelecek bir mesajın, bir haberin ya da kısa bir karşılaşmanın zihnindeki sis perdesini ilk kıran şey olacağına işaret ediyor.",
+      "Üst çeperde telvenin kıvrılarak oluşturduğu o dalgalı hat, yakın çevrenden gelecek bir sözün ya da kendi ağzından çıkacak net bir cümlenin dengeleri değiştireceğini gösteriyor. Fincanın tutma yerine yakın kısımda koyu telvenin ince bir iplik gibi uzanıp yukarıda düğümlenmesi ise, aslında çok basit bir açıklıkla çözülebilecek bir konunun kuruntu ve varsayımlarla büyütüldüğünü anlatıyor. Bu bölgedeki açık noktalar, niyetinle ilgili ilk somut ipucunun sandığından daha yakın bir zamanda karşına çıkacağını söylüyor."
+    ];
+
+    var govdeVeFigurHavuzu = [
+      "Fincanın orta gövdesine indiğimde tablo çok daha derinleşiyor; burada kökleri aşağıya uzanan yaşlı bir ağaç silüeti ve dallarının arasında belirginleşen yarım bir ay şekli görülüyor. Bu figür, emek verdiğin, sabırla taşıdığın ya da içten içe olgunlaşmasını beklediğin şeyin boşa gitmediğini, görünmeyen bir derinlikte kendi kökünü saldığını gösterir. Ağacın hemen karşısında duran anahtar biçimindeki koyu iz ise, uzun süredir kilitli kaldığını sandığın bir kapının aslında tam olarak senin elindeki bir hamleyle aralanacağını müjdeliyor.",
+      "Orta kısımda iki yüksek tepenin arasından süzülen dar bir patika ve patikanın sonunda genişleyen açık bir alan seçiliyor. Şu an içinde bulunduğun sıkışıklık ya da kararsızlık hissi kalıcı bir duvar değil, aksine dar bir geçitten geniş bir düzlüğe çıkarken hissedilen o geçiş gerilimi. Bu patikanın hemen kıyısında başını yukarı kaldırmış bir kuğu ya da balık silüeti belirmesi, duygu ve sezgi dünyanda yeni bir canlanmanın başladığını, içindeki o yorgunluğun yerini giderek daha dirayetli bir duruşa bırakacağını anlatıyor."
+    ];
+
+    var soruOdakliParagraf1 = "";
+    var soruOdakliParagraf2 = "";
+
+    if (/(dava|mahkeme|hak|hukuk|karar|icra|miras|tapu|savcı|avukat|ceza|alacak|tazminat|durusma|duruşma)/.test(kucuk)) {
+      soruOdakliParagraf1 =
+        "\"" + gosterimNiyeti + "\" soruna odaklandığımda fincanın tam orta ekseninde iki kefeli belirgin bir terazi ve ortasından yukarı uzanan dik, keskin bir çizgi dikkatimi çekiyor. Kefelerden birinin telveyle ağırlaşmış olması sürecin dışarıdan ağır, yıpratıcı ve zaman zaman adaletsiz ya da belirsiz göründüğünü anlatırken; yukarı doğru açılan berrak kanal, üstü örtülmeye çalışılan ya da karmaşık hale getirilen noktaların netleşeceğini gösteriyor.";
+      soruOdakliParagraf2 =
+        "Kulpun hemen yanında rulo gibi kıvrılmış bir kâğıt ve dibe yakın bölgede gevşemeye başlayan düğüm izleri, resmi veya yazılı bir detayın, bir belgenin ya da ifadenin sürecin seyrinde belirleyici rol oynayacağını söylüyor. Bu aşamada duygusal tepkilerle veya dışarıdaki gürültüyle hareket etmek yerine somut dayanaklarına, kayıtlarına ve soğukkanlı duruşuna yaslandığında, dengenin senin lehine kurulduğunu göreceksin.";
+    } else if (/(sev|aşk|ilişki|sevgili|eski|barış|evlilik|nişan|kalp|hoşlan|flört|özle|dönecek|kırgın|küs)/.test(kucuk)) {
+      soruOdakliParagraf1 =
+        "\"" + gosterimNiyeti + "\" niyetine baktığımda fincanın duvarında birbirine doğru uzanan ama tam ortada ince bir çizgiyle ayrılan iki silüet ve hemen yanlarında ayna gibi duran yuvarlak bir açıklık görünüyor. Bu iz, aradaki mesafenin veya sessizliğin tek başına ilgisizlikten değil, iki tarafın da kendi içinde bir şeyler ölçüp tartmasından, kırılmaktan ya da yanlış anlaşılmaktan çekinmesinden kaynaklandığını anlatıyor.";
+      soruOdakliParagraf2 =
+        "Ağız kenarına doğru kıvrılan ince yolun ucundaki küçük kuş ve halka izleri, beklenmedik bir yakınlaşmanın, içten bir konuşmanın ya da aradaki buzları eritecek bir temasın kapıda olduğunu gösteriyor. İma etmek, geri çekilip beklemek ya da karşı tarafın zihnini okumaya çalışmak yerine kendi duygunu sade, net ve kendi değerini koruyan bir dille ortaya koyduğunda, karşındaki kişinin gerçek duruşunu çok daha çıplak göreceksin.";
+    } else if (/(iş|kariyer|para|kazanç|sınav|atama|terfi|ortak|ticaret|proje|maaş|borç|rızık|okul|mülakat)/.test(kucuk)) {
+      soruOdakliParagraf1 =
+        "\"" + gosterimNiyeti + "\" meselesinde fincanın tabanından yukarı doğru yükselen basamaklı telve dizilimi, verdiğin emeğin boşa akmadığını ancak sonucun somutlaşması için önümde son bir eşik daha durduğunu gösteriyor. Sağ üst bölgede beliren başak benzeri yoğunluk ve yanında duran el sıkışan iki iz, emeğini fark edecek ya da sana yeni bir kapı aralayacak bir kişinin desteğine işaret ediyor.";
+      soruOdakliParagraf2 =
+        "Aynı anda birden fazla ihtimalin zihnini dağıtmasına izin vermeyip en somut ve ayakları yere basan adımına odaklandığında, önündeki tıkanıklığın açıldığını göreceksin. Yakın zamanda gelecek bir haber, görüşme ya da teklif, hem moralini hem de maddi ve mesleki dengeni güçlendirecek yeni bir dönem başlatabilir.";
+    } else {
+      soruOdakliParagraf1 =
+        "\"" + gosterimNiyeti + "\" diyerek açtığın bu fincanda, tek bir düz çizgi yerine birbirini tamamlayan küçük işaretler dikkat çekiyor; fincanın sağ duvarında beliren yuvarlak bir halka ve içinden geçen ok çizgisi, yönünü tamamen kaybetmediğini, yalnızca zihnindeki gürültünün biraz fazla yükseldiğini anlatıyor. Bazen en açık soruların cevabı dışarıda büyük bir mucize aramaktan değil, o anki tabloyu dürüstçe ve telaşsızca okumaktan geçer.";
+      soruOdakliParagraf2 =
+        "Fincanın içindeki bu izler, aceleyle verilmiş hükümler yerine gözlemleyerek, tartarak ve kendi iç sesini dinleyerek ilerlemenin sana çok daha net bir tablo sunacağını gösteriyor. Önüne düşecek küçük bir ayrıntı, bir konuşma ya da bir farkındalık, \"" + gosterimNiyeti + "\" niyetinin hangi yöne evrildiğini ilk bakışta ele verecek.";
+    }
+
+    var dipVeTabakHavuzu = [
+      "Fincanın en dibine ve tabaktaki telve dağılımına baktığımda, tortunun tamamının katı bir blok halinde kalmadığını, bir kenarda toplanıp tabanın önemli bir kısmının açıldığını görüyorum. Bu tablo, geçmişte seni yoran o eski ağırlığın veya içsel sıkışıklığın tamamen geride kalmaya başladığını, önündeki günlerde hem ruhsal ferahlığının hem de kararlılığının belirgin biçimde güçleneceğini anlatıyor.",
+      "Tabaktaki telve izlerinin dışa doğru ince ışınlar gibi yayılması ve fincan dibindeki o berraklaşma, beklediğin açılımın ve iç rahatlamanın tek bir noktada sıkışıp kalmayacağını gösteriyor. Yüreğini daraltan ihtimalleri büyütmek yerine kendi duruşuna ve sezgilerine güvendiğin sürece, süreç senin lehine olgunlaşmaya devam edecek."
+    ];
+
+    var kapanisHavuzu = [
+      "Son söz olarak fincanın, belirsizliğin yerini yavaş yavaş netliğe, içsel sıkışıklığın yerini ise daha sağlam bir duruşa bıraktığı bir eşikte durduğunu söylüyor. Önüne çıkacak ilk küçük işareti ve sözü küçümseme; çünkü o küçük kıvılcım, aradığın cevabın ve yeni bir sayfanın kapısını aralayacak.",
+      "Genel enerjiye baktığımda bu fincan sana ne her şeyi zorla hızlandırmanı ne de tamamen geri çekilmeni söylüyor; doğru an geldiğinde işaret zaten gözünün önünde belirginleşecek ve sen o adımı çok daha bilinçli atacaksın."
+    ];
+
+    var p1 = acilisHavuzu[t % acilisHavuzu.length];
+    var p2 = agizVeKulpHavuzu[(t >> 2) % agizVeKulpHavuzu.length];
+    var p3 = govdeVeFigurHavuzu[(t >> 4) % govdeVeFigurHavuzu.length];
+    var p4 = soruOdakliParagraf1;
+    var p5 = soruOdakliParagraf2;
+    var p6 = dipVeTabakHavuzu[(t >> 6) % dipVeTabakHavuzu.length];
+    var p7 = kapanisHavuzu[(t >> 8) % kapanisHavuzu.length];
+
+    return metinBirlestir([p1, p2, p3, p4, p5, p6, p7]);
+  }
+
+  function hedefKutuBul() {
+    var tum = document.querySelectorAll("div, p, span, article, section");
+    for (var i = 0; i < tum.length; i++) {
+      var el = tum[i];
+      if (el.children.length === 0) {
+        var txt = el.textContent || "";
+        if (
+          txt.indexOf("fincan duvarındaki semboller") !== -1 ||
+          txt.indexOf("Tabaktaki telve izleri yeni bir başlangıç") !== -1
+        ) {
+          return el;
+        }
+      }
+    }
+
+    for (var j = 0; j < tum.length; j++) {
+      var b = tum[j];
+      if (b.children.length === 0 && (b.textContent || "").indexOf("4 Açılı Kahve Analizi") !== -1) {
+        var parent = b.parentElement;
+        for (var k = 0; k < 3 && parent; k++) {
+          var adaylar = parent.querySelectorAll("p, div, span");
+          for (var m = adaylar.length - 1; m >= 0; m--) {
+            var a = adaylar[m];
+            if (a !== b && a.children.length === 0) {
+              var at = (a.textContent || "").trim();
+              if (at.length > 25 && at.indexOf("4 Açılı Kahve Analizi") === -1) {
+                return a;
+              }
+            }
+          }
+          parent = parent.parentElement;
+        }
+      }
+    }
+    return null;
+  }
+
+  function niyetDegeriAl() {
+    var inputs = document.querySelectorAll("input, textarea");
+    for (var i = 0; i < inputs.length; i++) {
+      var el = inputs[i];
+      if (el.offsetParent !== null && typeof el.value === "string" && el.value.trim().length > 0) {
+        return el.value.trim();
+      }
+    }
+    return "";
+  }
+
+  function gorselImzasiAl() {
+    var imgs = document.querySelectorAll("img");
+    var parcalar = [];
+    for (var i = 0; i < imgs.length; i++) {
+      var src = imgs[i].src || "";
+      parcalar.push(src.slice(-36) + ":" + (imgs[i].naturalWidth || 0));
+    }
+    return parcalar.join("|");
+  }
+
+  function uygula() {
+    var kutu = hedefKutuBul();
+    if (!kutu) return;
+
+    var niyet = niyetDegeriAl();
+    var gorsel = gorselImzasiAl();
+    var anahtar = niyet + "###" + gorsel;
+
+    if (kutu.getAttribute("data-neriah-son-anahtar") === anahtar) return;
+
+    var sonuc = detayliYorumUret(niyet, gorsel);
+    kutu.setAttribute("data-neriah-son-anahtar", anahtar);
+    kutu.style.lineHeight = "1.8";
+    kutu.style.fontSize = "14.5px";
+    kutu.innerHTML = sonuc.html;
+  }
+
+  setInterval(uygula, 400);
+  window.addEventListener("load", uygula);
+  document.addEventListener("click", function (e) {
+    var t = ((e.target && (e.target.innerText || e.target.value)) || "").toLowerCase();
+    if (t.indexOf("yorumla") !== -1) {
+      [80, 250, 600, 1200].forEach(function (ms) {
+        setTimeout(uygula, ms);
+      });
+    }
+  }, true);
+})();
+</script>
+
 </body>
 </html>
