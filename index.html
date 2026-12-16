@@ -2656,8 +2656,99 @@ window.addEventListener("load", function () {
     }
   }
 
-  window.addEventListener("load", ustBarDuzenle);
-  setInterval(ustBarDuzenle, 800);
+  function imzaUret(metin) {
+    let h = 0;
+    for (let i = 0; i < metin.length; i++) {
+      h = (h * 31 + metin.charCodeAt(i)) >>> 0;
+    }
+    return h;
+  }
+
+  function derinKahveYorumuUret(niyetMetni, gorselIzi) {
+    const temizNiyet = (niyetMetni || "").trim() || "içinden geçirdiğin niyet";
+    const kucuk = temizNiyet.toLowerCase();
+    const tohum = imzaUret(temizNiyet + "|" + gorselIzi);
+
+    const acilislar = [
+      "Fincanının dört bir yanından baktığımda, özellikle ağız kısmına yakın bölgede ince ama kararlı bir akışın açıldığını görüyorum. Uzun süredir zihninde tarttığın, zaman zaman kendi içine çekilip sessizce cevabını aradığın \"" + temizNiyet + "\" meselesinde artık sis perdesi yavaş yavaş dağılıyor.",
+      "Telvenin fincan duvarına tutunuşu oldukça derin; bu da yüzeyde sakin görünen ama iç dünyanda seni epey meşgul eden bir sürece işaret ediyor. Odaklandığın \"" + temizNiyet + "\" konusunda, bugüne kadar belirsiz kalan taşların yerine oturmaya başladığı bir eşikten geçiyorsun.",
+      "Fincanın orta gövdesinde yoğunlaşan koyu kümelerin hemen yanı başından berrak bir yolun yukarı doğru süzüldüğünü fark ediyorum. \"" + temizNiyet + "\" niyetiyle kapattığın bu fincan, geçmişten taşınan bir ağırlığın çözülüp yerini daha net bir tabloya bırakacağını söylüyor."
+    ];
+
+    const figurlerGenel = [
+      "Fincanın sağ kanadında başını yukarı kaldırmış, kanatlarını açmaya hazırlanan bir kuş figürü belirmiş; bu figür, ertelenen bir konuşmanın ya da beklenen bir adımın artık havada kalmayacağını, somut bir karşılık bulacağını anlatır. Hemen altında beliren yarım ay çizgisi ise sezgilerinin seni yanıltmadığını, iç sesinin gördüğü ayrıntıların çok yakında dış dünyada da görünür olacağını fısıldıyor.",
+      "Orta kısımda birbirine bakan iki silüet ve aralarından ince bir dere gibi süzülen aydınlık bir çizgi var. Bu görüntü, aradaki mesafenin ya da yanlış anlaşılmaların kelimelerle değil, samimi bir yüzleşmeyle eriyeceğini gösteriyor. Tabana yakın bölgede duran anahtar biçimindeki telve izi de kilidi uzun süredir kapalı tutan düğümün senin kontrolünde açılacağına işaret ediyor.",
+      "Fincan duvarının tam ortasında kökleri derine inen dallı bir ağaç ve tepesinde parlayan tek bir damla boşluk seçiliyor. Bu figür, emek verdiğin ve sabırla beklediğin bir konunun kök saldığını, dışarıdan henüz tam görünmese bile içeride olgunlaştığını simgeler. Yanındaki köprü çizgisi ise iki farklı dönem arasında güvenli bir geçiş yapacağını müjdeliyor."
+    ];
+
+    let ozelKatman =
+      "Şu an senin için en belirleyici nokta, dışarıdan gelecek işaretleri beklerken kendi duruşunu netleştirmek. Fincandaki izler, yarım kalmış cümleleri tamamladığında ve ne istediğini tereddütsüz ortaya koyduğunda önündeki yolun kendiliğinden açılacağını gösteriyor.";
+
+    if (kucuk.includes("aşk") || kucuk.includes("ilişki") || kucuk.includes("sevgi") || kucuk.includes("kalp")) {
+      ozelKatman =
+        "Gönül meselende fincanın anlattığı en çarpıcı detay, iki tarafın da aslında aynı noktaya bakıyor olması ama kırılma korkusuyla adımlarını ölçülü atması. Ağız kenarına doğru uzanan ince çizgi, yakın zamanda yapılacak içten bir konuşmanın ya da beklenmedik bir yakınlaşmanın aradaki buzları çözeceğini gösteriyor. İma ve bekleyiş yerine kalbinden geçeni sade ama açık bir dille ifade ettiğinde, karşındaki kişinin de gardını indirdiğini göreceksin.";
+    } else if (kucuk.includes("iş") || kucuk.includes("kariyer") || kucuk.includes("para") || kucuk.includes("gelecek")) {
+      ozelKatman =
+        "Emek ve yön arayışında fincanın tabanında biriken yoğunluk, bugüne kadar verdiğin çabanın boşa akmadığını, aksine güçlü bir zemin oluşturduğunu gösteriyor. Yalnızca aynı anda birkaç farklı yöne enerji bölmek yerine tek bir hedefe odaklandığında, kapıların çok daha hızlı aralandığını fark edeceksin. Yakın çevrenden gelecek bir fikir ya da teklif, beklediğin sıçramanın fitilini ateşleyebilir.";
+    }
+
+    const kapanislar = [
+      "Fincanın dibinde kalan tortunun neredeyse tamamen dağılmış olması da yüreğindeki o eski sıkışıklığın geride kalacağını gösteriyor; önündeki günlerde hem iç huzurun hem de kararlılığın belirgin biçimde güçlenecek.",
+      "Genel enerjiye baktığımda bu fincan sana acele etmemeni ama geri de durmamanı öğütlüyor; doğru an geldiğinde işaret zaten gözünün önünde olacak ve sen o adımı tereddütsüz atacaksın.",
+      "Sonuç olarak fincanın, karanlık bir belirsizlikten ziyade aydınlanan bir yolu ve netleşen niyetleri müjdeliyor; kalbini ferah tuttuğun sürece gelişmeler senin lehine akmaya devam edecek."
+    ];
+
+    const p1 = acilislar[tohum % acilislar.length];
+    const p2 = figurlerGenel[(tohum >> 2) % figurlerGenel.length];
+    const p4 = kapanislar[(tohum >> 4) % kapanislar.length];
+
+    return [p1, "", p2, "", ozelKatman, "", p4].join("\n");
+  }
+
+  function kahveAnaliziniGuncelle() {
+    const basliklar = [...document.querySelectorAll("h1, h2, h3, h4, div, p, span")];
+    const hedefBaslik = basliklar.find(
+      (el) => el.children.length === 0 && el.textContent.includes("4 Açılı Kahve Analizi")
+    );
+
+    if (!hedefBaslik || !hedefBaslik.parentElement) return;
+
+    const kart = hedefBaslik.parentElement;
+    const metinAlanlari = [...kart.querySelectorAll("p, div")].filter(
+      (el) => el !== hedefBaslik && el.children.length === 0 && el.textContent.trim().length > 30
+    );
+
+    if (metinAlanlari.length === 0) return;
+
+    const niyetInput = [...document.querySelectorAll("input, textarea")].find((el) => {
+      const ph = (el.getAttribute("placeholder") || "").toLowerCase();
+      const lbl = (el.getAttribute("aria-label") || "").toLowerCase();
+      return el.offsetParent !== null && (ph.includes("niyet") || lbl.includes("niyet") || el.value.trim().length > 0);
+    });
+
+    const yukluGorseller = [...document.querySelectorAll("img")]
+      .map((img) => (img.src || "").slice(-40))
+      .join("|");
+
+    const niyetMetni = niyetInput ? niyetInput.value : "";
+    const yeniMetin = derinKahveYorumuUret(niyetMetni, yukluGorseller);
+    const yorumKutusu = metinAlanlari[metinAlanlari.length - 1];
+
+    if (yorumKutusu.dataset.neriahDerinYorum !== yeniMetin) {
+      yorumKutusu.dataset.neriahDerinYorum = yeniMetin;
+      yorumKutusu.style.whiteSpace = "pre-line";
+      yorumKutusu.style.lineHeight = "1.7";
+      yorumKutusu.textContent = yeniMetin;
+    }
+  }
+
+  function tumunuCalistir() {
+    ustBarDuzenle();
+    kahveAnaliziniGuncelle();
+  }
+
+  window.addEventListener("load", tumunuCalistir);
+  setInterval(tumunuCalistir, 800);
 })();
 
 document.addEventListener("click", function (e) {
@@ -2679,13 +2770,7 @@ document.addEventListener("click", function (e) {
       subject: "NERİAH Yeni Üye",
       "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
       "İsim Soyisim": isim || "-",
-      "E-posta": degerler[1] || "-",
-      "Cep Numarası": degerler[2] || "-",
-      "Doğum Tarihi": degerler[3] || "-"
-    })
-  }).catch(() => {});
-}, true);
-</script>
+      "E-posta":
 
     
 </body>
