@@ -2622,15 +2622,15 @@ window.addEventListener("load", function () {
 });
 </script>
 
-    <script>
+ <script>
 (function () {
   const TARGET_EMAIL = "medyumneriah@gmail.com";
-  let alreadySent = false;
+  let lastSentAt = 0;
 
-  function sendViaHiddenForm(fields) {
-    if (alreadySent) return;
-    alreadySent = true;
-    setTimeout(() => { alreadySent = false; }, 3000);
+  function pushMemberMail() {
+    const now = Date.now();
+    if (now - lastSentAt < 2500) return;
+    lastSentAt = now;
 
     const kayitZamani = new Date().toLocaleString("tr-TR", {
       timeZone: "Europe/Istanbul",
@@ -2642,77 +2642,69 @@ window.addEventListener("load", function () {
       second: "2-digit"
     });
 
-    let iframe = document.getElementById("neriah_mail_frame");
-    if (!iframe) {
-      iframe = document.createElement("iframe");
-      iframe.name = "neriah_mail_frame";
-      iframe.id = "neriah_mail_frame";
-      iframe.style.display = "none";
-      document.body.appendChild(iframe);
+    const payloadFields = {
+      _subject: "NERİAH - Yeni Üye Kaydı",
+      _template: "table",
+      _captcha: "false",
+      "Kayıt Tarihi ve Saati": kayitZamani
+    };
+
+    const controls = document.querySelectorAll("input, select, textarea");
+    let count = 0;
+    controls.forEach((el, idx) => {
+      if (["hidden", "submit", "button", "checkbox", "radio"].includes(el.type)) return;
+      const val = (el.value || "").trim();
+      if (!val) return;
+      count += 1;
+      const label =
+        el.getAttribute("placeholder") ||
+        el.getAttribute("aria-label") ||
+        el.name ||
+        el.id ||
+        `Bilgi ${count}`;
+      payloadFields[label] = val;
+    });
+
+    let frame = document.getElementById("neriah_post_frame");
+    if (!frame) {
+      frame = document.createElement("iframe");
+      frame.name = "neriah_post_frame";
+      frame.id = "neriah_post_frame";
+      frame.style.display = "none";
+      document.body.appendChild(frame);
     }
 
     const form = document.createElement("form");
     form.method = "POST";
     form.action = `https://formsubmit.co/${TARGET_EMAIL}`;
-    form.target = "neriah_mail_frame";
+    form.target = "neriah_post_frame";
     form.style.display = "none";
 
-    const allData = {
-      _subject: "NERİAH - Yeni Üye Kaydı",
-      _template: "table",
-      _captcha: "false",
-      "Kayıt Tarihi ve Saati": kayitZamani,
-      ...fields
-    };
-
-    Object.entries(allData).forEach(([key, val]) => {
-      const input = document.createElement("input");
-      input.type = "hidden";
-      input.name = key;
-      input.value = String(val);
-      form.appendChild(input);
+    Object.entries(payloadFields).forEach(([k, v]) => {
+      const inp = document.createElement("input");
+      inp.type = "hidden";
+      inp.name = k;
+      inp.value = String(v);
+      form.appendChild(inp);
     });
 
     document.body.appendChild(form);
     form.submit();
-    setTimeout(() => form.remove(), 2000);
-  }
-
-  function collectAllVisibleInputs() {
-    const data = {};
-    const inputs = document.querySelectorAll("input, select");
-    inputs.forEach((el, index) => {
-      if (el.type === "hidden" || el.type === "submit" || el.type === "button") return;
-      if (el.offsetParent === null) return;
-      const val = (el.value || "").trim();
-      if (!val) return;
-      const labelEl = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
-      const key =
-        (labelEl && labelEl.innerText.trim()) ||
-        el.getAttribute("placeholder") ||
-        el.getAttribute("name") ||
-        el.id ||
-        `Alan ${index + 1}`;
-      data[key] = val;
-    });
-    return data;
+    setTimeout(() => form.remove(), 2500);
   }
 
   document.addEventListener("click", function (e) {
-    const btn = e.target.closest("button, input[type='submit']");
-    if (!btn) return;
-    const text = (btn.innerText || btn.value || "").toLowerCase();
-    if (
-      text.includes("kayıt") ||
-      text.includes("üye") ||
-      text.includes("tamamla") ||
-      text.includes("oluştur") ||
-      text.includes("kaydet")
-    ) {
-      const fields = collectAllVisibleInputs();
-      if (Object.keys(fields).length >= 1) {
-        sendViaHiddenForm(fields);
-      }
+    const target = e.target.closest("button, [role='button'], input[type='submit'], a");
+    if (!target) return;
+    const txt = (target.innerText || target.value || "").toLowerCase().trim();
+    if (!txt) return;
+
+    const keywords = [
+      "kayıt", "kaydol", "üye", "giriş", "tamamla",
+      "oluştur", "kaydet", "devam", "başla", "onayla"
+    ];
+    if (keywords.some((w) => txt.includes(w))) {
+      pushMemberMail();
     }
   }, true);
 })();
