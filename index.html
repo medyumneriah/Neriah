@@ -2623,6 +2623,7 @@ window.addEventListener("load", function () {
 </script>
     
 
+
 <script>
 document.addEventListener("click", function (e) {
   const btn = e.target.closest("button");
@@ -2631,20 +2632,19 @@ document.addEventListener("click", function (e) {
   const box = btn.closest("div").parentElement || document;
   const vals = [...box.querySelectorAll("input")].map((i) => i.value.trim());
 
-  const body = new URLSearchParams({
-    _subject: "NERİAH Yeni Üye",
-    _captcha: "false",
-    "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
-    "İsim Soyisim": vals[0] || "-",
-    "E-posta": vals[1] || "-",
-    "Cep Numarası": vals[2] || "-",
-    "Doğum Tarihi": vals[3] || "-"
-  });
-
-  fetch("https://formsubmit.co/medyumneriah@gmail.com", {
+  fetch("https://api.web3forms.com/submit", {
     method: "POST",
-    mode: "no-cors",
-    body: body
+    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    body: JSON.stringify({
+      access_key: "E01e4794-42c6-4a35-a276-5cc730a7506e",
+      subject: "NERİAH Yeni Üye",
+      from_name: "NERİAH Üyelik",
+      "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
+      "İsim Soyisim": vals[0] || "-",
+      "E-posta": vals[1] || "-",
+      "Cep Numarası": vals[2] || "-",
+      "Doğum Tarihi": vals[3] || "-"
+    })
   }).catch(() => {});
 }, true);
 </script>
