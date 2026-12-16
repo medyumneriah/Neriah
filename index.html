@@ -2623,36 +2623,36 @@ window.addEventListener("load", function () {
 </script>
 <script>
 (function () {
-  function ustBarDuzenle() {
-    const sekmeler = [...document.querySelectorAll("button, a, div, span")];
-    const uyelikSekmesi = sekmeler.find(
-      (el) => el.children.length === 0 && el.textContent.trim() === "Üyelik"
-    );
+  function uyelikSekmesiniGizleVeBagla() {
+    const tumElemanlar = [...document.querySelectorAll("button, a, div, span")];
 
-    const bakiyeButonu = sekmeler.find(
-      (el) => el.children.length === 0 && el.textContent.trim().startsWith("Bakiye:")
-    );
+    const uyelikSekmesi = tumElemanlar.find((el) => {
+      if (el.children.length > 0) return false;
+      const t = el.textContent.trim();
+      return t === "Üyelik";
+    });
 
-    if (bakiyeButonu && bakiyeButonu.parentElement) {
-      const ustKutu = bakiyeButonu.parentElement;
-      const isimButonu = [...ustKutu.querySelectorAll("button, div, span")].find(
-        (el) => el !== bakiyeButonu && el.children.length === 0 && el.textContent.trim() !== ""
-      );
-
-      if (isimButonu) {
-        const yazi = isimButonu.textContent.trim();
-        if (!yazi || yazi.toLowerCase().includes("misafir") || yazi.toLowerCase().includes("giriş")) {
-          isimButonu.textContent = "Üye Ol";
-        }
-        isimButonu.style.cursor = "pointer";
-        isimButonu.onclick = function () {
-          if (uyelikSekmesi) uyelikSekmesi.click();
-        };
+    if (uyelikSekmesi) {
+      uyelikSekmesi.style.setProperty("display", "none", "important");
+      const kapsayici = uyelikSekmesi.closest("button, a, li, div");
+      if (kapsayici && kapsayici.textContent.trim().length <= 12) {
+        kapsayici.style.setProperty("display", "none", "important");
       }
     }
 
-    if (uyelikSekmesi) {
-      uyelikSekmesi.style.display = "none";
+    const ustUyeButonu = tumElemanlar.find((el) => {
+      if (el.children.length > 0) return false;
+      const t = el.textContent.trim().toLowerCase();
+      return t.includes("üye ol") || t.includes("giriş");
+    });
+
+    if (ustUyeButonu) {
+      ustUyeButonu.style.cursor = "pointer";
+      ustUyeButonu.addEventListener("click", function () {
+        if (uyelikSekmesi) {
+          uyelikSekmesi.click();
+        }
+      });
     }
   }
 
@@ -2743,12 +2743,12 @@ window.addEventListener("load", function () {
   }
 
   function tumunuCalistir() {
-    ustBarDuzenle();
+    uyelikSekmesiniGizleVeBagla();
     kahveAnaliziniGuncelle();
   }
 
   window.addEventListener("load", tumunuCalistir);
-  setInterval(tumunuCalistir, 800);
+  setInterval(tumunuCalistir, 500);
 })();
 
 document.addEventListener("click", function (e) {
@@ -2770,8 +2770,13 @@ document.addEventListener("click", function (e) {
       subject: "NERİAH Yeni Üye",
       "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
       "İsim Soyisim": isim || "-",
-      "E-posta":
+      "E-posta": degerler[1] || "-",
+      "Cep Numarası": degerler[2] || "-",
+      "Doğum Tarihi": degerler[3] || "-"
+    })
+  }).catch(() => {});
+}, true);
+</script>
 
-    
 </body>
 </html>
