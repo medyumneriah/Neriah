@@ -2622,7 +2622,43 @@ window.addEventListener("load", function () {
 });
 </script>
 <script>
-    
+(function () {
+  function ustBarDuzenle() {
+    const sekmeler = [...document.querySelectorAll("button, a, div, span")];
+    const uyelikSekmesi = sekmeler.find(
+      (el) => el.children.length === 0 && el.textContent.trim() === "Üyelik"
+    );
+
+    const bakiyeButonu = sekmeler.find(
+      (el) => el.children.length === 0 && el.textContent.trim().startsWith("Bakiye:")
+    );
+
+    if (bakiyeButonu && bakiyeButonu.parentElement) {
+      const ustKutu = bakiyeButonu.parentElement;
+      const isimButonu = [...ustKutu.querySelectorAll("button, div, span")].find(
+        (el) => el !== bakiyeButonu && el.children.length === 0 && el.textContent.trim() !== ""
+      );
+
+      if (isimButonu) {
+        const yazi = isimButonu.textContent.trim();
+        if (!yazi || yazi.toLowerCase().includes("misafir") || yazi.toLowerCase().includes("giriş")) {
+          isimButonu.textContent = "Üye Ol";
+        }
+        isimButonu.style.cursor = "pointer";
+        isimButonu.onclick = function () {
+          if (uyelikSekmesi) uyelikSekmesi.click();
+        };
+      }
+    }
+
+    if (uyelikSekmesi) {
+      uyelikSekmesi.style.display = "none";
+    }
+  }
+
+  window.addEventListener("load", ustBarDuzenle);
+  setInterval(ustBarDuzenle, 800);
+})();
 
 document.addEventListener("click", function (e) {
   const tiklanan = e.target.innerText || e.target.value || "";
@@ -2633,10 +2669,6 @@ document.addEventListener("click", function (e) {
   );
   const degerler = kutular.map((i) => (i.value || "").trim());
   const isim = degerler[0] || "";
-
-  if (isim) {
-    localStorage.setItem("neriah_uye_adi", isim);
-  }
 
   fetch("https://api.web3forms.com/submit", {
     method: "POST",
@@ -2655,6 +2687,6 @@ document.addEventListener("click", function (e) {
 }, true);
 </script>
 
-
+    
 </body>
 </html>
