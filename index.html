@@ -2621,16 +2621,16 @@ window.addEventListener("load", function () {
   });
 });
 </script>
+
 <script>
 <script>
 (function () {
   function uyelikSekmesiniGizleVeBagla() {
-    const tumElemanlar = [...document.querySelectorAll("button, a, div, span")];
+    const tum = [...document.querySelectorAll("button, a, div, span")];
 
-    const uyelikSekmesi = tumElemanlar.find((el) => {
-      if (el.children.length > 0) return false;
-      return el.textContent.trim() === "Üyelik";
-    });
+    const uyelikSekmesi = tum.find(
+      (el) => el.children.length === 0 && el.textContent.trim() === "Üyelik"
+    );
 
     if (uyelikSekmesi) {
       uyelikSekmesi.style.setProperty("display", "none", "important");
@@ -2640,14 +2640,16 @@ window.addEventListener("load", function () {
       }
     }
 
-    const ustUyeButonu = tumElemanlar.find((el) => {
-      if (el.children.length > 0) return false;
-      const t = el.textContent.trim().toLowerCase();
-      return t.includes("üye ol") || t.includes("giriş");
+    const ustUyeButonu = tum.find((el) => {
+      if (el.children.length === 0) {
+        const t = el.textContent.trim().toLowerCase();
+        return t.includes("üye ol") || t.includes("giriş");
+      }
+      return false;
     });
 
-    if (ustUyeButonu && !ustUyeButonu.dataset.neriahBaglandi) {
-      ustUyeButonu.dataset.neriahBaglandi = "1";
+    if (ustUyeButonu && !ustUyeButonu.dataset.neriahBagli) {
+      ustUyeButonu.dataset.neriahBagli = "1";
       ustUyeButonu.style.cursor = "pointer";
       ustUyeButonu.addEventListener("click", function () {
         if (uyelikSekmesi) uyelikSekmesi.click();
@@ -2655,7 +2657,7 @@ window.addEventListener("load", function () {
     }
   }
 
-  function imzaUret(metin) {
+  function karmaUret(metin) {
     let h = 2166136261;
     for (let i = 0; i < metin.length; i++) {
       h ^= metin.charCodeAt(i);
@@ -2664,79 +2666,92 @@ window.addEventListener("load", function () {
     return h;
   }
 
-  function konuTespitEt(kucuk) {
-    if (/(dava|mahkeme|hak|hukuk|karar|icra|miras|tapu|savcı|avukat|ceza|alacak)/.test(kucuk)) return "hukuk";
-    if (/(aşk|sevgi|ilişki|sevgili|eski|barış|evlilik|nişan|kalp|hoşlan|flört|aldat|özle|dönecek)/.test(kucuk)) return "ask";
-    if (/(iş|kariyer|para|kazanç|sınav|atama|terfi|ortak|ticaret|proje|maaş|borç|rızık|okul)/.test(kucuk)) return "is";
-    if (/(sağlık|şifa|hastalık|ameliyat|huzur|sıkıntı|nazar|enerji|rüya|aile|ev|taşın|yolculuk)/.test(kucuk)) return "yasam";
-    return "genel";
+  function isimYakala(niyet) {
+    const kelimeler = (niyet || "").split(/[^a-zA-ZçğıöşüÇĞİÖŞÜ]+/).filter(Boolean);
+    const yasakli = new Set([
+      "beni", "bana", "benden", "seni", "sana", "senden", "onu", "ona", "ondan",
+      "nasıl", "nasık", "ne", "nedir", "neden", "niye", "mi", "mı", "mu", "mü",
+      "seviyor", "sever", "sevecek", "dönecek", "gelecek", "olacak", "sonuçlanacak",
+      "aşk", "ilişki", "ilişkim", "hayatım", "davam", "hak", "hukuk", "iş", "para"
+    ]);
+    const aday = kelimeler.find((k) => k.length >= 3 && !yasakli.has(k.toLowerCase()));
+    if (!aday) return "";
+    return aday.charAt(0).toLocaleUpperCase("tr-TR") + aday.slice(1);
   }
 
-  function derinKahveYorumuUret(niyetMetni, gorselIzi) {
-    const temizNiyet = (niyetMetni || "").trim() || "içinden geçirdiğin niyet";
-    const kucuk = temizNiyet.toLowerCase();
-    const konu = konuTespitEt(kucuk);
-    const tohum = imzaUret(temizNiyet + "|" + gorselIzi);
+  function derinYorumOlustur(niyet, gorselIzi) {
+    const ham = (niyet || "").trim() || "içinden geçirdiğin niyet";
+    const kucuk = ham.toLocaleLowerCase("tr-TR");
+    const ozelIsim = isimYakala(ham);
+    const tohum = karmaUret(ham + "|" + gorselIzi);
 
-    const girisler = [
-      "Fincanının dört farklı açısını yan yana koyup telvenin akış yönüne baktığımda, ilk dikkatimi çeken şey fincanın ağız kenarına doğru yükselen ince ama keskin beyaz bir yarık oldu. Bu iz, zihninde uzun süredir cevabını aradığın \"" + temizNiyet + "\" sorusunun artık kendi içinde düğümlenip kalmayacağını, dış dünyada somut bir karşılık bulmaya başladığını gösteriyor. Kulpun hemen sağ tarafında biriken koyu telve bulutu ise bugüne kadar içinde tuttuğun, kimseye tam açmadığın bir ağırlığın hâlâ omuzlarında durduğunu anlatıyor.",
-      "Telvenin fincan duvarına tutunuşu oldukça yoğun ve katmanlı; bu da dışarıdan bakıldığında her şeyi kontrol ediyormuşsun gibi görünsen bile içeride \"" + temizNiyet + "\" meselesinin seni gece gündüz düşündürdüğünü ele veriyor. Fincanın üst çeperinde oluşan üç küçük aydınlık damla, beklemediğin bir anda kulağına gelecek net bir sözün ya da eline ulaşacak bir bilginin kapıda olduğunu fısıldıyor.",
-      "Fincanının iç yüzeyinde koyu tortu ile berrak porselen arasındaki sınır öylesine belirgin çizilmiş ki, hayatında iki ayrı dönemin tam eşiğinde durduğunu ilk bakışta fark ediyorsun. \"" + temizNiyet + "\" niyetiyle kapattığın bu fincan, geçmişte yarım kalmış ya da askıda bırakılmış bir meselenin artık ertelenemeyecek bir netliğe kavuşacağını gösteriyor."
+    const p1Secenekleri = [
+      "Fincanının dört farklı açısını yan yana getirdiğimde ilk gözüme çarpan şey, ağız kenarına doğru ince ama dirençli bir akışın tırmanıyor olması. \"" + ham + "\" sorusunu zihninde evirip çevirirken dışarıya çok belli etmediğin bir iç hesaplaşma taşıyorsun; telvenin duvar kenarında bıraktığı ince dilim, bu sessiz bekleyişin artık kendi içinde kalmayacağını gösteriyor.",
+      "Telvenin fincan duvarına tutunuş biçimi oldukça anlamlı: koyu kümeler bazı yerlerde ağırlaşmış, hemen yanlarında ise berrak porselen yollar açılmış. \"" + ham + "\" niyetiyle kapattığın bu fincan, kafandaki soru işaretlerinin rastgele olmadığını, tam tersine uzun süredir biriken bir düğümün çözülmeye yüz tuttuğunu anlatıyor.",
+      "Fincanının üst çeperinde biriken telve izleri ile aşağı doğru süzülen açık çizgiler, hayatında iki ayrı dönemin tam kesişim noktasında durduğunu gösteriyor. \"" + ham + "\" meselesinde bugüne kadar hem umutlandığın hem de kırılmaktan çekindiğin anlar olmuş; şimdi ise perdenin arkasındaki gerçekler daha görünür hale geliyor."
     ];
 
-    const ortaFigurler = [
-      "Fincanın orta gövdesinde, birbirine sırtını dönmüş gibi duran ama başları aynı noktaya eğilmiş iki insan silüeti belirmiş; aralarından yukarı doğru ince bir duman gibi süzülen aydınlık bir çizgi geçiyor. Bu figür, senin doğrudan müdahale edemediğin bir arka planda seninle ilgili bir konunun konuşulduğunu ve başlangıçta kapalı duran bir tavrın yavaş yavaş yumuşadığını anlatır. Hemen yanlarında duran, kanatlarını yarı açmış bir balık ve onun kuyruğuna değen hilal çizgisi ise nasibinin ve kısmetinin önündeki görünmez engelin çözülmeye başladığına işaret ediyor.",
-      "Orta bölgenin sol kanadında kökleri fincanın dibine kadar inen yaşlı bir ağaç gövdesi, dallarının ucunda ise tek başına duran parlak bir yıldız boşluğu seçiliyor. Bu görüntü, bugüne kadar verdiğin sabrın ve sessizce katlandığın bekleyişin boşa gitmediğini; tam 'artık ilerlemiyor' dediğin noktada meselenin kökünden yeşereceğini söyler. Ağacın hemen karşısında beliren yarım açık bir kapı ve eşikte duran küçük bir anahtar izi de kontrolün yeniden senin eline geçeceğini müjdeliyor.",
-      "Fincan duvarının tam kalbinde, iki yüksek tepenin arasından kıvrılarak geçen dar bir geçit ve geçidin sonunda genişleyen aydınlık bir meydan görünüyor. Bu figür, şu an içinde bulunduğun daralmanın geçici bir geçiş tüneli olduğunu, asıl ferahlamanın bu dar boğazı geçtikten hemen sonra başlayacağını gösterir. Geçidin kıyısında beliren başını yukarı kaldırmış kuğu silüeti ise onurunu ve duruşunu koruduğun sürece bu süreçten başın dik çıkacağını fısıldıyor."
+    const p2Secenekleri = [
+      "Fincanın orta gövdesinde birbirine dönük duran iki silüet ve aralarından ince bir dere gibi kıvrılan aydınlık bir çizgi belirdi. Bu görüntü, aradaki mesafenin ya da suskunluğun bütünüyle kopukluk olmadığını; iki tarafın da kendi içinde bir şeyler tarttığını, ancak söylenmeyen cümlelerin ortada birikmiş bir sis yarattığını gösteriyor. Hemen altlarında duran açık bir kapı silüeti, bu sessizliği bozacak bir temasın veya sözün yakın olduğuna işaret ediyor.",
+      "Orta kısımda dalları yukarı uzanan yaşlı bir ağaç figürü ve gövdesinin dibinde parlayan küçük bir ışık noktası seçiliyor. Bu iz, bugüne kadar gösterdiğin sabrın ve içtenliğin boşa harcanmadığını, aksine görünmez bir zeminde kök saldığını anlatıyor. Ağacın sağ kanadında başını kaldırmış bir kuş figürü ise ertelenmiş bir adımın ya da beklenen bir dönüşün artık yaklaştığını fısıldıyor.",
+      "Fincan duvarının ortasında iki tepenin arasından geçen dar bir geçit ve geçidin sonunda açılan geniş bir açıklık görünüyor. Şu an yaşadığın daralma ve belirsizlik hissi, geçici bir eşikten ibaret; o dar boğaz geçildiğinde önündeki manzaranın çok daha aydınlık ve net olduğunu göreceksin. Geçidin hemen kıyısında beliren hilal izi de sezgilerinin bu konuda seni yanıltmadığını söylüyor."
     ];
 
-    const konuBloklari = {
-      hukuk: [
-        "Özellikle \"" + temizNiyet + "\" soruna odaklandığımda, fincanın tam orta ekseninde iki kefesi belirgin bir terazi ve bu terazinin ortasından yukarı doğru dikilen keskin bir kılıç izi göze çarpıyor. Terazinin bir kefesi koyu telveyle ağırlaşmış görünse de yukarı uzanan berrak çizgi, üstü örtülmeye çalışılan ya da karmaşık gösterilen bir gerçeğin gün yüzüne çıkacağını gösteriyor. Kulpa yakın bölgede duran rulo haline gelmiş bir kâğıt ve hemen üzerindeki mühür lekesi, resmi bir yazışmanın, dilekçenin ya da beklenen bir karar metninin senin lehine dönecek bir ayrıntıyı barındırdığına işaret ediyor.",
-        "Bu süreçte fincanın sana verdiği en güçlü uyarı, karşı tarafın yarattığı belirsizliğe veya gecikmelere kapılıp kendi çizgini bozmaman yönünde. Tabana yakın kısımda birbirine dolanmış üç düğümden ikisinin şimdiden gevşemiş olması, en zor eşiklerin aslında geride kaldığını, son düğümün de soğukkanlı ve belgeli duruşunla çözüleceğini anlatıyor."
-      ],
-      ask: [
-        "Gönül meselene ve \"" + temizNiyet + "\" soruna baktığımda, fincanın iki ayrı duvarında birbirine doğru uzanan ama tam ortada incecik bir boşlukla ayrılan iki el silüeti dikkat çekiyor. Bu iz, aradaki mesafenin sevgisizlikten değil, iki tarafın da yanlış anlaşılmaktan ya da gururunun kırılmasından çekinmesinden kaynaklandığını açıkça gösteriyor. Ağız kenarına doğru kıvrılan ince yolun ucunda beliren tek bir kuş figürü, yakın zamanda yapılacak beklenmedik bir temasın, bir mesajın ya da göz göze gelmenin bu sessizliği bozacağını müjdeliyor.",
-        "Fincanın alt kıvrımında saklanan küçük bir yüzük halkası ve onun hemen yanında duran ayna benzeri yuvarlak açıklık, karşı tarafın da kendi içinde seninle ilgili yoğun bir muhasebe yaptığını anlatıyor. İma etmek ya da geri çekilip beklemek yerine kalbinden geçeni sade, net ve kendi değerinden ödün vermeyen bir dille ortaya koyduğunda, aradaki sisin hızla dağıldığını göreceksin."
-      ],
-      is: [
-        "Emek, kazanç ve \"" + temizNiyet + "\" soruna gelince; fincanın tabanından yukarı doğru tırmanan basamak benzeri telve dizilimi, attığın adımların aslında sağlam bir zemine oturduğunu ancak meyvesini toplamak için son bir basamağın daha kaldığını gösteriyor. Sağ üst bölgede beliren bereketli bir başak ve yanında duran el sıkışan iki figür, senin emeğini fark eden ya da sana yeni bir kapı aralayacak bir kişinin desteğini işaret ediyor.",
-        "Aynı anda birden fazla ihtimalin zihnini dağıtmasına izin vermediğin sürece, önündeki belirsizlik yerini somut bir teklife ya da net bir kazanca bırakacak. Fincanın ağız kenarındaki açık halka, özellikle önümüzdeki günlerde gelecek bir haberin maddi ve manevi anlamda elini rahatlatacağını söylüyor."
-      ],
-      yasam: [
-        "Sorduğun \"" + temizNiyet + "\" meselesinde fincanın genel dokusu, üzerindeki ağır enerjinin ve nazar benzeri dağınıklığın yavaş yavaş çözülmeye başladığını gösteriyor. Fincanın orta kısmında kanatlarını açmış bir güvercin ile onun altından akan berrak su çizgisi, hanene ve iç dünyana ferahlık getirecek bir değişimin yaklaştığını müjdeliyor.",
-        "Kendi içine attığın ve kimseye belli etmediğin yorgunlukların artık sonuna geliyorsun. Yakın çevrenden birinin vereceği içten bir destek ya da alacağın küçük ama anlamlı bir karar, hem ruh halini hem de günlük düzenini belirgin biçimde hafifletecek."
-      ],
-      genel: [
-        "Odaklandığın \"" + temizNiyet + "\" sorusuna fincanın verdiği en derin cevap, dışarıda aradığın işaretlerin aslında kendi iç sesinle birebir örtüştüğü yönünde. Fincanın sağ duvarında beliren pusula benzeri yuvarlak iz ve ortasından kuzeye doğru uzanan ok çizgisi, yönünü şaşırmadığını, yalnızca zamanlamanın olgunlaşmasını beklediğini gösteriyor.",
-        "İçinde bulunduğun bu bekleme evresi bir kayıp değil, aksine taşların senin lehine yeniden dizildiği bir hazırlık süreci. Yarım bıraktığın bir konuşmayı tamamladığında ya da tereddüt ettiğin o net adımı attığında, kapıların tahmin ettiğinden çok daha hızlı açıldığını göreceksin."
-      ]
-    };
+    let p3 = "";
+    let p4 = "";
 
-    const kapanislar = [
-      "Fincanın en dibine baktığımda tortunun bir köşede toplanıp tabanın büyük kısmını berrak bıraktığını görüyorum; bu da eski bir defterin kapanıp yüreğindeki o sıkışıklığın tamamen dağılacağını gösterir. Önündeki günlerde hem iç sesin daha berraklaşacak hem de beklediğin gelişmenin ilk somut işaretini gözlerinle göreceksin.",
-      "Tabak ve fincanın ortak enerjisi, sabırla beklediğin bu konunun karanlıkta kalmayacağını ve hakkın olan ferahlığın sana doğru aktığını müjdeliyor. Yüreğini daraltan ihtimalleri bir kenara bırakıp kendi duruşuna güvendiğin sürece, süreç senin lehine olgunlaşmaya devam edecek.",
-      "Son söz olarak bu fincan, belirsizliğin yerini netliğe, bekleyişin yerini ise somut bir sonuca bırakacağı bir döneme girdiğini söylüyor. Karşına çıkacak ilk küçük işareti küçümseme; çünkü o küçük gelişme, beklediğin büyük açılımın habercisi olacak."
+    if (/(dava|mahkeme|hak|hukuk|karar|icra|miras|tapu|savcı|avukat|ceza|alacak)/.test(kucuk)) {
+      p3 =
+        "\"" + ham + "\" soruna odaklandığımda fincanın tam orta ekseninde iki kefesi belirgin bir terazi ve ortasından yukarı uzanan dik, keskin bir çizgi dikkatimi çekiyor. Kefelerden biri ağır görünse de yukarı doğru açılan berrak yol, üstü örtülmeye çalışılan ya da karmaşık gösterilen bir gerçeğin gün ışığına çıkacağını ve hakkın olan dayanakların ağırlık kazanacağını gösteriyor.";
+      p4 =
+        "Kulpun hemen yanında rulo gibi kıvrılmış bir kâğıt ve dibe yakın yerde çözülmeye başlayan düğüm izleri, resmi veya yazılı bir gelişmenin sürecin yönünü değiştirebileceğini anlatıyor. Aceleyle tepki vermek ya da dışarıdaki gürültüye kapılmak yerine belgelerine, ifadelerine ve soğukkanlı duruşuna tutunduğun sürece ibrenin senin lehine döndüğünü göreceksin.";
+    } else if (/(sev|aşk|ilişki|sevgili|eski|barış|evlilik|kalp|hoşlan|flört|özle|dönecek)/.test(kucuk) || ozelIsim) {
+      const kisiHitabi = ozelIsim ? ozelIsim + " ile aranızdaki" : "Aranızdaki";
+      p3 =
+        "\"" + ham + "\" niyetine baktığımda fincanın duvarında birbirine doğru uzanan ama ortada ince bir çizgiyle ayrılan iki silüet ve hemen yanlarında küçük bir ayna açıklığı görünüyor. " + kisiHitabi + " bağda tek taraflı bir rüzgâr değil, karşılıklı bir iç çekiş ve ölçülü bir mesafe var; karşı tarafın da kendi içinde duygularını tarttığını, ancak kırılma ya da yanlış anlaşılma korkusuyla adımını dikkatli attığını gösteriyor.";
+      p4 =
+        "Ağız kenarına doğru süzülen ince yolun ucundaki küçük kuş izi, beklenmedik bir mesajın, görüşmenin ya da samimi bir konuşmanın aradaki buzları incelteceğine işaret ediyor. İma etmek ya da geri çekilip sessizliği büyütmek yerine kalbinden geçeni sade, net ve kendi değerinden ödün vermeyen bir dille ifade ettiğinde, karşındaki kişinin gerçek tutumunu çok daha açık göreceksin.";
+    } else if (/(iş|kariyer|para|kazanç|sınav|atama|terfi|ortak|ticaret|proje|maaş|borç|rızık|okul)/.test(kucuk)) {
+      p3 =
+        "\"" + ham + "\" meselesinde fincanın tabanından yukarı doğru yükselen basamaklı telve izleri, verdiğin emeğin boşa akmadığını ancak sonucun olgunlaşması için son bir eşik kaldığını gösteriyor. Sağ üst bölgede beliren bereketli bir başak ve yanında duran iki el izi, emeğini fark edecek veya sana yeni bir kapı aralayacak bir kişinin desteğine işaret ediyor.";
+      p4 =
+        "Aynı anda birden fazla ihtimalin zihnini dağıtmasına izin vermeyip en somut ve gerçekçi adımına odaklandığında, önündeki tıkanıklığın açıldığını göreceksin. Yakın zamanda gelecek bir haber ya da teklif, hem moralini hem de maddi/mesleki dengeni güçlendirecek yeni bir sayfa açabilir.";
+    } else {
+      p3 =
+        "\"" + ham + "\" sorusuna fincanın verdiği en net karşılık, dışarıda aradığın işaretlerin aslında iç sesinle birebir örtüştüğü yönünde. Fincanın sağ kanadında beliren yuvarlak bir halka ve içinden geçen ok çizgisi, yönünü şaşırmadığını, yalnızca doğru zamanlamanın olgunlaşmasını beklediğini anlatıyor.";
+      p4 =
+        "İçinde biriktirdiğin yorgunluk ve kararsızlık artık yerini daha berrak bir farkındalığa bırakıyor. Yarım bıraktığın bir konuşmayı netleştirdiğinde ya da ertelediğin o somut adımı attığında, kapıların sandığından daha hızlı aralandığını göreceksin.";
+    }
+
+    const p5Secenekleri = [
+      "Fincanın en dibine baktığımda tortunun bir kenara toplanıp tabanın önemli bir kısmının açıldığını görüyorum; bu da yüreğindeki o eski sıkışıklığın ve ağırlığın geride kalacağını gösteriyor. Önümüzdeki günlerde hem iç huzurun hem de kararlılığın belirgin biçimde güçlenecek.",
+      "Tabak ve fincanın ortak enerjisi, sabırla taşıdığın bu konunun cevapsız kalmayacağını ve hakkın olan ferahlığın sana doğru yaklaştığını müjdeliyor. Yüreğini daraltan ihtimalleri büyütmek yerine kendi duruşuna güvendiğin sürece, süreç senin lehine olgunlaşmaya devam edecek.",
+      "Sonuç olarak fincanın, karanlık bir belirsizlikten ziyade aydınlanan bir yolu ve netleşen niyetleri işaret ediyor. Karşına çıkacak ilk küçük işareti küçümseme; çünkü o küçük gelişme, beklediğin büyük açılımın habercisi olacak."
     ];
 
-    const p1 = girisler[tohum % girisler.length];
-    const p2 = ortaFigurler[(tohum >> 3) % ortaFigurler.length];
-    const secilenKonu = konuBloklari[konu];
-    const p3 = secilenKonu[0];
-    const p4 = secilenKonu[1];
-    const p5 = kapanislar[(tohum >> 6) % kapanislar.length];
-
-    return [p1, "", p2, "", p3, "", p4, "", p5].join("\n");
+    return [
+      p1Secenekleri[tohum % p1Secenekleri.length],
+      "",
+      p2Secenekleri[(tohum >> 3) % p2Secenekleri.length],
+      "",
+      p3,
+      "",
+      p4,
+      "",
+      p5Secenekleri[(tohum >> 6) % p5Secenekleri.length]
+    ].join("\n");
   }
 
-  function kahveAnaliziniGuncelle() {
-    const tumElemanlar = [...document.querySelectorAll("h1, h2, h3, h4, div, p, span")];
-    const hedefBaslik = tumElemanlar.find(
-      (el) => el.children.length === 0 && el.textContent.includes("4 Açılı Kahve Analizi")
+  function eskiKalipVarMi(metin) {
+    const t = (metin || "").toLowerCase();
+    return (
+      t.includes("niyetine göre fincan duvarındaki semboller") ||
+      t.includes("içsel netleşmeye ve beklenen bir gelişmenin hızlanmasına") ||
+      t.includes("tabaktaki telve izleri yeni bir başlangıç eşiğinde")
     );
+  }
 
-    if (!hedefBaslik) return;
-
+  function kahveYorumunuGuncelle() {
     const niyetInput = [...document.querySelectorAll("input, textarea")].find((el) => {
       if (el.offsetParent === null) return false;
       const ph = (el.getAttribute("placeholder") || "").toLowerCase();
@@ -2749,41 +2764,54 @@ window.addEventListener("load", function () {
       .join("|");
 
     const niyetMetni = niyetInput ? niyetInput.value : "";
-    const yeniMetin = derinKahveYorumuUret(niyetMetni, yukluGorseller);
+    const yeniMetin = derinYorumOlustur(niyetMetni, yukluGorseller);
+    const yeniHtml = yeniMetin.replace(/\n/g, "<br>");
 
-    let kapsayici = hedefBaslik.parentElement;
-    for (let i = 0; i < 3 && kapsayici; i++) {
-      const adaylar = [...kapsayici.querySelectorAll("p, div, span")].filter((el) => {
-        if (el === hedefBaslik || el.contains(hedefBaslik)) return false;
-        const t = el.textContent.trim();
-        return t.length > 20 && !t.includes("4 Açılı Kahve Analizi");
-      });
+    const tumElemanlar = [...document.querySelectorAll("div, p, span, article, section")];
+    const hedefBaslik = tumElemanlar.find(
+      (el) => el.children.length === 0 && el.textContent.includes("4 Açılı Kahve Analizi")
+    );
 
-      const yaprakAdaylar = adaylar.filter((el) => el.children.length === 0);
-      const hedefKutu = yaprakAdaylar.length > 0 ? yaprakAdaylar[yaprakAdaylar.length - 1] : adaylar[adaylar.length - 1];
+    if (hedefBaslik) {
+      let kutu = hedefBaslik.parentElement;
+      for (let i = 0; i < 3 && kutu; i++) {
+        const adaylar = [...kutu.querySelectorAll("p, div, span")].filter((el) => {
+          if (el === hedefBaslik || el.contains(hedefBaslik)) return false;
+          const txt = el.textContent.trim();
+          return txt.length > 20 && !txt.includes("4 Açılı Kahve Analizi");
+        });
 
-      if (hedefKutu) {
-        if (hedefKutu.textContent !== yeniMetin) {
-          hedefKutu.style.whiteSpace = "pre-line";
-          hedefKutu.style.lineHeight = "1.75";
-          hedefKutu.style.fontSize = "14.5px";
-          hedefKutu.textContent = yeniMetin;
+        const yapraklar = adaylar.filter((el) => el.children.length === 0);
+        const hedef = yapraklar.length > 0 ? yapraklar[yapraklar.length - 1] : adaylar[adaylar.length - 1];
+
+        if (hedef && hedef.textContent.trim() !== yeniMetin.trim()) {
+          hedef.style.lineHeight = "1.75";
+          hedef.style.fontSize = "14.5px";
+          hedef.innerHTML = yeniHtml;
+          return;
         }
-        return;
+        kutu = kutu.parentElement;
       }
-      kapsayici = kapsayici.parentElement;
     }
+
+    tumElemanlar.forEach((el) => {
+      if (el.children.length === 0 && eskiKalipVarMi(el.textContent)) {
+        el.style.lineHeight = "1.75";
+        el.style.fontSize = "14.5px";
+        el.innerHTML = yeniHtml;
+      }
+    });
   }
 
   function tumunuCalistir() {
     uyelikSekmesiniGizleVeBagla();
-    kahveAnaliziniGuncelle();
+    kahveYorumunuGuncelle();
   }
 
   document.addEventListener("click", function (e) {
     const tiklanan = (e.target.innerText || e.target.value || "").toLowerCase();
     if (tiklanan.includes("yorumla")) {
-      [50, 150, 350, 700, 1200].forEach((ms) => setTimeout(kahveAnaliziniGuncelle, ms));
+      [50, 200, 500, 1000, 1800].forEach((ms) => setTimeout(kahveYorumunuGuncelle, ms));
     }
 
     if (!tiklanan.includes("tamamla")) return;
@@ -2815,5 +2843,6 @@ window.addEventListener("load", function () {
 })();
 </script>
 
+    
 </body>
 </html>
