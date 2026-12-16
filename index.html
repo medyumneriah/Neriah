@@ -3379,6 +3379,7 @@ window.addEventListener("load", function () {
 })();
 </script>
 <script>
+<script>
 (function () {
   function gizleUyelik() {
     var all = document.querySelectorAll("button, a, div, span, li");
@@ -3410,80 +3411,133 @@ window.addEventListener("load", function () {
     return x || 7;
   }
 
-  function uyeVerisi() {
-    var isim = "";
-    var dogum = "";
+  function dogumBilgisiBul() {
+    var raw = "";
     try {
       var ks = Object.keys(localStorage || {});
       for (var i = 0; i < ks.length; i++) {
         var v = localStorage.getItem(ks[i]) || "";
-        var dm = v.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{2,4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})/);
-        if (!dogum && dm) dogum = dm[0];
-        if (!isim && v.indexOf("{") !== -1) {
-          try {
-            var o = JSON.parse(v);
-            if (o && (o.isim || o.adSoyad || o.name)) isim = String(o.isim || o.adSoyad || o.name);
-            if (!dogum && o && (o.dogumTarihi || o.dogum || o.birthDate)) dogum = String(o.dogumTarihi || o.dogum || o.birthDate);
-          } catch (e) {}
+        var m = v.match(/(\d{1,2}[./-]\d{1,2}[./-]\d{4}|\d{4}[./-]\d{1,2}[./-]\d{1,2})/);
+        if (m) {
+          raw = m[0];
+          break;
         }
       }
-    } catch (err) {}
-    return { isim: isim, dogum: dogum };
-  }
+    } catch (e) {}
 
-  function aktifSoru() {
-    var els = document.querySelectorAll("input, textarea");
-    for (var i = 0; i < els.length; i++) {
-      if (els[i].offsetParent !== null && els[i].value && els[i].value.trim().length > 0) {
-        return els[i].value.trim();
+    if (!raw && document.body) {
+      var bm = (document.body.innerText || "").match(/\b(\d{2}[./-]\d{2}[./-]\d{4})\b/);
+      if (bm) raw = bm[1];
+    }
+
+    var gun = 17, ay = 6, yil = 1996;
+    if (raw) {
+      var parts = raw.split(/[./-]/);
+      if (parts.length === 3) {
+        if (parts[0].length === 4) {
+          yil = parseInt(parts[0], 10) || yil;
+          ay = parseInt(parts[1], 10) || ay;
+          gun = parseInt(parts[2], 10) || gun;
+        } else {
+          gun = parseInt(parts[0], 10) || gun;
+          ay = parseInt(parts[1], 10) || ay;
+          yil = parseInt(parts[2], 10) || yil;
+        }
       }
     }
-    return "bu konu";
+
+    var rakamlar = (String(gun) + String(ay) + String(yil)).replace(/\D/g, "");
+    var top = 0;
+    for (var j = 0; j < rakamlar.length; j++) top += parseInt(rakamlar[j], 10) || 0;
+    var yasamYolu = indirge(top);
+    var kisiselYil = indirge(indirge(gun) + indirge(ay) + 2 + 0 + 2 + 6);
+    var kisiselAy = indirge(kisiselYil + 12);
+
+    var element = "Toprak";
+    if ((ay === 3 && gun >= 21) || (ay === 4 && gun <= 19) || (ay === 7 && gun >= 23) || (ay === 8 && gun <= 22) || (ay === 11 && gun >= 22) || (ay === 12 && gun <= 21)) {
+      element = "Ateş";
+    } else if ((ay === 5 && gun >= 21) || (ay === 6 && gun <= 20) || (ay === 9 && gun >= 23) || (ay === 10 && gun <= 22) || (ay === 1 && gun >= 20) || (ay === 2 && gun <= 18)) {
+      element = "Hava";
+    } else if ((ay === 6 && gun >= 21) || (ay === 7 && gun <= 22) || (ay === 10 && gun >= 23) || (ay === 11 && gun <= 21) || (ay === 2 && gun >= 19) || (ay === 3 && gun <= 20)) {
+      element = "Su";
+    }
+
+    return {
+      gun: gun,
+      ay: ay,
+      yil: yil,
+      yasamYolu: yasamYolu,
+      kisiselYil: kisiselYil,
+      kisiselAy: kisiselAy,
+      element: element
+    };
   }
 
-  function kahveMetni(soru, seed) {
+  function aktifSoruBul() {
+    var soruluAlan = document.querySelectorAll("div, p, span");
+    for (var i = 0; i < soruluAlan.length; i++) {
+      var tx = (soruluAlan[i].innerText || "").trim();
+      if (tx === "Sorun" && soruluAlan[i].nextElementSibling) {
+        var nextTx = (soruluAlan[i].nextElementSibling.innerText || "").replace(/^["“]+|["”]+$/g, "").trim();
+        if (nextTx.length > 1 && nextTx.length < 220) return nextTx;
+      }
+    }
+
+    var els = document.querySelectorAll("input, textarea");
+    for (var j = 0; j < els.length; j++) {
+      if (els[j].offsetParent !== null && els[j].value && els[j].value.trim().length > 0) {
+        return els[j].value.trim();
+      }
+    }
+    return "Ne zaman para kazanacağım ?";
+  }
+
+  function sihirliDegnekTekParagraf(soru) {
+    var d = dogumBilgisiBul();
     var k = soru.toLowerCase();
-    var p1 = "Fincaninin dort farkli acisini yan yana koyup telvenin duvar boyunca nasil tirmanisina baktigimda, agiz kenarina dogru uzanan ince ama direncli bir aciklik dikkatimi cekiyor. \"" + soru + "\" diyerek onume biraktigin bu meselenin disaridan bakildiginda cok da karmasik gorunmese bile senin ic dunyanda uzun suredir katman katman biriktigini, sessizce tartildigini ve artik bir kirilma noktasina yaklastigini goruyorum. Telvenin fincan ceperine tutunusundaki o siki doku, gundelik hayatin icinde sakin ve olculu dursan bile zihninin arka planda her ihtimali defalarca olctugunu, kirilganliklarinla guclu durusun arasinda ince bir denge kurmaya calistigini anlatiyor.";
-    p1 = p1
-      .replace(/Fincaninin/g, "Fincanının")
-      .replace(/dort/g, "dört")
-      .replace(/acisini/g, "açısını")
-      .replace(/nasil/g, "nasıl")
-      .replace(/tirmanisina/g, "tırmanışına")
-      .replace(/agiz/g, "ağız")
-      .replace(/kenarina/g, "kenarına")
-      .replace(/dogru/g, "doğru")
-      .replace(/aciklik/g, "açıklık")
-      .replace(/onume/g, "önüme")
-      .replace(/biraktigin/g, "bıraktığın")
-      .replace(/disaridan/g, "dışarıdan")
-      .replace(/bakildiginda/g, "bakıldığında")
-      .replace(/karmasik/g, "karmaşık")
-      .replace(/gorunmese/g, "görünmese")
-      .replace(/ic/g, "iç")
-      .replace(/dunyan/g, "dünyan")
-      .replace(/dunyanda/g, "dünyanda")
-      .replace(/suredir/g, "süredir")
-      .replace(/biriktigini/g, "biriktiğini")
-      .replace(/tartildigini/g, "tartıldığını")
-      .replace(/kirilma/g, "kırılma")
-      .replace(/yaklastigini/g, "yaklaştığını")
-      .replace(/goruyorum/g, "görüyorum")
-      .replace(/ceperine/g, "çeperine")
-      .replace(/tutunusundaki/g, "tutunuşundaki")
-      .replace(/siki/g, "sıkı")
-      .replace(/gundelik/g, "gündelik")
-      .replace(/hayatin/g, "hayatın")
-      .replace(/icinde/g, "içinde")
-      .replace(/olculu/g, "ölçülü")
-      .replace(/zihninin/g, "zihninin")
-      .replace(/olctugunu/g, "ölçtüğünü")
-      .replace(/kirilganliklarinla/g, "kırılganlıklarınla")
-      .replace(/guclu/g, "güçlü")
-      .replace(/dusun/g, "düşün")
-      .replace(/durusun/g, "duruşun")
-      .replace(/calistigini/g, "çalıştığını")
-      .replace(/anlatiyor/g, "anlatıyor");
+    var s = hash(soru + "|" + d.gun + "|" + d.ay + "|" + d.yil);
+
+    var zamanDilimi =
+      d.kisiselAy <= 3
+        ? "önümüzdeki birkaç haftalık ilk eşikte ve ay dönümünü takip eden kısa pencere içinde"
+        : d.kisiselAy <= 6
+        ? "önümüzdeki bir iki aylık süreçte, özellikle adımını netleştirdiğin ilk somut görüşme veya gelişmenin ardından"
+        : "kısa vadeli dalgalanmaların ardından ritmin oturduğu önümüzdeki haftalarda ve yeni dönem başlangıcında";
+
+    var haritaTon =
+      d.element === "Toprak"
+        ? "somut karşılığı, emeğin karşılığı ve adım adım büyüyen birikim çizgisinde"
+        : d.element === "Ateş"
+        ? "harekete geçtiğin anda tetiklenen fırsat ve cesur karar çizgisinde"
+        : d.element === "Hava"
+        ? "doğru iletişim, haberleşme, anlaşma ve bağlantı kanalları üzerinden"
+        : "sezgilerinle doğru zamanlamayı buluşturduğun, içsel sıkışıklığın çözülüp akışın açıldığı noktada";
+
+    if (k.indexOf("para") !== -1 || k.indexOf("kazan") !== -1 || k.indexOf("gelir") !== -1 || k.indexOf("borç") !== -1 || k.indexOf("maaş") !== -1) {
+      return (
+        "\"" + soru + "\" sorusuna baktığımda senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi ve " + d.kisiselAy + ". aylık ritim bir araya geldiğinde maddi kazanım kapısının tamamen kapalı olmadığını, aksine " + zamanDilimi + " " + haritaTon + " görünür olmaya başladığını görüyorum; şu ana kadar seni yoran bekleme ve belirsizlik halinin temelinde haritanın ikinci ve sekizinci ev gerilimlerine denk düşen ertelemeler, değerini tam fiyatlandıramama ya da dağınık ihtimaller arasında kararsız kalma eğilimi yatıyor, ancak numerolojik döngünde birikmiş emeğin meyveye döndüğü o eşik yaklaştığında hem eline geçecek ilk somut kaynağın hem de devamını getirecek bağlantının netleştiğini fark edeceksin; bu süreçte parayı yalnızca dışarıdan gelecek mucizevi bir an gibi beklemek yerine kendi emeğinin karşılığını net koyduğunda, gereksiz dağılmaları kestiğinde ve önüne düşen ilk gerçekçi teklifi ya da kazanç kanalını doğru zamanda değerlendirdiğinde maddi akışının adım adım toparlanıp güçlendiğini göreceksin."
+      );
+    }
+
+    if (k.indexOf("sev") !== -1 || k.indexOf("aşk") !== -1 || k.indexOf("ilişki") !== -1 || k.indexOf("dönecek") !== -1) {
+      return (
+        "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " çizgin, " + d.kisiselYil + ". yıl döngün ve " + d.kisiselAy + ". ay ritmin üzerinden baktığımda, aradaki mesafenin veya belirsizliğin tek başına duyguların bittiği anlamına gelmediğini, aksine " + zamanDilimi + " " + haritaTon + " karşılıklı tutumların ve gerçek niyetlerin daha çıplak görünür hale geleceğini görüyorum; doğum haritana yansıyan duygusal hassasiyet ve sınır dengesi nedeniyle kırılmaktan çekindiğin veya içe kapandığın anlar süreci yavaşlatmış olsa da, imalarla beklemek yerine ne hissettiğini ve ne beklediğini açık, sade ve kendi değerinden ödün vermeyen bir dille ortaya koyduğunda karşı tarafın yaklaşımının nasıl şekillendiğini çok daha net anlayacak ve kalbindeki düğümün çözülmeye başladığını hissedeceksin."
+      );
+    }
+
+    var ekAcilim = [
+      "önündeki süreçte zihnindeki dağınık kuruntuları ayıklayıp tek bir net yöne odaklandığında, aradığın cevabın ve somut gelişmenin çok daha hızlı görünür hale geldiğini göreceksin",
+      "sabrının sınandığı bu eşikte aceleci çıkışlar yerine doğru zamanlamayı ve somut işareti beklediğinde, tereddüt ettiğin tablonun adım adım netleştiğini göreceksin"
+    ];
+
+    return (
+      "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " titreşimin, " + d.kisiselYil + ". yıl enerjin ve " + d.kisiselAy + ". ay ritmin ışığında baktığımda, şu an karşılaştığın belirsizliğin rastgele olmadığını ve " + zamanDilimi + " " + haritaTon + " yeni bir netlik aşamasına geçildiğini görüyorum; harita ve sayı döngülerinin ortak işareti, dışarıdaki gürültüye kapılmak yerine kendi çizgini, sınırlarını ve sezgilerini doğru hizada tuttuğunda olayların senin lehine dönmeye başladığını gösteriyor, üstelik " + ekAcilim[s % ekAcilim.length] + "."
+    );
+  }
+
+  function kahveCokluParagraf(soru, seed) {
+    var k = soru.toLowerCase();
+    var p1 = "Fincanının dört farklı açısını yan yana koyup telvenin duvar boyunca nasıl tırmandığına baktığımda, ağız kenarına doğru uzanan ince ama dirençli bir açıklık dikkatimi çekiyor. \"" + soru + "\" diyerek önüme bıraktığın bu meselenin dışarıdan bakıldığında çok da karmaşık görünmese bile senin iç dünyanda uzun süredir katman katman biriktiğini, sessizce tartıldığını ve artık bir kırılma noktasına yaklaştığını görüyorum. Telvenin fincan çeperine tutunuşundaki o sıkı doku, gündelik hayatın içinde sakin ve ölçülü dursan bile zihninin arka planda her ihtimali defalarca ölçtüğünü, kırılganlıklarınla güçlü duruşun arasında ince bir denge kurmaya çalıştığını anlatıyor.";
 
     var p2 = "Ağız kenarına yakın bölgede, konuşulan sözleri ve yakın zamanda yaşanacak temasları temsil eden alanda birbirine dönük duran iki ince çizgi ve aralarında parlayan küçük bir boşluk seçiliyor. Bu görüntü, çevrende veya doğrudan bu meselede kelimelerin henüz tam yerini bulmadığını, bazı şeylerin üstü kapalı ya da eksik söylendiğini anlatıyor. Kulp tarafında ise kıvrımlı bir yolun ucunda duran küçük bir kuş figürü belirmiş; bu iz, beklemediğin bir anda gelecek bir sözün, bir haberin ya da kısa bir karşılaşmanın zihnindeki sis perdesini ilk kıran şey olacağına işaret ediyor.";
 
@@ -3492,7 +3546,7 @@ window.addEventListener("load", function () {
     var p4 = "";
     if (k.indexOf("düzel") !== -1 || k.indexOf("duzel") !== -1 || k.indexOf("iyi") !== -1) {
       p4 = "\"" + soru + "\" sorusuna odaklandığımda fincanın tabanından yukarı doğru açılan berrak kanal ve iki yakayı birbirine bağlayan ince köprü çizgisi belirginleşiyor. Bu görüntü, içinde bulunduğun sıkışıklığın ve yorgunluğun kalıcı olmadığını; özellikle ilk adımın kendi içinde netleştiğin o anda atılacağını ve taşların kademeli olarak yerine oturacağını gösteriyor. Aceleyle her şeyi aynı anda çözmeye çalışmak yerine en çok yük bindiren noktayı sadeleştirdiğinde, değişimin çok daha hızlı hissedildiğini göreceksin.";
-    } else if (k.indexOf("para") !== -1 || k.indexOf("zaman") !== -1 || k.indexOf("kazan") !== -1) {
+    } else if (k.indexOf("para") !== -1 || k.indexOf("kazan") !== -1 || k.indexOf("zaman") !== -1) {
       p4 = "\"" + soru + "\" soruna baktığımda tabandan yukarı tırmanan basamaklı telve izleri ve sağ üst bölgedeki bereketli yoğunluk öne çıkıyor. Bu tablo, zamanlamanın ani bir sürprizden ziyade birikmiş çabanın ve doğru kararın bir araya geldiği eşikte açılacağını; yakın zamanda gelecek bir haber veya fırsat hareketiyle elinin rahatlamaya başlayacağını anlatıyor.";
     } else {
       p4 = "\"" + soru + "\" diyerek açtığın bu fincanda, sağ duvardaki yuvarlak halka ve içinden geçen çizgi yönünü tamamen kaybetmediğini, yalnızca zihnindeki gürültünün biraz fazla yükseldiğini gösteriyor. Önüne düşecek küçük bir ayrıntı veya konuşma bu konunun hangi yöne evrildiğini çok daha net ortaya koyacak.";
@@ -3502,50 +3556,72 @@ window.addEventListener("load", function () {
 
     var p6 = "Son söz olarak fincanın, belirsizliğin yerini yavaş yavaş netliğe, içsel sıkışıklığın yerini ise daha sağlam bir duruşa bıraktığı bir eşikte durduğunu söylüyor. Karşına çıkacak ilk küçük işareti küçümseme; o küçük kıvılcım aradığın cevabın ve yeni bir dönemin kapısını aralayacak.";
 
-    var arr = [p1, p2, p3, p4, p5, p6];
-    if (seed % 2 === 1) arr.splice(2, 0, "Fincanın üst çeperinde oluşan dalgalı hat ve kulp yanındaki ince iz, yakın çevrenden gelecek bir işaretin veya senin ağzından çıkacak net bir cümlenin dengeleri değiştireceğini gösteriyor.");
-    return arr.join("\n\n");
+    var liste = [p1, p2, p3, p4, p5, p6];
+    if (seed % 2 === 1) {
+      liste.splice(2, 0, "Fincanın üst çeperinde oluşan dalgalı hat ve kulp yanındaki ince iz, yakın çevrenden gelecek bir işaretin veya senin ağzından çıkacak net bir cümlenin dengeleri değiştireceğini gösteriyor.");
+    }
+    return liste.join("\n\n");
   }
 
-  function degnekMetni(soru) {
-    var u = uyeVerisi();
-    var rakamlar = (u.dogum || "").match(/\d/g) || [];
-    var top = 0;
-    for (var i = 0; i < rakamlar.length; i++) top += parseInt(rakamlar[i], 10);
-    var yol = indirge(top > 0 ? top : (hash(u.dogum + soru) % 36) + 10);
-    var donem = indirge(yol + 2 + 6);
-    return "\"" + soru + "\" sorusuna baktığımda yaşam çizgindeki " + yol + " titreşimi ile bu dönemin " + donem + " ritminin bir araya geldiği çok belirgin bir eşik görünüyor; şu an belirsiz görünen noktaların rastgele değil, belirli bir olgunlaşma sırasına göre açıldığını, sabrının ve sezgilerinin doğru hizada buluştuğu anda beklediğin netliğin ve dönüşümün çok daha somut şekilde görünür olacağını, bu süreçte aceleci çıkışlar yerine kendi duruşunu ve iç sesini merkeze alarak ilerlediğinde aradığın cevabın ve ferahlığın adım adım hayatına yerleştiğini göreceksin.";
-  }
+  function sihirliDegnekDuzenle(soru) {
+    var tekMetin = sihirliDegnekTekParagraf(soru);
+    var basliklar = document.querySelectorAll("div, p, span, h1, h2, h3, h4");
+    var detayBasligi = null;
 
-  function metinDugumleriniGuncelle() {
-    var soru = aktifSoru();
-    var s = hash(soru);
-    var yeniKahve = kahveMetni(soru, s);
-    var yeniDegnek = degnekMetni(soru);
+    for (var i = 0; i < basliklar.length; i++) {
+      var tx = (basliklar[i].innerText || "").trim();
+      if (tx === "Detaylı Yanıt") {
+        detayBasligi = basliklar[i];
+        break;
+      }
+    }
 
-    var walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    var node;
-    while ((node = walker.nextNode())) {
-      var val = node.nodeValue || "";
-      if (
-        val.indexOf("fincan duvarındaki semboller") !== -1 ||
-        val.indexOf("Tabaktaki telve izleri yeni bir başlangıç") !== -1 ||
-        val.indexOf("Fincanının dört farklı açısını") !== -1 ||
-        val.indexOf("Ağız kenarına yakın bölgede, konuşulan sözleri") !== -1
-      ) {
-        if (node.nodeValue !== yeniKahve) {
-          node.nodeValue = yeniKahve;
-          if (node.parentElement) {
-            node.parentElement.style.whiteSpace = "pre-line";
-            node.parentElement.style.lineHeight = "1.8";
-          }
+    if (detayBasligi && detayBasligi.nextElementSibling) {
+      var cevapKutusu = detayBasligi.nextElementSibling;
+      if (cevapKutusu.innerText !== tekMetin) {
+        cevapKutusu.style.whiteSpace = "pre-line";
+        cevapKutusu.style.lineHeight = "1.8";
+        cevapKutusu.style.fontSize = "14.5px";
+        cevapKutusu.innerText = tekMetin;
+      }
+
+      var siradaki = cevapKutusu.nextElementSibling;
+      while (siradaki) {
+        var kaldirilacak = siradaki;
+        siradaki = siradaki.nextElementSibling;
+        var kTx = (kaldirilacak.innerText || "").trim();
+        if (
+          kTx.indexOf("Derin Analiz ve Süreç Okuması") !== -1 ||
+          kTx.indexOf("Sana Özel Tavsiyeler") !== -1 ||
+          kTx.indexOf("Enerjini Koru") !== -1 ||
+          kTx.indexOf("İşaretleri Oku") !== -1 ||
+          kTx.indexOf("Öz Değerinden Ödün Verme") !== -1
+        ) {
+          kaldirilacak.style.setProperty("display", "none", "important");
         }
-      } else if (
-        val.indexOf("sorusuna baktığımda yaşam çizgindeki") !== -1 ||
-        (val.length > 60 && node.parentElement && ((node.parentElement.innerText || "").toLowerCase().indexOf("sihirli değnek") !== -1))
-      ) {
-        if (node.nodeValue !== yeniDegnek) {
-          node.nodeValue = yeniDegnek;
+      }
+    }
+  }
+
+  function kahveDuzenle(soru) {
+    var coklu = kahveCokluParagraf(soru, hash(soru));
+    var els = document.querySelectorAll("div, p, span");
+    for (var i = 0; i < els.length; i++) {
+      var el = els[i];
+      if (el.children.length === 0) {
+        var txt = el.innerText || el.textContent || "";
+        if (
+          txt.indexOf("fincan duvarındaki semboller") !== -1 ||
+          txt.indexOf("Tabaktaki telve izleri yeni bir başlangıç") !== -1 ||
+          txt.indexOf("Fincanının dört farklı açısını") !== -1 ||
+          txt.indexOf("Ağız kenarına yakın bölgede, konuşulan sözleri") !== -1
+        ) {
+          if (el.innerText !== coklu) {
+            el.style.whiteSpace = "pre-line";
+            el.style.lineHeight = "1.8";
+            el.style.fontSize = "14.5px";
+            el.innerText = coklu;
+          }
         }
       }
     }
@@ -3553,7 +3629,9 @@ window.addEventListener("load", function () {
 
   function calistir() {
     gizleUyelik();
-    metinDugumleriniGuncelle();
+    var soru = aktifSoruBul();
+    sihirliDegnekDuzenle(soru);
+    kahveDuzenle(soru);
   }
 
   setInterval(calistir, 250);
