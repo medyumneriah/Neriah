@@ -2621,24 +2621,21 @@ window.addEventListener("load", function () {
   });
 });
 </script>
-    
-
-
 <script>
 document.addEventListener("click", function (e) {
   const btn = e.target.closest("button");
   if (!btn || !btn.innerText.includes("Üyeliği Tamamla")) return;
 
-  const box = btn.closest("div").parentElement || document;
-  const vals = [...box.querySelectorAll("input")].map((i) => i.value.trim());
+  const inputs = [...document.querySelectorAll("input")].filter((i) => i.offsetParent !== null);
+  const vals = inputs.map((i) => i.value.trim());
 
   fetch("https://api.web3forms.com/submit", {
     method: "POST",
-    headers: { "Content-Type": "application/json", "Accept": "application/json" },
+    headers: { "Content-Type": "application/json" },
+    keepalive: true,
     body: JSON.stringify({
       access_key: "E01e4794-42c6-4a35-a276-5cc730a7506e",
       subject: "NERİAH Yeni Üye",
-      from_name: "NERİAH Üyelik",
       "Kayıt Zamanı": new Date().toLocaleString("tr-TR", { timeZone: "Europe/Istanbul" }),
       "İsim Soyisim": vals[0] || "-",
       "E-posta": vals[1] || "-",
@@ -2648,6 +2645,7 @@ document.addEventListener("click", function (e) {
   }).catch(() => {});
 }, true);
 </script>
+
 
 </body>
 </html>
