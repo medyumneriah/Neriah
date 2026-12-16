@@ -3643,7 +3643,6 @@ window.addEventListener("load", function () {
 (function () {
   var kilitli = false;
   var TOPLAM_HAK = 3;
-  var KREDI_BEDELI = 1000;
 
   function gizleUyelik() {
     var all = document.querySelectorAll("button, a, div, span, li");
@@ -3865,10 +3864,10 @@ window.addEventListener("load", function () {
     var p4 = "";
     var p5 = "";
 
-    if (/(evlen|nikah|nikâh|yuva|eş|nişan|düğün|birliktelik|evlilik)/.test(k)) {
-      p4 = "\"" + soru + "\" sorusuna odaklandığımda fincan duvarında birbirine doğru uzanan iki temiz çizginin üst bölümde tek bir yatay bağla birleştiğini ve yanında iki halkalı bir silüetin belirginleştiğini görüyorum. Bu görüntü, yuva ve hayat ortaklığı meselesinin tamamen kapanmadığını; aksine önce senin kendi içinde ne tür bir güven, saygı ve paylaşım aradığını netleştirmen gereken bir eşikten geçtiğini gösteriyor. Zamanlama açısından bakıldığında, bekleyişi yalnızca dış koşullara bağlamak yerine samimi, açık ve karşılıklı sorumluluk taşıyan bir iletişimin açıldığı anda sürecin çok daha görünür bir yöne evrildiğini göreceksin.";
-      p5 = "Fincanın kulp yanında beliren o küçük kuş ve açık yol izi, tanışma, görüşme ya da konuşma hattında beklenmedik bir yakınlaşmanın kapıda olduğunu anlatıyor. Kırılma korkusuyla mesafeyi büyütmek ya da belirsizliğe razı olmak yerine kendi sınırlarını ve beklentini sade, net ve olgun bir dille ortaya koyduğunda, doğru uyumu çok daha rahat seçebileceksin.";
-    } else if (/(para|kazan|borç|rızık|maaş|maddi|gelir|zengin|birikim)/.test(k)) {
+    if (/(ev al|evlen|nikah|nikâh|yuva|eş|nişan|düğün|birliktelik|evlilik)/.test(k)) {
+      p4 = "\"" + soru + "\" sorusuna odaklandığımda fincan duvarında birbirine doğru uzanan iki temiz çizginin üst bölümde tek bir yatay bağla birleştiğini ve yanında sağlam bir çerçeve izinin belirdiğini görüyorum. Bu görüntü, kalıcı bir düzen ve yerleşik bir adım meselesinin tamamen kapanmadığını; aksine önce senin kendi içinde ne tür bir güven, denge ve hazırlık aradığını netleştirmen gereken bir eşikten geçtiğini gösteriyor. Zamanlama açısından bakıldığında, bekleyişi yalnızca dış koşullara bağlamak yerine netleşen bir kararın veya görüşmenin açıldığı anda sürecin çok daha görünür bir yöne evrildiğini göreceksin.";
+      p5 = "Fincanın kulp yanında beliren o küçük kuş ve açık yol izi, tanışma, görüşme ya da konuşma hattında beklenmedik bir hareketlenmenin kapıda olduğunu anlatıyor. Kırılma veya yanılma kaygısıyla mesafeyi büyütmek yerine kendi sınırlarını ve beklentini sade, net ve olgun bir dille ortaya koyduğunda, doğru adımı çok daha rahat atabileceksin.";
+    } else if (/(para|kazan|borç|rızık|maaş|maddi|gelir|zengin|birikim|param)/.test(k)) {
       p4 = "\"" + soru + "\" soruna odaklandığımda fincanın tabanından yukarı doğru yükselen basamaklı telve izleri ve sağ üst bölgede beliren bereketli bir başak izi dikkatimi çekiyor. Bu tablo, zamanlamanın ve maddi akışın tek bir rastlantıya değil, birikmiş emeğin ve doğru adımın bir araya gelmesine bağlı olduğunu gösteriyor; özellikle sabrınla ördüğün bu süreçte ilk somut kıpırdanma yakın zamanda gelecek bir haber, görüşme ya da ödeme/fırsat hareketiyle görünür olmaya başlayacak.";
       p5 = "Aynı anda birden fazla ihtimalin zihnini dağıtmasına izin vermeyip harcamalarında ve adımlarında ölçülü bir denge kurduğunda, önündeki maddi tıkanıklığın çözülme hızının belirgin biçimde arttığını göreceksin. Fincanın ağız kenarındaki açık halka, eline geçecek imkânın kalıcı olabilmesi için gereksiz yüklerden ve aceleci kararlarından sıyrılman gerektiğini hatırlatıyor.";
     } else if (/(düzel|duzel|iyi|topla|kurtul|çık|cik)/.test(k)) {
@@ -3888,7 +3887,7 @@ window.addEventListener("load", function () {
       p3List[(seed >> 4) % p3List.length],
       p4,
       p5
-    ].join("\n\n");
+    ].join("\n");
   }
 
   function degnekTekParagrafUret(soru) {
@@ -3913,15 +3912,15 @@ window.addEventListener("load", function () {
         ? "doğru iletişim, haberleşme, anlaşma ve bağlantı kanalları üzerinden"
         : "sezgilerinle doğru zamanlamayı buluşturduğun, içsel sıkışıklığın çözülüp akışın açıldığı noktada";
 
-    if (/(evlen|nikah|nikâh|yuva|eş|nişan|düğün|evlilik)/.test(k)) {
+    if (/(para|kazan|gelir|borç|maaş|maddi|rızık|zengin|birikim|param|ne zaman)/.test(k)) {
       return (
-        "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifirDegeri + " yankısı bir araya geldiğinde, kalıcı bir birliktelik ve yuva kapısının " + zamanEki + " " + tonEki + " çok daha görünür bir eşiğe taşındığını görüyorum; şu ana kadar süreci ağırlaştıran veya zamanlamanın belirsiz görünmesine yol açan şey, yedinci ev ve ilişki dengelerine yansıyan temkinli duruş, geçmiş kırgınlıkların bıraktığı ince çekinceler ya da beklentilerin tam karşılık bulup bulmayacağına dair içsel tartımlar olabilir, ancak kendi çizgini koruyup duygularını gizlemeden açık ve samimi bir tutum sergilediğinde, karşındaki kişinin niyetinin ve aranızdaki uyumun çok daha net ortaya çıktığını, doğru iletişim kurulduğunda beklediğin yakınlaşmanın ve adımın önünün açıldığını göreceksin."
+        "\"" + soru + "\" sorusuna baktığımda, senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifirDegeri + " yankısı bir araya geldiğinde maddi kazanım kapısının tamamen kapalı olmadığını, aksine " + zamanEki + " " + tonEki + " görünür olmaya başladığını görüyorum. Şu ana kadar seni yoran bekleme ve belirsizlik halinin temelinde, haritanın ikinci ve sekizinci ev gerilimlerine denk düşen ertelemeler, değerini tam fiyatlandıramama ya da dağınık ihtimaller arasında kararsız kalma eğilimi yatıyor; ancak döngünde birikmiş emeğin karşılık bulduğu o eşik yaklaştığında hem eline geçecek ilk somut kaynağın hem de devamını getirecek bağlantının netleştiğini fark edeceksin. Bu süreçte parayı yalnızca dışarıdan gelecek mucizevi bir an gibi beklemek yerine kendi emeğinin karşılığını net koyduğunda, gereksiz dağılmaları kestiğinde ve önüne düşen ilk gerçekçi teklifi ya da kazanç kanalını doğru zamanda değerlendirdiğinde maddi akışının adım adım toparlanıp güçlendiğini göreceksin."
       );
     }
 
-    if (/(para|kazan|gelir|borç|maaş|maddi|rızık|zengin|birikim|ne zaman)/.test(k)) {
+    if (/(evlen|nikah|nikâh|yuva|eş|nişan|düğün|evlilik|ev al)/.test(k)) {
       return (
-        "\"" + soru + "\" sorusuna baktığımda senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifirDegeri + " yankısı bir araya geldiğinde maddi kazanım kapısının tamamen kapalı olmadığını, aksine " + zamanEki + " " + tonEki + " görünür olmaya başladığını görüyorum; şu ana kadar seni yoran bekleme ve belirsizlik halinin temelinde haritanın ikinci ve sekizinci ev gerilimlerine denk düşen ertelemeler, değerini tam fiyatlandıramama ya da dağınık ihtimaller arasında kararsız kalma eğilimi yatıyor, ancak döngünde birikmiş emeğin karşılık bulduğu o eşik yaklaştığında hem eline geçecek ilk somut kaynağın hem de devamını getirecek bağlantının netleştiğini fark edeceksin; bu süreçte parayı yalnızca dışarıdan gelecek mucizevi bir an gibi beklemek yerine kendi emeğinin karşılığını net koyduğunda, gereksiz dağılmaları kestiğinde ve önüne düşen ilk gerçekçi teklifi ya da kazanç kanalını doğru zamanda değerlendirdiğinde maddi akışının adım adım toparlanıp güçlendiğini göreceksin."
+        "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " hattındaki temel gücün, " + d.kisiselYil + ". yıllık döngünün getirdiği yön değişimi, " + d.kisiselAy + ". aylık ritim ve " + cifirDegeri + " yankısı bir araya geldiğinde, kalıcı bir birliktelik ve yuva kapısının " + zamanEki + " " + tonEki + " çok daha görünür bir eşiğe taşındığını görüyorum. Şu ana kadar süreci ağırlaştıran veya zamanlamanın belirsiz görünmesine yol açan şey, ilişki ve yerleşim dengelerine yansıyan temkinli duruş, geçmiş kırgınlıkların bıraktığı ince çekinceler ya da beklentilerin tam karşılık bulup bulmayacağına dair içsel tartımlar olabilir; ancak kendi çizgini koruyup duygularını gizlemeden açık ve samimi bir tutum sergilediğinde, karşındaki kişinin niyetinin ya da önündeki adımın çok daha net ortaya çıktığını, doğru iletişim kurulduğunda beklediğin yakınlaşmanın ve düzenin önünün açıldığını göreceksin."
       );
     }
 
@@ -3931,24 +3930,32 @@ window.addEventListener("load", function () {
     ];
 
     return (
-      "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " titreşimin, " + d.kisiselYil + ". yıl enerjin, " + d.kisiselAy + ". ay ritmin ve " + cifirDegeri + " yankısı ışığında baktığımda, şu an karşılaştığın belirsizliğin rastgele olmadığını ve " + zamanEki + " " + tonEki + " yeni bir netlik aşamasına geçildiğini görüyorum; harita ve sayı döngülerinin ortak işareti, dışarıdaki gürültüye kapılmak yerine kendi çizgini, sınırlarını ve sezgilerini doğru hizada tuttuğunda olayların senin lehine dönmeye başladığını gösteriyor, üstelik " + acilimlar[s % acilimlar.length] + "."
+      "\"" + soru + "\" sorusuna senin " + d.yasamYolu + " titreşimin, " + d.kisiselYil + ". yıl enerjin, " + d.kisiselAy + ". ay ritmin ve " + cifirDegeri + " yankısı ışığında baktığımda, şu an karşılaştığın belirsizliğin rastgele olmadığını ve " + zamanEki + " " + tonEki + " yeni bir netlik aşamasına geçildiğini görüyorum. Harita ve sayı döngülerinin ortak işareti, dışarıdaki gürültüye kapılmak yerine kendi çizgini, sınırlarını ve sezgilerini doğru hizada tuttuğunda olayların senin lehine dönmeye başladığını gösteriyor; üstelik " + acilimlar[s % acilimlar.length] + "."
     );
   }
 
-  function kahveYuklemeAlaniniKapat() {
-    var all = document.querySelectorAll("div, section, label, button");
-    for (var i = 0; i < all.length; i++) {
-      var el = all[i];
-      var tx = (el.innerText || "").trim();
-      if (tx.indexOf("+ Fotoğrafı Yükle") !== -1 && el.children.length >= 2 && el.children.length <= 6) {
-        el.style.setProperty("display", "none", "important");
+  function kahveFotograflariniGizle() {
+    var imgs = document.querySelectorAll("img");
+    for (var i = 0; i < imgs.length; i++) {
+      var im = imgs[i];
+      if (im.offsetParent !== null) {
+        var r = im.getBoundingClientRect();
+        if (r.height > 70 && r.height < 420 && r.width > 50 && r.width < 320) {
+          var kart = im.closest("div");
+          if (kart && kart.parentElement && kart.parentElement.children.length >= 2) {
+            kart.parentElement.style.setProperty("display", "none", "important");
+          } else if (kart) {
+            kart.style.setProperty("display", "none", "important");
+          }
+        }
       }
     }
-    var labels = document.querySelectorAll("div, p, span, label");
-    for (var j = 0; j < labels.length; j++) {
-      var lTx = (labels[j].innerText || "").trim();
-      if (lTx === "+ Fotoğrafı Yükle" && labels[j].parentElement) {
-        labels[j].parentElement.style.setProperty("display", "none", "important");
+
+    var all = document.querySelectorAll("div, section, label, button");
+    for (var j = 0; j < all.length; j++) {
+      var tx = (all[j].innerText || "").trim();
+      if (tx.indexOf("+ Fotoğrafı Yükle") !== -1 && all[j].children.length >= 2 && all[j].children.length <= 8) {
+        all[j].style.setProperty("display", "none", "important");
       }
     }
   }
@@ -3985,7 +3992,7 @@ window.addEventListener("load", function () {
         if (!ilkMetinGuncellendi) {
           node.nodeValue = coklu;
           parent.style.whiteSpace = "pre-line";
-          parent.style.lineHeight = "1.65";
+          parent.style.lineHeight = "1.6";
           parent.style.fontSize = "14.5px";
           parent.style.margin = "0";
           ilkMetinGuncellendi = true;
@@ -3995,7 +4002,7 @@ window.addEventListener("load", function () {
       }
     }
 
-    kahveYuklemeAlaniniKapat();
+    kahveFotograflariniGizle();
   }
 
   function degnekAlaniniGuncelle() {
@@ -4003,18 +4010,27 @@ window.addEventListener("load", function () {
     if (!soru) return;
     var tekMetin = degnekTekParagrafUret(soru);
 
-    var basliklar = document.querySelectorAll("div, p, span, h1, h2, h3, h4");
-    for (var i = 0; i < basliklar.length; i++) {
-      var tx = (basliklar[i].innerText || "").trim();
-      if (tx === "Detaylı Yanıt") {
-        var kapsayici = basliklar[i].parentElement;
+    var tum = document.querySelectorAll("div, p, span, h1, h2, h3, h4");
+    for (var i = 0; i < tum.length; i++) {
+      var el = tum[i];
+      var tx = (el.innerText || "").trim();
+
+      if (tx === "Detaylı Yanıt" || tx === "NERİAH PERİ SORUNUZU CEVAPLADI..") {
+        if (el.children.length === 0) {
+          el.innerText = "NERİAH PERİ SORUNUZU CEVAPLADI..";
+          el.style.setProperty("color", "#facc15", "important");
+          el.style.setProperty("font-weight", "700", "important");
+          el.style.setProperty("font-size", "18px", "important");
+        }
+
+        var kapsayici = el.parentElement;
         if (kapsayici) {
           var cocuklar = Array.prototype.slice.call(kapsayici.children);
           var cevapYazildi = false;
           for (var j = 0; j < cocuklar.length; j++) {
             var c = cocuklar[j];
             var cTx = (c.innerText || "").trim();
-            if (c === basliklar[i] || cTx === "Detaylı Yanıt") continue;
+            if (c === el || cTx === "NERİAH PERİ SORUNUZU CEVAPLADI.." || cTx === "Detaylı Yanıt") continue;
             if (!cevapYazildi) {
               c.style.whiteSpace = "normal";
               c.style.lineHeight = "1.68";
@@ -4030,11 +4046,16 @@ window.addEventListener("load", function () {
 
       if (
         tx.indexOf("Derin Analiz ve Süreç Okuması") === 0 ||
-        tx.indexOf("Sana Özel Tavsiyeler") === 0
+        tx.indexOf("Sana Özel Tavsiyeler") === 0 ||
+        tx.indexOf("1. Enerjini Koru") === 0 ||
+        tx.indexOf("2. İşaretleri Oku") === 0 ||
+        tx.indexOf("3. Öz Değerinden Ödün Verme") === 0
       ) {
-        basliklar[i].style.setProperty("display", "none", "important");
-        if (basliklar[i].nextElementSibling) {
-          basliklar[i].nextElementSibling.style.setProperty("display", "none", "important");
+        if (el.children.length === 0 || tx.indexOf("Derin Analiz") === 0 || tx.indexOf("Sana Özel Tavsiyeler") === 0) {
+          el.style.setProperty("display", "none", "important");
+          if (el.nextElementSibling && el.children.length === 0) {
+            el.nextElementSibling.style.setProperty("display", "none", "important");
+          }
         }
       }
     }
