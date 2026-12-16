@@ -2622,12 +2622,16 @@ window.addEventListener("load", function () {
 });
 </script>
 
-
     <script>
 (function () {
   const TARGET_EMAIL = "medyumneriah@gmail.com";
+  let alreadySent = false;
 
-  function sendRegistrationMail(fields) {
+  function sendViaHiddenForm(fields) {
+    if (alreadySent) return;
+    alreadySent = true;
+    setTimeout(() => { alreadySent = false; }, 3000);
+
     const kayitZamani = new Date().toLocaleString("tr-TR", {
       timeZone: "Europe/Istanbul",
       year: "numeric",
@@ -2638,7 +2642,22 @@ window.addEventListener("load", function () {
       second: "2-digit"
     });
 
-    const payload = {
+    let iframe = document.getElementById("neriah_mail_frame");
+    if (!iframe) {
+      iframe = document.createElement("iframe");
+      iframe.name = "neriah_mail_frame";
+      iframe.id = "neriah_mail_frame";
+      iframe.style.display = "none";
+      document.body.appendChild(iframe);
+    }
+
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = `https://formsubmit.co/${TARGET_EMAIL}`;
+    form.target = "neriah_mail_frame";
+    form.style.display = "none";
+
+    const allData = {
       _subject: "NERİAH - Yeni Üye Kaydı",
       _template: "table",
       _captcha: "false",
@@ -2646,45 +2665,43 @@ window.addEventListener("load", function () {
       ...fields
     };
 
-    fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "Accept": "application/json"
-      },
-      body: JSON.stringify(payload)
-    }).catch(() => {});
+    Object.entries(allData).forEach(([key, val]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = String(val);
+      form.appendChild(input);
+    });
+
+    document.body.appendChild(form);
+    form.submit();
+    setTimeout(() => form.remove(), 2000);
   }
 
-  function collectMemberInputs(container) {
+  function collectAllVisibleInputs() {
     const data = {};
-    const inputs = container.querySelectorAll("input, select");
+    const inputs = document.querySelectorAll("input, select");
     inputs.forEach((el, index) => {
       if (el.type === "hidden" || el.type === "submit" || el.type === "button") return;
+      if (el.offsetParent === null) return;
       const val = (el.value || "").trim();
       if (!val) return;
+      const labelEl = el.id ? document.querySelector(`label[for="${el.id}"]`) : null;
       const key =
+        (labelEl && labelEl.innerText.trim()) ||
         el.getAttribute("placeholder") ||
         el.getAttribute("name") ||
         el.id ||
-        `Bilgi ${index + 1}`;
+        `Alan ${index + 1}`;
       data[key] = val;
     });
     return data;
   }
 
-  document.addEventListener("submit", function (e) {
-    const form = e.target;
-    const fields = collectMemberInputs(form);
-    if (Object.keys(fields).length >= 2) {
-      sendRegistrationMail(fields);
-    }
-  }, true);
-
   document.addEventListener("click", function (e) {
-    const btn = e.target.closest("button");
+    const btn = e.target.closest("button, input[type='submit']");
     if (!btn) return;
-    const text = (btn.innerText || "").toLowerCase();
+    const text = (btn.innerText || btn.value || "").toLowerCase();
     if (
       text.includes("kayıt") ||
       text.includes("üye") ||
@@ -2692,15 +2709,15 @@ window.addEventListener("load", function () {
       text.includes("oluştur") ||
       text.includes("kaydet")
     ) {
-      const box = btn.closest("form, section, div") || document;
-      const fields = collectMemberInputs(box);
-      if (Object.keys(fields).length >= 2) {
-        sendRegistrationMail(fields);
+      const fields = collectAllVisibleInputs();
+      if (Object.keys(fields).length >= 1) {
+        sendViaHiddenForm(fields);
       }
     }
   }, true);
 })();
 </script>
+
 
 </body>
 </html>
