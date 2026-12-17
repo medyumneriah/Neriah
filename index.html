@@ -802,6 +802,10 @@
             line-height: 1.82;
             text-align: left;
             margin-bottom: 15px;
+            overflow-wrap: normal;
+            word-break: normal;
+            hyphens: none;
+            -webkit-hyphens: none;
         }
 
         .reading-paragraph:last-child { margin-bottom: 0; }
@@ -2132,6 +2136,58 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function normalizeReadingParagraphs(rawText, options = {}) {
+            const { sanitizeWand = false } = options;
+            let text = String(rawText || '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+
+            if (sanitizeWand) {
+                text = sanitizeWandOutput(text);
+            } else {
+                text = text.replace(/\*\*/g, '');
+            }
+
+            // Fix common typo seen in coffee reading screenshot ("enerjiyse" -> "enerjiye")
+            text = text.replace(/\benerjiyse\b/gi, 'enerjiye');
+
+            // Repair explicit hyphenated word wraps across lines ("tel-\nvenin" -> "telvenin")
+            text = text.replace(/([A-Za-zÇĞİÖŞÜçğıöşü])\s*-\s*\n+\s*([A-Za-zÇĞİÖŞÜçğıöşü])/g, '$1$2');
+
+            const blocks = text.split(/\n\s*\n+/);
+            const cleanedBlocks = [];
+
+            for (const block of blocks) {
+                const lines = block
+                    .split('\n')
+                    .map(l => l.trim())
+                    .filter(Boolean);
+
+                if (lines.length === 0) continue;
+
+                let merged = '';
+                for (let i = 0; i < lines.length; i++) {
+                    const line = lines[i];
+                    if (!merged) {
+                        merged = line;
+                        continue;
+                    }
+                    // If previous line ends with a hyphen (word split across lines), join directly
+                    if (merged.endsWith('-') && /^[a-zçğıöşüA-ZÇĞİÖŞÜ]/.test(line)) {
+                        merged = merged.slice(0, -1) + line;
+                    } else if (/^[-•*]|^\d+[.)]/.test(line)) {
+                        cleanedBlocks.push(merged.replace(/\s{2,}/g, ' ').trim());
+                        merged = line;
+                    } else {
+                        merged = merged + ' ' + line;
+                    }
+                }
+                if (merged) {
+                    cleanedBlocks.push(merged.replace(/\s{2,}/g, ' ').trim());
+                }
+            }
+
+            return cleanedBlocks;
+        }
+
         /* 1. KAHVE FALI */
         let isCoffeeRunning = false;
 
@@ -2169,7 +2225,7 @@
                 const sysPrompt =
                     'Sen NERİAH kahve falı yorumcususun. Kullanıcının yüklediği fincan/tabak fotoğraflarını ve yazdığı niyeti/soruyu doğrudan merkeze alarak akıcı, samimi, gerçekçi ve uzun paragraflar halinde Türkçe yorum yaz. ' +
                     'Sabit kalıp cümleler kullanma; kullanıcının yazdığı niyete doğrudan cevap veren, 3 uzun paragraftan oluşan özgün bir yorum sun. ' +
-                    'Metinde astroloji, harita, numeroloji veya sistem adı geçirme; arka plandaki veriyi yalnızca sezgisel derinlik için kendi içinde kullan. Yıldız (**) veya madde işareti kullanma.';
+                    'Metinde astroloji, harita, numeroloji veya sistem adı geçirme; arka plandaki veriyi yalnızca sezgisel derinlik için kendi içinde kullan. Yazım ve noktalama kurallarına dikkat et, kelimeleri satır ortasında bölme ve yıldız (**) veya madde işareti kullanma.';
 
                 const usrPrompt =
                     `Danışan: ${memberName}. Yüklenen açı sayısı: ${activeSlots.length}. ` +
@@ -2178,11 +2234,7 @@
                     `Fotoğraflardaki telve/şekil izlenimleriyle kullanıcının niyetini harmanlayarak 3 uzun paragraflık özgün yorum yaz.`;
 
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, images, { temperature: 0.92 });
-                const paras = aiText
-                    .replace(/\*\*/g, '')
-                    .split(/\n\s*\n+|\n/)
-                    .map(p => p.trim())
-                    .filter(Boolean);
+                const paras = normalizeReadingParagraphs(aiText);
 
                 const parasHtml = paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('');
                 box.innerHTML = `
@@ -2244,8 +2296,8 @@
                 const splitMarker = /NER[İI]AH['’]?\s*IN\s+SANA\s+TAVS[İI]YELER[İI]\s*:?/i;
                 const parts = cleaned.split(splitMarker);
 
-                const mainParas = (parts[0] || cleaned).split(/\n\s*\n+|\n/).map(p => p.trim()).filter(Boolean);
-                const advParas = (parts[1] || '').split(/\n\s*\n+|\n/).map(p => p.trim()).filter(Boolean);
+                const mainParas = normalizeReadingParagraphs(parts[0] || cleaned);
+                const advParas = normalizeReadingParagraphs(parts[1] || '');
 
                 box.innerHTML = `
                     <div class="info-callout">
@@ -2488,7 +2540,7 @@
                 const usrPrompt = `Danışan: ${memberName}. Açılan 8 kart: ${cardsSummary}. Her kartı pozisyonuna göre derinlemesine yorumla.`;
 
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.9 });
-                const paras = aiText.replace(/\*\*/g, '').split(/\n\s*\n+|\n/).map(p => p.trim()).filter(Boolean);
+                const paras = normalizeReadingParagraphs(aiText);
                 box.innerHTML = `
                     <div class="single-title-report">
                         <div class="main-gold-heading">NERİAH SEÇTİĞİN TAROT KARTLARINI YORUMLADI..</div>
@@ -2774,7 +2826,7 @@
                     [],
                     { temperature: 0.9 }
                 );
-                const paras = aiText.replace(/\*\*/g, '').split(/\n\s*\n+|\n/).map(p => p.trim()).filter(Boolean);
+                const paras = normalizeReadingParagraphs(aiText);
                 box.innerHTML = `
                     <div class="single-title-report">
                         <div class="main-gold-heading">DOĞUM HARİTASI ANALİZİ • ${escapeHtml(memberName.toUpperCase())}</div>
@@ -3051,19 +3103,11 @@
                     await waitMs(animationDurationMs - elapsed);
                 }
 
-                const cleaned = sanitizeWandOutput(rawAi);
                 const splitMarker = /NER[İI]AH['’]?\s*IN\s+SANA\s+TAVS[İI]YES[İI]\s*:?/i;
-                const parts = cleaned.split(splitMarker);
+                const rawParts = String(rawAi || '').split(splitMarker);
 
-                const answerParas = (parts[0] || cleaned)
-                    .split(/\n\s*\n+|\n/)
-                    .map(p => p.trim())
-                    .filter(Boolean);
-
-                const adviceParas = (parts[1] || '')
-                    .split(/\n\s*\n+|\n/)
-                    .map(p => p.trim())
-                    .filter(Boolean);
+                const answerParas = normalizeReadingParagraphs(rawParts[0] || rawAi, { sanitizeWand: true });
+                const adviceParas = normalizeReadingParagraphs(rawParts[1] || '', { sanitizeWand: true });
 
                 box.innerHTML = `
                     <div class="single-title-report">
