@@ -1589,27 +1589,17 @@
             aspect-ratio: 3 / 4;
             margin: 0 auto;
             overflow: hidden;
-            border-radius: 22px;
-            perspective: 900px;
-            transform-style: preserve-3d;
-            background:
-                radial-gradient(circle at 68% 28%, rgba(255, 226, 132, 0.22) 0%, transparent 48%),
-                radial-gradient(circle at 25% 75%, rgba(168, 85, 247, 0.24) 0%, transparent 55%),
-                linear-gradient(180deg, rgba(34, 18, 74, 0.78) 0%, rgba(14, 7, 36, 0.96) 100%);
-            box-shadow:
-                0 18px 40px rgba(6, 2, 20, 0.72),
-                inset 0 0 36px rgba(18, 10, 44, 0.85),
-                0 0 28px rgba(168, 125, 255, 0.22);
+            border-radius: 18px;
+            background: #0d071f;
+            box-shadow: none;
         }
 
+        #neriahFairyStage .fairy-layer-aura,
+        #neriahFairyStage .fairy-layer-wing-shimmer,
+        #neriahFairyStage .fairy-layer-dust,
+        #neriahFairyStage .fairy-layer-wand-tip,
         #neriahFairyStage::after {
-            content: "";
-            position: absolute;
-            inset: 0;
-            border-radius: 22px;
-            pointer-events: none;
-            z-index: 9;
-            box-shadow: inset 0 0 36px rgba(18, 10, 36, 0.85);
+            display: none !important;
         }
 
         #neriahFairyVideo {
@@ -1619,16 +1609,15 @@
             height: 100%;
             max-height: none;
             object-fit: cover;
-            object-position: center 20%;
+            object-position: center 18%;
             display: block;
             pointer-events: none;
-            transform-style: preserve-3d;
-            transition: transform 0.18s ease-out, filter 0.25s ease;
-            -webkit-mask-image:
-                radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
-            mask-image:
-                radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
-            filter: contrast(1.05) saturate(1.14) drop-shadow(0 18px 32px rgba(120, 72, 220, 0.38));
+            transform: scale(1.06);
+            transform-origin: center 35%;
+            transition: transform 0.2s ease-out;
+            -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 84%, transparent 100%);
+            mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 84%, transparent 100%);
+            filter: contrast(1.04) saturate(1.1);
         }
     </style>
 </head>
@@ -1884,11 +1873,6 @@
                                 </div>
 
                                 <!-- Katman 4: Sihirli değneğin yıldız ucu & 5 aşamalı enerji katmanı (görseldeki yıldız ucuna hizalı) -->
-                                <div id="fairyWandTipLayer" class="fairy-layer fairy-layer-wand-tip" aria-hidden="true">
-                                    <div id="wandTipGlowCircle" class="wand-tip-orb"></div>
-                                    <div class="wand-tip-ring ring-a"></div>
-                                    <div class="wand-tip-ring ring-b"></div>
-                                    <div class="wand-tip-core-star">✦</div>
                                 </div>
                             </div>
                         </div>
@@ -3286,68 +3270,48 @@
             return neriahAudioCtx;
         }
 
-        function playSparkleNote(freq, startTime, duration, peakGain = 0.055, type = 'sine', pan = 0) {
+        function playSparkleNote(freq, startTime, duration, peakGain = 0.045, type = 'sine', pan = 0) {
             const ctx = getNeriahAudioContext();
             if (!ctx) return;
 
             const osc = ctx.createOscillator();
+            const overtone = ctx.createOscillator();
             const gain = ctx.createGain();
+            const overGain = ctx.createGain();
+
             osc.type = type;
             osc.frequency.setValueAtTime(freq, startTime);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.015, startTime + duration);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.004, startTime + duration);
+
+            overtone.type = 'sine';
+            overtone.frequency.setValueAtTime(freq * 2.0, startTime);
 
             gain.gain.setValueAtTime(0.0001, startTime);
-            gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.025, duration * 0.18));
+            gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.08, duration * 0.16));
             gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
+            overGain.gain.setValueAtTime(0.0001, startTime);
+            overGain.gain.linearRampToValueAtTime(peakGain * 0.22, startTime + 0.05);
+            overGain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration * 0.65);
+
             osc.connect(gain);
+            overtone.connect(overGain);
+
             if (typeof ctx.createStereoPanner === 'function') {
                 const panner = ctx.createStereoPanner();
                 panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), startTime);
                 gain.connect(panner);
+                overGain.connect(panner);
                 panner.connect(ctx.destination);
             } else {
                 gain.connect(ctx.destination);
+                overGain.connect(ctx.destination);
             }
 
             osc.start(startTime);
-            osc.stop(startTime + duration + 0.03);
-        }
-
-        function playFairyDustShimmer(startTime, duration = 0.55, peakGain = 0.045, pan = 0) {
-            const ctx = getNeriahAudioContext();
-            if (!ctx) return;
-            const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
-            const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
-            const data = buffer.getChannelData(0);
-            for (let i = 0; i < sampleCount; i++) {
-                const env = Math.pow(1 - i / sampleCount, 1.8);
-                data[i] = (Math.random() * 2 - 1) * env;
-            }
-            const src = ctx.createBufferSource();
-            src.buffer = buffer;
-
-            const filter = ctx.createBiquadFilter();
-            filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(4800, startTime);
-            filter.Q.setValueAtTime(3.6, startTime);
-
-            const gain = ctx.createGain();
-            gain.gain.setValueAtTime(0.0001, startTime);
-            gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.04);
-            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
-
-            src.connect(filter);
-            filter.connect(gain);
-            if (typeof ctx.createStereoPanner === 'function') {
-                const panner = ctx.createStereoPanner();
-                panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), startTime);
-                gain.connect(panner);
-                panner.connect(ctx.destination);
-            } else {
-                gain.connect(ctx.destination);
-            }
-            src.start(startTime);
+            overtone.start(startTime);
+            osc.stop(startTime + duration + 0.05);
+            overtone.stop(startTime + duration + 0.05);
         }
 
         function playMagicWandSparkleSound() {
@@ -3355,24 +3319,20 @@
             if (!ctx) return;
 
             const now = ctx.currentTime;
-            // Tatlı, kristal D Lydian sihir arpeji + 8D sağ-sol gezinme
+            // İyilik meleği / arp-çan ışıltı dizisi (Fmaj9 / Lydian yumuşak tınılar)
             const notes = [
-                { t: 0.04, f: 587.33,  d: 0.55, g: 0.055, pan: -0.65 },
-                { t: 0.24, f: 880.00,  d: 0.58, g: 0.058, pan: -0.35 },
-                { t: 0.48, f: 1174.66, d: 0.62, g: 0.060, pan:  0.00 },
-                { t: 0.76, f: 1479.98, d: 0.65, g: 0.058, pan:  0.35 },
-                { t: 1.06, f: 1760.00, d: 0.70, g: 0.062, pan:  0.65 },
-                { t: 1.40, f: 2093.00, d: 0.72, g: 0.056, pan:  0.30 },
-                { t: 1.78, f: 2349.32, d: 0.80, g: 0.058, pan: -0.40 },
-                { t: 2.20, f: 2959.96, d: 0.95, g: 0.060, pan:  0.00 }
+                { t: 0.05, f: 698.46,  d: 1.15, g: 0.042, pan: -0.45 }, // F5
+                { t: 0.28, f: 880.00,  d: 1.20, g: 0.044, pan: -0.22 }, // A5
+                { t: 0.54, f: 1046.50, d: 1.25, g: 0.046, pan:  0.00 }, // C6
+                { t: 0.82, f: 1318.51, d: 1.30, g: 0.044, pan:  0.22 }, // E6
+                { t: 1.14, f: 1567.98, d: 1.35, g: 0.046, pan:  0.45 }, // G6
+                { t: 1.48, f: 1760.00, d: 1.40, g: 0.042, pan:  0.28 }, // A6
+                { t: 1.86, f: 2093.00, d: 1.50, g: 0.044, pan: -0.28 }, // C7
+                { t: 2.28, f: 2637.02, d: 1.75, g: 0.040, pan:  0.00 }  // E7
             ];
 
-            notes.forEach((n, idx) => {
+            notes.forEach(n => {
                 playSparkleNote(n.f, now + n.t, n.d, n.g, 'sine', n.pan);
-                playSparkleNote(n.f * 2.0, now + n.t + 0.03, n.d * 0.65, n.g * 0.26, 'sine', -n.pan * 0.5);
-                if (idx % 2 === 0) {
-                    playFairyDustShimmer(now + n.t + 0.04, 0.45, 0.032, n.pan);
-                }
             });
         }
 
@@ -3382,15 +3342,15 @@
 
             const now = ctx.currentTime;
             const chord = [
-                { f: 1174.66, pan: -0.55 },
-                { f: 1479.98, pan: -0.18 },
-                { f: 1760.00, pan:  0.18 },
-                { f: 2349.32, pan:  0.55 }
+                { f: 698.46,  pan: -0.4 },
+                { f: 1046.50, pan: -0.15 },
+                { f: 1318.51, pan:  0.15 },
+                { f: 1760.00, pan:  0.4 },
+                { f: 2093.00, pan:  0.0 }
             ];
             chord.forEach((item, idx) => {
-                playSparkleNote(item.f, now + idx * 0.06, 1.05, 0.05, 'sine', item.pan);
+                playSparkleNote(item.f, now + idx * 0.09, 1.85, 0.036, 'sine', item.pan);
             });
-            playFairyDustShimmer(now + 0.05, 0.9, 0.042, 0);
         }
 
         let isWandRunning = false;
@@ -3647,8 +3607,8 @@
 
             const initFairyVid = document.getElementById('neriahFairyVideo');
             if (initFairyVid) {
-                initFairyVid.pause();
-                initFairyVid.currentTime = 0;
+                initFairyVid.currentTime = 0.01;
+                initFairyVid.play().then(() => setTimeout(() => initFairyVid.pause(), 180)).catch(() => {});
             }
 
             const fairyStage8D = document.getElementById('neriahFairyStage');
