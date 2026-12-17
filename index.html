@@ -1286,32 +1286,40 @@
         }
 
         .wand-stage {
-            background: radial-gradient(circle at 50% 34%, rgba(229, 193, 88, 0.18) 0%, rgba(126, 66, 235, 0.28) 42%, rgba(9, 4, 24, 0.98) 88%);
-            border: 1px solid rgba(243, 220, 138, 0.42);
+            position: relative;
+            width: 100%;
+            background: #0b061d;
+            border: none;
             border-radius: 18px;
-            padding: 14px 12px 14px;
+            padding: 0;
+            margin: 0 0 14px 0;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 14px;
-            gap: 8px;
-            box-shadow: inset 0 0 48px rgba(168, 125, 255, 0.26), 0 12px 28px rgba(0, 0, 0, 0.48);
+            overflow: hidden;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
         }
 
         .wand-interactive-wrap {
             position: relative;
-            width: min(240px, 68vw);
-            height: min(300px, 85vw);
+            width: 100%;
+            height: min(460px, 118vw);
             display: flex;
             align-items: center;
             justify-content: center;
+            overflow: hidden;
         }
 
         .wand-hint {
-            font-size: 0.86rem;
+            position: relative;
+            z-index: 12;
+            width: 100%;
+            padding: 10px 14px;
+            background: linear-gradient(180deg, rgba(11, 6, 29, 0.35) 0%, rgba(18, 10, 44, 0.95) 100%);
+            font-size: 0.88rem;
             font-weight: 700;
-            letter-spacing: 0.4px;
+            letter-spacing: 0.5px;
             color: var(--gold-soft);
             text-align: center;
         }
@@ -1380,18 +1388,6 @@
            NERİAH KATMANLI GERÇEKÇİ PERİ SİSTEMİ (v8)
            Eski <svg id="flyingFairySvg"> tamamen kaldırıldı.
            ===================================================================== */
-        .neriah-fairy-stage {
-            position: relative;
-            width: 100%;
-            height: 100%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            user-select: none;
-            -webkit-tap-highlight-color: transparent;
-            overflow: visible;
-        }
         .fairy-layer {
             position: absolute;
             pointer-events: none;
@@ -1581,17 +1577,21 @@
             }
         }
 
+        .neriah-fairy-stage,
         #neriahFairyStage {
             position: relative;
             width: 100%;
             height: 100%;
-            max-width: 240px;
-            aspect-ratio: 3 / 4;
-            margin: 0 auto;
+            max-width: none;
+            aspect-ratio: auto;
+            margin: 0;
             overflow: hidden;
             border-radius: 18px;
-            background: #0d071f;
+            background: #0b061d;
             box-shadow: none;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
         }
 
         #neriahFairyStage .fairy-layer-aura,
@@ -1609,15 +1609,15 @@
             height: 100%;
             max-height: none;
             object-fit: cover;
-            object-position: center 18%;
+            object-position: 62% 24%;
             display: block;
             pointer-events: none;
-            transform: scale(1.06);
-            transform-origin: center 35%;
-            transition: transform 0.2s ease-out;
-            -webkit-mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 84%, transparent 100%);
-            mask-image: radial-gradient(ellipse 96% 96% at 50% 50%, #000 84%, transparent 100%);
-            filter: contrast(1.04) saturate(1.1);
+            transform: scale(1.12);
+            transform-origin: 65% 32%;
+            transition: transform 0.25s ease-out;
+            -webkit-mask-image: none;
+            mask-image: none;
+            filter: contrast(1.06) saturate(1.12) brightness(1.04);
         }
     </style>
 </head>
@@ -3618,11 +3618,11 @@
                     if (!rect.width || !rect.height) return;
                     const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
                     const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
-                    initFairyVid.style.transform = `rotateY(${(nx * 18).toFixed(2)}deg) rotateX(${(-ny * 14).toFixed(2)}deg) scale(1.05) translateZ(20px)`;
+                    initFairyVid.style.transform = `rotateY(${(nx * 6).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg) scale(1.14)`;
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1) translateZ(0px)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.12)';
                 });
             }
 
