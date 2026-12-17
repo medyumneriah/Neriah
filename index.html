@@ -1304,13 +1304,14 @@
         .wand-interactive-wrap {
             position: relative;
             width: 100%;
-            aspect-ratio: 1 / 1;
+            aspect-ratio: 4 / 5;
+            min-height: 430px;
             height: auto;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            background: radial-gradient(circle at 50% 42%, rgba(168, 125, 255, 0.22) 0%, rgba(18, 10, 44, 0.96) 72%, #0b061d 100%);
+            background: radial-gradient(circle at 50% 45%, rgba(168, 125, 255, 0.24) 0%, rgba(18, 10, 44, 0.98) 72%, #0b061d 100%);
         }
 
         .wand-hint {
@@ -1610,17 +1611,17 @@
             width: 100%;
             height: 100%;
             max-height: none;
-            object-fit: contain;
+            object-fit: cover;
             object-position: center center;
             display: block;
             pointer-events: none;
-            transform: scale(1.0);
+            transform: scale(1.18);
             transform-origin: center center;
             transition: transform 0.25s ease-out;
             -webkit-mask-image: none;
             mask-image: none;
             image-rendering: -webkit-optimize-contrast;
-            filter: contrast(1.12) saturate(1.24) brightness(1.08) drop-shadow(0 0 18px rgba(243, 220, 138, 0.28));
+            filter: contrast(1.14) saturate(1.26) brightness(1.08) drop-shadow(0 0 18px rgba(243, 220, 138, 0.28));
         }
     </style>
 </head>
@@ -3621,11 +3622,11 @@
                     if (!rect.width || !rect.height) return;
                     const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
                     const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
-                    initFairyVid.style.transform = `rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 4).toFixed(2)}deg) scale(1.02)`;
+                    initFairyVid.style.transform = `rotateY(${(nx * 4).toFixed(2)}deg) rotateX(${(-ny * 3).toFixed(2)}deg) scale(1.2)`;
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.0)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.18)';
                 });
             }
 
