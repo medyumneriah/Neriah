@@ -1500,7 +1500,46 @@
             inset: 14px;
             opacity: 0;
         }
-        /* 5 Aşamalı Enerji Birikimi (gövde/kol oranı ASLA bozulmaz) */
+        /* 5 Aşamalı El ve Değnek Sallama + Enerji Birikimi (gövde/kol oranı korunur) */
+        .fairy-stage-waving .fairy-layer-body {
+            transform-origin: 46% 52%;
+            animation: fairyHandWandFiveStageWave 5.0s ease-in-out forwards !important;
+        }
+        .fairy-stage-waving .fairy-layer-wand-tip {
+            transform-origin: -95px 115px;
+            animation: wandTipFollowFiveStageWave 5.0s ease-in-out forwards !important;
+        }
+        @keyframes fairyHandWandFiveStageWave {
+            0%   { transform: translateY(0px) rotate(0deg); }
+            /* 1. Sallama */
+            10%  { transform: translateY(-4px) rotate(-5.5deg); }
+            20%  { transform: translateY(1px) rotate(3.2deg); }
+            /* 2. Sallama */
+            30%  { transform: translateY(-6px) rotate(-7.5deg); }
+            40%  { transform: translateY(2px) rotate(4.2deg); }
+            /* 3. Sallama */
+            50%  { transform: translateY(-7px) rotate(-9deg); }
+            60%  { transform: translateY(2px) rotate(5deg); }
+            /* 4. Sallama */
+            70%  { transform: translateY(-8px) rotate(-10.5deg); }
+            80%  { transform: translateY(2px) rotate(5.8deg); }
+            /* 5. Son sallama */
+            91%  { transform: translateY(-9px) rotate(-7deg); }
+            100% { transform: translateY(0px) rotate(0deg); }
+        }
+        @keyframes wandTipFollowFiveStageWave {
+            0%   { transform: translate(0px, 0px) rotate(0deg); }
+            10%  { transform: translate(-12px, -6px) rotate(-5.5deg); }
+            20%  { transform: translate(7px, 2px) rotate(3.2deg); }
+            30%  { transform: translate(-16px, -9px) rotate(-7.5deg); }
+            40%  { transform: translate(9px, 3px) rotate(4.2deg); }
+            50%  { transform: translate(-19px, -11px) rotate(-9deg); }
+            60%  { transform: translate(11px, 4px) rotate(5deg); }
+            70%  { transform: translate(-22px, -13px) rotate(-10.5deg); }
+            80%  { transform: translate(13px, 5px) rotate(5.8deg); }
+            91%  { transform: translate(-15px, -10px) rotate(-7deg); }
+            100% { transform: translate(0px, 0px) rotate(0deg); }
+        }
         .fairy-stage-waving .wand-tip-orb {
             animation: wandOrbFiveStage 5.0s ease-in-out forwards;
         }
