@@ -122,6 +122,66 @@
             100% { opacity: 0; }
         }
 
+        /* Sihirli Değnek Işık Patlaması ve Ekran Sarsıntısı */
+        .wand-screen-blast {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 10070;
+            pointer-events: none;
+            opacity: 0;
+            display: none;
+            background:
+                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.98) 0%, rgba(254, 240, 138, 0.82) 24%, rgba(232, 121, 249, 0.52) 54%, rgba(124, 58, 237, 0.22) 78%, rgba(18, 10, 44, 0) 100%);
+        }
+
+        .wand-screen-blast.active {
+            display: block;
+            animation: wandLightBlast 1.05s cubic-bezier(0.14, 0.92, 0.25, 1) forwards;
+        }
+
+        @keyframes wandLightBlast {
+            0% { opacity: 0; transform: scale(0.45); filter: brightness(1); }
+            22% { opacity: 1; transform: scale(1.12); filter: brightness(1.85); }
+            55% { opacity: 0.85; transform: scale(1.24); filter: brightness(1.35); }
+            100% { opacity: 0; transform: scale(1.4); filter: brightness(1); }
+        }
+
+        .wand-impact-shockwave {
+            position: fixed;
+            left: 50%;
+            top: 42%;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 4px solid #fffbeb;
+            box-shadow: 0 0 36px #fde047, 0 0 70px #e879f9, inset 0 0 28px #ffffff;
+            transform: translate(-50%, -50%) scale(0.2);
+            pointer-events: none;
+            z-index: 10071;
+            animation: shockwaveExpand 0.95s cubic-bezier(0.16, 0.88, 0.3, 1) forwards;
+        }
+
+        @keyframes shockwaveExpand {
+            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.2); }
+            65% { opacity: 0.95; transform: translate(-50%, -50%) scale(8.5); }
+            100% { opacity: 0; transform: translate(-50%, -50%) scale(12.5); }
+        }
+
+        .screen-impact-shake {
+            animation: screenHitShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
+        }
+
+        @keyframes screenHitShake {
+            0%, 100% { transform: translate3d(0, 0, 0); }
+            18% { transform: translate3d(-7px, 6px, 0); }
+            36% { transform: translate3d(8px, -6px, 0); }
+            54% { transform: translate3d(-6px, -4px, 0); }
+            72% { transform: translate3d(5px, 5px, 0); }
+            88% { transform: translate3d(-2px, 2px, 0); }
+        }
+
         .falling-light-streak {
             position: fixed;
             top: -190px;
@@ -184,7 +244,7 @@
             100% { opacity: 0; transform: translate3d(var(--drift-x, -20px), 108vh, 0) rotate(240deg) scale(0.85); }
         }
 
-        /* Tatlı ve Eğlenceli Peri Animasyonu (5-6 sn) */
+        /* Tatlı ve Eğlenceli Animasyon (ANALİZ EDİLİYOR... 5-6 sn) */
         .fairy-fun-stage {
             position: relative;
             display: flex;
@@ -192,61 +252,61 @@
             align-items: center;
             justify-content: center;
             text-align: center;
-            padding: 24px 16px 22px;
+            padding: 26px 18px 24px;
             border-radius: 18px;
             overflow: hidden;
-            background: radial-gradient(circle at 50% 30%, rgba(244, 114, 182, 0.24) 0%, rgba(253, 224, 71, 0.16) 40%, rgba(88, 28, 135, 0.34) 72%, rgba(14, 7, 34, 0.97) 100%);
-            border: 1.5px solid rgba(253, 224, 71, 0.58);
-            box-shadow: 0 0 32px rgba(244, 114, 182, 0.24), inset 0 0 24px rgba(253, 224, 71, 0.14);
+            background: radial-gradient(circle at 50% 30%, rgba(244, 114, 182, 0.26) 0%, rgba(253, 224, 71, 0.18) 42%, rgba(88, 28, 135, 0.36) 74%, rgba(14, 7, 34, 0.97) 100%);
+            border: 1.5px solid rgba(253, 224, 71, 0.62);
+            box-shadow: 0 0 34px rgba(244, 114, 182, 0.26), inset 0 0 26px rgba(253, 224, 71, 0.16);
             gap: 12px;
         }
 
         .fairy-play-arena {
             position: relative;
-            width: 148px;
-            height: 112px;
+            width: 164px;
+            height: 118px;
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .fairy-bouncing-hero {
-            font-size: 3.1rem;
+            font-size: 3.2rem;
             line-height: 1;
             z-index: 3;
-            filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.85)) drop-shadow(0 0 22px rgba(244, 114, 182, 0.65));
-            animation: fairyHappyDance 0.95s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.9)) drop-shadow(0 0 24px rgba(244, 114, 182, 0.7));
+            animation: fairyHappyDance 0.92s ease-in-out infinite;
         }
 
         @keyframes fairyHappyDance {
-            0% { transform: translateY(6px) rotate(-8deg) scale(0.95); }
-            35% { transform: translateY(-14px) rotate(9deg) scale(1.12); }
-            70% { transform: translateY(2px) rotate(-6deg) scale(1.03); }
-            100% { transform: translateY(6px) rotate(-8deg) scale(0.95); }
+            0% { transform: translateY(6px) rotate(-9deg) scale(0.95); }
+            35% { transform: translateY(-15px) rotate(10deg) scale(1.14); }
+            70% { transform: translateY(2px) rotate(-7deg) scale(1.04); }
+            100% { transform: translateY(6px) rotate(-9deg) scale(0.95); }
         }
 
         .fairy-orbit-badge {
             position: absolute;
-            font-size: 1.15rem;
+            font-size: 1.18rem;
             z-index: 2;
-            animation: fairySparkleOrbit 1.4s ease-in-out infinite;
+            animation: fairySparkleOrbit 1.35s ease-in-out infinite;
         }
 
-        .fairy-orbit-badge.b1 { top: 8px; left: 16px; animation-delay: 0s; }
-        .fairy-orbit-badge.b2 { top: 6px; right: 16px; animation-delay: 0.25s; }
-        .fairy-orbit-badge.b3 { bottom: 10px; left: 20px; animation-delay: 0.5s; }
-        .fairy-orbit-badge.b4 { bottom: 10px; right: 20px; animation-delay: 0.75s; }
-        .fairy-orbit-badge.b5 { top: 44px; left: 4px; animation-delay: 0.35s; }
-        .fairy-orbit-badge.b6 { top: 44px; right: 4px; animation-delay: 0.65s; }
+        .fairy-orbit-badge.b1 { top: 6px; left: 16px; animation-delay: 0s; }
+        .fairy-orbit-badge.b2 { top: 4px; right: 16px; animation-delay: 0.22s; }
+        .fairy-orbit-badge.b3 { bottom: 8px; left: 20px; animation-delay: 0.44s; }
+        .fairy-orbit-badge.b4 { bottom: 8px; right: 20px; animation-delay: 0.66s; }
+        .fairy-orbit-badge.b5 { top: 44px; left: 2px; animation-delay: 0.33s; }
+        .fairy-orbit-badge.b6 { top: 44px; right: 2px; animation-delay: 0.55s; }
 
         @keyframes fairySparkleOrbit {
             0% { transform: scale(0.55) rotate(-18deg) translateY(4px); opacity: 0.45; }
-            50% { transform: scale(1.3) rotate(18deg) translateY(-8px); opacity: 1; }
+            50% { transform: scale(1.32) rotate(18deg) translateY(-8px); opacity: 1; }
             100% { transform: scale(0.55) rotate(-18deg) translateY(4px); opacity: 0.45; }
         }
 
         .fairy-fun-wave-bar {
-            width: 190px;
+            width: 200px;
             height: 6px;
             border-radius: 999px;
             background: rgba(255, 255, 255, 0.12);
@@ -261,7 +321,7 @@
             width: 55%;
             border-radius: 999px;
             background: linear-gradient(90deg, #f472b6, #fde047, #c084fc, #fde047);
-            animation: magicBarSlide 1.15s ease-in-out infinite alternate;
+            animation: magicBarSlide 1.1s ease-in-out infinite alternate;
         }
 
         @keyframes magicBarSlide {
@@ -314,13 +374,68 @@
             100% { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95)); }
         }
 
-        .wand-wheel-ring {
-            transition: transform 0.9s cubic-bezier(0.22, 0.88, 0.32, 1);
-            transform-origin: 170px 140px;
+        /* Peri Değneği Sallama ve Ekrana Vurma Animasyonu */
+        #fairyBodyAndWandGroup {
+            transform-origin: 138px 135px;
         }
 
-        .wand-wheel-ring.spinning {
-            transform: rotate(var(--wheel-spin, 720deg));
+        #fairyWandArmGroup {
+            transform-origin: 192px 118px;
+        }
+
+        .fairy-wand-waving #fairyBodyAndWandGroup {
+            animation: fairyHoverFloat 1.2s ease-in-out infinite;
+        }
+
+        .fairy-wand-waving #fairyWandArmGroup {
+            animation: wandWaveRepeated 0.48s ease-in-out infinite;
+        }
+
+        @keyframes fairyHoverFloat {
+            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+            50% { transform: translate(6px, -8px) rotate(2.5deg); }
+        }
+
+        @keyframes wandWaveRepeated {
+            0% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(-28deg) scale(1.06); }
+            50% { transform: rotate(22deg) scale(1.04); }
+            75% { transform: rotate(-24deg) scale(1.07); }
+            100% { transform: rotate(0deg) scale(1); }
+        }
+
+        .fairy-wand-striking #fairyBodyAndWandGroup {
+            animation: fairyStrikeForward 0.58s cubic-bezier(0.22, 0.95, 0.35, 1) forwards;
+        }
+
+        .fairy-wand-striking #fairyWandArmGroup {
+            animation: wandSlamDownScreen 0.58s cubic-bezier(0.18, 0.96, 0.28, 1) forwards;
+        }
+
+        @keyframes fairyStrikeForward {
+            0% { transform: translate(0px, 0px) rotate(0deg) scale(1); }
+            35% { transform: translate(-14px, -10px) rotate(-6deg) scale(0.97); }
+            72% { transform: translate(34px, 24px) rotate(11deg) scale(1.14); }
+            100% { transform: translate(18px, 10px) rotate(4deg) scale(1.04); }
+        }
+
+        @keyframes wandSlamDownScreen {
+            0% { transform: rotate(-20deg) scale(1.05); }
+            35% { transform: rotate(-42deg) scale(1.12); }
+            72% { transform: rotate(46deg) scale(1.25); }
+            100% { transform: rotate(12deg) scale(1.08); }
+        }
+
+        .wand-tip-flash-active {
+            animation: wandTipSuperFlash 0.65s ease-out forwards;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        @keyframes wandTipSuperFlash {
+            0% { transform: scale(1); filter: drop-shadow(0 0 8px #fde047); }
+            45% { transform: scale(2.6); filter: drop-shadow(0 0 28px #ffffff) drop-shadow(0 0 42px #fde047); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 10px #fde047); }
         }
 
         .dealer-stage {
@@ -382,11 +497,11 @@
 
         .coffee-loader-title {
             font-family: 'Cinzel', serif;
-            font-size: 1.02rem;
+            font-size: 1.04rem;
             font-weight: 900;
-            letter-spacing: 0.8px;
+            letter-spacing: 1px;
             color: #fde047;
-            text-shadow: 0 0 14px rgba(253, 224, 71, 0.55);
+            text-shadow: 0 0 14px rgba(253, 224, 71, 0.65);
         }
 
         .coffee-loader-sub {
@@ -810,48 +925,6 @@
 
         .reading-paragraph:last-child { margin-bottom: 0; }
 
-        .natal-ledger-box {
-            background: rgba(14, 7, 35, 0.88);
-            border: 1px solid rgba(243, 220, 138, 0.34);
-            border-radius: 13px;
-            padding: 14px;
-        }
-
-        .natal-ledger-title {
-            font-family: 'Cinzel', serif;
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: #f3dc8a;
-            margin-bottom: 10px;
-            padding-bottom: 6px;
-            border-bottom: 1px solid rgba(229, 193, 88, 0.22);
-        }
-
-        .natal-ledger-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 8px;
-        }
-
-        @media (max-width: 620px) {
-            .natal-ledger-grid { grid-template-columns: 1fr; }
-        }
-
-        .natal-ledger-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 8px;
-            background: rgba(28, 16, 66, 0.72);
-            border: 1px solid rgba(168, 125, 255, 0.22);
-            border-radius: 9px;
-            padding: 8px 11px;
-            font-size: 0.83rem;
-        }
-
-        .natal-body-name { color: #f3dc8a; font-weight: 700; }
-        .natal-body-val { color: #f5f3ff; font-weight: 600; text-align: right; }
-
         .advice-callout-box {
             background: linear-gradient(165deg, rgba(46, 23, 98, 0.75) 0%, rgba(18, 9, 44, 0.92) 100%);
             border: 1px solid rgba(243, 220, 138, 0.45);
@@ -1110,6 +1183,7 @@
 </head>
 <body class="guest-locked">
     <div id="fullScreenShimmer" class="top-shimmer-wash"></div>
+    <div id="wandLightBlastOverlay" class="wand-screen-blast"></div>
 
     <div class="app-shell">
         <div id="pwaInstallBanner" class="pwa-install-banner">
@@ -1289,7 +1363,7 @@
             <section id="view-natal" class="view-panel">
                 <div class="main-card">
                     <div class="card-title">Doğum Haritası</div>
-                    <div class="card-sub">Doğum tarihi, doğum saati ve doğum yeri bilgilerini girerek tam gökyüzü yerleşimlerini hesaplat ve yorumunu al.</div>
+                    <div class="card-sub">Doğum tarihi, doğum saati ve doğum yeri bilgilerini gir; yapay zeka üzerinden en doğru ve en detaylı doğum haritası analizini al.</div>
 
                     <div class="grid-2">
                         <div class="field">
@@ -1320,7 +1394,7 @@
                     <button type="button" class="btn-gold" id="btnAnalyzeNatal" onclick="analyzeNatal()">Doğum Haritamı Hesapla ve Yorumla</button>
 
                     <div class="info-callout" id="natalResult">
-                        Doğum tarihi, doğum saati ve doğum yeri bilgilerini girerek haritandaki tüm yerleşimlerin doğru derecelerini ve yorumunu alabilirsin.
+                        Doğum tarihi, doğum saati ve doğum yeri bilgilerini girerek haritandaki tüm yerleşimlerin detaylı yapay zeka analizini alabilirsin.
                     </div>
                 </div>
             </section>
@@ -1337,7 +1411,7 @@
                     </div>
 
                     <div class="wand-stage">
-                        <div class="wand-interactive-wrap" onclick="castMagicWand()">
+                        <div class="wand-interactive-wrap" id="wandInteractiveWrap" onclick="castMagicWand()">
                             <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Uçan perinin değneğinin ucundaki yıldıza dokun ve soruyu yanıtla" style="position:absolute; right:16px; top:8px; width:100px; height:100px; border-radius:50%; background:transparent; border:none; padding:0; margin:0; z-index:30; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent;"></button>
                             <svg id="flyingFairySvg" viewBox="0 0 340 275" width="340" height="275" style="max-width:100%; height:auto; position:relative; z-index:5; overflow:visible;">
                                 <defs>
@@ -1391,8 +1465,7 @@
                                     <circle cx="68" cy="140" r="3" fill="#e879f9" opacity="0.75"/>
                                 </g>
 
-                                <g>
-                                    <animateTransform attributeName="transform" type="translate" values="0,4; 0,-9; 0,4" dur="3.1s" repeatCount="indefinite"/>
+                                <g id="fairyBodyAndWandGroup">
                                     <g>
                                         <path d="M126 126 C72 64, 24 76, 36 124 C44 152, 88 152, 124 138 Z" fill="url(#fairyWingGrad)" stroke="#fef08a" stroke-width="1.4"/>
                                         <path d="M124 142 C78 148, 46 178, 66 202 C82 220, 112 192, 128 152 Z" fill="url(#fairyWingGrad)" stroke="#e9d5ff" stroke-width="1.2"/>
@@ -1416,17 +1489,20 @@
                                     <circle cx="133" cy="95" r="1.8" fill="#2e1065"/>
                                     <circle cx="143" cy="95" r="1.8" fill="#2e1065"/>
                                     <path d="M135 102 Q138.5 105 142 102" fill="none" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
-                                    <path d="M148 124 Q176 122 198 112" fill="none" stroke="url(#fairySkin)" stroke-width="6.5" stroke-linecap="round"/>
-                                    <circle cx="200" cy="111" r="4.5" fill="url(#fairySkin)" stroke="url(#fairyGold)" stroke-width="1"/>
-                                    <line x1="190" y1="122" x2="262" y2="56" stroke="url(#fairyGold)" stroke-width="5.5" stroke-linecap="round"/>
-                                    <circle cx="212" cy="102" r="3.2" fill="#ffffff"/>
-                                    <circle cx="236" cy="80" r="3.5" fill="#fef08a"/>
-                                    <circle cx="264" cy="54" r="32" fill="url(#wandTipBurst)"/>
-                                    <g id="wandTipHitArea" transform="translate(264, 54)" style="cursor:pointer; pointer-events:all;" role="button" tabindex="0" aria-label="Uçan perinin sihirli değneğine dokun">
-                                        <circle cx="0" cy="0" r="46" fill="rgba(255,255,255,0.001)"/>
-                                        <polygon points="0,-21 6,-7 21,-5 9.8,4.6 13.2,20 0,11.8 -13.2,20 -9.8,4.6 -21,-5 -6,-7" fill="#ffffff" stroke="#fde047" stroke-width="1.6" style="pointer-events:all;">
-                                            <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.5s" repeatCount="indefinite"/>
-                                        </polygon>
+
+                                    <g id="fairyWandArmGroup">
+                                        <path d="M148 124 Q176 122 198 112" fill="none" stroke="url(#fairySkin)" stroke-width="6.5" stroke-linecap="round"/>
+                                        <circle cx="200" cy="111" r="4.5" fill="url(#fairySkin)" stroke="url(#fairyGold)" stroke-width="1"/>
+                                        <line x1="190" y1="122" x2="262" y2="56" stroke="url(#fairyGold)" stroke-width="5.5" stroke-linecap="round"/>
+                                        <circle cx="212" cy="102" r="3.2" fill="#ffffff"/>
+                                        <circle cx="236" cy="80" r="3.5" fill="#fef08a"/>
+                                        <circle id="wandTipGlowCircle" cx="264" cy="54" r="32" fill="url(#wandTipBurst)"/>
+                                        <g id="wandTipHitArea" transform="translate(264, 54)" style="cursor:pointer; pointer-events:all;" role="button" tabindex="0" aria-label="Uçan perinin sihirli değneğine dokun">
+                                            <circle cx="0" cy="0" r="46" fill="rgba(255,255,255,0.001)"/>
+                                            <polygon id="wandStarPolygon" points="0,-21 6,-7 21,-5 9.8,4.6 13.2,20 0,11.8 -13.2,20 -9.8,4.6 -21,-5 -6,-7" fill="#ffffff" stroke="#fde047" stroke-width="1.6" style="pointer-events:all;">
+                                                <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="4.5s" repeatCount="indefinite"/>
+                                            </polygon>
+                                        </g>
                                     </g>
                                 </g>
                             </svg>
@@ -1688,12 +1764,6 @@
             } catch (e) {
                 return false;
             }
-        }
-
-        function safeStorageRemove(key) {
-            try {
-                window.localStorage.removeItem(key);
-            } catch (e) {}
         }
 
         function getMember() {
@@ -2146,10 +2216,7 @@
                 text = text.replace(/\*\*/g, '');
             }
 
-            // Fix common typo seen in coffee reading screenshot ("enerjiyse" -> "enerjiye")
             text = text.replace(/\benerjiyse\b/gi, 'enerjiye');
-
-            // Repair explicit hyphenated word wraps across lines ("tel-\nvenin" -> "telvenin")
             text = text.replace(/([A-Za-zÇĞİÖŞÜçğıöşü])\s*-\s*\n+\s*([A-Za-zÇĞİÖŞÜçğıöşü])/g, '$1$2');
 
             const blocks = text.split(/\n\s*\n+/);
@@ -2170,7 +2237,6 @@
                         merged = line;
                         continue;
                     }
-                    // If previous line ends with a hyphen (word split across lines), join directly
                     if (merged.endsWith('-') && /^[a-zçğıöşüA-ZÇĞİÖŞÜ]/.test(line)) {
                         merged = merged.slice(0, -1) + line;
                     } else if (/^[-•*]|^\d+[.)]/.test(line)) {
@@ -2210,7 +2276,6 @@
 
             const member = getMember();
             const memberName = member && member.fullName ? member.fullName : 'Üye';
-            const natal = getAutomaticNatalContext(member);
             const images = activeSlots.map(id => uploadedImageData[id]).filter(Boolean);
 
             box.innerHTML = `
@@ -2225,12 +2290,11 @@
                 const sysPrompt =
                     'Sen NERİAH kahve falı yorumcususun. Kullanıcının yüklediği fincan/tabak fotoğraflarını ve yazdığı niyeti/soruyu doğrudan merkeze alarak akıcı, samimi, gerçekçi ve uzun paragraflar halinde Türkçe yorum yaz. ' +
                     'Sabit kalıp cümleler kullanma; kullanıcının yazdığı niyete doğrudan cevap veren, 3 uzun paragraftan oluşan özgün bir yorum sun. ' +
-                    'Metinde astroloji, harita, numeroloji veya sistem adı geçirme; arka plandaki veriyi yalnızca sezgisel derinlik için kendi içinde kullan. Yazım ve noktalama kurallarına dikkat et, kelimeleri satır ortasında bölme ve yıldız (**) veya madde işareti kullanma.';
+                    'Yazım ve noktalama kurallarına dikkat et, kelimeleri satır ortasında bölme ve yıldız (**) veya madde işareti kullanma.';
 
                 const usrPrompt =
                     `Danışan: ${memberName}. Yüklenen açı sayısı: ${activeSlots.length}. ` +
                     `Danışanın niyeti / sorusu: "${note || 'Genel niyet ve önündeki akış'}". ` +
-                    `[Gizli Arka Plan]: Güneş ${natal.sunInfo.sign}, Ay ${natal.moonP ? natal.moonP.signObj.sign : ''}, Yaşam Yolu ${natal.lifePath}. ` +
                     `Fotoğraflardaki telve/şekil izlenimleriyle kullanıcının niyetini harmanlayarak 3 uzun paragraflık özgün yorum yaz.`;
 
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, images, { temperature: 0.92 });
@@ -2577,206 +2641,7 @@
             if (tBoxReset) { tBoxReset.style.display = 'none'; tBoxReset.innerHTML = ''; }
         }
 
-        /* 4. DOĞUM HARİTASI HESAPLAMA + YORUMU */
-        const ZODIAC_SIGNS = [
-            { sign: 'Koç', symbol: '♈', element: 'Ateş', modality: 'Öncü', rulerTrad: 'Mars' },
-            { sign: 'Boğa', symbol: '♉', element: 'Toprak', modality: 'Sabit', rulerTrad: 'Venüs' },
-            { sign: 'İkizler', symbol: '♊', element: 'Hava', modality: 'Değişken', rulerTrad: 'Merkür' },
-            { sign: 'Yengeç', symbol: '♋', element: 'Su', modality: 'Öncü', rulerTrad: 'Ay' },
-            { sign: 'Aslan', symbol: '♌', element: 'Ateş', modality: 'Sabit', rulerTrad: 'Güneş' },
-            { sign: 'Başak', symbol: '♍', element: 'Toprak', modality: 'Değişken', rulerTrad: 'Merkür' },
-            { sign: 'Terazi', symbol: '♎', element: 'Hava', modality: 'Öncü', rulerTrad: 'Venüs' },
-            { sign: 'Akrep', symbol: '♏', element: 'Su', modality: 'Sabit', rulerTrad: 'Mars' },
-            { sign: 'Yay', symbol: '♐', element: 'Ateş', modality: 'Değişken', rulerTrad: 'Jüpiter' },
-            { sign: 'Oğlak', symbol: '♑', element: 'Toprak', modality: 'Sabit', rulerTrad: 'Satürn' },
-            { sign: 'Kova', symbol: '♒', element: 'Hava', modality: 'Sabit', rulerTrad: 'Satürn' },
-            { sign: 'Balık', symbol: '♓', element: 'Su', modality: 'Değişken', rulerTrad: 'Jüpiter' }
-        ];
-
-        const TR_DISTRICT_COORDS = {
-            'bayrampasa': { lat: 41.0467, lon: 28.9022 },
-            'bakirkoy': { lat: 40.9801, lon: 28.8720 },
-            'bagcilar': { lat: 41.0390, lon: 28.8567 },
-            'kadikoy': { lat: 40.9901, lon: 29.0292 },
-            'besiktas': { lat: 41.0422, lon: 29.0067 },
-            'sisli': { lat: 41.0602, lon: 28.9877 },
-            'uskudar': { lat: 41.0234, lon: 29.0152 }
-        };
-
-        const TR_CITY_COORDS = {
-            'istanbul': { lat: 41.0082, lon: 28.9784 },
-            'ankara': { lat: 39.9334, lon: 32.8597 },
-            'izmir': { lat: 38.4237, lon: 27.1428 }
-        };
-
-        function normalizeTrKey(str) {
-            return String(str || '').toLocaleLowerCase('tr-TR')
-                .replace(/ı/g, 'i').replace(/ğ/g, 'g').replace(/ü/g, 'u')
-                .replace(/ş/g, 's').replace(/ö/g, 'o').replace(/ç/g, 'c')
-                .replace(/\s+/g, '').trim();
-        }
-
-        function resolveBirthCoords(cityRaw, districtRaw = '') {
-            const dKey = normalizeTrKey(districtRaw);
-            if (dKey && TR_DISTRICT_COORDS[dKey]) return TR_DISTRICT_COORDS[dKey];
-            const cKey = normalizeTrKey(cityRaw);
-            if (cKey && TR_CITY_COORDS[cKey]) return TR_CITY_COORDS[cKey];
-            return { lat: 41.0082, lon: 28.9784 };
-        }
-
-        function norm360(deg) {
-            let d = deg % 360;
-            if (d < 0) d += 360;
-            return d;
-        }
-
-        function degToRad(d) { return d * Math.PI / 180; }
-        function radToDeg(r) { return r * 180 / Math.PI; }
-
-        function getTurkeyUtcOffset(year, month, day) {
-            if (year > 2016 || (year === 2016 && (month > 9 || (month === 9 && day >= 8)))) return 3;
-            return 2;
-        }
-
-        function toJulianDay(year, month, day, utHour) {
-            let y = year, m = month;
-            if (m <= 2) { y -= 1; m += 12; }
-            const A = Math.floor(y / 100);
-            const B = 2 - A + Math.floor(A / 4);
-            return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + day + (utHour / 24.0) + B - 1524.5;
-        }
-
-        function solveKepler(Mdeg, e) {
-            const M = degToRad(norm360(Mdeg));
-            let E = M + e * Math.sin(M) * (1.0 + e * Math.cos(M));
-            for (let i = 0; i < 12; i++) E -= (E - e * Math.sin(E) - M) / (1 - e * Math.cos(E));
-            return E;
-        }
-
-        function computeAccuratePlacements(year, month, day, hour, minute, latDeg = 41.0082, lonDeg = 28.9784) {
-            const tzOffset = getTurkeyUtcOffset(year, month, day);
-            const utHour = (hour + minute / 60.0) - tzOffset;
-            const jd = toJulianDay(year, month, day, utHour);
-            const d = jd - 2451543.5;
-            const T = (jd - 2451545.0) / 36525.0;
-
-            const wSun = 282.9404 + 4.70935e-5 * d;
-            const eSun = 0.016709 - 1.151e-9 * d;
-            const MSun = norm360(356.0470 + 0.9856002585 * d);
-            const ESun = solveKepler(MSun, eSun);
-            const xvSun = Math.cos(ESun) - eSun;
-            const yvSun = Math.sqrt(1 - eSun * eSun) * Math.sin(ESun);
-            const vSun = radToDeg(Math.atan2(yvSun, xvSun));
-            const rSun = Math.sqrt(xvSun * xvSun + yvSun * yvSun);
-            const lonSun = norm360(vSun + wSun);
-            const xs = rSun * Math.cos(degToRad(lonSun));
-            const ys = rSun * Math.sin(degToRad(lonSun));
-
-            const Lp = norm360(218.3164477 + 481267.88123421 * T);
-            const D = norm360(297.8501921 + 445267.1114034 * T);
-            const M = norm360(357.5291092 + 35999.0502909 * T);
-            const Mp = norm360(134.9633964 + 477198.8675055 * T);
-            const F = norm360(93.2720950 + 483202.0175233 * T);
-            const lonMoon = norm360(Lp + 6.288774 * Math.sin(degToRad(Mp)) + 1.274027 * Math.sin(degToRad(2 * D - Mp)) + 0.658314 * Math.sin(degToRad(2 * D)) + 0.213618 * Math.sin(degToRad(2 * Mp)) - 0.185116 * Math.sin(degToRad(M)) - 0.114332 * Math.sin(degToRad(2 * F)));
-            const lonNorthNode = norm360(125.04452 - 1934.136261 * T);
-            const lonSouthNode = norm360(lonNorthNode + 180);
-
-            const elements = {
-                'Merkür': { N: 48.3313 + 3.24587e-5 * d, i: 7.0047 + 5.00e-8 * d, w: 29.1241 + 1.01444e-5 * d, a: 0.387098, e: 0.205635 + 5.59e-10 * d, M: 168.6562 + 4.0923344368 * d },
-                'Venüs': { N: 76.6799 + 2.46590e-5 * d, i: 3.3946 + 2.75e-8 * d, w: 54.8910 + 1.38374e-5 * d, a: 0.723330, e: 0.006773 - 1.302e-9 * d, M: 48.0052 + 1.6021302244 * d },
-                'Mars': { N: 49.5574 + 2.11081e-5 * d, i: 1.8497 - 1.78e-8 * d, w: 286.5016 + 2.92961e-5 * d, a: 1.523688, e: 0.093405 + 2.516e-9 * d, M: 18.6021 + 0.5240207766 * d },
-                'Jüpiter': { N: 100.4542 + 2.76854e-5 * d, i: 1.3030 - 1.557e-7 * d, w: 273.8777 + 1.64505e-5 * d, a: 5.20256, e: 0.048498 + 4.469e-9 * d, M: 19.8950 + 0.0830853001 * d },
-                'Satürn': { N: 113.6634 + 2.38980e-5 * d, i: 2.4886 - 1.081e-7 * d, w: 339.3939 + 2.97661e-5 * d, a: 9.55475, e: 0.055546 - 9.499e-9 * d, M: 316.9670 + 0.0334442282 * d }
-            };
-
-            function helioToGeo(el) {
-                const E = solveKepler(el.M, el.e);
-                const xv = el.a * (Math.cos(E) - el.e);
-                const yv = el.a * Math.sqrt(1 - el.e * el.e) * Math.sin(E);
-                const v = radToDeg(Math.atan2(yv, xv));
-                const r = Math.sqrt(xv * xv + yv * yv);
-                const Nrad = degToRad(el.N), irad = degToRad(el.i), vwRad = degToRad(v + el.w);
-                const xh = r * (Math.cos(Nrad) * Math.cos(vwRad) - Math.sin(Nrad) * Math.sin(vwRad) * Math.cos(irad));
-                const yh = r * (Math.sin(Nrad) * Math.cos(vwRad) + Math.cos(Nrad) * Math.sin(vwRad) * Math.cos(irad));
-                return norm360(radToDeg(Math.atan2(yh - ys, xh - xs)));
-            }
-
-            const gmst = norm360(280.46061837 + 360.98564736629 * (jd - 2451545.0));
-            const lst = norm360(gmst + lonDeg);
-            const eps = 23.4392911 - 0.0130042 * T;
-            const ramc = degToRad(lst), epsRad = degToRad(eps), latRad = degToRad(latDeg);
-            let mc = norm360(radToDeg(Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(epsRad))));
-            if (Math.abs(mc - lst) > 90 && Math.abs(mc - lst) < 270) mc = norm360(mc + 180);
-            const asc = norm360(radToDeg(Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(epsRad) + Math.tan(latRad) * Math.sin(epsRad)))));
-            const ascSignIdx = Math.floor(asc / 30) % 12;
-            const mcSignIdx = Math.floor(mc / 30) % 12;
-
-            const rawList = [
-                { name: 'Güneş', deg: lonSun },
-                { name: 'Ay', deg: lonMoon },
-                { name: 'Merkür', deg: helioToGeo(elements['Merkür']) },
-                { name: 'Venüs', deg: helioToGeo(elements['Venüs']) },
-                { name: 'Mars', deg: helioToGeo(elements['Mars']) },
-                { name: 'Jüpiter', deg: helioToGeo(elements['Jüpiter']) },
-                { name: 'Satürn', deg: helioToGeo(elements['Satürn']) },
-                { name: 'Kuzey Ay Düğümü', deg: lonNorthNode },
-                { name: 'Güney Ay Düğümü', deg: lonSouthNode }
-            ];
-
-            const placements = rawList.map(b => {
-                const normDeg = norm360(b.deg);
-                const signIdx = Math.floor(normDeg / 30) % 12;
-                return {
-                    ...b,
-                    deg: normDeg,
-                    signIdx,
-                    degInSign: (normDeg % 30).toFixed(1),
-                    signObj: ZODIAC_SIGNS[signIdx],
-                    house: ((signIdx - ascSignIdx + 12) % 12) + 1
-                };
-            });
-
-            return {
-                placements,
-                ascInfo: {
-                    ascDegRaw: asc,
-                    mcDegRaw: mc,
-                    ascIndex: ascSignIdx,
-                    ascSign: ZODIAC_SIGNS[ascSignIdx].sign,
-                    ascSymbol: ZODIAC_SIGNS[ascSignIdx].symbol,
-                    ascDeg: (asc % 30).toFixed(1),
-                    mcSignIndex: mcSignIdx,
-                    mcSign: ZODIAC_SIGNS[mcSignIdx].sign,
-                    mcSymbol: ZODIAC_SIGNS[mcSignIdx].symbol,
-                    mcDeg: (mc % 30).toFixed(1),
-                    tzOffset
-                }
-            };
-        }
-
-        function buildOrderedNatalLedgerHtml(sunInfo, ascInfo, placements) {
-            const byName = {};
-            placements.forEach(p => { byName[p.name] = p; });
-            const rows = [
-                { label: 'Güneş Burcu', value: `${byName['Güneş'].signObj.symbol} ${byName['Güneş'].signObj.sign} (${byName['Güneş'].degInSign}°) • ${byName['Güneş'].house}. Ev` },
-                { label: 'Ay Burcu', value: `${byName['Ay'].signObj.symbol} ${byName['Ay'].signObj.sign} (${byName['Ay'].degInSign}°) • ${byName['Ay'].house}. Ev` },
-                { label: 'Yükselen (ASC)', value: `${ascInfo.ascSymbol} ${ascInfo.ascSign} (${ascInfo.ascDeg}°)` },
-                { label: 'Tepe Noktası (MC)', value: `${ascInfo.mcSymbol} ${ascInfo.mcSign} (${ascInfo.mcDeg}°)` },
-                ...placements.slice(2).map(p => ({
-                    label: p.name,
-                    value: `${p.signObj.symbol} ${p.signObj.sign} (${p.degInSign}°) • ${p.house}. Ev`
-                }))
-            ];
-            return `
-                <div class="natal-ledger-box">
-                    <div class="natal-ledger-title">HARİTA YERLEŞİMLERİ (UTC+${ascInfo.tzOffset})</div>
-                    <div class="natal-ledger-grid">
-                        ${rows.map(r => `<div class="natal-ledger-item"><span class="natal-body-name">${escapeHtml(r.label)}</span><span class="natal-body-val">${escapeHtml(r.value)}</span></div>`).join('')}
-                    </div>
-                </div>
-            `;
-        }
-
+        /* 4. DOĞUM HARİTASI — DİREKT YAPAY ZEKADAN EN DOĞRU VE EN DETAYLI ANALİZ + 5-6 SN ANALİZ EDİLİYOR... ANİMASYONU */
         let isNatalRunning = false;
 
         async function analyzeNatal() {
@@ -2799,38 +2664,52 @@
             isNatalRunning = true;
             if (btn) btn.disabled = true;
 
-            const [y, m, d] = dateVal.split('-').map(Number);
-            const [hh, mm] = timeVal.split(':').map(Number);
-            const coords = resolveBirthCoords(city, district);
-            const computed = computeAccuratePlacements(y, m, d, hh, mm, coords.lat, coords.lon);
-            const pMap = {};
-            computed.placements.forEach(p => { pMap[p.name] = p; });
+            const animDurationMs = 5600;
+            const animStartedAt = Date.now();
+
             const member = getMember();
             const memberName = member && member.fullName ? member.fullName : 'Üye';
             const placeFull = `${country} / ${city} / ${district}`;
-            const ledgerHtml = buildOrderedNatalLedgerHtml(pMap['Güneş'].signObj, computed.ascInfo, computed.placements);
 
             box.innerHTML = `
-                <div class="single-title-report">
-                    <div class="main-gold-heading">DOĞUM HARİTASI ANALİZİ • ${escapeHtml(memberName.toUpperCase())}</div>
-                    ${ledgerHtml}
-                    <div class="coffee-loader-box"><div class="coffee-loader-sub">Doğum haritanız yorumlanıyor...</div></div>
+                <div class="fairy-fun-stage">
+                    <div class="fairy-play-arena" aria-hidden="true">
+                        <span class="fairy-orbit-badge b1">✨</span>
+                        <span class="fairy-orbit-badge b2">🌟</span>
+                        <span class="fairy-orbit-badge b3">💫</span>
+                        <span class="fairy-orbit-badge b4">🦋</span>
+                        <span class="fairy-orbit-badge b5">⭐</span>
+                        <span class="fairy-orbit-badge b6">💖</span>
+                        <div class="fairy-bouncing-hero">🧚‍♀️</div>
+                    </div>
+                    <div class="coffee-loader-title">ANALİZ EDİLİYOR...</div>
+                    <div class="fairy-fun-wave-bar" aria-hidden="true"></div>
                 </div>
             `;
 
             try {
-                const summary = computed.placements.map(p => `${p.name}: ${p.signObj.sign} ${p.degInSign}° (${p.house}. ev)`).join(', ');
-                const aiText = await callGeminiDirect(
-                    'Sen deneyimli bir astrologsun. Verilen doğum haritası yerleşimlerine dayanarak uzun, akıcı ve anlaşılır Türkçe paragraflar yaz. Yıldız (**) kullanma.',
-                    `Danışan: ${memberName}, Yer: ${placeFull}, Yükselen: ${computed.ascInfo.ascSign} ${computed.ascInfo.ascDeg}°, Yerleşimler: ${summary}. Kişilik, duygular, ilişkiler ve iş/kariyer hakkında uzun paragraflar halinde yorumla.`,
-                    [],
-                    { temperature: 0.9 }
-                );
+                const sysPrompt =
+                    'Sen uzman bir astroloğsun. Kullanıcının verdiği doğum tarihi, doğum saati ve doğum yeri (ülke, il, ilçe) bilgilerine dayanarak en doğru gökyüzü konumlarını (Güneş, Ay, Yükselen/ASC, Tepe Noktası/MC, Merkür, Venüs, Mars, Jüpiter, Satürn, Uranüs, Neptün, Plüton, Kuzey ve Güney Ay Düğümleri, burç dereceleri ve ev yerleşimleri) dikkate al ve son derece ayrıntılı, derinlikli, akıcı ve anlaşılır Türkçe paragraflar halinde kapsamlı bir doğum haritası analizi sun. ' +
+                    'Kişilik yapısı, duygusal dünya, zihin ve iletişim biçimi, aşk ve ilişkiler, kariyer ve yaşam yönü ile içsel potansiyelleri en ince ayrıntısına kadar, uzun ve zengin paragraflar halinde anlat. Yıldız (**) veya madde işareti kullanma.';
+
+                const usrPrompt =
+                    `Danışan Ad Soyad: ${memberName}\n` +
+                    `Doğum Tarihi: ${dateVal}\n` +
+                    `Doğum Saati: ${timeVal}\n` +
+                    `Doğum Yeri: ${placeFull}\n` +
+                    `Bu bilgilere göre en doğru ve en detaylı doğum haritası analizini çıkar. Yerleşimleri (derece ve ev bilgileriyle birlikte) netleştir ve karakter, duygular, ilişkiler, kariyer ve dönüşüm alanlarını uzun paragraflar halinde derinlemesine yorumla.`;
+
+                const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.78, topP: 0.94 });
+
+                const elapsed = Date.now() - animStartedAt;
+                if (elapsed < animDurationMs) {
+                    await waitMs(animDurationMs - elapsed);
+                }
+
                 const paras = normalizeReadingParagraphs(aiText);
                 box.innerHTML = `
                     <div class="single-title-report">
                         <div class="main-gold-heading">DOĞUM HARİTASI ANALİZİ • ${escapeHtml(memberName.toUpperCase())}</div>
-                        ${ledgerHtml}
                         <div class="reading-body-box">
                             ${paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
                         </div>
@@ -2838,10 +2717,13 @@
                 `;
                 localStorage.setItem('neriah_natal_profile_v1', JSON.stringify({ dateVal, timeVal, country, city, district }));
             } catch (err) {
+                const elapsed = Date.now() - animStartedAt;
+                if (elapsed < animDurationMs) {
+                    await waitMs(animDurationMs - elapsed);
+                }
                 box.innerHTML = `
                     <div class="single-title-report">
                         <div class="main-gold-heading">DOĞUM HARİTASI ANALİZİ • ${escapeHtml(memberName.toUpperCase())}</div>
-                        ${ledgerHtml}
                         <div class="reading-body-box" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>
                     </div>
                 `;
@@ -2860,59 +2742,7 @@
             return sum;
         }
 
-        /* 5. SİHİRLİ DEĞNEK — NERİAH PERİ SORUNU CEVAPLIYOR.. / NERİAH PERİ SORUNU CEVAPLADI.. */
-        function reduceNum(num, allowMaster = true) {
-            while (num > 9) {
-                if (allowMaster && (num === 11 || num === 22 || num === 33)) return num;
-                num = String(num).split('').reduce((acc, ch) => acc + Number(ch), 0);
-            }
-            return num;
-        }
-
-        function nameValue(str) {
-            const map = {
-                'a': 1, 'b': 2, 'c': 3, 'ç': 3, 'd': 4, 'e': 5, 'f': 6, 'g': 7, 'ğ': 7,
-                'h': 8, 'ı': 1, 'i': 9, 'j': 1, 'k': 2, 'l': 3, 'm': 4, 'n': 5,
-                'o': 6, 'ö': 6, 'p': 7, 'q': 8, 'r': 9, 's': 1, 'ş': 1, 't': 2,
-                'u': 3, 'ü': 3, 'v': 4, 'w': 5, 'x': 6, 'y': 7, 'z': 8
-            };
-            const total = String(str || '').toLocaleLowerCase('tr-TR').split('').reduce((acc, ch) => acc + (map[ch] || 0), 0);
-            return reduceNum(total || 7, true);
-        }
-
-        function buildBackgroundAnalysisDossier(member, natal, question, castCounter) {
-            const parts = ((natal && natal.dateVal) || (member && member.birthDate) || '1996-06-17').split('-').map(Number);
-            const lifePath = reduceNum(reduceNum(parts[0] || 1996, false) + reduceNum(parts[1] || 6, false) + reduceNum(parts[2] || 17, false));
-            const nameVib = nameValue(member && member.fullName ? member.fullName : '');
-            const qVib = nameValue(question);
-            const pMap = natal.pMap || {};
-
-            const chartSummary = [
-                `Güneş ${natal.sunInfo.sign} (${pMap['Güneş'] ? pMap['Güneş'].house + '. ev' : ''})`,
-                `Ay ${natal.moonP ? natal.moonP.signObj.sign : ''} (${natal.moonP ? natal.moonP.house + '. ev' : ''})`,
-                `Yükselen ${natal.ascInfo.ascSign} ${natal.ascInfo.ascDeg}°`,
-                pMap['Venüs'] ? `Venüs ${pMap['Venüs'].signObj.sign} (${pMap['Venüs'].house}. ev)` : '',
-                pMap['Mars'] ? `Mars ${pMap['Mars'].signObj.sign} (${pMap['Mars'].house}. ev)` : '',
-                pMap['Jüpiter'] ? `Jüpiter ${pMap['Jüpiter'].signObj.sign} (${pMap['Jüpiter'].house}. ev)` : '',
-                pMap['Satürn'] ? `Satürn ${pMap['Satürn'].signObj.sign} (${pMap['Satürn'].house}. ev)` : '',
-                pMap['Kuzey Ay Düğümü'] ? `KAD ${pMap['Kuzey Ay Düğümü'].signObj.sign} (${pMap['Kuzey Ay Düğümü'].house}. ev)` : ''
-            ].filter(Boolean).join(', ');
-
-            const now = new Date();
-            const dayOfYear = Math.floor((now - new Date(Date.UTC(now.getUTCFullYear(), 0, 0))) / 86400000);
-            const skySunSign = ZODIAC_SIGNS[Math.floor(norm360(280.466 + 0.98564736 * (dayOfYear - 1)) / 30) % 12].sign;
-            const skyMoonSign = ZODIAC_SIGNS[Math.floor(norm360(218.316 + 13.176396 * dayOfYear) / 30) % 12].sign;
-            const seedSalt = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
-
-            return {
-                chartSummary,
-                numerologySummary: `Yaşam Yolu ${lifePath}, İsim Titreşimi ${nameVib}, Soru Titreşimi ${qVib}, Sorgu #${castCounter}`,
-                astronomySummary: `Gökyüzü Güneş ${skySunSign}, Ay ${skyMoonSign}`,
-                synastrySummary: `Soru-Kişi uyum indeksi ${reduceNum(lifePath + qVib + nameVib, true)}`,
-                seedSalt
-            };
-        }
-
+        /* 5. SİHİRLİ DEĞNEK — DEĞNEĞİ BİRÇOK KERE SALLAMA, EKRANA VURMA, IŞIK PATLAMASI VE YANIT */
         function sanitizeWandOutput(rawText) {
             const monthsRegex = /\b(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\b/gi;
             const daysRegex = /\b(pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)\b/gi;
@@ -2930,113 +2760,80 @@
                 .trim();
         }
 
-        function getAutomaticNatalContext(member) {
-            let savedNatal = null;
-            try { savedNatal = JSON.parse(localStorage.getItem('neriah_natal_profile_v1') || 'null'); } catch (e) { savedNatal = null; }
-            const dateVal = (savedNatal && savedNatal.dateVal) || (member && member.birthDate) || '1996-06-17';
-            const timeVal = (savedNatal && savedNatal.timeVal) || '12:00';
-            const coords = resolveBirthCoords(savedNatal && savedNatal.city, savedNatal && savedNatal.district);
-            const [year, month, day] = dateVal.split('-').map(Number);
-            const [hour, minute] = timeVal.split(':').map(Number);
-            const computed = computeAccuratePlacements(year || 1996, month || 6, day || 17, hour || 12, minute || 0, coords.lat, coords.lon);
-            const pMap = {};
-            computed.placements.forEach(p => { pMap[p.name] = p; });
-            return {
-                dateVal,
-                timeVal,
-                pMap,
-                placements: computed.placements,
-                sunInfo: pMap['Güneş'].signObj,
-                ascInfo: computed.ascInfo,
-                moonP: pMap['Ay'],
-                lifePath: calcLifePath(dateVal)
-            };
-        }
-
         let isWandRunning = false;
         let wandCastCounter = 0;
-        let wandWheelAngle = 0;
-        let wandShimmerTimer = null;
 
-        function spinWandWheelAnimation() {
-            const wheelEl = document.getElementById('wandWheelGroup');
-            wandWheelAngle += 720 + ((wandCastCounter * 137 + Math.floor(Math.random() * 240)) % 720);
-            if (wheelEl) {
-                wheelEl.classList.remove('spinning');
-                void wheelEl.offsetWidth;
-                wheelEl.style.setProperty('--wheel-spin', `${wandWheelAngle}deg`);
-                wheelEl.classList.add('spinning');
+        function triggerWandBlastAndShake() {
+            const blastOverlay = document.getElementById('wandLightBlastOverlay');
+            if (blastOverlay) {
+                blastOverlay.classList.remove('active');
+                void blastOverlay.offsetWidth;
+                blastOverlay.classList.add('active');
+                setTimeout(() => {
+                    blastOverlay.classList.remove('active');
+                }, 1100);
+            }
+
+            const shockwave = document.createElement('div');
+            shockwave.className = 'wand-impact-shockwave';
+            document.body.appendChild(shockwave);
+            setTimeout(() => shockwave.remove(), 1000);
+
+            const tipCircle = document.getElementById('wandTipGlowCircle');
+            if (tipCircle) {
+                tipCircle.classList.remove('wand-tip-flash-active');
+                void tipCircle.offsetWidth;
+                tipCircle.classList.add('wand-tip-flash-active');
+                setTimeout(() => tipCircle.classList.remove('wand-tip-flash-active'), 700);
+            }
+
+            const shell = document.querySelector('.app-shell');
+            if (shell) {
+                shell.classList.remove('screen-impact-shake');
+                void shell.offsetWidth;
+                shell.classList.add('screen-impact-shake');
+                setTimeout(() => shell.classList.remove('screen-impact-shake'), 460);
+            }
+
+            const cx = window.innerWidth * 0.5;
+            const cy = window.innerHeight * 0.42;
+            for (let i = 0; i < 24; i++) {
+                const angle = (Math.PI * 2 * i) / 24 + (Math.random() * 0.25);
+                const dist = 70 + Math.random() * 140;
+                const spark = document.createElement('div');
+                spark.className = 'tap-spark';
+                spark.style.left = cx + 'px';
+                spark.style.top = cy + 'px';
+                spark.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
+                spark.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
+                const size = 9 + Math.random() * 11;
+                spark.style.width = size + 'px';
+                spark.style.height = size + 'px';
+                document.body.appendChild(spark);
+                setTimeout(() => spark.remove(), 750);
             }
         }
 
-        function triggerFullScreenShimmerForSeconds(durationMs = 5800) {
-            const overlay = document.getElementById('fullScreenShimmer');
-            if (overlay) {
-                overlay.classList.remove('active');
-                void overlay.offsetWidth;
-                overlay.style.animationDuration = `${(durationMs / 1000).toFixed(1)}s`;
-                overlay.classList.add('active');
-            }
+        async function playFairyWandWaveThenStrike() {
+            const wrap = document.getElementById('wandInteractiveWrap');
+            if (!wrap) return;
 
-            if (wandShimmerTimer) {
-                clearInterval(wandShimmerTimer);
-                wandShimmerTimer = null;
-            }
+            wrap.classList.remove('fairy-wand-striking');
+            wrap.classList.add('fairy-wand-waving');
 
-            const glyphs = ['✦', '✧', '★', '✶', '✩', '⋆'];
-            const startTime = Date.now();
+            // Değneği birkaç kere sallama süresi (~1.95 sn)
+            await waitMs(1950);
 
-            function spawnWave() {
-                if (Date.now() - startTime > durationMs - 400) return;
+            // Ekrana vurma anı
+            wrap.classList.remove('fairy-wand-waving');
+            void wrap.offsetWidth;
+            wrap.classList.add('fairy-wand-striking');
 
-                for (let i = 0; i < 6; i++) {
-                    const streak = document.createElement('div');
-                    streak.className = 'falling-light-streak';
-                    streak.style.left = (Math.random() * 98) + 'vw';
-                    streak.style.setProperty('--streak-w', (2 + Math.random() * 3.5).toFixed(1) + 'px');
-                    streak.style.setProperty('--streak-h', (120 + Math.random() * 110).toFixed(0) + 'px');
-                    streak.style.setProperty('--drift-x', ((Math.random() - 0.5) * 36).toFixed(0) + 'px');
-                    streak.style.setProperty('--fall-dur', (1.45 + Math.random() * 0.95).toFixed(2) + 's');
-                    document.body.appendChild(streak);
-                    setTimeout(() => streak.remove(), 2600);
-                }
+            await waitMs(380);
+            triggerWandBlastAndShake();
 
-                for (let j = 0; j < 8; j++) {
-                    const dot = document.createElement('div');
-                    dot.className = 'falling-sparkle';
-                    const sz = (5 + Math.random() * 7).toFixed(1);
-                    dot.style.width = sz + 'px';
-                    dot.style.height = sz + 'px';
-                    dot.style.left = (Math.random() * 98) + 'vw';
-                    dot.style.setProperty('--drift-x', ((Math.random() - 0.5) * 55).toFixed(0) + 'px');
-                    dot.style.setProperty('--fall-dur', (1.6 + Math.random() * 1.1).toFixed(2) + 's');
-                    document.body.appendChild(dot);
-                    setTimeout(() => dot.remove(), 2900);
-                }
-
-                for (let k = 0; k < 5; k++) {
-                    const st = document.createElement('div');
-                    st.className = 'falling-star-dot';
-                    st.style.left = (Math.random() * 96) + 'vw';
-                    st.style.setProperty('--glyph', `"${glyphs[Math.floor(Math.random() * glyphs.length)]}"`);
-                    st.style.setProperty('--st-size', (14 + Math.random() * 10).toFixed(0) + 'px');
-                    st.style.setProperty('--drift-x', ((Math.random() - 0.5) * 60).toFixed(0) + 'px');
-                    st.style.setProperty('--fall-dur', (1.7 + Math.random() * 1.1).toFixed(2) + 's');
-                    document.body.appendChild(st);
-                    setTimeout(() => st.remove(), 3000);
-                }
-            }
-
-            spawnWave();
-            wandShimmerTimer = setInterval(spawnWave, 420);
-
-            setTimeout(() => {
-                if (wandShimmerTimer) {
-                    clearInterval(wandShimmerTimer);
-                    wandShimmerTimer = null;
-                }
-                if (overlay) overlay.classList.remove('active');
-            }, durationMs);
+            await waitMs(360);
+            wrap.classList.remove('fairy-wand-striking');
         }
 
         async function castMagicWand() {
@@ -3055,37 +2852,18 @@
 
             isWandRunning = true;
             wandCastCounter += 1;
-            const animationDurationMs = 5800;
-            const animStartedAt = Date.now();
-            spinWandWheelAnimation();
-            triggerFullScreenShimmerForSeconds(animationDurationMs);
 
             const member = getMember();
             const memberName = member && member.fullName ? member.fullName : 'Üye';
-            const natal = getAutomaticNatalContext(member);
-            const dossier = buildBackgroundAnalysisDossier(member, natal, question, wandCastCounter);
+            const seedSalt = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
-            box.style.display = 'block';
-            box.innerHTML = `
-                <div class="fairy-fun-stage">
-                    <div class="fairy-play-arena" aria-hidden="true">
-                        <span class="fairy-orbit-badge b1">✨</span>
-                        <span class="fairy-orbit-badge b2">🌟</span>
-                        <span class="fairy-orbit-badge b3">💫</span>
-                        <span class="fairy-orbit-badge b4">🦋</span>
-                        <span class="fairy-orbit-badge b5">⭐</span>
-                        <span class="fairy-orbit-badge b6">💖</span>
-                        <div class="fairy-bouncing-hero">🧚‍♀️</div>
-                    </div>
-                    <div class="coffee-loader-title">NERİAH PERİ SORUNU CEVAPLIYOR..</div>
-                    <div class="fairy-fun-wave-bar" aria-hidden="true"></div>
-                </div>
-            `;
+            box.style.display = 'none';
+            box.innerHTML = '';
 
             try {
                 const systemPrompt =
                     'Sen NERİAH Peri bilincisin. Kullanıcının sorduğu soruyu doğrudan, sıcak, düzgün Türkçe (devrik ve yapay cümleler kurmadan) ve tam olarak konusuna odaklanarak yanıtla. ' +
-                    'KESİN GİZLİLİK KURALI: Yanıtında ve tavsiyende ASLA harita, doğum haritası, sinastri, numeroloji, yaşam yolu, yükselen, gezegen, burç, ev yerleşimi, astronomi veya hesaplama terimleri kullanma; bu verileri yalnızca arka planda sessizce değerlendirip kişinin ruh haline, sorusuna ve durumuna özel içgörüye dönüştür. ' +
+                    'KESİN GİZLİLİK KURALI: Yanıtında ve tavsiyende ASLA harita, doğum haritası, sinastri, numeroloji, yaşam yolu, yükselen, gezegen, burç, ev yerleşimi, astronomi veya hesaplama terimleri kullanma. ' +
                     'KESİN TARİH KURALI: Yanıtta ve tavsiyede ASLA tarih, gün adı, ay adı, yıl veya tarih aralığı verme. ' +
                     'HER SEFERİNDE FARKLI ÇİZGİ KURALI: Aynı soru veya farklı sorular sorulduğunda her seferinde yeni bir bakış açısı, taze cümleler ve farklı bir odakla yanıt ver; birbirini tekrar eden kalıp girişler kullanma. ' +
                     'Önce soruya doğrudan cevap veren 2 veya 3 uzun ve akıcı paragraf yaz. ' +
@@ -3093,15 +2871,13 @@
                     'Yıldız (**) veya madde işareti kullanma.';
 
                 const userPrompt =
-                    `Danışan: ${memberName}. Sorusu: "${question}". (Çekiliş #${wandCastCounter}, Çeşni: ${dossier.seedSalt}). ` +
-                    `[Gizli İçsel Veri - Asla Söz Etme]: ${dossier.chartSummary} | ${dossier.numerologySummary} | ${dossier.astronomySummary} | ${dossier.synastrySummary}. ` +
-                    `Soruyu doğrudan karşıla, gizli verilerden hiç bahsetmeden uzun paragraflar halinde yanıtla ve sonunda "NERİAH'IN SANA TAVSİYESİ :" başlığı altında soruya ve yanıta özel uzun bir tavsiye paragrafı yaz.`;
+                    `Danışan: ${memberName}. Sorusu: "${question}". (Çekiliş #${wandCastCounter}, Çeşni: ${seedSalt}). ` +
+                    `Soruyu doğrudan karşıla ve uzun paragraflar halinde yanıtla; sonunda "NERİAH'IN SANA TAVSİYESİ :" başlığı altında soruya ve yanıta özel uzun bir tavsiye paragrafı yaz.`;
 
-                const rawAi = await callGeminiDirect(systemPrompt, userPrompt, [], { temperature: 1.0, topP: 0.96 });
-                const elapsed = Date.now() - animStartedAt;
-                if (elapsed < animationDurationMs) {
-                    await waitMs(animationDurationMs - elapsed);
-                }
+                const animPromise = playFairyWandWaveThenStrike();
+                const aiPromise = callGeminiDirect(systemPrompt, userPrompt, [], { temperature: 1.0, topP: 0.96 });
+
+                const [_, rawAi] = await Promise.all([animPromise, aiPromise]);
 
                 const splitMarker = /NER[İI]AH['’]?\s*IN\s+SANA\s+TAVS[İI]YES[İI]\s*:?/i;
                 const rawParts = String(rawAi || '').split(splitMarker);
@@ -3109,6 +2885,7 @@
                 const answerParas = normalizeReadingParagraphs(rawParts[0] || rawAi, { sanitizeWand: true });
                 const adviceParas = normalizeReadingParagraphs(rawParts[1] || '', { sanitizeWand: true });
 
+                box.style.display = 'block';
                 box.innerHTML = `
                     <div class="single-title-report">
                         <div class="main-gold-heading">NERİAH PERİ SORUNU CEVAPLADI..</div>
@@ -3122,7 +2899,9 @@
                         </div>` : ''}
                     </div>
                 `;
+                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             } catch (err) {
+                box.style.display = 'block';
                 box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
             } finally {
                 isWandRunning = false;
@@ -3130,8 +2909,6 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            // #btnRegisterMember uses onclick="registerMember()" directly to avoid duplicate firing
-
             const wandTipHit = document.getElementById('wandTipHitArea');
             if (wandTipHit) {
                 wandTipHit.addEventListener('click', function(ev) {
