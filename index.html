@@ -688,7 +688,7 @@
             0% { opacity: 0; transform: translate(0, 0) scale(0.55) rotate(0deg); }
             20% { opacity: 1; }
             85% { opacity: 0.95; }
-            100% { opacity: 0; transform: translate(var(--tx, 40px), var(--ty, -20px)) scale(1.04) rotate(var(--rot, 10deg)); }
+            100% { opacity: 0; transform: translate(var(--tx, 40px), var(--ty, -20px)) scale(1.08) rotate(var(--rot, 10deg)); }
         }
 
         .coffee-loader-title {
@@ -1389,7 +1389,7 @@
         }
         @keyframes neriahAuraPulse {
             0%, 100% { transform: scale(0.96); opacity: 0.72; }
-            50%      { transform: scale(1.04); opacity: 1; }
+            50%      { transform: scale(1.08); opacity: 1; }
         }
         .fairy-layer-body {
             inset: 0;
@@ -1576,7 +1576,7 @@
             margin: 0;
             overflow: hidden;
             border-radius: 18px;
-            background: #0b061d;
+            background: transparent;
             box-shadow: none;
             cursor: pointer;
             user-select: none;
@@ -1604,14 +1604,115 @@
             transform: scale(1.18);
             transform-origin: center center;
             transition: transform 0.25s ease-out;
-            -webkit-mask-image: none;
-            mask-image: none;
+            -webkit-mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 68%, rgba(0,0,0,0.45) 86%, transparent 100%);
+            mask-image: radial-gradient(ellipse 84% 88% at 50% 48%, #000 68%, rgba(0,0,0,0.45) 86%, transparent 100%);
             image-rendering: -webkit-optimize-contrast;
             filter: contrast(1.14) saturate(1.26) brightness(1.08) drop-shadow(0 0 18px rgba(243, 220, 138, 0.28));
         }
+    
+        /* Seamless edge-blended fairy video (no square/box) */
+        .wand-edge-blend {
+            padding: 4px 0 14px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        .wand-seamless-wrap {
+            position: relative;
+            width: calc(100% + 32px);
+            margin-left: -16px;
+            margin-right: -16px;
+            aspect-ratio: 4 / 5.4;
+            min-height: 470px;
+            margin-top: -12px;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: visible;
+        }
+        .wand-seamless-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+        }
+        .wand-seamless-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, #160d35 0%, rgba(22, 13, 53, 0) 16%, rgba(18, 10, 44, 0) 80%, #0e0824 100%),
+                linear-gradient(90deg, #150c33 0%, rgba(21, 12, 51, 0) 15%, rgba(18, 10, 44, 0) 85%, #120a2c 100%);
+        }
+        #view-wand #neriahFairyVideo {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 14%;
+            transform: translateY(-28px) scale(1.08) !important;
+            border-radius: 0 !important;
+            -webkit-mask-image:
+                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
+            mask-image:
+                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
+            filter: contrast(1.08) saturate(1.18) brightness(1.05);
+        }
+
+    
+        /* Sayfa geneli peri videosundaki gibi tane tane yanip sonen isiklar */
+        #neriahAmbientLightsLayer {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none;
+            z-index: 2;
+            overflow: hidden;
+        }
+        .neriah-twinkle-dot {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            opacity: 0;
+            transform: translate3d(0, 0, 0) scale(0.35);
+            animation: neriahTwinkleFade var(--tw-dur, 4.5s) ease-in-out var(--tw-delay, 0s) infinite;
+            will-change: transform, opacity;
+        }
+        .neriah-twinkle-dot.warm {
+            background: radial-gradient(circle, #ffffff 0%, #fff4b8 42%, rgba(245, 198, 76, 0.25) 72%, rgba(245, 198, 76, 0) 100%);
+            box-shadow: 0 0 8px rgba(255, 240, 165, 0.85), 0 0 18px rgba(245, 198, 76, 0.45);
+        }
+        .neriah-twinkle-dot.lilac {
+            background: radial-gradient(circle, #ffffff 0%, #e9d5ff 45%, rgba(168, 125, 255, 0.22) 74%, rgba(168, 125, 255, 0) 100%);
+            box-shadow: 0 0 8px rgba(233, 213, 255, 0.8), 0 0 16px rgba(168, 125, 255, 0.42);
+        }
+        @keyframes neriahTwinkleFade {
+            0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.35); }
+            18%  { opacity: var(--tw-peak, 0.85); transform: translate3d(var(--tw-dx1, 4px), var(--tw-dy1, -8px), 0) scale(1.05); }
+            45%  { opacity: 0.14; transform: translate3d(var(--tw-dx2, -3px), var(--tw-dy2, -16px), 0) scale(0.62); }
+            72%  { opacity: calc(var(--tw-peak, 0.85) * 0.92); transform: translate3d(var(--tw-dx3, 6px), var(--tw-dy3, -24px), 0) scale(1.12); }
+            100% { opacity: 0; transform: translate3d(var(--tw-dx4, 0px), var(--tw-dy4, -34px), 0) scale(0.35); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            #neriahAmbientLightsLayer { display: none !important; }
+        }
+
+    
+        .app-shell { position: relative; z-index: 5; }
+
     </style>
 </head>
 <body class="guest-locked">
+    <div id="neriahAmbientLightsLayer" aria-hidden="true"></div>
+
     <div id="fullScreenShimmer" class="top-shimmer-wash"></div>
     <div id="wandLightBlastOverlay" class="wand-screen-blast"></div>
     <div id="neriahFullscreenMagicLayer" aria-hidden="true"></div>
@@ -1832,18 +1933,15 @@
 
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
-                <div class="main-card">
-                    <div class="card-title">Sihirli Değnek Yanıtı</div>
-                    <div class="card-sub">Sorunu yaz ve uçan büyücü perinin elindeki sihirli değneğin ucuna dokun.</div>
-
-                    <div class="field">
+                <div class="wand-stage wand-edge-blend">
+                    <div class="field" style="margin-bottom:8px;">
                         <label for="wandQuestion">Sorunu yaz</label>
                         <input type="text" id="wandQuestion" placeholder="Örn: Davam sonuçlanacak mı?">
                     </div>
 
-                    <div id="wandInteractiveWrap" class="wand-interactive-wrap" onclick="castMagicWand()" style="margin:0 0 14px 0; cursor:pointer; border-radius:18px; border:1px solid rgba(229,193,88,0.34); box-shadow:0 12px 30px rgba(0,0,0,0.42);">
-                        <div id="neriahFairyStage" class="neriah-fairy-stage" style="width:100%; height:100%; border-radius:18px;">
-                            <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto" style="width:100%; height:100%; object-fit:cover; object-position:50% 22%; transform:scale(1.04); filter:contrast(1.08) saturate(1.18) brightness(1.04);"></video>
+                    <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
+                        <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
+                            <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto"></video>
                         </div>
                         <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
@@ -3565,7 +3663,54 @@
             }
         }
 
+        
+        function initNeriahAmbientLights() {
+            const host = document.getElementById('neriahAmbientLightsLayer');
+            if (!host || host.dataset.initialized === '1') return;
+            host.dataset.initialized = '1';
+
+            const count = window.innerWidth < 600 ? 42 : 68;
+            const frag = document.createDocumentFragment();
+
+            for (let i = 0; i < count; i++) {
+                const dot = document.createElement('span');
+                const isLilac = i % 4 === 0;
+                dot.className = 'neriah-twinkle-dot ' + (isLilac ? 'lilac' : 'warm');
+
+                const size = (2.5 + Math.random() * 6.5).toFixed(1);
+                const left = (Math.random() * 100).toFixed(2);
+                const top = (Math.random() * 100).toFixed(2);
+                const dur = (3.4 + Math.random() * 5.8).toFixed(2) + 's';
+                const delay = (-Math.random() * 8).toFixed(2) + 's';
+                const peak = (0.35 + Math.random() * 0.62).toFixed(2);
+
+                const driftX = (Math.random() - 0.5) * 26;
+                const driftY = -(14 + Math.random() * 34);
+
+                dot.style.width = size + 'px';
+                dot.style.height = size + 'px';
+                dot.style.left = left + '%';
+                dot.style.top = top + '%';
+                dot.style.setProperty('--tw-dur', dur);
+                dot.style.setProperty('--tw-delay', delay);
+                dot.style.setProperty('--tw-peak', peak);
+                dot.style.setProperty('--tw-dx1', (driftX * 0.35).toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dy1', (driftY * 0.3).toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dx2', (-driftX * 0.25).toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dy2', (driftY * 0.55).toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dx3', (driftX * 0.75).toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dy3', (driftY * 0.8).toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dx4', driftX.toFixed(1) + 'px');
+                dot.style.setProperty('--tw-dy4', driftY.toFixed(1) + 'px');
+
+                frag.appendChild(dot);
+            }
+
+            host.appendChild(frag);
+        }
+
         document.addEventListener('DOMContentLoaded', function() {
+            initNeriahAmbientLights();
             const wandTipHit = document.getElementById('wandTipHitArea');
             if (wandTipHit) {
                 wandTipHit.addEventListener('click', function(ev) {
@@ -3591,7 +3736,7 @@
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.04)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.08)';
                 });
             }
 
