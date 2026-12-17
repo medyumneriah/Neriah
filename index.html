@@ -1285,21 +1285,7 @@
             overflow: hidden;
         }
 
-        .wand-stage {
-            position: relative;
-            width: 100%;
-            background: #0b061d;
-            border: none;
-            border-radius: 18px;
-            padding: 0;
-            margin: 0 0 14px 0;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            overflow: hidden;
-            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.48);
-        }
+        .wand-stage { background: transparent; border: none; box-shadow: none; }
 
         .wand-interactive-wrap {
             position: relative;
@@ -1855,32 +1841,8 @@
                         <input type="text" id="wandQuestion" placeholder="Örn: Davam sonuçlanacak mı?">
                     </div>
 
-                    <div class="wand-stage">
-                        <div class="wand-interactive-wrap" id="wandInteractiveWrap" onclick="castMagicWand()">
-                            <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Uçan perinin değneğinin ucundaki yıldıza dokun ve soruyu yanıtla" style="position:absolute; right:4%; top:14%; width:92px; height:92px; border-radius:50%; background:transparent; border:none; padding:0; margin:0; z-index:30; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent;"></button>
-                            <div id="neriahFairyStage" class="neriah-fairy-stage" role="button" tabindex="0" aria-label="NERİAH perisinin sihirli değneğine dokun">
-                                <!-- Katman 1: Kanat ışıltısı ve ambient aura -->
-                                <div class="fairy-layer fairy-layer-aura" aria-hidden="true"></div>
-                                <div class="fairy-layer fairy-layer-wing-shimmer fairy-wing-left" aria-hidden="true"></div>
-                                <div class="fairy-layer fairy-layer-wing-shimmer fairy-wing-right" aria-hidden="true"></div>
-
-                                <!-- Katman 2: Yüksek kaliteli gerçekçi fantastik peri görseli (fairy.png) -->
-                                <video id="neriahFairyVideo" src="fairy.mp4" loop muted playsinline preload="auto"></video>
-
-                                <!-- Katman 3: Bekleme halinde etrafta dolaşan altın toz parçacıkları -->
-                                <div class="fairy-layer fairy-layer-dust" aria-hidden="true">
-                                    <span class="f-dust" style="left:16%; top:26%; animation-delay:0s;"></span>
-                                    <span class="f-dust" style="left:28%; top:64%; animation-delay:1.1s;"></span>
-                                    <span class="f-dust" style="left:72%; top:70%; animation-delay:0.6s;"></span>
-                                    <span class="f-dust" style="left:82%; top:42%; animation-delay:1.8s;"></span>
-                                    <span class="f-dust" style="left:48%; top:14%; animation-delay:2.3s;"></span>
-                                </div>
-
-                                <!-- Katman 4: Sihirli değneğin yıldız ucu & 5 aşamalı enerji katmanı (görseldeki yıldız ucuna hizalı) -->
-                                </div>
-                            </div>
-                        </div>
-                        <div class="wand-hint">Lux te semper protegit.</div>
+                    <div id="wandInteractiveWrap" onclick="castMagicWand()" style="width:100%; aspect-ratio:4 / 5; min-height:430px; margin:0 0 14px 0; cursor:pointer; background:transparent; border:none; box-shadow:none;">
+                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Soruyu yanıtla" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; border:none; background:transparent;"></button>
                     </div>
 
                     <div class="info-callout" id="wandResult" style="display:none; margin-top:4px;"></div>
@@ -3361,7 +3323,7 @@
         let wandCastCounter = 0;
 
         function triggerWandBlastAndShake() {
-            const tipCircle = document.getElementById('wandTipGlowCircle');
+            const tipCircle = null;
             if (tipCircle) {
                 tipCircle.classList.remove('wand-tip-flash-active');
                 void tipCircle.offsetWidth;
