@@ -1646,9 +1646,7 @@
             inset: 0;
             z-index: 6;
             pointer-events: none;
-            background:
-                linear-gradient(180deg, #160d35 0%, rgba(22, 13, 53, 0) 16%, rgba(18, 10, 44, 0) 80%, #0e0824 100%),
-                linear-gradient(90deg, #150c33 0%, rgba(21, 12, 51, 0) 15%, rgba(18, 10, 44, 0) 85%, #120a2c 100%);
+            background: radial-gradient(ellipse 58% 66% at 50% 47%, rgba(18, 10, 44, 0) 42%, rgba(18, 10, 44, 0.55) 78%, rgba(11, 6, 29, 0.96) 100%);
         }
         #view-wand #neriahFairyVideo {
             position: relative;
@@ -1660,10 +1658,17 @@
             transform: translateY(-28px) scale(1.08) !important;
             border-radius: 0 !important;
             -webkit-mask-image:
-                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
+                radial-gradient(ellipse 56% 64% at 50% 47%, #000 22%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0) 88%),
+                linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 18%, #000 82%, rgba(0,0,0,0) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 16%, #000 82%, rgba(0,0,0,0) 100%);
+            -webkit-mask-composite: source-in;
             mask-image:
-                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
-            filter: contrast(1.08) saturate(1.18) brightness(1.05);
+                radial-gradient(ellipse 56% 64% at 50% 47%, #000 22%, rgba(0,0,0,0.68) 48%, rgba(0,0,0,0.18) 70%, rgba(0,0,0,0) 88%),
+                linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 18%, #000 82%, rgba(0,0,0,0) 100%),
+                linear-gradient(180deg, rgba(0,0,0,0) 0%, #000 16%, #000 82%, rgba(0,0,0,0) 100%);
+            mask-composite: intersect;
+            image-rendering: -webkit-optimize-contrast;
+            filter: url(#neriah4kCrispFilter) contrast(1.18) saturate(1.42) brightness(1.13) drop-shadow(0 0 26px rgba(243, 220, 138, 0.38));
         }
 
     
@@ -1711,6 +1716,14 @@
     </style>
 </head>
 <body class="guest-locked">
+    <svg width="0" height="0" style="position:absolute;pointer-events:none;" aria-hidden="true">
+        <defs>
+            <filter id="neriah4kCrispFilter">
+                <feConvolveMatrix order="3" kernelMatrix="0 -0.35 0 -0.35 2.4 -0.35 0 -0.35 0" preserveAlpha="true"/>
+            </filter>
+        </defs>
+    </svg>
+
     <div id="neriahAmbientLightsLayer" aria-hidden="true"></div>
 
     <div id="fullScreenShimmer" class="top-shimmer-wash"></div>
@@ -1934,10 +1947,7 @@
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
-                    <div class="field" style="margin-bottom:8px;">
-                        <label for="wandQuestion">Sorunu yaz</label>
-                        <input type="text" id="wandQuestion" placeholder="Örn: Davam sonuçlanacak mı?">
-                    </div>
+                    
 
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
                         <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
@@ -3736,7 +3746,7 @@
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.08)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.1)';
                 });
             }
 
