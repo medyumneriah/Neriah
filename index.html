@@ -122,52 +122,8 @@
             100% { opacity: 0; }
         }
 
-        /* Sihirli Değnek Işık Patlaması ve Ekran Sarsıntısı */
-        .wand-screen-blast {
-            position: fixed;
-            inset: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 10070;
-            pointer-events: none;
-            opacity: 0;
-            display: none;
-            background:
-                radial-gradient(circle at 50% 42%, rgba(255, 255, 255, 0.98) 0%, rgba(254, 240, 138, 0.82) 24%, rgba(232, 121, 249, 0.52) 54%, rgba(124, 58, 237, 0.22) 78%, rgba(18, 10, 44, 0) 100%);
-        }
-
-        .wand-screen-blast.active {
-            display: block;
-            animation: wandLightBlast 1.05s cubic-bezier(0.14, 0.92, 0.25, 1) forwards;
-        }
-
-        @keyframes wandLightBlast {
-            0% { opacity: 0; transform: scale(0.45); filter: brightness(1); }
-            22% { opacity: 1; transform: scale(1.12); filter: brightness(1.85); }
-            55% { opacity: 0.85; transform: scale(1.24); filter: brightness(1.35); }
-            100% { opacity: 0; transform: scale(1.4); filter: brightness(1); }
-        }
-
-        .wand-impact-shockwave {
-            position: fixed;
-            left: 50%;
-            top: 42%;
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            border: 4px solid #fffbeb;
-            box-shadow: 0 0 36px #fde047, 0 0 70px #e879f9, inset 0 0 28px #ffffff;
-            transform: translate(-50%, -50%) scale(0.2);
-            pointer-events: none;
-            z-index: 10071;
-            animation: shockwaveExpand 0.95s cubic-bezier(0.16, 0.88, 0.3, 1) forwards;
-        }
-
-        @keyframes shockwaveExpand {
-            0% { opacity: 1; transform: translate(-50%, -50%) scale(0.2); }
-            65% { opacity: 0.95; transform: translate(-50%, -50%) scale(8.5); }
-            100% { opacity: 0; transform: translate(-50%, -50%) scale(12.5); }
-        }
+        /* Yuvarlak ışık patlaması ve şok dalgası kullanıcı isteğiyle kaldırıldı */
+        .wand-screen-blast { display: none !important; opacity: 0 !important; }
 
         .screen-impact-shake {
             animation: screenHitShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
@@ -415,62 +371,65 @@
             100% { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95)); }
         }
 
-        /* Peri Değneği 4-5 Kez Sallama, Büyüme ve Ekrana Vurma Animasyonu */
+        /* Peri Değneği: Doğal omuz eklemi, yavaşça 3-4 kez sallama, büyüyerek ekran ortasına gelme ve vuruş */
         #fairyBodyAndWandGroup {
-            transform-origin: 138px 135px;
+            transform-origin: 170px 140px;
         }
 
         #fairyWandArmGroup {
-            transform-origin: 192px 118px;
+            transform-origin: 148px 124px;
+            transition: transform 0.25s ease-out;
         }
 
         .fairy-wand-waving #fairyBodyAndWandGroup {
-            animation: fairyHoverFloat 1.15s ease-in-out infinite;
+            animation: fairyMoveTowardCenter 3.4s ease-in-out forwards;
         }
 
-        /* 4.5 tam sallanma döngüsü (~2.16s) ve kademeli büyüme */
+        /* 4 yavaş, akıcı ve doğal sallama (omuzdan dönen kol ile) */
         .fairy-wand-waving #fairyWandArmGroup {
-            animation: wandWaveRepeated 2.16s ease-in-out forwards;
+            animation: wandWaveRepeated 3.4s ease-in-out forwards;
         }
 
-        @keyframes fairyHoverFloat {
-            0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
-            50% { transform: translate(6px, -8px) rotate(2.5deg); }
+        @keyframes fairyMoveTowardCenter {
+            0%   { transform: translate(0px, 0px) scale(1); }
+            25%  { transform: translate(8px, -6px) scale(1.05); }
+            50%  { transform: translate(16px, -4px) scale(1.10); }
+            75%  { transform: translate(22px, -2px) scale(1.15); }
+            100% { transform: translate(26px, 0px) scale(1.20); }
         }
 
         @keyframes wandWaveRepeated {
-            0%   { transform: rotate(0deg) scale(1); }
-            11%  { transform: rotate(-30deg) scale(1.05); }
-            22%  { transform: rotate(24deg) scale(1.09); }
-            33%  { transform: rotate(-32deg) scale(1.13); }
-            44%  { transform: rotate(26deg) scale(1.17); }
-            55%  { transform: rotate(-34deg) scale(1.22); }
-            66%  { transform: rotate(28deg) scale(1.26); }
-            77%  { transform: rotate(-36deg) scale(1.31); }
-            88%  { transform: rotate(26deg) scale(1.36); }
-            100% { transform: rotate(-38deg) scale(1.42); }
+            0%   { transform: rotate(0deg); }
+            12%  { transform: rotate(-18deg); }
+            25%  { transform: rotate(12deg); }
+            37%  { transform: rotate(-20deg); }
+            50%  { transform: rotate(14deg); }
+            62%  { transform: rotate(-22deg); }
+            75%  { transform: rotate(12deg); }
+            87%  { transform: rotate(-24deg); }
+            100% { transform: rotate(-28deg); }
         }
 
         .fairy-wand-striking #fairyBodyAndWandGroup {
-            animation: fairyStrikeForward 0.56s cubic-bezier(0.22, 0.95, 0.35, 1) forwards;
+            animation: fairyStrikeForward 0.65s cubic-bezier(0.22, 0.9, 0.35, 1) forwards;
         }
 
         .fairy-wand-striking #fairyWandArmGroup {
-            animation: wandSlamDownScreen 0.56s cubic-bezier(0.18, 0.96, 0.28, 1) forwards;
+            animation: wandSlamDownScreen 0.65s cubic-bezier(0.2, 0.92, 0.32, 1) forwards;
         }
 
         @keyframes fairyStrikeForward {
-            0% { transform: translate(0px, 0px) rotate(0deg) scale(1.06); }
-            35% { transform: translate(-14px, -10px) rotate(-6deg) scale(1.02); }
-            72% { transform: translate(38px, 28px) rotate(12deg) scale(1.22); }
-            100% { transform: translate(20px, 12px) rotate(4deg) scale(1.08); }
+            0%   { transform: translate(26px, 0px) scale(1.20); }
+            35%  { transform: translate(18px, -8px) scale(1.18); }
+            75%  { transform: translate(32px, 12px) scale(1.28); }
+            100% { transform: translate(28px, 6px) scale(1.22); }
         }
 
         @keyframes wandSlamDownScreen {
-            0% { transform: rotate(-38deg) scale(1.42); }
-            35% { transform: rotate(-48deg) scale(1.48); }
-            75% { transform: rotate(52deg) scale(1.62); }
-            100% { transform: rotate(14deg) scale(1.24); }
+            0%   { transform: rotate(-28deg); }
+            35%  { transform: rotate(-36deg); }
+            75%  { transform: rotate(22deg); }
+            100% { transform: rotate(4deg); }
         }
 
         .wand-tip-flash-active {
@@ -1153,7 +1112,7 @@
         .wand-interactive-wrap {
             position: relative;
             width: 340px;
-            height: 275px;
+            height: 295px;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1460,7 +1419,7 @@
                     <div class="wand-stage">
                         <div class="wand-interactive-wrap" id="wandInteractiveWrap" onclick="castMagicWand()">
                             <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Uçan perinin değneğinin ucundaki yıldıza dokun ve soruyu yanıtla" style="position:absolute; right:16px; top:8px; width:100px; height:100px; border-radius:50%; background:transparent; border:none; padding:0; margin:0; z-index:30; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent;"></button>
-                            <svg id="flyingFairySvg" viewBox="0 0 340 275" width="340" height="275" style="max-width:100%; height:auto; position:relative; z-index:5; overflow:visible;">
+                            <svg id="flyingFairySvg" viewBox="0 0 340 290" width="340" height="290" style="max-width:100%; height:auto; position:relative; z-index:5; overflow:visible;">
                                 <defs>
                                     <radialGradient id="fairyAura" cx="46%" cy="48%" r="54%">
                                         <stop offset="0%" stop-color="#fff6c4" stop-opacity="0.52"/>
@@ -1473,11 +1432,29 @@
                                         <stop offset="68%" stop-color="#e879f9" stop-opacity="0.72"/>
                                         <stop offset="100%" stop-color="#7c3aed" stop-opacity="0"/>
                                     </radialGradient>
-                                    <linearGradient id="fairyWingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.88"/>
-                                        <stop offset="42%" stop-color="#f3e8ff" stop-opacity="0.62"/>
-                                        <stop offset="78%" stop-color="#fde68a" stop-opacity="0.55"/>
-                                        <stop offset="100%" stop-color="#c084fc" stop-opacity="0.32"/>
+                                    <linearGradient id="wingColorUpperL" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
+                                        <stop offset="28%" stop-color="#f472b6" stop-opacity="0.88"/>
+                                        <stop offset="60%" stop-color="#a855f7" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.80"/>
+                                    </linearGradient>
+                                    <linearGradient id="wingColorUpperR" x1="100%" y1="0%" x2="0%" y2="100%">
+                                        <stop offset="0%" stop-color="#fde047" stop-opacity="0.95"/>
+                                        <stop offset="28%" stop-color="#f472b6" stop-opacity="0.88"/>
+                                        <stop offset="60%" stop-color="#a855f7" stop-opacity="0.85"/>
+                                        <stop offset="100%" stop-color="#22d3ee" stop-opacity="0.80"/>
+                                    </linearGradient>
+                                    <linearGradient id="wingColorLower" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.86"/>
+                                        <stop offset="45%" stop-color="#c084fc" stop-opacity="0.84"/>
+                                        <stop offset="80%" stop-color="#fb7185" stop-opacity="0.86"/>
+                                        <stop offset="100%" stop-color="#fef08a" stop-opacity="0.92"/>
+                                    </linearGradient>
+                                    <linearGradient id="goldLeafStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fef9c3"/>
+                                        <stop offset="35%" stop-color="#f59e0b"/>
+                                        <stop offset="70%" stop-color="#fde047"/>
+                                        <stop offset="100%" stop-color="#ca8a04"/>
                                     </linearGradient>
                                     <linearGradient id="fairyDressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
                                         <stop offset="0%" stop-color="#a855f7"/>
@@ -1513,22 +1490,37 @@
                                 </g>
 
                                 <g id="fairyBodyAndWandGroup">
-                                    <g>
-                                        <path d="M126 126 C72 64, 24 76, 36 124 C44 152, 88 152, 124 138 Z" fill="url(#fairyWingGrad)" stroke="#fef08a" stroke-width="1.4"/>
-                                        <path d="M124 142 C78 148, 46 178, 66 202 C82 220, 112 192, 128 152 Z" fill="url(#fairyWingGrad)" stroke="#e9d5ff" stroke-width="1.2"/>
-                                        <path d="M148 122 C182 72, 224 84, 212 122 C204 144, 174 144, 150 134 Z" fill="url(#fairyWingGrad)" stroke="#fef08a" stroke-width="1.3"/>
-                                        <path d="M116 128 Q76 102 48 112 M114 134 Q78 126 52 134 M118 148 Q86 168 72 190" fill="none" stroke="#ffffff" stroke-width="0.9" opacity="0.75"/>
-                                        <animateTransform attributeName="transform" type="scale" values="1,1; 0.96,1.03; 1,1" additive="sum" dur="1.6s" repeatCount="indefinite"/>
+                                    <!-- İhtişamlı, Renkli ve Altın Varaklı Çift Taraflı Kanatlar -->
+                                    <g id="fairyWingsGroup">
+                                        <!-- Sol Üst Kanat -->
+                                        <path d="M128 124 C74 44, 8 54, 18 118 C24 152, 78 158, 126 140 Z" fill="url(#wingColorUpperL)" stroke="url(#goldLeafStroke)" stroke-width="2.6"/>
+                                        <!-- Sol Alt Kanat -->
+                                        <path d="M126 142 C68 148, 28 182, 52 216 C72 242, 112 206, 128 154 Z" fill="url(#wingColorLower)" stroke="url(#goldLeafStroke)" stroke-width="2.2"/>
+                                        <!-- Sağ Üst Kanat (eksiksiz simetrik) -->
+                                        <path d="M146 124 C200 44, 266 54, 256 118 C250 152, 196 158, 148 140 Z" fill="url(#wingColorUpperR)" stroke="url(#goldLeafStroke)" stroke-width="2.6"/>
+                                        <!-- Sağ Alt Kanat (eksiksiz simetrik) -->
+                                        <path d="M148 142 C206 148, 246 182, 222 216 C202 242, 162 206, 146 154 Z" fill="url(#wingColorLower)" stroke="url(#goldLeafStroke)" stroke-width="2.2"/>
+                                        <!-- Altın Varak Damar ve İşlemeler -->
+                                        <path d="M118 128 Q68 82 28 102 M116 134 Q68 120 32 132 M118 148 Q74 176 58 202" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.9"/>
+                                        <path d="M156 128 Q206 82 246 102 M158 134 Q206 120 242 132 M156 148 Q200 176 216 202" fill="none" stroke="#fef08a" stroke-width="1.3" opacity="0.9"/>
+                                        <!-- Kanat Altın Varak Parıltı Noktaları -->
+                                        <circle cx="52" cy="96" r="2.8" fill="#fef9c3"/>
+                                        <circle cx="38" cy="122" r="2.2" fill="#ffffff"/>
+                                        <circle cx="72" cy="184" r="2.4" fill="#fde047"/>
+                                        <circle cx="222" cy="96" r="2.8" fill="#fef9c3"/>
+                                        <circle cx="236" cy="122" r="2.2" fill="#ffffff"/>
+                                        <circle cx="202" cy="184" r="2.4" fill="#fde047"/>
+                                        <animateTransform attributeName="transform" type="scale" values="1,1; 0.96,1.03; 1,1" additive="sum" dur="2.1s" repeatCount="indefinite"/>
                                     </g>
 
                                     <path d="M124 86 C96 86, 82 114, 72 146 C86 142, 98 132, 108 118 C102 134, 96 148, 92 162 C112 152, 122 132, 126 112 Z" fill="url(#fairyHairGrad)" stroke="#fef9c3" stroke-width="0.9"/>
                                     <path d="M124 118 L150 118 L146 154 L122 154 Z" fill="url(#fairyDressGrad)" stroke="url(#fairyGold)" stroke-width="1.5"/>
-                                    <path d="M122 152 C104 184, 84 218, 74 244 C96 236, 112 246, 128 252 C142 240, 158 246, 176 238 C164 210, 154 180, 146 152 Z" fill="url(#fairyDressGrad)" stroke="url(#fairyGold)" stroke-width="1.6"/>
+                                    <path d="M122 152 C104 182, 84 214, 74 236 C96 228, 112 238, 128 242 C142 232, 158 238, 176 230 C164 206, 154 178, 146 152 Z" fill="url(#fairyDressGrad)" stroke="url(#fairyGold)" stroke-width="1.6"/>
                                     <path d="M123 152 Q135 158 147 152" fill="none" stroke="url(#fairyGold)" stroke-width="3"/>
-                                    <polygon points="116,196 118.2,201 123.5,201.5 119.5,205 120.8,210 116,207.2 111.2,210 112.5,205 108.5,201.5 113.8,201" fill="#fef08a"/>
-                                    <polygon points="144,206 146,210.5 151,211 147.2,214 148.4,219 144,216.2 139.6,219 140.8,214 137,211 142,210.5" fill="#ffffff"/>
-                                    <path d="M122 242 Q112 258 102 266" fill="none" stroke="url(#fairySkin)" stroke-width="4.5" stroke-linecap="round"/>
-                                    <path d="M142 242 Q148 258 156 265" fill="none" stroke="url(#fairySkin)" stroke-width="4.5" stroke-linecap="round"/>
+                                    <polygon points="116,192 118.2,197 123.5,197.5 119.5,201 120.8,206 116,203.2 111.2,206 112.5,201 108.5,197.5 113.8,197" fill="#fef08a"/>
+                                    <polygon points="144,202 146,206.5 151,207 147.2,210 148.4,215 144,212.2 139.6,215 140.8,210 137,207 142,206.5" fill="#ffffff"/>
+                                    <path d="M122 236 Q114 250 106 256" fill="none" stroke="url(#fairySkin)" stroke-width="4.5" stroke-linecap="round"/>
+                                    <path d="M142 236 Q148 250 156 256" fill="none" stroke="url(#fairySkin)" stroke-width="4.5" stroke-linecap="round"/>
                                     <circle cx="137" cy="96" r="15.5" fill="url(#fairySkin)" stroke="url(#fairyGold)" stroke-width="1.2"/>
                                     <path d="M122 92 C126 78, 148 78, 152 92 C145 86, 130 86, 122 92 Z" fill="url(#fairyHairGrad)"/>
                                     <path d="M124 81 L130 72 L137 79 L144 71 L149 81 Z" fill="url(#fairyGold)" stroke="#ca8a04" stroke-width="0.9"/>
@@ -1537,13 +1529,15 @@
                                     <circle cx="143" cy="95" r="1.8" fill="#2e1065"/>
                                     <path d="M135 102 Q138.5 105 142 102" fill="none" stroke="#be185d" stroke-width="1.4" stroke-linecap="round"/>
 
+                                    <!-- Omuzdan Doğal ve Esnek Bağlı Kol ve Sihirli Değnek -->
                                     <g id="fairyWandArmGroup">
-                                        <path d="M148 124 Q176 122 198 112" fill="none" stroke="url(#fairySkin)" stroke-width="6.5" stroke-linecap="round"/>
-                                        <circle cx="200" cy="111" r="4.5" fill="url(#fairySkin)" stroke="url(#fairyGold)" stroke-width="1"/>
-                                        <line x1="190" y1="122" x2="262" y2="56" stroke="url(#fairyGold)" stroke-width="5.5" stroke-linecap="round"/>
+                                        <circle cx="148" cy="124" r="5.5" fill="#a855f7" stroke="url(#fairyGold)" stroke-width="1.2"/>
+                                        <path d="M148 124 Q174 121 198 111" fill="none" stroke="url(#fairySkin)" stroke-width="6.5" stroke-linecap="round"/>
+                                        <circle cx="200" cy="110" r="4.5" fill="url(#fairySkin)" stroke="url(#fairyGold)" stroke-width="1"/>
+                                        <line x1="192" y1="120" x2="262" y2="56" stroke="url(#fairyGold)" stroke-width="5.5" stroke-linecap="round"/>
                                         <circle cx="212" cy="102" r="3.2" fill="#ffffff"/>
                                         <circle cx="236" cy="80" r="3.5" fill="#fef08a"/>
-                                        <circle id="wandTipGlowCircle" cx="264" cy="54" r="32" fill="url(#wandTipBurst)"/>
+                                        <circle id="wandTipGlowCircle" cx="264" cy="54" r="28" fill="url(#wandTipBurst)"/>
                                         <g id="wandTipHitArea" transform="translate(264, 54)" style="cursor:pointer; pointer-events:all;" role="button" tabindex="0" aria-label="Uçan perinin sihirli değneğine dokun">
                                             <circle cx="0" cy="0" r="46" fill="rgba(255,255,255,0.001)"/>
                                             <polygon id="wandStarPolygon" points="0,-21 6,-7 21,-5 9.8,4.6 13.2,20 0,11.8 -13.2,20 -9.8,4.6 -21,-5 -6,-7" fill="#ffffff" stroke="#fde047" stroke-width="1.6" style="pointer-events:all;">
@@ -2705,30 +2699,136 @@
         ];
 
         async function playZodiacPlanetSequence(box, shouldStopFn) {
-            const stepMs = 460;
-            for (let i = 0; i < ZODIAC_PLANET_SEQUENCE.length; i++) {
-                if (shouldStopFn()) break;
-                const item = ZODIAC_PLANET_SEQUENCE[i];
-                const pct = Math.round(((i + 1) / ZODIAC_PLANET_SEQUENCE.length) * 100);
+            const stepMs = 420;
+            let idx = 0;
+            while (!shouldStopFn()) {
+                const item = ZODIAC_PLANET_SEQUENCE[idx % ZODIAC_PLANET_SEQUENCE.length];
+                const pct = Math.round((((idx % ZODIAC_PLANET_SEQUENCE.length) + 1) / ZODIAC_PLANET_SEQUENCE.length) * 100);
                 box.innerHTML = `
                     <div class="zodiac-planet-stage">
                         <div class="zodiac-planet-arena" aria-hidden="true">
                             <div class="zodiac-orbit-ring"></div>
-                            <div class="zodiac-pair-duo">
-                                <div class="zodiac-sign-emblem">${item.signGlyph}</div>
-                                <div class="zodiac-connector-link">✦</div>
-                                <div class="planet-emblem-orb">${item.planetGlyph}</div>
-                            </div>
+                            <div class="zodiac-sign-emblem" style="width:68px; height:68px; font-size:2.4rem; z-index:3;">${item.signGlyph}</div>
                         </div>
-                        <div class="zodiac-pair-caption">${escapeHtml(item.sign)} • ${escapeHtml(item.planet)}</div>
+                        <div class="zodiac-pair-caption">${escapeHtml(item.sign)}</div>
                         <div class="coffee-loader-title">ANALİZ EDİLİYOR...</div>
                         <div class="zodiac-progress-track" aria-hidden="true">
                             <div class="zodiac-progress-fill" style="width:${pct}%;"></div>
                         </div>
                     </div>
                 `;
+                idx++;
                 await waitMs(stepMs);
             }
+        }
+
+        
+        const TURKEY_CITY_COORDS = {
+            'adana': [37.000, 35.321], 'adıyaman': [37.764, 38.278], 'afyonkarahisar': [38.750, 30.556],
+            'ağrı': [39.719, 43.050], 'aksaray': [38.368, 34.037], 'amasya': [40.650, 35.833],
+            'ankara': [39.933, 32.859], 'antalya': [36.896, 30.713], 'ardahan': [41.110, 42.702],
+            'artvin': [41.182, 41.818], 'aydın': [37.856, 27.841], 'balıkesir': [39.648, 27.882],
+            'bartın': [41.634, 32.337], 'batman': [37.881, 41.135], 'bayburt': [40.255, 40.224],
+            'bilecik': [40.141, 29.979], 'bingöl': [38.885, 40.498], 'bitlis': [38.400, 42.109],
+            'bolu': [40.735, 31.606], 'burdur': [37.720, 30.290], 'bursa': [40.188, 29.061],
+            'çanakkale': [40.155, 26.414], 'çankırı': [40.601, 33.613], 'çorum': [40.550, 34.955],
+            'denizli': [37.776, 29.086], 'diyarbakır': [37.914, 40.230], 'düzce': [40.843, 31.156],
+            'edirne': [41.677, 26.555], 'elazığ': [38.681, 39.226], 'erzincan': [39.750, 39.500],
+            'erzurum': [39.900, 41.270], 'eskişehir': [39.776, 30.520], 'gaziantep': [37.066, 37.383],
+            'giresun': [40.912, 38.389], 'gümüşhane': [40.460, 39.481], 'hakkari': [37.574, 43.740],
+            'hatay': [36.401, 36.349], 'ığdır': [39.916, 44.045], 'isparta': [37.764, 30.556],
+            'istanbul': [41.008, 28.978], 'izmir': [38.423, 27.142], 'kahramanmaraş': [37.585, 36.937],
+            'karabük': [41.206, 32.620], 'karaman': [37.175, 33.228], 'kars': [40.601, 43.097],
+            'kastamonu': [41.388, 33.782], 'kayseri': [38.731, 35.478], 'kilis': [36.718, 37.121],
+            'kırıkkale': [39.846, 33.515], 'kırklareli': [41.733, 27.216], 'kırşehir': [39.142, 34.170],
+            'kocaeli': [40.853, 29.881], 'konya': [37.866, 32.484], 'kütahya': [39.416, 29.983],
+            'malatya': [38.355, 38.309], 'manisa': [38.619, 27.428], 'mardin': [37.321, 40.724],
+            'mersin': [36.800, 34.633], 'muğla': [37.215, 28.363], 'muş': [38.743, 41.506],
+            'nevşehir': [38.693, 34.685], 'niğde': [37.966, 34.683], 'ordu': [40.983, 37.876],
+            'osmaniye': [37.074, 36.247], 'rize': [41.020, 40.523], 'sakarya': [40.756, 30.378],
+            'samsun': [41.292, 36.331], 'siirt': [37.933, 41.950], 'sinop': [42.023, 35.153],
+            'sivas': [39.747, 37.017], 'şanlıurfa': [37.159, 38.796], 'şırnak': [37.516, 42.461],
+            'tekirdağ': [40.983, 27.516], 'tokat': [40.316, 36.550], 'trabzon': [41.002, 39.716],
+            'tunceli': [39.107, 39.540], 'uşak': [38.682, 29.408], 'van': [38.489, 43.408],
+            'yalova': [40.650, 29.266], 'yozgat': [39.818, 34.814], 'zonguldak': [41.456, 31.798]
+        };
+
+        const ZODIAC_NAMES_TR = ['Koç', 'Boğa', 'İkizler', 'Yengeç', 'Aslan', 'Başak', 'Terazi', 'Akrep', 'Yay', 'Oğlak', 'Kova', 'Balık'];
+
+        function degToZodiacStr(deg) {
+            const d = ((deg % 360) + 360) % 360;
+            const sign = ZODIAC_NAMES_TR[Math.floor(d / 30)];
+            const within = d % 30;
+            const degInt = Math.floor(within);
+            const minInt = Math.round((within - degInt) * 60);
+            return `${degInt}°${String(minInt).padStart(2, '0')}' ${sign}`;
+        }
+
+        function getTurkeyTzOffset(year, month, day) {
+            // Eylül 2016'dan beri Türkiye kalıcı UTC+3 (yaz saati)
+            if (year > 2016 || (year === 2016 && (month > 9 || (month === 9 && day >= 8)))) {
+                return 3;
+            }
+            // Daha eski yıllar için yaklaşık AB/Türkiye yaz saati (Mart son Pazar - Ekim son Pazar = UTC+3)
+            if (month > 3 && month < 10) return 3;
+            if (month < 3 || month > 10) return 2;
+            if (month === 3 && day >= 26) return 3;
+            if (month === 10 && day <= 25) return 3;
+            return 2;
+        }
+
+        function computeExactNatalBasics(dateStr, timeStr, cityStr, districtStr) {
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const [hh, mm] = timeStr.split(':').map(Number);
+            const normCity = (cityStr || '').toLowerCase('tr-TR').trim();
+            let [lat, lon] = TURKEY_CITY_COORDS[normCity] || [41.008, 28.978];
+
+            // İstanbul ilçe hassasiyeti
+            const normDist = (districtStr || '').toLowerCase('tr-TR').trim();
+            if (normCity === 'istanbul') {
+                if (normDist.includes('esenler')) { lat = 41.043; lon = 28.876; }
+                else if (normDist.includes('bakırköy')) { lat = 40.980; lon = 28.872; }
+                else if (normDist.includes('büyükçekmece')) { lat = 41.020; lon = 28.585; }
+                else if (normDist.includes('bayrampaşa')) { lat = 41.043; lon = 28.902; }
+                else if (normDist.includes('kadıköy')) { lat = 40.990; lon = 29.029; }
+            }
+
+            const tzOffset = getTurkeyTzOffset(y, m, d);
+            const hourUtc = hh + mm / 60 - tzOffset;
+
+            let jy = y, jm = m;
+            if (jm <= 2) { jy -= 1; jm += 12; }
+            const A = Math.floor(jy / 100);
+            const B = 2 - A + Math.floor(A / 4);
+            const jd = Math.floor(365.25 * (jy + 4716)) + Math.floor(30.6001 * (jm + 1)) + d + hourUtc / 24.0 + B - 1524.5;
+            const T = (jd - 2451545.0) / 36525.0;
+
+            const gmst = (((280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360) + 360) % 360;
+            const lst = ((gmst + lon) % 360 + 360) % 360;
+            const eps = (23.439291 - 0.0130042 * T) * Math.PI / 180;
+            const latRad = lat * Math.PI / 180;
+            const ramc = lst * Math.PI / 180;
+
+            const mcRad = Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps));
+            const mcDeg = ((mcRad * 180 / Math.PI) % 360 + 360) % 360;
+
+            const ascRad = Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(latRad) * Math.sin(eps)));
+            const ascDeg = ((ascRad * 180 / Math.PI) % 360 + 360) % 360;
+
+            // Güneş
+            const L0 = ((280.46646 + 36000.76983 * T) % 360 + 360) % 360;
+            const M = (((357.52911 + 35999.05029 * T) % 360 + 360) % 360) * Math.PI / 180;
+            const C = (1.914602 - 0.004817 * T) * Math.sin(M) + 0.019993 * Math.sin(2 * M) + 0.000289 * Math.sin(3 * M);
+            const sunDeg = ((L0 + C) % 360 + 360) % 360;
+
+            return {
+                tzOffset,
+                lat: lat.toFixed(3),
+                lon: lon.toFixed(3),
+                sun: degToZodiacStr(sunDeg),
+                asc: degToZodiacStr(ascDeg),
+                mc: degToZodiacStr(mcDeg)
+            };
         }
 
         let isNatalRunning = false;
@@ -2759,18 +2859,24 @@
             const placeFull = `${country} / ${city} / ${district}`;
 
             try {
+                const exactBasics = computeExactNatalBasics(dateVal, timeVal, city, district);
+
                 const sysPrompt =
-                    'Sen uzman bir astroloğsun. Kullanıcının verdiği doğum tarihi, doğum saati ve doğum yeri (ülke, il, ilçe) bilgilerine dayanarak en doğru gökyüzü konumlarını (Güneş, Ay, Yükselen/ASC, Tepe Noktası/MC, Merkür, Venüs, Mars, Jüpiter, Satürn, Uranüs, Neptün, Plüton, Kuzey ve Güney Ay Düğümleri, burç dereceleri ve ev yerleşimleri) dikkate al ve son derece ayrıntılı, derinlikli, akıcı ve anlaşılır Türkçe paragraflar halinde kapsamlı bir doğum haritası analizi sun. ' +
-                    'Kişilik yapısı, duygusal dünya, zihin ve iletişim biçimi, aşk ve ilişkiler, kariyer ve yaşam yönü ile içsel potansiyelleri en ince ayrıntısına kadar, uzun ve zengin paragraflar halinde anlat. Yıldız (**) veya madde işareti kullanma.';
+                    'Sen uzman bir astroloğsun. Sana verilen KESİN ASTRONOMİK HESAPLAMALARI (Güneş, Yükselen/ASC, Tepe Noktası/MC) ASLA değiştirme ve kendi kafandan farklı bir yükselen burç uydurma. ' +
+                    'Bu kesin yerleşimleri esas alarak; kişilik yapısı, duygusal dünya, zihin ve iletişim biçimi, aşk ve ilişkiler, kariyer ve yaşam yönü ile içsel potansiyelleri son derece ayrıntılı, derinlikli, akıcı ve anlaşılır Türkçe uzun paragraflar halinde yorumla. Yıldız (**) veya madde işareti kullanma.';
 
                 const usrPrompt =
                     `Danışan Ad Soyad: ${memberName}\n` +
                     `Doğum Tarihi: ${dateVal}\n` +
-                    `Doğum Saati: ${timeVal}\n` +
-                    `Doğum Yeri: ${placeFull}\n` +
-                    `Bu bilgilere göre en doğru ve en detaylı doğum haritası analizini çıkar. Yerleşimleri (derece ve ev bilgileriyle birlikte) netleştir ve karakter, duygular, ilişkiler, kariyer ve dönüşüm alanlarını uzun paragraflar halinde derinlemesine yorumla.`;
+                    `Doğum Saati: ${timeVal} (Saat Dilimi: UTC+${exactBasics.tzOffset})\n` +
+                    `Doğum Yeri: ${placeFull} (Enlem: ${exactBasics.lat}, Boylam: ${exactBasics.lon})\n` +
+                    `KESİN HESAPLANAN KONUMLAR (DEĞİŞTİRME):\n` +
+                    `- Güneş Burcu: ${exactBasics.sun}\n` +
+                    `- Yükselen Burç (ASC): ${exactBasics.asc}\n` +
+                    `- Tepe Noktası (MC): ${exactBasics.mc}\n` +
+                    `Yukarıdaki kesin Yükselen (${exactBasics.asc}), Güneş (${exactBasics.sun}) ve MC (${exactBasics.mc}) yerleşimlerini birebir kullanarak kapsamlı bir doğum haritası analizi yaz.`;
 
-                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.78, topP: 0.94 })
+                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.45, topP: 0.9 })
                     .finally(() => { aiFinished = true; });
                 await playZodiacPlanetSequence(box, () => aiFinished);
                 const aiText = await aiPromise;
@@ -2830,20 +2936,7 @@
         let wandCastCounter = 0;
 
         function triggerWandBlastAndShake() {
-            const blastOverlay = document.getElementById('wandLightBlastOverlay');
-            if (blastOverlay) {
-                blastOverlay.classList.remove('active');
-                void blastOverlay.offsetWidth;
-                blastOverlay.classList.add('active');
-                setTimeout(() => {
-                    blastOverlay.classList.remove('active');
-                }, 1100);
-            }
-
-            const shockwave = document.createElement('div');
-            shockwave.className = 'wand-impact-shockwave';
-            document.body.appendChild(shockwave);
-            setTimeout(() => shockwave.remove(), 1000);
+            // Yuvarlak ışık patlaması ve şok dalgası kaldırıldı.
 
             const tipCircle = document.getElementById('wandTipGlowCircle');
             if (tipCircle) {
@@ -2947,7 +3040,7 @@
             wrap.classList.add('fairy-wand-waving');
 
             // 4-5 kez sallama ve değneğin büyüme süresi (~2.16 sn)
-            await waitMs(2160);
+            await waitMs(3400);
 
             // Ekrana vuruş anı
             wrap.classList.remove('fairy-wand-waving');
