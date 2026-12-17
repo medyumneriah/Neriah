@@ -1304,11 +1304,13 @@
         .wand-interactive-wrap {
             position: relative;
             width: 100%;
-            height: min(460px, 118vw);
+            aspect-ratio: 1 / 1;
+            height: auto;
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
+            background: radial-gradient(circle at 50% 42%, rgba(168, 125, 255, 0.22) 0%, rgba(18, 10, 44, 0.96) 72%, #0b061d 100%);
         }
 
         .wand-hint {
@@ -1608,16 +1610,17 @@
             width: 100%;
             height: 100%;
             max-height: none;
-            object-fit: cover;
-            object-position: 62% 24%;
+            object-fit: contain;
+            object-position: center center;
             display: block;
             pointer-events: none;
-            transform: scale(1.12);
-            transform-origin: 65% 32%;
+            transform: scale(1.0);
+            transform-origin: center center;
             transition: transform 0.25s ease-out;
             -webkit-mask-image: none;
             mask-image: none;
-            filter: contrast(1.06) saturate(1.12) brightness(1.04);
+            image-rendering: -webkit-optimize-contrast;
+            filter: contrast(1.12) saturate(1.24) brightness(1.08) drop-shadow(0 0 18px rgba(243, 220, 138, 0.28));
         }
     </style>
 </head>
@@ -1853,7 +1856,7 @@
 
                     <div class="wand-stage">
                         <div class="wand-interactive-wrap" id="wandInteractiveWrap" onclick="castMagicWand()">
-                            <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Uçan perinin değneğinin ucundaki yıldıza dokun ve soruyu yanıtla" style="position:absolute; right:16px; top:8px; width:100px; height:100px; border-radius:50%; background:transparent; border:none; padding:0; margin:0; z-index:30; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent;"></button>
+                            <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Uçan perinin değneğinin ucundaki yıldıza dokun ve soruyu yanıtla" style="position:absolute; right:4%; top:14%; width:92px; height:92px; border-radius:50%; background:transparent; border:none; padding:0; margin:0; z-index:30; cursor:pointer; outline:none; -webkit-tap-highlight-color:transparent;"></button>
                             <div id="neriahFairyStage" class="neriah-fairy-stage" role="button" tabindex="0" aria-label="NERİAH perisinin sihirli değneğine dokun">
                                 <!-- Katman 1: Kanat ışıltısı ve ambient aura -->
                                 <div class="fairy-layer fairy-layer-aura" aria-hidden="true"></div>
@@ -3618,11 +3621,11 @@
                     if (!rect.width || !rect.height) return;
                     const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
                     const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
-                    initFairyVid.style.transform = `rotateY(${(nx * 6).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg) scale(1.14)`;
+                    initFairyVid.style.transform = `rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 4).toFixed(2)}deg) scale(1.02)`;
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.12)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.0)';
                 });
             }
 
