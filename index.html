@@ -1580,43 +1580,31 @@
                 animation: none !important;
             }
         }
-#neriahFairyStage {
-  position: relative;
-  overflow: hidden;
-  border-radius: 22px;
-}
 
-#neriahFairyVideo {
-  width: 100%;
-  height: 100%;
-  max-height: 460px;
-  object-fit: cover;
-  object-position: center 20%;
-  display: block;
-  -webkit-mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 62%, transparent 100%);
-  mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 62%, transparent 100%);
-}
+        #neriahFairyStage {
+            position: relative;
+            width: 100%;
+            max-width: 340px;
+            aspect-ratio: 3 / 4;
+            margin: 0 auto;
+            overflow: hidden;
+            border-radius: 22px;
+            background: transparent;
+        }
 
-        <script>
-(function () {
-  const video = document.getElementById('neriahFairyVideo');
-  const stage = document.getElementById('neriahFairyStage');
-  const wandBtn = document.getElementById('wandStarTriggerBtn');
-  if (!video) return;
-
-  video.pause();
-  video.currentTime = 0;
-
-  function baslat() {
-    video.currentTime = 0;
-    video.play().catch(() => {});
-  }
-
-  if (wandBtn) wandBtn.addEventListener('click', baslat, true);
-  if (stage) stage.addEventListener('click', baslat, true);
-})();
-</script>
-
+        #neriahFairyVideo {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            max-height: none;
+            object-fit: cover;
+            object-position: center 20%;
+            display: block;
+            pointer-events: none;
+            -webkit-mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 68%, transparent 100%);
+            mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 68%, transparent 100%);
+        }
     </style>
 </head>
 <body class="guest-locked">
@@ -1858,7 +1846,7 @@
                                 <div class="fairy-layer fairy-layer-wing-shimmer fairy-wing-left" aria-hidden="true"></div>
                                 <div class="fairy-layer fairy-layer-wing-shimmer fairy-wing-right" aria-hidden="true"></div>
 
-                                <!-- Katman 2: Yüksek kaliteli gerçekçi fantastik peri görseli (fairy.png) --><video id="neriahFairyVideo" src="fairy.mp4" loop muted playsinline preload="metadata" style="pointer-events: none;"></video>
+                                <!-- Katman 2: Yüksek kaliteli gerçekçi fantastik peri görseli (fairy.png) -->
                                 <video id="neriahFairyVideo" src="fairy.mp4" loop muted playsinline preload="auto"></video>
 
                                 <!-- Katman 3: Bekleme halinde etrafta dolaşan altın toz parçacıkları -->
@@ -3428,6 +3416,15 @@
             box.style.display = 'none';
             box.innerHTML = '';
 
+            const fairyVid = document.getElementById('neriahFairyVideo');
+            if (fairyVid) {
+                fairyVid.currentTime = 0;
+                const playRes = fairyVid.play();
+                if (playRes && typeof playRes.catch === 'function') {
+                    playRes.catch(() => {});
+                }
+            }
+
             try {
                 const systemPrompt =
                     'Sen NERİAH Peri bilincisin. Kullanıcının sorduğu soruyu doğrudan, sıcak, düzgün Türkçe (devrik ve yapay cümleler kurmadan) ve tam olarak konusuna odaklanarak yanıtla. ' +
@@ -3497,6 +3494,12 @@
                 });
             }
 
+            const initFairyVid = document.getElementById('neriahFairyVideo');
+            if (initFairyVid) {
+                initFairyVid.pause();
+                initFairyVid.currentTime = 0;
+            }
+
             buildTarotDeck();
             updateMembershipUI();
             updateCreditUI();
@@ -3509,35 +3512,5 @@
             }
         });
     </script>
-    <script>
-(function () {
-  const video = document.getElementById('neriahFairyVideo');
-  const stage = document.getElementById('neriahFairyStage');
-  const wandBtn = document.getElementById('wandStarTriggerBtn');
-
-  if (!video) return;
-
-  // Başlangıçta durdur ve ilk karede tut
-  video.pause();
-  video.currentTime = 0;
-
-  function playFairyVideo() {
-    video.currentTime = 0;
-    const p = video.play();
-    if (p && typeof p.catch === 'function') {
-      p.catch(() => {});
-    }
-  }
-
-  // Sihirli değnek butonuna veya peri sahnesine dokununca başlat
-  if (wandBtn) {
-    wandBtn.addEventListener('click', playFairyVideo);
-  }
-  if (stage) {
-    stage.addEventListener('click', playFairyVideo);
-  }
-})();
-</script>
-
 </body>
 </html>
