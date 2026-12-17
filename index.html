@@ -688,7 +688,7 @@
             0% { opacity: 0; transform: translate(0, 0) scale(0.55) rotate(0deg); }
             20% { opacity: 1; }
             85% { opacity: 0.95; }
-            100% { opacity: 0; transform: translate(var(--tx, 40px), var(--ty, -20px)) scale(1.04) rotate(var(--rot, 10deg)); }
+            100% { opacity: 0; transform: translate(var(--tx, 40px), var(--ty, -20px)) scale(1.08) rotate(var(--rot, 10deg)); }
         }
 
         .coffee-loader-title {
@@ -1389,7 +1389,7 @@
         }
         @keyframes neriahAuraPulse {
             0%, 100% { transform: scale(0.96); opacity: 0.72; }
-            50%      { transform: scale(1.04); opacity: 1; }
+            50%      { transform: scale(1.08); opacity: 1; }
         }
         .fairy-layer-body {
             inset: 0;
@@ -1609,6 +1609,62 @@
             image-rendering: -webkit-optimize-contrast;
             filter: contrast(1.14) saturate(1.26) brightness(1.08) drop-shadow(0 0 18px rgba(243, 220, 138, 0.28));
         }
+    
+        /* Seamless edge-blended fairy video (no square/box) */
+        .wand-edge-blend {
+            padding: 4px 0 14px;
+            background: transparent;
+            border: none;
+            box-shadow: none;
+        }
+        .wand-seamless-wrap {
+            position: relative;
+            width: calc(100% + 32px);
+            margin-left: -16px;
+            margin-right: -16px;
+            aspect-ratio: 4 / 5.4;
+            min-height: 490px;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            overflow: visible;
+        }
+        .wand-seamless-stage {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            border-radius: 0 !important;
+            background: transparent !important;
+            box-shadow: none !important;
+            overflow: visible !important;
+        }
+        .wand-seamless-stage::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 6;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, #160d35 0%, rgba(22, 13, 53, 0) 16%, rgba(18, 10, 44, 0) 80%, #0e0824 100%),
+                linear-gradient(90deg, #150c33 0%, rgba(21, 12, 51, 0) 15%, rgba(18, 10, 44, 0) 85%, #120a2c 100%);
+        }
+        #view-wand #neriahFairyVideo {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: 50% 24%;
+            transform: scale(1.08) !important;
+            border-radius: 0 !important;
+            -webkit-mask-image:
+                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
+            mask-image:
+                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
+            filter: contrast(1.08) saturate(1.18) brightness(1.05);
+        }
+
     </style>
 </head>
 <body class="guest-locked">
@@ -1832,7 +1888,7 @@
 
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
-                <div class="wand-stage" style="padding:6px 0 12px;">
+                <div class="wand-stage wand-edge-blend">
                     <div class="card-title">Sihirli Değnek Yanıtı</div>
                     <div class="card-sub">Sorunu yaz ve uçan büyücü perinin elindeki sihirli değneğin ucuna dokun.</div>
 
@@ -1841,9 +1897,9 @@
                         <input type="text" id="wandQuestion" placeholder="Örn: Davam sonuçlanacak mı?">
                     </div>
 
-                    <div id="wandInteractiveWrap" class="wand-interactive-wrap" onclick="castMagicWand()" style="margin:0 0 14px 0; cursor:pointer; border-radius:0; border:none; box-shadow:none; background:transparent;">
-                        <div id="neriahFairyStage" class="neriah-fairy-stage" style="width:100%; height:100%; border-radius:0; background:transparent;">
-                            <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto" style="width:100%; height:100%; object-fit:cover; object-position:50% 22%; transform:scale(1.04); filter:contrast(1.08) saturate(1.18) brightness(1.04); -webkit-mask-image:radial-gradient(ellipse 84% 88% at 50% 48%, #000 68%, rgba(0,0,0,0.45) 86%, transparent 100%); mask-image:radial-gradient(ellipse 84% 88% at 50% 48%, #000 68%, rgba(0,0,0,0.45) 86%, transparent 100%);"></video>
+                    <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
+                        <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
+                            <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto"></video>
                         </div>
                         <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
@@ -3591,7 +3647,7 @@
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.04)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.08)';
                 });
             }
 
