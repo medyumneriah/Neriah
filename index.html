@@ -1288,28 +1288,28 @@
         .wand-stage {
             background: radial-gradient(circle at 50% 34%, rgba(229, 193, 88, 0.18) 0%, rgba(126, 66, 235, 0.28) 42%, rgba(9, 4, 24, 0.98) 88%);
             border: 1px solid rgba(243, 220, 138, 0.42);
-            border-radius: 20px;
-            padding: 22px 14px 20px;
+            border-radius: 18px;
+            padding: 14px 12px 14px;
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
-            margin-bottom: 18px;
-            gap: 12px;
-            box-shadow: inset 0 0 55px rgba(168, 125, 255, 0.28), 0 14px 34px rgba(0, 0, 0, 0.52);
+            margin-bottom: 14px;
+            gap: 8px;
+            box-shadow: inset 0 0 48px rgba(168, 125, 255, 0.26), 0 12px 28px rgba(0, 0, 0, 0.48);
         }
 
         .wand-interactive-wrap {
             position: relative;
-            width: 340px;
-            height: 295px;
+            width: min(240px, 68vw);
+            height: min(300px, 85vw);
             display: flex;
             align-items: center;
             justify-content: center;
         }
 
         .wand-hint {
-            font-size: 0.94rem;
+            font-size: 0.86rem;
             font-weight: 700;
             letter-spacing: 0.4px;
             color: var(--gold-soft);
@@ -1382,8 +1382,8 @@
            ===================================================================== */
         .neriah-fairy-stage {
             position: relative;
-            width: min(340px, 90vw);
-            height: min(340px, 90vw);
+            width: 100%;
+            height: 100%;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -1584,11 +1584,12 @@
         #neriahFairyStage {
             position: relative;
             width: 100%;
-            max-width: 340px;
+            height: 100%;
+            max-width: 240px;
             aspect-ratio: 3 / 4;
             margin: 0 auto;
             overflow: hidden;
-            border-radius: 22px;
+            border-radius: 18px;
             background: transparent;
         }
 
@@ -3245,6 +3246,78 @@
                 .trim();
         }
 
+        
+        let neriahAudioCtx = null;
+
+        function getNeriahAudioContext() {
+            if (typeof window === 'undefined') return null;
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            if (!neriahAudioCtx) {
+                neriahAudioCtx = new AudioCtx();
+            }
+            if (neriahAudioCtx.state === 'suspended') {
+                neriahAudioCtx.resume().catch(() => {});
+            }
+            return neriahAudioCtx;
+        }
+
+        function playSparkleNote(freq, startTime, duration, peakGain = 0.06, type = 'sine') {
+            const ctx = getNeriahAudioContext();
+            if (!ctx) return;
+
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, startTime);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.035, startTime + duration);
+
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.025, duration * 0.25));
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+
+            osc.start(startTime);
+            osc.stop(startTime + duration + 0.02);
+        }
+
+        function playMagicWandSparkleSound() {
+            const ctx = getNeriahAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            // 5 aşamalı sihirli değnek ışıltı notaları (yükselen kristal / çan ışıltıları)
+            const notes = [
+                { t: 0.04, f: 1046.5, d: 0.26, g: 0.055 }, // C6
+                { t: 0.22, f: 1318.5, d: 0.28, g: 0.060 }, // E6
+                { t: 0.45, f: 1567.98, d: 0.30, g: 0.065 }, // G6
+                { t: 0.72, f: 1760.0, d: 0.32, g: 0.065 }, // A6
+                { t: 1.02, f: 2093.0, d: 0.36, g: 0.070 }, // C7
+                { t: 1.35, f: 2349.32, d: 0.38, g: 0.065 }, // D7
+                { t: 1.72, f: 2637.02, d: 0.45, g: 0.072 }, // E7
+                { t: 2.15, f: 3135.96, d: 0.55, g: 0.075 }  // G7 final shimmer
+            ];
+
+            notes.forEach(n => {
+                playSparkleNote(n.f, now + n.t, n.d, n.g, 'sine');
+                // İnce harmonik parıltı katmanı
+                playSparkleNote(n.f * 1.5, now + n.t + 0.03, n.d * 0.75, n.g * 0.32, 'triangle');
+            });
+        }
+
+        function playWandImpactShimmerSound() {
+            const ctx = getNeriahAudioContext();
+            if (!ctx) return;
+
+            const now = ctx.currentTime;
+            const chord = [1318.5, 1975.53, 2637.02, 3135.96];
+            chord.forEach((freq, idx) => {
+                playSparkleNote(freq, now + idx * 0.05, 0.65, 0.055, 'sine');
+            });
+        }
+
         let isWandRunning = false;
         let wandCastCounter = 0;
 
@@ -3416,6 +3489,8 @@
             box.style.display = 'none';
             box.innerHTML = '';
 
+            playMagicWandSparkleSound();
+
             const fairyVid = document.getElementById('neriahFairyVideo');
             if (fairyVid) {
                 fairyVid.currentTime = 0;
@@ -3441,6 +3516,7 @@
 
                 let stopLightStream = null;
                 const animPromise = playFairyWandWaveThenStrike().then(() => {
+                    playWandImpactShimmerSound();
                     stopLightStream = startTopToBottomLightCascade();
                     return waitMs(4600);
                 });
