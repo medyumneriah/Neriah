@@ -3487,5 +3487,35 @@
             }
         });
     </script>
+    <script>
+(function () {
+  const video = document.getElementById('neriahFairyVideo');
+  const stage = document.getElementById('neriahFairyStage');
+  const wandBtn = document.getElementById('wandStarTriggerBtn');
+
+  if (!video) return;
+
+  // Başlangıçta durdur ve ilk karede tut
+  video.pause();
+  video.currentTime = 0;
+
+  function playFairyVideo() {
+    video.currentTime = 0;
+    const p = video.play();
+    if (p && typeof p.catch === 'function') {
+      p.catch(() => {});
+    }
+  }
+
+  // Sihirli değnek butonuna veya peri sahnesine dokununca başlat
+  if (wandBtn) {
+    wandBtn.addEventListener('click', playFairyVideo);
+  }
+  if (stage) {
+    stage.addEventListener('click', playFairyVideo);
+  }
+})();
+</script>
+
 </body>
 </html>
