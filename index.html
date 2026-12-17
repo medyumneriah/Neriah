@@ -1589,8 +1589,27 @@
             aspect-ratio: 3 / 4;
             margin: 0 auto;
             overflow: hidden;
-            border-radius: 18px;
-            background: transparent;
+            border-radius: 22px;
+            perspective: 900px;
+            transform-style: preserve-3d;
+            background:
+                radial-gradient(circle at 68% 28%, rgba(255, 226, 132, 0.22) 0%, transparent 48%),
+                radial-gradient(circle at 25% 75%, rgba(168, 85, 247, 0.24) 0%, transparent 55%),
+                linear-gradient(180deg, rgba(34, 18, 74, 0.78) 0%, rgba(14, 7, 36, 0.96) 100%);
+            box-shadow:
+                0 18px 40px rgba(6, 2, 20, 0.72),
+                inset 0 0 36px rgba(18, 10, 44, 0.85),
+                0 0 28px rgba(168, 125, 255, 0.22);
+        }
+
+        #neriahFairyStage::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            pointer-events: none;
+            z-index: 9;
+            box-shadow: inset 0 0 36px rgba(18, 10, 36, 0.85);
         }
 
         #neriahFairyVideo {
@@ -1603,8 +1622,13 @@
             object-position: center 20%;
             display: block;
             pointer-events: none;
-            -webkit-mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 68%, transparent 100%);
-            mask-image: radial-gradient(ellipse 80% 82% at 50% 50%, #000 68%, transparent 100%);
+            transform-style: preserve-3d;
+            transition: transform 0.18s ease-out, filter 0.25s ease;
+            -webkit-mask-image:
+                radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
+            mask-image:
+                radial-gradient(ellipse 84% 88% at 50% 48%, #000 66%, transparent 100%);
+            filter: contrast(1.05) saturate(1.14) drop-shadow(0 18px 32px rgba(120, 72, 220, 0.38));
         }
     </style>
 </head>
@@ -3262,7 +3286,7 @@
             return neriahAudioCtx;
         }
 
-        function playSparkleNote(freq, startTime, duration, peakGain = 0.06, type = 'sine') {
+        function playSparkleNote(freq, startTime, duration, peakGain = 0.055, type = 'sine', pan = 0) {
             const ctx = getNeriahAudioContext();
             if (!ctx) return;
 
@@ -3270,17 +3294,60 @@
             const gain = ctx.createGain();
             osc.type = type;
             osc.frequency.setValueAtTime(freq, startTime);
-            osc.frequency.exponentialRampToValueAtTime(freq * 1.035, startTime + duration);
+            osc.frequency.exponentialRampToValueAtTime(freq * 1.015, startTime + duration);
 
             gain.gain.setValueAtTime(0.0001, startTime);
-            gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.025, duration * 0.25));
+            gain.gain.linearRampToValueAtTime(peakGain, startTime + Math.min(0.025, duration * 0.18));
             gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
 
             osc.connect(gain);
-            gain.connect(ctx.destination);
+            if (typeof ctx.createStereoPanner === 'function') {
+                const panner = ctx.createStereoPanner();
+                panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), startTime);
+                gain.connect(panner);
+                panner.connect(ctx.destination);
+            } else {
+                gain.connect(ctx.destination);
+            }
 
             osc.start(startTime);
-            osc.stop(startTime + duration + 0.02);
+            osc.stop(startTime + duration + 0.03);
+        }
+
+        function playFairyDustShimmer(startTime, duration = 0.55, peakGain = 0.045, pan = 0) {
+            const ctx = getNeriahAudioContext();
+            if (!ctx) return;
+            const sampleCount = Math.max(1, Math.floor(ctx.sampleRate * duration));
+            const buffer = ctx.createBuffer(1, sampleCount, ctx.sampleRate);
+            const data = buffer.getChannelData(0);
+            for (let i = 0; i < sampleCount; i++) {
+                const env = Math.pow(1 - i / sampleCount, 1.8);
+                data[i] = (Math.random() * 2 - 1) * env;
+            }
+            const src = ctx.createBufferSource();
+            src.buffer = buffer;
+
+            const filter = ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(4800, startTime);
+            filter.Q.setValueAtTime(3.6, startTime);
+
+            const gain = ctx.createGain();
+            gain.gain.setValueAtTime(0.0001, startTime);
+            gain.gain.linearRampToValueAtTime(peakGain, startTime + 0.04);
+            gain.gain.exponentialRampToValueAtTime(0.0001, startTime + duration);
+
+            src.connect(filter);
+            filter.connect(gain);
+            if (typeof ctx.createStereoPanner === 'function') {
+                const panner = ctx.createStereoPanner();
+                panner.pan.setValueAtTime(Math.max(-1, Math.min(1, pan)), startTime);
+                gain.connect(panner);
+                panner.connect(ctx.destination);
+            } else {
+                gain.connect(ctx.destination);
+            }
+            src.start(startTime);
         }
 
         function playMagicWandSparkleSound() {
@@ -3288,22 +3355,24 @@
             if (!ctx) return;
 
             const now = ctx.currentTime;
-            // 5 aşamalı sihirli değnek ışıltı notaları (yükselen kristal / çan ışıltıları)
+            // Tatlı, kristal D Lydian sihir arpeji + 8D sağ-sol gezinme
             const notes = [
-                { t: 0.04, f: 1046.5, d: 0.26, g: 0.055 }, // C6
-                { t: 0.22, f: 1318.5, d: 0.28, g: 0.060 }, // E6
-                { t: 0.45, f: 1567.98, d: 0.30, g: 0.065 }, // G6
-                { t: 0.72, f: 1760.0, d: 0.32, g: 0.065 }, // A6
-                { t: 1.02, f: 2093.0, d: 0.36, g: 0.070 }, // C7
-                { t: 1.35, f: 2349.32, d: 0.38, g: 0.065 }, // D7
-                { t: 1.72, f: 2637.02, d: 0.45, g: 0.072 }, // E7
-                { t: 2.15, f: 3135.96, d: 0.55, g: 0.075 }  // G7 final shimmer
+                { t: 0.04, f: 587.33,  d: 0.55, g: 0.055, pan: -0.65 },
+                { t: 0.24, f: 880.00,  d: 0.58, g: 0.058, pan: -0.35 },
+                { t: 0.48, f: 1174.66, d: 0.62, g: 0.060, pan:  0.00 },
+                { t: 0.76, f: 1479.98, d: 0.65, g: 0.058, pan:  0.35 },
+                { t: 1.06, f: 1760.00, d: 0.70, g: 0.062, pan:  0.65 },
+                { t: 1.40, f: 2093.00, d: 0.72, g: 0.056, pan:  0.30 },
+                { t: 1.78, f: 2349.32, d: 0.80, g: 0.058, pan: -0.40 },
+                { t: 2.20, f: 2959.96, d: 0.95, g: 0.060, pan:  0.00 }
             ];
 
-            notes.forEach(n => {
-                playSparkleNote(n.f, now + n.t, n.d, n.g, 'sine');
-                // İnce harmonik parıltı katmanı
-                playSparkleNote(n.f * 1.5, now + n.t + 0.03, n.d * 0.75, n.g * 0.32, 'triangle');
+            notes.forEach((n, idx) => {
+                playSparkleNote(n.f, now + n.t, n.d, n.g, 'sine', n.pan);
+                playSparkleNote(n.f * 2.0, now + n.t + 0.03, n.d * 0.65, n.g * 0.26, 'sine', -n.pan * 0.5);
+                if (idx % 2 === 0) {
+                    playFairyDustShimmer(now + n.t + 0.04, 0.45, 0.032, n.pan);
+                }
             });
         }
 
@@ -3312,10 +3381,16 @@
             if (!ctx) return;
 
             const now = ctx.currentTime;
-            const chord = [1318.5, 1975.53, 2637.02, 3135.96];
-            chord.forEach((freq, idx) => {
-                playSparkleNote(freq, now + idx * 0.05, 0.65, 0.055, 'sine');
+            const chord = [
+                { f: 1174.66, pan: -0.55 },
+                { f: 1479.98, pan: -0.18 },
+                { f: 1760.00, pan:  0.18 },
+                { f: 2349.32, pan:  0.55 }
+            ];
+            chord.forEach((item, idx) => {
+                playSparkleNote(item.f, now + idx * 0.06, 1.05, 0.05, 'sine', item.pan);
             });
+            playFairyDustShimmer(now + 0.05, 0.9, 0.042, 0);
         }
 
         let isWandRunning = false;
@@ -3574,6 +3649,21 @@
             if (initFairyVid) {
                 initFairyVid.pause();
                 initFairyVid.currentTime = 0;
+            }
+
+            const fairyStage8D = document.getElementById('neriahFairyStage');
+            if (fairyStage8D && initFairyVid) {
+                const applyFairy8DTilt = (clientX, clientY) => {
+                    const rect = fairyStage8D.getBoundingClientRect();
+                    if (!rect.width || !rect.height) return;
+                    const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
+                    const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
+                    initFairyVid.style.transform = `rotateY(${(nx * 18).toFixed(2)}deg) rotateX(${(-ny * 14).toFixed(2)}deg) scale(1.05) translateZ(20px)`;
+                };
+                fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
+                fairyStage8D.addEventListener('pointerleave', () => {
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1) translateZ(0px)';
+                });
             }
 
             buildTarotDeck();
