@@ -1597,6 +1597,26 @@
   mask-image: radial-gradient(ellipse 78% 76% at 50% 50%, #000 62%, transparent 100%);
 }
 
+        <script>
+(function () {
+  const video = document.getElementById('neriahFairyVideo');
+  const stage = document.getElementById('neriahFairyStage');
+  const wandBtn = document.getElementById('wandStarTriggerBtn');
+  if (!video) return;
+
+  video.pause();
+  video.currentTime = 0;
+
+  function baslat() {
+    video.currentTime = 0;
+    video.play().catch(() => {});
+  }
+
+  if (wandBtn) wandBtn.addEventListener('click', baslat, true);
+  if (stage) stage.addEventListener('click', baslat, true);
+})();
+</script>
+
     </style>
 </head>
 <body class="guest-locked">
