@@ -1160,6 +1160,7 @@
                             <input type="date" id="regBirthDate">
                         </div>
                     </div>
+                    <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
                     <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
                 </div>
 
@@ -1987,22 +1988,31 @@
             }
         }
 
+        function showRegFeedback(msg) {
+            const box = document.getElementById('regFeedbackMsg');
+            if (!box) { alert(msg); return; }
+            box.textContent = msg;
+            box.style.display = 'block';
+        }
+
         function registerMember() {
             const nameEl = document.getElementById('regFullName');
             const emailEl = document.getElementById('regEmail');
             const birthEl = document.getElementById('regBirthDate');
+            const fbBox = document.getElementById('regFeedbackMsg');
+            if (fbBox) fbBox.style.display = 'none';
 
             const fullName = nameEl ? nameEl.value.trim() : '';
             const email = emailEl ? emailEl.value.trim() : '';
             const birthDate = birthEl ? birthEl.value.trim() : '';
 
             if (!fullName || !email || !birthDate) {
-                alert('Lütfen İsim Soyisim, E-posta ve Doğum Tarihi alanlarını doldur.');
+                showRegFeedback('Lütfen İsim Soyisim, E-posta ve Doğum Tarihi alanlarının tamamını doldurun.');
                 return;
             }
 
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-                alert('Lütfen geçerli bir e-posta adresi gir.');
+                showRegFeedback('Lütfen geçerli bir e-posta adresi girin (örnek: ad@mail.com).');
                 return;
             }
 
@@ -2068,7 +2078,7 @@
                         base64,
                         mimeType: file.type || 'image/jpeg'
                     };
-                    const safeLabel = labelText.replace(/\/g, '\\').replace(/'/g, "\'");
+                    const safeLabel = String(labelText || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                     const slot = document.getElementById(slotId);
                     slot.innerHTML = `
                         <input type="file" accept="image/*" hidden onchange="handleCoffeeUpload(this, '${slotId}', '${safeLabel}')">
@@ -2095,7 +2105,7 @@
                         base64,
                         mimeType: file.type || 'image/jpeg'
                     };
-                    const safeLabel = labelText.replace(/\/g, '\\').replace(/'/g, "\'");
+                    const safeLabel = String(labelText || '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
                     const slot = document.getElementById(slotId);
                     slot.innerHTML = `
                         <input type="file" accept="image/*" hidden onchange="handlePalmUpload(this, '${slotId}', '${safeLabel}')">
@@ -3068,13 +3078,7 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
-            const regBtnEl = document.getElementById('btnRegisterMember');
-            if (regBtnEl) {
-                regBtnEl.addEventListener('click', function(ev) {
-                    ev.preventDefault();
-                    registerMember();
-                });
-            }
+            // #btnRegisterMember uses onclick="registerMember()" directly to avoid duplicate firing
 
             const wandTipHit = document.getElementById('wandTipHitArea');
             if (wandTipHit) {
