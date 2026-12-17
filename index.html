@@ -1841,8 +1841,11 @@
                         <input type="text" id="wandQuestion" placeholder="Örn: Davam sonuçlanacak mı?">
                     </div>
 
-                    <div id="wandInteractiveWrap" onclick="castMagicWand()" style="width:100%; aspect-ratio:4 / 5; min-height:430px; margin:0 0 14px 0; cursor:pointer; background:transparent; border:none; box-shadow:none;">
-                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Soruyu yanıtla" style="position:absolute; width:1px; height:1px; opacity:0; pointer-events:none; border:none; background:transparent;"></button>
+                    <div id="wandInteractiveWrap" class="wand-interactive-wrap" onclick="castMagicWand()" style="margin:0 0 14px 0; cursor:pointer; border-radius:18px; border:1px solid rgba(229,193,88,0.34); box-shadow:0 12px 30px rgba(0,0,0,0.42);">
+                        <div id="neriahFairyStage" class="neriah-fairy-stage" style="width:100%; height:100%; border-radius:18px;">
+                            <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto" style="width:100%; height:100%; object-fit:cover; object-position:50% 22%; transform:scale(1.04); filter:contrast(1.08) saturate(1.18) brightness(1.04);"></video>
+                        </div>
+                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
 
                     <div class="info-callout" id="wandResult" style="display:none; margin-top:4px;"></div>
@@ -3574,7 +3577,7 @@
             const initFairyVid = document.getElementById('neriahFairyVideo');
             if (initFairyVid) {
                 initFairyVid.currentTime = 0.01;
-                initFairyVid.play().then(() => setTimeout(() => initFairyVid.pause(), 180)).catch(() => {});
+                initFairyVid.play().catch(() => {});
             }
 
             const fairyStage8D = document.getElementById('neriahFairyStage');
@@ -3588,7 +3591,7 @@
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.18)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.04)';
                 });
             }
 
