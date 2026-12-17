@@ -1577,9 +1577,17 @@
                         body: JSON.stringify(payload)
                     });
 
-                    const data = await res.json().catch(() => ({}));
+                    const rawBody = await res.text().catch(() => '');
+                    let data = {};
+                    try { data = rawBody ? JSON.parse(rawBody) : {}; } catch (e) { data = {}; }
                     if (!res.ok) {
-                        const apiMsg = (data && data.error && data.error.message) ? data.error.message : `HTTP ${res.status}`;
+                        const nestedMsg = (data && data.error && data.error.message)
+                            ? data.error.message
+                            : (typeof data.error === 'string' ? data.error : (data.message || ''));
+                        const fallbackDetail = rawBody ? rawBody.slice(0, 240) : '';
+                        const apiMsg = nestedMsg
+                            ? `HTTP ${res.status}: ${nestedMsg}`
+                            : (fallbackDetail ? `HTTP ${res.status} — ${fallbackDetail}` : `HTTP ${res.status}`);
                         const err = new Error(apiMsg);
                         err.isBusy = /high demand|overloaded|UNAVAILABLE|RESOURCE_EXHAUSTED|429|503/i.test(apiMsg) || res.status === 429 || res.status === 503;
                         throw err;
