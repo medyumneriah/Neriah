@@ -1160,7 +1160,7 @@
                             <input type="date" id="regBirthDate">
                         </div>
                     </div>
-                    <button type="button" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
+                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
                 </div>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
@@ -1657,8 +1657,38 @@
             spawnTapSparkle(e.clientX, e.clientY);
         }, { passive: true });
 
+        let memoryMemberFallback = null;
+        let memoryCreditFallback = 0;
+
+        function safeStorageGet(key) {
+            try {
+                return window.localStorage.getItem(key);
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function safeStorageSet(key, val) {
+            try {
+                window.localStorage.setItem(key, val);
+                return true;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        function safeStorageRemove(key) {
+            try {
+                window.localStorage.removeItem(key);
+            } catch (e) {}
+        }
+
         function getMember() {
-            try { return JSON.parse(localStorage.getItem(MEMBER_KEY) || 'null'); } catch (e) { return null; }
+            try {
+                const raw = safeStorageGet(MEMBER_KEY);
+                if (raw) return JSON.parse(raw);
+            } catch (e) {}
+            return memoryMemberFallback;
         }
 
         function isMemberRegistered() {
@@ -1667,13 +1697,20 @@
         }
 
         function getCreditBalance() {
-            const val = parseInt(localStorage.getItem(CREDIT_KEY) || '0', 10);
-            return isNaN(val) || val < 0 ? 0 : val;
+            try {
+                const raw = safeStorageGet(CREDIT_KEY);
+                if (raw !== null) {
+                    const val = parseInt(raw, 10);
+                    return isNaN(val) || val < 0 ? 0 : val;
+                }
+            } catch (e) {}
+            return Math.max(0, Math.floor(Number(memoryCreditFallback) || 0));
         }
 
         function setCreditBalance(amount) {
             const safeAmount = Math.max(0, Math.floor(Number(amount) || 0));
-            localStorage.setItem(CREDIT_KEY, String(safeAmount));
+            memoryCreditFallback = safeAmount;
+            safeStorageSet(CREDIT_KEY, String(safeAmount));
             updateCreditUI();
         }
 
@@ -1951,9 +1988,13 @@
         }
 
         function registerMember() {
-            const fullName = document.getElementById('regFullName').value.trim();
-            const email = document.getElementById('regEmail').value.trim();
-            const birthDate = document.getElementById('regBirthDate').value;
+            const nameEl = document.getElementById('regFullName');
+            const emailEl = document.getElementById('regEmail');
+            const birthEl = document.getElementById('regBirthDate');
+
+            const fullName = nameEl ? nameEl.value.trim() : '';
+            const email = emailEl ? emailEl.value.trim() : '';
+            const birthDate = birthEl ? birthEl.value.trim() : '';
 
             if (!fullName || !email || !birthDate) {
                 alert('Lütfen İsim Soyisim, E-posta ve Doğum Tarihi alanlarını doldur.');
@@ -1966,11 +2007,22 @@
             }
 
             const memberData = { fullName, email, birthDate };
-            localStorage.setItem(MEMBER_KEY, JSON.stringify(memberData));
-            sendNewMemberNotification(memberData);
-            updateMembershipUI();
+            memoryMemberFallback = memberData;
+            safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
+
+            try { sendNewMemberNotification(memberData); } catch (e) {}
+            try { updateMembershipUI(); } catch (e) {}
+
+            document.body.classList.remove('guest-locked');
+            document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
+            const formBox = document.getElementById('memberFormBox');
+            const activeBox = document.getElementById('memberActiveBox');
+            if (formBox) formBox.style.display = 'none';
+            if (activeBox) activeBox.style.display = 'block';
+
             openTab('coffee');
         }
+        window.registerMember = registerMember;
 
         function logoutMember() {
             localStorage.removeItem(MEMBER_KEY);
@@ -3016,6 +3068,14 @@
         }
 
         document.addEventListener('DOMContentLoaded', function() {
+            const regBtnEl = document.getElementById('btnRegisterMember');
+            if (regBtnEl) {
+                regBtnEl.addEventListener('click', function(ev) {
+                    ev.preventDefault();
+                    registerMember();
+                });
+            }
+
             const wandTipHit = document.getElementById('wandTipHitArea');
             if (wandTipHit) {
                 wandTipHit.addEventListener('click', function(ev) {
