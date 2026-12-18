@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>NERIAH Yönetim Paneli</title>
+<style>
+  :root {
+    --bg: #0f0b1a;
+    --card: #1a1429;
+    --card-border: #2e2447;
+    --text: #f3f0fa;
+    --muted: #9e93b8;
+    --accent: #7c4dff;
+    --accent-hover: #6a3de8;
+    --green: #10b981;
+    --red: #ef4444;
+    --orange: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; }
+  .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
+  .header h1 { font-size: 18px; font-weight: 700; color: #fff; }
+  .btn-group { display: flex; gap: 8px; }
+  button {
+    border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600;
+    cursor: pointer; color: #fff; background: var(--accent); transition: 0.15s;
+  }
+  button:active { transform: scale(0.97); }
+  .btn-sec { background: #2c2342; color: #e2daf5; }
+  .btn-green { background: rgba(16,185,129,0.2); color: #34d399; border: 1px solid rgba(16,185,129,0.3); }
+  .btn-orange { background: rgba(245,158,11,0.2); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
+  .btn-red { background: rgba(239,68,68,0.2); color: #f87171; border: 1px solid rgba(239,68,68,0.3); }
+  .search-box {
+    width: 100%; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--card-border);
+    background: var(--card); color: #fff; font-size: 14px; margin-bottom: 14px; outline: none;
+  }
+  .list { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 14px;
+    padding: 14px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .name { font-size: 16px; font-weight: 700; color: #fff; }
+  .email { font-size: 13px; color: var(--muted); word-break: break-all; margin-top: 2px; }
+  .note { font-size: 12px; color: #c4b5fd; background: rgba(124,77,255,0.12); padding: 6px 10px; border-radius: 8px; }
+  .badge {
+    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
+  }
+  .badge.aktif { background: rgba(16,185,129,0.2); color: #34d399; }
+  .badge.engelli { background: rgba(239,68,68,0.2); color: #f87171; }
+  .credit-row {
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 10px;
+  }
+  .credit-val { font-size: 15px; font-weight: 700; color: #fbbf24; }
+  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .actions button { padding: 8px 4px; font-size: 12px; text-align: center; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+    align-items: center; justify-content: center; padding: 16px; z-index: 99;
+  }
+  .modal {
+    background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
+    width: 100%; max-width: 400px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
+  }
+  .modal h2 { font-size: 17px; margin-bottom: 4px; }
+  label { font-size: 12px; color: var(--muted); }
+  input, select, textarea {
+    width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--card-border);
+    background: #120d20; color: #fff; font-size: 14px; outline: none;
+  }
+  .modal-btns { display: flex; gap: 8px; margin-top: 8px; }
+  .modal-btns button { flex: 1; }
+  .login-screen {
+    position: fixed; inset: 0; background: var(--bg); display: flex;
+    align-items: center; justify-content: center; padding: 20px; z-index: 999;
+  }
+</style>
+</head>
+<body>
+
+<div id="loginScreen" class="login-screen">
+  <div class="modal">
+    <h2>🔒 NERIAH Yönetici Girişi</h2>
+    <input type="password" id="passInput" placeholder="Yönetici şifresi">
+    <button onclick="login()">Giriş Yap</button>
+    <p id="loginErr" style="color:#f87171;font-size:12px;display:none;">Şifre hatalı!</p>
+  </div>
+</div>
+
+<div class="header">
+  <h1>✨ NERIAH Üyeler</h1>
+  <div class="btn-group">
+    <button class="btn-sec" onclick="syncFromSheet(true)">🔄 Yenile</button>
+    <button onclick="openMemberModal()">+ Yeni Üye</button>
+    <button class="btn-sec" onclick="openModal('settingsModal')">⚙️</button>
+  </div>
+</div>
+
+<input type="text" id="searchInput" class="search-box" placeholder="Ad veya e-posta ara..." oninput="render()">
+<div id="syncStatus" style="font-size:12px;color:#9e93b8;margin-bottom:10px;text-align:center;display:none;"></div>
+<div id="memberList" class="list"></div>
+
+<div id="memberModal" class="modal-bg">
+  <div class="modal">
+    <h2 id="modalTitle">Yeni Üye</h2>
+    <input type="hidden" id="editIndex">
+    <label>Ad Soyad</label>
+    <input type="text" id="mName" placeholder="Örn: Ayşe Yılmaz">
+    <label>E-posta</label>
+    <input type="email" id="mEmail" placeholder="ornek@gmail.com">
+    <label>Durum</label>
+    <select id="mStatus">
+      <option value="aktif">Aktif</option>
+      <option value="engelli">Engellendi</option>
+    </select>
+    <label>Kredi</label>
+    <input type="number" id="mCredits" value="0">
+    <label>Not</label>
+    <textarea id="mNote" rows="2" placeholder="Özel not..."></textarea>
+    <div class="modal-btns">
+      <button class="btn-sec" onclick="closeModal('memberModal')">İptal</button>
+      <button onclick="saveMember()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<div id="settingsModal" class="modal-bg">
+  <div class="modal">
+    <h2>⚙️ Panel Ayarları</h2>
+    <label>Google Apps Script Web URL</label>
+    <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
+    <label>Yeni Yönetici Şifresi (boş bırakırsan değişmez)</label>
+    <input type="password" id="newPassInput" placeholder="Yeni şifre">
+    <div class="modal-btns">
+      <button class="btn-sec" onclick="exportCSV()">CSV İndir</button>
+      <button class="btn-sec" onclick="closeModal('settingsModal')">Kapat</button>
+      <button onclick="saveSettings()">Kaydet</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const MEMBERS_KEY = 'neriah_members_v1';
+const API_KEY = 'neriah_api_url';
+const PASS_KEY = 'neriah_admin_pass';
+
+function getPass() { return localStorage.getItem(PASS_KEY) || '1234'; }
+const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec';
+function getApi() { return localStorage.getItem(API_KEY) || DEFAULT_API_URL; }
+function getMembers() {
+  try { return JSON.parse(localStorage.getItem(MEMBERS_KEY) || '[]'); } catch { return []; }
+}
+function setMembers(arr) { localStorage.setItem(MEMBERS_KEY, JSON.stringify(arr)); }
+
+function login() {
+  if (document.getElementById('passInput').value === getPass()) {
+    document.getElementById('loginScreen').style.display = 'none';
+    render();
+    syncFromSheet(false);
+  } else {
+    document.getElementById('loginErr').style.display = 'block';
+  }
+}
+
+async function syncFromSheet(showAlert) {
+  const url = getApi();
+  const statusEl = document.getElementById('syncStatus');
+  if (!url) return;
+  if (statusEl) {
+    statusEl.style.display = 'block';
+    statusEl.style.color = '#c4b5fd';
+    statusEl.textContent = 'Google E-Tablo ile senkronize ediliyor...';
+  }
+  try {
+    const res = await fetch(url + '?t=' + Date.now());
+    const data = await res.json();
+
+    let members = [];
+
+    if (data && Array.isArray(data.members)) {
+      members = data.members;
+    } else if (data && Array.isArray(data.rows) && data.rows.length > 1) {
+      const map = new Map();
+      for (let i = 1; i < data.rows.length; i++) {
+        const row = data.rows[i];
+        const event = String(row[1] || '').trim().toUpperCase();
+        const name = String(row[2] || '').trim();
+        const email = String(row[3] || '').trim().toLowerCase();
+        const status = String(row[4] || 'aktif').trim().toLowerCase();
+        const credits = Number(row[5]) || 0;
+        const note = String(row[6] || '').trim();
+
+        const key = email || name;
+        if (!key) continue;
+
+        if (event === 'KALICI_SILINDI' || status === 'silindi') {
+          map.delete(key);
+        } else {
+          map.set(key, { name, email: String(row[3] || '').trim(), status, credits, note });
+        }
+      }
+      members = Array.from(map.values()).reverse();
+    }
+
+    setMembers(members);
+    render();
+    if (statusEl) {
+      statusEl.style.color = '#34d399';
+      statusEl.textContent = '✓ Güncel • ' + members.length + ' üye yüklendi (' + new Date().toLocaleTimeString('tr-TR') + ')';
+    }
+    if (showAlert) alert('Tablodan ' + members.length + ' üye başarıyla çekildi!');
+  } catch (err) {
+    if (statusEl) {
+      statusEl.style.color = '#f87171';
+      statusEl.textContent = 'Senkronizasyon hatası: İnternet bağlantısını veya Apps Script erişim ayarını (Herkes) kontrol et.';
+    }
+  }
+}
+
+async function sendLog(payload) {
+  const url = getApi();
+  if (!url) return;
+  try {
+    await fetch(url, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+  } catch (e) { console.log(e); }
+}
+
+function render() {
+  const q = (document.getElementById('searchInput').value || '').toLowerCase();
+  const list = document.getElementById('memberList');
+  const members = getMembers();
+  list.innerHTML = '';
+
+  const filtered = members.map((m, idx) => ({ ...m, idx }))
+    .filter(m => (m.name || '').toLowerCase().includes(q) || (m.email || '').toLowerCase().includes(q));
+
+  if (filtered.length === 0) {
+    list.innerHTML = '<div style="text-align:center;color:#9e93b8;padding:30px;">Kayıtlı üye yok.</div>';
+    return;
+  }
+
+  filtered.forEach(m => {
+    const isBlocked = m.status === 'engelli';
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `
+      <div class="card-top">
+        <div>
+          <div class="name">${esc(m.name)}</div>
+          <div class="email">${esc(m.email)}</div>
+        </div>
+        <span class="badge ${isBlocked ? 'engelli' : 'aktif'}">${isBlocked ? 'Engelli' : 'Aktif'}</span>
+      </div>
+      ${m.note ? `<div class="note">📝 ${esc(m.note)}</div>` : ''}
+      <div class="credit-row">
+        <span style="font-size:13px;color:#9e93b8;">Kredi Bakiyesi</span>
+        <span class="credit-val">${Number(m.credits || 0)} Kredi</span>
+      </div>
+      <div class="actions">
+        <button class="btn-green" onclick="changeCredit(${m.idx}, 10)">+10</button>
+        <button class="btn-orange" onclick="changeCredit(${m.idx}, -10)">-10</button>
+        <button class="btn-sec" onclick="openMemberModal(${m.idx})">Düzenle</button>
+        <button class="btn-red" onclick="deleteMember(${m.idx})">🗑 Sil</button>
+      </div>
+    `;
+    list.appendChild(card);
+  });
+}
+
+function openMemberModal(idx = null) {
+  const members = getMembers();
+  document.getElementById('editIndex').value = idx === null ? '' : idx;
+  if (idx === null) {
+    document.getElementById('modalTitle').innerText = 'Yeni Üye';
+    document.getElementById('mName').value = '';
+    document.getElementById('mEmail').value = '';
+    document.getElementById('mStatus').value = 'aktif';
+    document.getElementById('mCredits').value = '0';
+    document.getElementById('mNote').value = '';
+  } else {
+    const m = members[idx];
+    document.getElementById('modalTitle').innerText = 'Üyeyi Düzenle';
+    document.getElementById('mName').value = m.name || '';
+    document.getElementById('mEmail').value = m.email || '';
+    document.getElementById('mStatus').value = m.status || 'aktif';
+    document.getElementById('mCredits').value = m.credits || 0;
+    document.getElementById('mNote').value = m.note || '';
+  }
+  openModal('memberModal');
+}
+
+function saveMember() {
+  const idx = document.getElementById('editIndex').value;
+  const member = {
+    name: document.getElementById('mName').value.trim(),
+    email: document.getElementById('mEmail').value.trim(),
+    status: document.getElementById('mStatus').value,
+    credits: Number(document.getElementById('mCredits').value || 0),
+    note: document.getElementById('mNote').value.trim()
+  };
+  if (!member.name) { alert('Ad Soyad zorunlu!'); return; }
+
+  const members = getMembers();
+  const isNew = idx === '';
+  if (isNew) { members.unshift(member); } else { members[Number(idx)] = member; }
+  setMembers(members);
+  closeModal('memberModal');
+  render();
+
+  sendLog({ event: isNew ? 'YENI_UYE' : 'DUZENLEME', ...member });
+}
+
+function changeCredit(idx, delta) {
+  const members = getMembers();
+  const m = members[idx];
+  m.credits = Math.max(0, Number(m.credits || 0) + delta);
+  setMembers(members);
+  render();
+  sendLog({ event: delta > 0 ? 'KREDI_EKLE' : 'KREDI_DUS', ...m });
+}
+
+function deleteMember(idx) {
+  const members = getMembers();
+  const m = members[idx];
+  if (!confirm(m.name + ' adlı üyeyi ekrandan tamamen silmek istediğine emin misin?')) return;
+  members.splice(idx, 1);
+  setMembers(members);
+  render();
+  sendLog({ event: 'KALICI_SILINDI', ...m });
+}
+
+function openModal(id) {
+  if (id === 'settingsModal') {
+    document.getElementById('apiUrlInput').value = getApi();
+  }
+  document.getElementById(id).style.display = 'flex';
+}
+function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+function saveSettings() {
+  localStorage.setItem(API_KEY, document.getElementById('apiUrlInput').value.trim());
+  const np = document.getElementById('newPassInput').value.trim();
+  if (np) localStorage.setItem(PASS_KEY, np);
+  document.getElementById('newPassInput').value = '';
+  closeModal('settingsModal');
+  alert('Ayarlar kaydedildi!');
+}
+
+function exportCSV() {
+  const all = getMembers();
+  const header = 'Ad Soyad,E-posta,Durum,Kredi,Not\n';
+  const rows = all.map(m => `"${m.name}","${m.email}","${m.status}",${m.credits},"${m.note || ''}"`).join('\n');
+  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'neriah_uyeler.csv';
+  a.click();
+}
+
+function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+</script>
+</body>
+</html>
