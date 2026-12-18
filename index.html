@@ -2780,6 +2780,27 @@
         const DEFAULT_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec';
 
         async function syncCreditsFromSheet() {
+  const userEmail = (currentUser?.email || '').trim().toLowerCase();
+  if (!userEmail) return;
+
+  try {
+    const res = await fetch('https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec');
+    const data = await res.json();
+
+    if (Array.isArray(data.members)) {
+      const me = data.members.find(
+        m => String(m.email || '').trim().toLowerCase() === userEmail
+      );
+      if (me && typeof me.credits === 'number') {
+        userCredits = me.credits;
+        updateCreditsUI();
+      }
+    }
+  } catch (err) {
+    console.error('Kredi senkronizasyon hatası:', err);
+  }
+}
+
             if (!isMemberRegistered()) return;
             const member = getMember();
             if (!member || !member.email) return;
