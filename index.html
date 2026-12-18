@@ -1323,6 +1323,42 @@
             22%  { opacity: 1; transform: translate3d(var(--sd-x, 18px), -18px, 0) scale(1.15); }
             100% { opacity: 0; transform: translate3d(calc(var(--sd-x, 18px) * 1.8), -95px, 0) scale(0.2); }
         }
+    
+        .neriah-ig-footer {
+            margin-top: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 14px;
+            width: 100%;
+        }
+        .neriah-ig-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 18px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(24, 15, 54, 0.92);
+            border: 1.5px solid rgba(243, 220, 138, 0.58);
+            color: #f3dc8a;
+            text-decoration: none;
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(229, 193, 88, 0.22);
+            transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+        }
+        .neriah-ig-btn:hover {
+            transform: translateY(-2px);
+            border-color: #fde047;
+            box-shadow: 0 14px 30px rgba(229, 193, 88, 0.34);
+        }
+        .neriah-ig-btn:active {
+            transform: scale(0.94);
+        }
+        .neriah-ig-btn svg {
+            width: 28px;
+            height: 28px;
+        }
+
     </style>
 </head>
 <body class="guest-locked">
@@ -1376,15 +1412,13 @@
                         <label for="regFullName">✨ İsim Soyisim *</label>
                         <input type="text" id="regFullName" placeholder="Adın ve Soyadın" autocomplete="name">
                     </div>
-                    <div class="grid-2">
-                        <div class="field">
-                            <label for="regEmail">💌 E-posta Adresi *</label>
-                            <input type="email" id="regEmail" placeholder="ornek@mail.com" autocomplete="email">
-                        </div>
-                        <div class="field">
-                            <label for="regBirthDate">🌙 Doğum Tarihi *</label>
-                            <input type="date" id="regBirthDate">
-                        </div>
+                    <div class="field">
+                        <label for="regEmail">💌 E-posta Adresi *</label>
+                        <input type="email" id="regEmail" placeholder="ornek@mail.com" autocomplete="email">
+                    </div>
+                    <div class="field">
+                        <label for="regBirthDate">🌙 Doğum Tarihi *</label>
+                        <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
                     <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
@@ -1405,6 +1439,26 @@
                         <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="logoutMember()">Üyelikten Çıkış Yap</button>
                         <button type="button" class="btn-dark-gold" style="margin-bottom:0; border-color:rgba(248,113,113,0.45); color:#fca5a5;" onclick="deleteAccountData()">Verilerimi ve Hesabımı Sil</button>
                     </div>
+                </div>
+
+                <div class="neriah-ig-footer">
+                    <span class="ig-side-line left" aria-hidden="true"></span>
+                    <a
+                        class="neriah-ig-btn"
+                        href="https://www.instagram.com/medyumneriah/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Instagram @medyumneriah"
+                        title="Instagram"
+                        onclick="openMedyumNeriahInstagram(event)"
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" ry="5.2"></rect>
+                            <circle cx="12" cy="12" r="4.3"></circle>
+                            <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                        </svg>
+                    </a>
+                    <span class="ig-side-line right" aria-hidden="true"></span>
                 </div>
             </div>
         </section>
@@ -3349,6 +3403,21 @@
                 });
             }
         });
+
+        function openMedyumNeriahInstagram(e) {
+            const webUrl = 'https://www.instagram.com/medyumneriah/';
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            if (!isMobile) return;
+            e.preventDefault();
+            const start = Date.now();
+            window.location.href = 'instagram://user?username=medyumneriah';
+            setTimeout(() => {
+                if (Date.now() - start < 1600) {
+                    window.open(webUrl, '_blank', 'noopener,noreferrer');
+                }
+            }, 900);
+        }
+
     </script>
 </body>
 </html>
