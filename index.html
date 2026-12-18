@@ -1832,10 +1832,16 @@
             background: radial-gradient(circle, rgba(243, 220, 138, 0.12) 0%, rgba(20, 12, 51, 0) 70%);
         }
         #view-wand .wand-seamless-stage {
-            overflow: visible !important;
+            overflow: hidden !important;
             background: transparent !important;
-            -webkit-mask-image: none;
-            mask-image: none;
+            -webkit-mask-image:
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+            mask-composite: intersect;
         }
         #view-wand #neriahFairyVideo {
             position: relative;
@@ -1844,66 +1850,17 @@
             height: 100%;
             object-fit: contain;
             object-position: 50% 50%;
-            transform: scale(1.05) !important;
+            transform: scale(1.06) !important;
             transform-origin: center center;
             border-radius: 0 !important;
             border: none !important;
             outline: none !important;
             box-shadow: none !important;
             background: transparent !important;
-            mix-blend-mode: screen;
-            -webkit-mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 28%, rgba(0,0,0,0.78) 56%, rgba(0,0,0,0.32) 80%, transparent 100%);
-            mask-image: radial-gradient(ellipse 56% 58% at 50% 50%, #000 28%, rgba(0,0,0,0.78) 56%, rgba(0,0,0,0.32) 80%, transparent 100%);
-            filter: contrast(1.12) saturate(1.25) brightness(1.15) drop-shadow(0 0 34px rgba(243, 220, 138, 0.42));
-        }
-
-        /* Sihir aninda sayfanin sol ve sag yanlarina yayilan isik huzmeleri */
-        #neriahSideMagicGlows {
-            position: fixed;
-            inset: 0;
-            pointer-events: none;
-            z-index: 3;
-            opacity: 0;
-            transition: opacity 0.65s ease;
-        }
-        #neriahSideMagicGlows.active {
-            opacity: 1;
-        }
-        .side-magic-beam {
-            position: fixed;
-            top: 4%;
-            bottom: 4%;
-            width: 34vw;
-            max-width: 300px;
-            pointer-events: none;
-            filter: blur(24px);
-            animation: sideBeamPulse 2.1s ease-in-out infinite alternate;
-        }
-        .side-magic-beam.left {
-            left: -5vw;
-            background: radial-gradient(ellipse at 12% 50%, rgba(255, 248, 175, 0.62) 0%, rgba(216, 180, 254, 0.42) 48%, rgba(20, 12, 51, 0) 80%);
-        }
-        .side-magic-beam.right {
-            right: -5vw;
-            background: radial-gradient(ellipse at 88% 50%, rgba(255, 248, 175, 0.62) 0%, rgba(216, 180, 254, 0.42) 48%, rgba(20, 12, 51, 0) 80%);
-        }
-        @keyframes sideBeamPulse {
-            0%   { opacity: 0.48; transform: scaleY(0.92); }
-            100% { opacity: 0.96; transform: scaleY(1.06); }
-        }
-        .side-magic-spark {
-            position: fixed;
-            border-radius: 999px;
-            pointer-events: none;
-            z-index: 10054;
-            background: radial-gradient(circle, #ffffff 0%, #fde047 50%, rgba(192, 132, 252, 0) 100%);
-            box-shadow: 0 0 14px #fde047, 0 0 26px #c084fc;
-            animation: sideSparkDrift var(--sd-dur, 2.2s) ease-out forwards;
-        }
-        @keyframes sideSparkDrift {
-            0%   { opacity: 0; transform: translate3d(0, 0, 0) scale(0.4); }
-            22%  { opacity: 1; transform: translate3d(var(--sd-x, 18px), -18px, 0) scale(1.15); }
-            100% { opacity: 0; transform: translate3d(calc(var(--sd-x, 18px) * 1.8), -95px, 0) scale(0.2); }
+            mix-blend-mode: lighten;
+            -webkit-mask-image: radial-gradient(ellipse 45% 47% at 50% 50%, #000 50%, rgba(0,0,0,0.68) 68%, rgba(0,0,0,0.18) 84%, transparent 100%);
+            mask-image: radial-gradient(ellipse 45% 47% at 50% 50%, #000 50%, rgba(0,0,0,0.68) 68%, rgba(0,0,0,0.18) 84%, transparent 100%);
+            filter: contrast(1.12) saturate(1.22) brightness(1.16) drop-shadow(0 0 22px rgba(243, 220, 138, 0.28));
         }
 
     </style>
@@ -1914,7 +1871,6 @@
     <div id="fullScreenShimmer" class="top-shimmer-wash"></div>
     <div id="wandLightBlastOverlay" class="wand-screen-blast"></div>
     <div id="neriahFullscreenMagicLayer" aria-hidden="true"></div>
-    <div id="neriahSideMagicGlows" aria-hidden="true"><div class="side-magic-beam left"></div><div class="side-magic-beam right"></div></div>
 
     <div class="app-shell">
         <div id="pwaInstallBanner" class="pwa-install-banner">
@@ -3724,8 +3680,6 @@
 
         function startTopToBottomLightCascade() {
             const layer = document.getElementById('neriahFullscreenMagicLayer');
-            const sideGlows = document.getElementById('neriahSideMagicGlows');
-            if (sideGlows) sideGlows.classList.add('active');
             if (layer) {
                 layer.innerHTML = '';
                 layer.classList.remove('fading-out');
@@ -3737,44 +3691,17 @@
                 shimmer.style.display = 'block';
                 shimmer.style.opacity = '0.88';
             }
-            const spawnSideSpark = (side) => {
-                const sp = document.createElement('div');
-                sp.className = 'side-magic-spark';
-                const sz = (5 + Math.random() * 8).toFixed(0) + 'px';
-                sp.style.width = sz;
-                sp.style.height = sz;
-                sp.style.top = (16 + Math.random() * 72) + 'vh';
-                if (side === 'left') {
-                    sp.style.left = (1 + Math.random() * 14) + 'vw';
-                    sp.style.setProperty('--sd-x', (18 + Math.random() * 28).toFixed(0) + 'px');
-                } else {
-                    sp.style.right = (1 + Math.random() * 14) + 'vw';
-                    sp.style.setProperty('--sd-x', (-18 - Math.random() * 28).toFixed(0) + 'px');
-                }
-                sp.style.setProperty('--sd-dur', (1.6 + Math.random() * 1.1).toFixed(2) + 's');
-                document.body.appendChild(sp);
-                setTimeout(() => sp.remove(), 2800);
-            };
             for (let i = 0; i < 16; i++) {
-                setTimeout(() => {
-                    spawnCascadeLightAndSparkle(layer);
-                    if (i % 2 === 0) {
-                        spawnSideSpark('left');
-                        spawnSideSpark('right');
-                    }
-                }, i * 58);
+                setTimeout(() => spawnCascadeLightAndSparkle(layer), i * 58);
             }
             const timerId = setInterval(() => {
                 for (let j = 0; j < 4; j++) {
                     spawnCascadeLightAndSparkle(layer);
                 }
-                spawnSideSpark('left');
-                spawnSideSpark('right');
             }, 185);
 
             return function stopCascade() {
                 clearInterval(timerId);
-                if (sideGlows) sideGlows.classList.remove('active');
                 if (shimmer) {
                     shimmer.style.opacity = '0';
                     shimmer.style.display = 'none';
