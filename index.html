@@ -1994,6 +1994,141 @@
             flex-direction: column;
             gap: 8px;
         }
+
+        /* === YILDIZNAME 3 SORU SAYFASI & EBCED ANİMASYONU === */
+        .yz-q-page-wrap {
+            background: rgba(16, 9, 38, 0.86);
+            border: 1.5px solid rgba(243, 220, 138, 0.45);
+            border-radius: 16px;
+            padding: 20px 16px;
+        }
+        .yz-q-header {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .yz-q-title-top {
+            font-family: 'Cinzel', serif;
+            font-size: 1.08rem;
+            font-weight: 900;
+            letter-spacing: 1.1px;
+            color: #fde047;
+            text-shadow: 0 0 14px rgba(253, 224, 71, 0.4);
+            margin-bottom: 6px;
+        }
+        .yz-q-title-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            letter-spacing: 0.9px;
+            color: #f3dc8a;
+        }
+        .yz-q-item {
+            margin-bottom: 14px;
+        }
+        .yz-q-item label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: #9df7cb;
+            margin-bottom: 6px;
+        }
+        .yz-q-textarea {
+            width: 100%;
+            min-height: 76px;
+            resize: vertical;
+            background: rgba(11, 6, 29, 0.96);
+            border: 1px solid rgba(229, 193, 88, 0.42);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: #f5f3ff;
+            font-family: inherit;
+            font-size: 0.88rem;
+            outline: none;
+            line-height: 1.5;
+        }
+        .yz-q-textarea:focus {
+            border-color: #fde047;
+            box-shadow: 0 0 14px rgba(253, 224, 71, 0.22);
+        }
+        .yz-ebced-anim-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 34px 16px;
+            border-radius: 16px;
+            background: radial-gradient(circle at 50% 42%, rgba(229, 193, 88, 0.22) 0%, rgba(76, 29, 149, 0.36) 55%, rgba(12, 6, 30, 0.98) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.6);
+            box-shadow: 0 0 36px rgba(229, 193, 88, 0.24), inset 0 0 28px rgba(168, 125, 255, 0.18);
+            gap: 16px;
+        }
+        .yz-ebced-orbit {
+            position: relative;
+            width: 168px;
+            height: 168px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .yz-ebced-ring {
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 2px dashed rgba(243, 220, 138, 0.65);
+            animation: yzRingSpin 9s linear infinite;
+            box-shadow: 0 0 26px rgba(253, 224, 71, 0.28);
+        }
+        .yz-ebced-ring-inner {
+            position: absolute;
+            inset: 18px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(192, 132, 252, 0.62);
+            animation: yzRingSpinRev 6s linear infinite;
+        }
+        .yz-ebced-emblem-center {
+            font-size: 2.8rem;
+            color: #fff6c2;
+            text-shadow: 0 0 18px rgba(253, 224, 71, 0.95), 0 0 34px rgba(192, 132, 252, 0.85);
+            animation: yzEmblemPulse 1.1s ease-in-out infinite alternate;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            line-height: 1.1;
+        }
+        .yz-ebced-emblem-sub {
+            font-family: 'Cinzel', serif;
+            font-size: 0.72rem;
+            letter-spacing: 2px;
+            color: #f3dc8a;
+            margin-top: 4px;
+        }
+        .yz-ebced-float-sym {
+            position: absolute;
+            font-size: 1.15rem;
+            color: #fde047;
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.8);
+            animation: yzSymFloat 1.8s ease-in-out infinite alternate;
+        }
+        @keyframes yzRingSpin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+        @keyframes yzRingSpinRev { 0% { transform: rotate(360deg); } 100% { transform: rotate(0deg); } }
+        @keyframes yzEmblemPulse { 0% { transform: scale(0.95); opacity: 0.85; } 100% { transform: scale(1.08); opacity: 1; } }
+        @keyframes yzSymFloat { 0% { transform: translateY(0px); opacity: 0.65; } 100% { transform: translateY(-6px); opacity: 1; } }
+        .yz-q-answer-card {
+            background: rgba(15, 8, 37, 0.84);
+            border: 1px solid rgba(229, 193, 88, 0.28);
+            border-left: 3.5px solid #fde047;
+            border-radius: 12px;
+            padding: 14px 14px;
+            margin-top: 14px;
+        }
+        .yz-q-answer-title {
+            font-family: 'Cinzel', serif;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: #fde047;
+            margin-bottom: 6px;
+        }
     </style>
 </head>
 <body class="guest-locked">
@@ -2470,7 +2605,7 @@
             tarot:      { name: 'Tarot Destesi', cost: 500, freeOnce: false },
             natal:      { name: 'Doğum Haritası Analizi', cost: 500, freeOnce: true },
             yildizname: { name: 'Yıldızname', cost: 2000, freeOnce: false },
-            wand:       { name: 'Sihirli Değnek', cost: 1200, freeOnce: false }
+            wand:       { name: 'Sihirli Değnek', cost: 1200, freeOnce: true }
         };
 
         const UNLOCK_ONCE_KEY = 'neriah_unlocked_once_v2';
@@ -3844,30 +3979,27 @@
 
         async function playZodiacPlanetSequence(box, shouldStopFn) {
             box.innerHTML = `
-                <div class="magic-book-stage">
-                    <div class="magic-book-scene" aria-hidden="true">
-                        <div class="magic-book-aura"></div>
-                        <span class="magic-book-spark s1">✦</span>
-                        <span class="magic-book-spark s2">✧</span>
-                        <span class="magic-book-spark s3">✦</span>
-                        <span class="magic-book-spark s4">⋆</span>
-                        <div class="magic-book">
-                            <div class="magic-book-cover"></div>
-                            <div class="magic-book-page-base left"></div>
-                            <div class="magic-book-page-base right"></div>
-                            <div class="magic-flip-leaf leaf-1"></div>
-                            <div class="magic-flip-leaf leaf-2"></div>
-                            <div class="magic-flip-leaf leaf-3"></div>
-                            <div class="magic-flip-leaf leaf-4"></div>
-                            <div class="magic-book-spine"></div>
-                        </div>
+                <div class="zodiac-planet-stage">
+                    <div class="zodiac-planet-arena" aria-live="polite">
+                        <div id="zodiacOnlyGlyph" class="zodiac-sign-emblem" style="transition: opacity 0.45s ease, transform 0.45s ease;">♈</div>
                     </div>
-                    <div class="magic-book-loader-title">KADERİNİZİN SAYFALARI AÇILIYOR...</div>
-                    <div class="magic-book-loader-sub">Sihirli kitap sizin için inceleniyor, lütfen bekleyin.</div>
                 </div>
             `;
+            const glyphEl = document.getElementById('zodiacOnlyGlyph');
+            let idx = 0;
             while (!shouldStopFn()) {
-                await waitMs(180);
+                const item = ZODIAC_PLANET_SEQUENCE[idx % ZODIAC_PLANET_SEQUENCE.length];
+                if (glyphEl) {
+                    glyphEl.style.opacity = '0';
+                    glyphEl.style.transform = 'scale(0.88)';
+                    await waitMs(260);
+                    if (shouldStopFn()) break;
+                    glyphEl.textContent = item.signGlyph;
+                    glyphEl.style.opacity = '1';
+                    glyphEl.style.transform = 'scale(1.04)';
+                }
+                await waitMs(740);
+                idx++;
             }
         }
 
@@ -4618,24 +4750,23 @@
                 const chart = computeFullClassicalChart(birthDate, birthTime, country, city, district);
 
                 const sectionTitles = [
-                    '1. Yıldızname Kimliği',
-                    '2. İsim ve Ebced Analizi',
-                    '3. Karakter ve Kişilik',
-                    '4. İç Dünya ve Duygusal Yapı',
-                    '5. Akıl, Zekâ ve İletişim',
-                    '6. Aşk ve Romantik Hayat',
-                    '7. Evlilik ve Eş Uyumu',
-                    '8. Para ve Maddi Kazanç',
-                    '9. Meslek ve Kariyer',
-                    '10. Aile ve Aile İlişkileri',
-                    '11. Sosyal Çevre ve Dostluklar',
-                    '12. Hayatın Dönüm Noktaları',
-                    '13. Geçmiş ve Mevcut Dönem',
-                    '14. Gelecek Dönem Sembolizmi',
-                    '15. Kişisel Yetenekler',
-                    '16. Güçlü ve Zorlayıcı Göstergeler',
-                    '17. Hayat Tavsiyeleri',
-                    '18. Genel Yıldızname Sonucu'
+                    '1. İsim ve Ebced Analizi',
+                    '2. Karakter ve Kişilik',
+                    '3. İç Dünya ve Duygusal Yapı',
+                    '4. Akıl, Zekâ ve İletişim',
+                    '5. Aşk ve Romantik Hayat',
+                    '6. Evlilik ve Eş Uyumu',
+                    '7. Para ve Maddi Kazanç',
+                    '8. Meslek ve Kariyer',
+                    '9. Aile ve Aile İlişkileri',
+                    '10. Sosyal Çevre ve Dostluklar',
+                    '11. Hayatın Dönüm Noktaları',
+                    '12. Geçmiş ve Mevcut Dönem',
+                    '13. Gelecek Dönem Sembolizmi',
+                    '14. Kişisel Yetenekler',
+                    '15. Güçlü ve Zorlayıcı Göstergeler',
+                    '16. Hayat Tavsiyeleri',
+                    '17. Genel Yıldızname Sonucu'
                 ];
 
                 const sysPrompt =
@@ -4643,7 +4774,7 @@
                     'Sana verilen DETERMINİSTİK HESAPLAMA VERİLERİNİ ASLA değiştirme. ' +
                     'Ölüm tarihi tahmini yapma, hastalık teşhisi koyma, büyü yapıldığını kesin söyleme, sadakatsizlik iddiasında bulunma, kesin evlilik veya zenginlik tarihi vaat etme. ' +
                     'ÜSLUP VE TÜRKÇE KURALI: TDK yazım kurallarına, imlaya, noktalama işaretlerine ve dil bilgisine azami özen göster. Akıcı, saygılı, edebi ve kusursuz bir Türkçe kullan. Kelimeleri satır ortasında bölme. ' +
-                    'Yanıtını SADECE aşağıdaki 18 başlığı birebir kullanarak, her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Paragraf gövdelerinde kesinlikle "#", "###", "####" veya "*" işaretleri kullanma:\n' +
+                    'Yanıtını SADECE aşağıdaki 17 başlığı birebir kullanarak (Yıldızname Kimliği bölümü YAZMA), her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Paragraf gövdelerinde kesinlikle "#", "###", "####" veya "*" işaretleri kullanma:\n' +
                     sectionTitles.join('\n');
 
                 const planetSummary = chart.planets
@@ -4698,7 +4829,7 @@
                     const regex = new RegExp(`#{1,6}\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=#{1,6}\\s*\\d+\\.|$)`, 'i');
                     const m = rawAi.match(regex);
                     const rawBody = m ? m[1].replace(/^#{1,6}\s*/gm, '').replace(/#+/g, '').trim() : '';
-                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\s*/g, '').replace(/\b(###|####)\b/g, '').trim()).filter(Boolean);
+                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\s*/g, '').replace(/\b(###|####)\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\s+Kimli[ğg]i/i.test(p));
                     if (paras.length) {
                         const cleanHeading = t.replace(/^\d+\.\s*/, '').toLocaleUpperCase('tr-TR');
                         parsedParagraphs.push(`[[HEADING]]${cleanHeading}`);
@@ -4711,17 +4842,159 @@
                     : normalizeReadingParagraphs(String(rawAi || '').replace(/^#{1,6}\s*/gm, '').replace(/#{2,}/g, ''));
 
                 box.innerHTML = `<div class="info-callout">Yıldızname yorumunuz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.</div>`;
+                window.__NERIAH_LAST_YZ_CTX__ = {
+                    fullName, motherName, birthDate, birthTime, country, city, district, gender,
+                    ebced, chart
+                };
                 openReadingBook({
                     title: 'YILDIZNAME YORUMUNUZ',
                     paragraphs: finalParas,
                     sourceTab: 'yildizname',
-                    themeLabels: ['Kimlik & Kişilik', 'Duygular & İlişkiler', 'Kariyer & Yaşam Akışı', 'Dönüm Noktaları & Sonuç']
+                    themeLabels: ['Ebced & Kişilik', 'Duygular & İlişkiler', 'Kariyer & Yaşam Akışı', 'Dönüm Noktaları & Sonuç'],
+                    extraYildiznameQuestionsPage: true
                 });
             } catch (err) {
                 aiFinished = true;
                 box.innerHTML = `<div class="info-callout" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}<br>Hesaplama verileri güvendedir; lütfen biraz sonra tekrar deneyin.</div>`;
             } finally {
                 isYildiznameRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+
+        let isYzQuestionsRunning = false;
+        async function submitYildiznameQuestions() {
+            if (!requireMember() || isYzQuestionsRunning) return;
+            const q1 = (document.getElementById('yzQ1')?.value || '').trim();
+            const q2 = (document.getElementById('yzQ2')?.value || '').trim();
+            const q3 = (document.getElementById('yzQ3')?.value || '').trim();
+            const questions = [q1, q2, q3].filter(Boolean);
+
+            const statusArea = document.getElementById('yzQuestionsStatusArea');
+            const formArea = document.getElementById('yzQuestionsFormArea');
+            const btn = document.getElementById('btnSubmitYzQuestions');
+
+            if (!questions.length) {
+                if (statusArea) {
+                    statusArea.style.display = 'block';
+                    statusArea.innerHTML = `<div class="info-callout" style="color:#fde047;">Lütfen göndermeden önce en az 1 soru yazın.</div>`;
+                }
+                return;
+            }
+
+            isYzQuestionsRunning = true;
+            if (btn) btn.disabled = true;
+            if (formArea) formArea.style.display = 'none';
+            if (statusArea) {
+                statusArea.style.display = 'block';
+                statusArea.innerHTML = `
+                    <div class="yz-ebced-anim-stage">
+                        <div class="yz-ebced-orbit" aria-hidden="true">
+                            <div class="yz-ebced-ring"></div>
+                            <div class="yz-ebced-ring-inner"></div>
+                            <span class="yz-ebced-float-sym" style="top:-8px; left:50%; transform:translateX(-50%);">۞</span>
+                            <span class="yz-ebced-float-sym" style="bottom:-6px; left:50%; transform:translateX(-50%);">☽</span>
+                            <span class="yz-ebced-float-sym" style="left:-8px; top:48%;">ا</span>
+                            <span class="yz-ebced-float-sym" style="right:-8px; top:48%;">م</span>
+                            <div class="yz-ebced-emblem-center">
+                                <span id="yzEbcedCenterGlyph">✦</span>
+                                <span class="yz-ebced-emblem-sub" id="yzEbcedCenterLabel">YILDIZNAME</span>
+                            </div>
+                        </div>
+                        <div class="magic-book-loader-title">SORULARINIZ EBCED VE YILDIZNAME İLE İNCELENİYOR...</div>
+                        <div class="magic-book-loader-sub">İsim, cifir, numeroloji ve yıldızname işaretleri okunuyor...</div>
+                    </div>
+                `;
+            }
+
+            // 5 saniyelik yıldızname ve ebced amblemleri döngüsü
+            const emblems = [
+                { g: '۞', l: 'YILDIZNAME' },
+                { g: 'أ', l: 'EBCED' },
+                { g: '☉', l: 'ŞEMS' },
+                { g: '☽', l: 'KAMER' },
+                { g: '✦', l: 'CİFİR' },
+                { g: '☿', l: 'UTARİT' }
+            ];
+            let emIdx = 0;
+            const emTimer = setInterval(() => {
+                emIdx = (emIdx + 1) % emblems.length;
+                const gEl = document.getElementById('yzEbcedCenterGlyph');
+                const lEl = document.getElementById('yzEbcedCenterLabel');
+                if (gEl) gEl.textContent = emblems[emIdx].g;
+                if (lEl) lEl.textContent = emblems[emIdx].l;
+            }, 820);
+
+            const ctx = window.__NERIAH_LAST_YZ_CTX__ || {};
+            const member = getMember() || {};
+            const fullName = ctx.fullName || member.fullName || 'Danışan';
+            const motherName = ctx.motherName || '';
+            const birthDate = ctx.birthDate || member.birthDate || '';
+            const birthTime = ctx.birthTime || '';
+            const city = ctx.city || 'İstanbul';
+            const district = ctx.district || '';
+
+            const ebcedInfo = ctx.ebced || runEbcedEngine(fullName, motherName);
+            const chartInfo = ctx.chart || computeFullClassicalChart(birthDate || '1996-06-17', birthTime, 'Türkiye', city, district);
+            const lifePath = calcLifePath(birthDate);
+            const nameNum = calcNameNumerology(fullName);
+            const qEbceds = questions.map((q, i) => `Soru ${i + 1} Ebced=${calcEbcedValue(q).total}/${calcEbcedValue(q).reduced}`);
+            const cifirTotal = (Number(ebcedInfo.combinedTotal || 0) + Number(lifePath || 0) + Number(nameNum || 0)) % 9 || 9;
+            const synastryScore = ((Number(lifePath || 7) + Number(nameNum || 5) + Number(cifirTotal)) % 9) + 1;
+
+            const sysPrompt =
+                'Sen klasik Yıldızname ve Ebced ilmine vakıf, samimi ve fal tarzında konuşan usta bir yorumcusun. ' +
+                'Sana verilen arka plan hesaplamalarını (ebced hesabı, doğum haritası yerleşimleri, isim analizi, numeroloji, sinastri uyum değeri ve cifir sayısı) harmanlayarak danışanın sorduğu her soruyu TEK TEK, fal tarzında, akıcı, merak uyandıran ve içten bir Türkçe ile yanıtla. ' +
+                'Her soruyu "### SORU 1:", "### SORU 2:", "### SORU 3:" şeklinde başlatıp altında 1-2 doyurucu paragraf yaz. ' +
+                'Yıldız (**) kullanma.';
+
+            const usrPrompt =
+                `Danışan: ${fullName} | Anne Adı: ${motherName || 'Bilinmiyor'} | Doğum: ${birthDate} ${birthTime || ''} (${city} ${district}).
+` +
+                `Arka Plan Verileri: Ebced Toplamı=${ebcedInfo.combinedTotal} (İsim=${ebcedInfo.nameTotal}, Anne=${ebcedInfo.motherTotal}), ${qEbceds.join(', ')}, ` +
+                `Yaşam Yolu=${lifePath}, İsim Numerolojisi=${nameNum}, Cifir Öz Sayısı=${cifirTotal}, Sinastri Uyum=${synastryScore}/10, ` +
+                `Mizaç=${chartInfo.temperament.dominantTemp}, Yükselen=${chartInfo.hasTime ? chartInfo.asc.str : 'Bilinmiyor'}.
+` +
+                `Danışanın Soruları:
+` +
+                questions.map((q, i) => `${i + 1}. ${q}`).join('
+');
+
+            try {
+                const wait5s = waitMs(5000);
+                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.9, topP: 0.95 });
+                const [rawAi] = await Promise.all([aiPromise, wait5s]);
+                clearInterval(emTimer);
+
+                const cleanAi = String(rawAi || '').replace(/\*\*/g, '').trim();
+                const blocks = cleanAi.split(/#{1,6}\s*SORU\s*\d+\s*:?/i).map(s => s.trim()).filter(Boolean);
+
+                if (statusArea) {
+                    if (blocks.length >= 1) {
+                        statusArea.innerHTML = blocks.map((b, i) => `
+                            <div class="yz-q-answer-card">
+                                <div class="yz-q-answer-title">✦ ${i + 1}. SORUNUZUN CEVABI</div>
+                                <div class="reading-paragraph" style="margin-bottom:0;">${escapeHtml(b)}</div>
+                            </div>
+                        `).join('');
+                    } else {
+                        statusArea.innerHTML = `
+                            <div class="yz-q-answer-card">
+                                <div class="yz-q-answer-title">✦ SORULARINIZIN CEVABI</div>
+                                <div class="reading-paragraph" style="margin-bottom:0;">${escapeHtml(cleanAi)}</div>
+                            </div>
+                        `;
+                    }
+                }
+            } catch (err) {
+                clearInterval(emTimer);
+                if (formArea) formArea.style.display = 'block';
+                if (statusArea) {
+                    statusArea.innerHTML = `<div class="info-callout" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
+                }
+            } finally {
+                isYzQuestionsRunning = false;
                 if (btn) btn.disabled = false;
             }
         }
@@ -5296,7 +5569,7 @@
             return pages;
         }
 
-        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [] }) {
+        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
             const mainTargetPages = hasAdvice ? 3 : 4;
             const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
@@ -5314,6 +5587,16 @@
                     paras: adviceParagraphs,
                     isAdvice: true,
                     adviceTitle: adviceTitle || "NERİAH'IN SANA TAVSİYELERİ :"
+                });
+            }
+
+            if (extraYildiznameQuestionsPage) {
+                pages.push({
+                    label: '3 Soru Hakkınız',
+                    paras: [],
+                    isAdvice: false,
+                    adviceTitle: '',
+                    isYildiznameQuestions: true
                 });
             }
 
@@ -5345,7 +5628,30 @@
                 viewport.innerHTML = pages.map((page, idx) => `
                     <div class="reading-book-page ${idx === 0 ? 'active' : ''}" data-page-idx="${idx}">
                         <span class="reading-book-page-badge">✦ ${escapeHtml(page.label)}</span>
-                        ${page.isAdvice ? `
+                        ${page.isYildiznameQuestions ? `
+                            <div class="yz-q-page-wrap" id="yzQuestionsBoxWrap">
+                                <div class="yz-q-header">
+                                    <div class="yz-q-title-top">YILDIZNAME YORUMUNUZ YAPILDI.</div>
+                                    <div class="yz-q-title-sub">SORULARINIZI YAZABİLİRSİNİZ.</div>
+                                </div>
+                                <div id="yzQuestionsFormArea">
+                                    <div class="yz-q-item">
+                                        <label for="yzQ1">1. Sorunuz</label>
+                                        <textarea id="yzQ1" class="yz-q-textarea" placeholder="Birinci sorunuzu buraya yazın..."></textarea>
+                                    </div>
+                                    <div class="yz-q-item">
+                                        <label for="yzQ2">2. Sorunuz</label>
+                                        <textarea id="yzQ2" class="yz-q-textarea" placeholder="İkinci sorunuzu buraya yazın..."></textarea>
+                                    </div>
+                                    <div class="yz-q-item">
+                                        <label for="yzQ3">3. Sorunuz</label>
+                                        <textarea id="yzQ3" class="yz-q-textarea" placeholder="Üçüncü sorunuzu buraya yazın..."></textarea>
+                                    </div>
+                                    <button type="button" class="btn-gold" id="btnSubmitYzQuestions" onclick="submitYildiznameQuestions()" style="margin-bottom:0;">SORULARI GÖNDER</button>
+                                </div>
+                                <div id="yzQuestionsStatusArea" style="display:none; margin-top:12px;"></div>
+                            </div>
+                        ` : page.isAdvice ? `
                             <div class="advice-callout-box" style="margin-top:0;">
                                 <div class="advice-callout-title">${escapeHtml(page.adviceTitle)}</div>
                                 ${page.paras.map(p => {
