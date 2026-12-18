@@ -1261,6 +1261,21 @@
             padding: 16px;
         }
 
+        
+        .reading-section-heading {
+            font-family: 'Cinzel', serif;
+            font-size: 1.04rem;
+            font-weight: 800;
+            color: #fde047;
+            letter-spacing: 0.9px;
+            text-transform: uppercase;
+            margin: 18px 0 8px;
+            padding-bottom: 5px;
+            border-bottom: 1px solid rgba(253, 224, 71, 0.32);
+        }
+        .reading-section-heading:first-child {
+            margin-top: 2px;
+        }
         .reading-paragraph {
             font-size: 0.9rem;
             color: var(--text-main);
@@ -2292,7 +2307,7 @@
                         Girdiğiniz bilgiler yalnızca size özel hesaplama ve yorum için kullanılır; başka üyelerin verileriyle karıştırılmaz. Doğum saati girilmezse Yükselen burç, MC/IC ve evler kesin hesaplanmış gibi sunulmaz.
                     </div>
 
-                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">Yıldızname Yorumumu Oluştur</button>
+                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">YILDIZNAME YORUMUNU OLUŞTUR</button>
 
                     <div id="yildiznameResult">
                         <div class="info-callout">Bilgilerinizi girerek size özel uzun ve detaylı Yıldızname yorumunuzu oluşturabilirsiniz.</div>
@@ -4627,8 +4642,8 @@
                     'Sen klasik İslam astrolojisi, ilm-i nücum, Osmanlı yıldızname geleneği, ilm-i huruf, büyük ebced ve klasik mizaç teorisi alanında derin bilgiye sahip bir uzmansın. ' +
                     'Sana verilen DETERMINİSTİK HESAPLAMA VERİLERİNİ ASLA değiştirme. ' +
                     'Ölüm tarihi tahmini yapma, hastalık teşhisi koyma, büyü yapıldığını kesin söyleme, sadakatsizlik iddiasında bulunma, kesin evlilik veya zenginlik tarihi vaat etme. ' +
-                    'Edebi, akıcı, güven veren, kişiye doğrudan hitap eden ve her bölümde somut hesaplama verisini sembolik yorumla bağlayan Türkçe kullan. ' +
-                    'Yanıtını SADECE aşağıdaki 18 başlığı birebir kullanarak, her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Yıldız (**) kullanma:\n' +
+                    'ÜSLUP VE TÜRKÇE KURALI: TDK yazım kurallarına, imlaya, noktalama işaretlerine ve dil bilgisine azami özen göster. Akıcı, saygılı, edebi ve kusursuz bir Türkçe kullan. Kelimeleri satır ortasında bölme. ' +
+                    'Yanıtını SADECE aşağıdaki 18 başlığı birebir kullanarak, her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Paragraf gövdelerinde kesinlikle "#", "###", "####" veya "*" işaretleri kullanma:\n' +
                     sectionTitles.join('\n');
 
                 const planetSummary = chart.planets
@@ -4647,38 +4662,57 @@
                     `Başlıca Açılar: ${chart.aspects.slice(0, 8).join('; ') || 'Belirgin majör açı yok'}.\n` +
                     `Yıllık Profeksiyon: ${chart.hasTime ? chart.profection.age + ' yaş, ' + chart.profection.profectionHouse + '. Ev (' + chart.profection.profectionSign + '), Yılın Efendisi: ' + chart.profection.lordOfYear : 'Saat bilinmediği için ev profeksiyonu hesaplanmadı'}.`;
 
-                // YILDIZNAMENİZ YORUMLANIYOR... animasyonu + en az 9 sn bekleme
+                // Tatlı, ışıltılı kitap sayfaları açılma animasyonu + 8.5 sn bekleme
                 box.innerHTML = `
-                    <div class="coffee-loader-box" style="padding:36px 20px;">
-                        <div class="coffee-orbit-ring"><span class="coffee-orbit-cup">✦</span></div>
-                        <div class="coffee-loader-title" style="letter-spacing:1.4px;">YILDIZNAMENİZ YORUMLANIYOR...</div>
-                        <div class="coffee-loader-sub">Lütfen bekleyin, size özel yorumunuz hazırlanıyor.</div>
+                    <div class="magic-book-stage">
+                        <div class="magic-book-scene" aria-hidden="true">
+                            <div class="magic-book-aura"></div>
+                            <span class="magic-book-spark s1">✦</span>
+                            <span class="magic-book-spark s2">✧</span>
+                            <span class="magic-book-spark s3">✦</span>
+                            <span class="magic-book-spark s4">⋆</span>
+                            <div class="magic-book">
+                                <div class="magic-book-cover"></div>
+                                <div class="magic-book-page-base left"></div>
+                                <div class="magic-book-page-base right"></div>
+                                <div class="magic-flip-leaf leaf-1"></div>
+                                <div class="magic-flip-leaf leaf-2"></div>
+                                <div class="magic-flip-leaf leaf-3"></div>
+                                <div class="magic-flip-leaf leaf-4"></div>
+                                <div class="magic-book-spine"></div>
+                            </div>
+                        </div>
+                        <div class="magic-book-loader-title">YILDIZNAMENİZ YORUMLANIYOR...</div>
+                        <div class="magic-book-loader-sub">Sihirli kitabın sayfaları sizin için ışıltıyla açılıyor, lütfen bekleyin.</div>
                     </div>
                 `;
-                const waitPromise = waitMs(9000);
+                const waitPromise = waitMs(8500);
                 const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.82, topP: 0.94 })
                     .finally(() => { aiFinished = true; });
                 const [rawAi] = await Promise.all([aiPromise, waitPromise]);
 
-                // 18 bölümü ön planda teknik tablo/hesaplama olmadan uzun paragraflar halinde sayfa sayfa sun
+                // 18 bölümü ### işaretlerini tamamen temizleyerek büyük sarı başlıklarla sayfa sayfa sun
                 const parsedParagraphs = [];
                 sectionTitles.forEach((t, i) => {
                     const num = i + 1;
-                    const regex = new RegExp(`###\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=###\\s*\\d+\\.|$)`, 'i');
+                    const regex = new RegExp(`#{1,6}\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=#{1,6}\\s*\\d+\\.|$)`, 'i');
                     const m = rawAi.match(regex);
-                    const bodyText = m ? m[1].trim() : '';
-                    const paras = normalizeReadingParagraphs(bodyText);
+                    const rawBody = m ? m[1].replace(/^#{1,6}\s*/gm, '').replace(/#+/g, '').trim() : '';
+                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\s*/g, '').replace(/\b(###|####)\b/g, '').trim()).filter(Boolean);
                     if (paras.length) {
-                        parsedParagraphs.push(`${t}`);
+                        const cleanHeading = t.replace(/^\d+\.\s*/, '').toLocaleUpperCase('tr-TR');
+                        parsedParagraphs.push(`[[HEADING]]${cleanHeading}`);
                         paras.forEach(p => parsedParagraphs.push(p));
                     }
                 });
 
-                const finalParas = parsedParagraphs.length ? parsedParagraphs : normalizeReadingParagraphs(rawAi);
+                const finalParas = parsedParagraphs.length
+                    ? parsedParagraphs
+                    : normalizeReadingParagraphs(String(rawAi || '').replace(/^#{1,6}\s*/gm, '').replace(/#{2,}/g, ''));
 
                 box.innerHTML = `<div class="info-callout">Yıldızname yorumunuz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.</div>`;
                 openReadingBook({
-                    title: `YILDIZNAME YORUMU • ${fullName.toUpperCase()}`,
+                    title: 'YILDIZNAME YORUMUNUZ',
                     paragraphs: finalParas,
                     sourceTab: 'yildizname',
                     themeLabels: ['Kimlik & Kişilik', 'Duygular & İlişkiler', 'Kariyer & Yaşam Akışı', 'Dönüm Noktaları & Sonuç']
@@ -5314,11 +5348,27 @@
                         ${page.isAdvice ? `
                             <div class="advice-callout-box" style="margin-top:0;">
                                 <div class="advice-callout-title">${escapeHtml(page.adviceTitle)}</div>
-                                ${page.paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
+                                ${page.paras.map(p => {
+                                    const str = String(p || '').trim();
+                                    if (str.startsWith('[[HEADING]]')) {
+                                        const hText = str.replace('[[HEADING]]', '').trim().toLocaleUpperCase('tr-TR');
+                                        return `<div class="reading-section-heading">${escapeHtml(hText)}</div>`;
+                                    }
+                                    const cleanStr = str.replace(/^#{1,6}\s*/, '').trim();
+                                    return `<p class="reading-paragraph">${escapeHtml(cleanStr)}</p>`;
+                                }).join('')}
                             </div>
                         ` : `
                             <div class="reading-body-box">
-                                ${page.paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
+                                ${page.paras.map(p => {
+                                    const str = String(p || '').trim();
+                                    if (str.startsWith('[[HEADING]]')) {
+                                        const hText = str.replace('[[HEADING]]', '').trim().toLocaleUpperCase('tr-TR');
+                                        return `<div class="reading-section-heading">${escapeHtml(hText)}</div>`;
+                                    }
+                                    const cleanStr = str.replace(/^#{1,6}\s*/, '').trim();
+                                    return `<p class="reading-paragraph">${escapeHtml(cleanStr)}</p>`;
+                                }).join('')}
                             </div>
                         `}
                     </div>
