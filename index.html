@@ -2776,6 +2776,50 @@
             updateCreditUI();
         }
 
+
+        const DEFAULT_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec';
+
+        async function syncCreditsFromSheet() {
+            if (!isMemberRegistered()) return;
+            const member = getMember();
+            if (!member || !member.email) return;
+
+            const sheetApiUrl = safeStorageGet('neriah_api_url') || DEFAULT_SHEET_API_URL;
+            if (!sheetApiUrl) return;
+
+            try {
+                const url = `${sheetApiUrl}${sheetApiUrl.includes('?') ? '&' : '?'}action=get&email=${encodeURIComponent(member.email.trim().toLowerCase())}&t=${Date.now()}`;
+                const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+                if (!res.ok) return;
+                const data = await res.json();
+
+                let foundCredits = null;
+                if (data && typeof data.credits !== 'undefined') {
+                    foundCredits = Number(data.credits);
+                } else if (data && data.member && typeof data.member.credits !== 'undefined') {
+                    foundCredits = Number(data.member.credits);
+                } else if (data && Array.isArray(data.members)) {
+                    const targetEmail = member.email.trim().toLowerCase();
+                    const found = data.members.find(u => u && u.email && String(u.email).trim().toLowerCase() === targetEmail);
+                    if (found && typeof found.credits !== 'undefined') {
+                        foundCredits = Number(found.credits);
+                    }
+                } else if (Array.isArray(data)) {
+                    const targetEmail = member.email.trim().toLowerCase();
+                    const found = data.find(u => u && u.email && String(u.email).trim().toLowerCase() === targetEmail);
+                    if (found && typeof found.credits !== 'undefined') {
+                        foundCredits = Number(found.credits);
+                    }
+                }
+
+                if (foundCredits !== null && !isNaN(foundCredits) && foundCredits >= 0) {
+                    setCreditBalance(foundCredits);
+                }
+            } catch (e) {
+                // Sessizce yoksay; localStorage değerini koru
+            }
+        }
+
         function updateCreditUI() {
             const bal = getCreditBalance();
             const formatted = bal.toLocaleString('tr-TR');
@@ -5027,12 +5071,23 @@
             updateMembershipUI();
             updateCreditUI();
             updateCreditTlPreview();
+            syncCreditsFromSheet();
 
             if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
                     navigator.serviceWorker.register('./sw.js').catch(() => {});
                 });
             }
+        });
+
+
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'visible') {
+                syncCreditsFromSheet();
+            }
+        });
+        window.addEventListener('focus', function() {
+            syncCreditsFromSheet();
         });
 
         if (document.readyState !== 'loading') {
