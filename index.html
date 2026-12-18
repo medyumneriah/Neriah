@@ -2361,6 +2361,11 @@
 
                 try { sendNewMemberNotification(memberData); } catch (err) {}
 
+                const formBox = document.getElementById('memberFormBox');
+                const activeBox = document.getElementById('memberActiveBox');
+                if (formBox) formBox.style.display = 'none';
+                if (activeBox) activeBox.style.display = 'block';
+
                 document.body.classList.remove('guest-locked');
                 document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
                 updateMembershipUI();
@@ -3576,17 +3581,6 @@
                 regFormBox.dataset.bound = '1';
                 regFormBox.addEventListener('submit', function(ev) {
                     ev.preventDefault();
-                    ev.stopPropagation();
-                    registerMember(ev);
-                });
-            }
-
-            const regBtn = document.getElementById('btnRegisterMember');
-            if (regBtn && !regBtn.dataset.bound) {
-                regBtn.dataset.bound = '1';
-                regBtn.addEventListener('click', function(ev) {
-                    ev.preventDefault();
-                    ev.stopPropagation();
                     registerMember(ev);
                 });
             }
@@ -3621,15 +3615,7 @@
             }
         });
 
-        document.addEventListener('click', function(ev) {
-            const target = ev.target && ev.target.closest ? ev.target.closest('#btnRegisterMember') : null;
-            if (!target) return;
-            ev.preventDefault();
-            ev.stopPropagation();
-            if (typeof window.registerMember === 'function') {
-                window.registerMember(ev);
-            }
-        }, true);
+
 
         if (document.readyState !== 'loading') {
             try { initNeriahAmbientLights(); initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
