@@ -1435,6 +1435,152 @@
             width: 28px;
             height: 28px;
         }
+
+        /* === OTOMATİK 3-4 SAYFALIK OKUMA EKRANI (KİTAP/KART MODU) === */
+        .reading-book-card {
+            position: relative;
+            background: radial-gradient(circle at 80% 10%, rgba(168, 125, 255, 0.16) 0%, rgba(24, 15, 54, 0.96) 55%, rgba(15, 8, 37, 0.98) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.45);
+            border-radius: 20px;
+            padding: 20px 18px 18px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55), inset 0 0 28px rgba(229, 193, 88, 0.08);
+        }
+
+        .reading-book-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+
+        .reading-book-action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 193, 88, 0.35);
+            color: var(--gold-soft);
+            padding: 7px 12px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .reading-book-action-btn:hover {
+            border-color: var(--gold);
+            background: rgba(229, 193, 88, 0.14);
+        }
+
+        .reading-book-page-badge {
+            display: inline-block;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            color: #9df7cb;
+            background: rgba(84, 214, 154, 0.12);
+            border: 1px solid rgba(84, 214, 154, 0.38);
+            border-radius: 999px;
+            padding: 4px 10px;
+            margin-bottom: 10px;
+        }
+
+        .reading-book-viewport {
+            min-height: 290px;
+            touch-action: pan-y;
+        }
+
+        .reading-book-page {
+            display: none;
+            animation: bookPageFadeIn 0.34s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        .reading-book-page.active {
+            display: block;
+        }
+
+        @keyframes bookPageFadeIn {
+            0% { opacity: 0; transform: translateX(12px); }
+            100% { opacity: 1; transform: translateX(0); }
+        }
+
+        .reading-book-card.show-all .reading-book-page {
+            display: block;
+            margin-bottom: 16px;
+            animation: none;
+        }
+
+        .reading-book-card.show-all .reading-book-nav {
+            display: none;
+        }
+
+        .reading-book-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-top: 16px;
+            padding-top: 14px;
+            border-top: 1px solid rgba(229, 193, 88, 0.2);
+        }
+
+        .reading-nav-btn {
+            background: rgba(229, 193, 88, 0.12);
+            border: 1px solid rgba(229, 193, 88, 0.48);
+            color: var(--gold-soft);
+            padding: 9px 15px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            min-width: 96px;
+        }
+
+        .reading-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+
+        .reading-nav-btn.primary {
+            background: linear-gradient(180deg, #e7c35a 0%, #c8a037 100%);
+            color: #160e2e;
+            border-color: #f3dc8a;
+        }
+
+        .reading-dots {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            flex: 1;
+        }
+
+        .reading-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(243, 220, 138, 0.25);
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.22s ease;
+        }
+
+        .reading-dot.active {
+            width: 22px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #fde047, #c084fc);
+            box-shadow: 0 0 10px rgba(253, 224, 71, 0.7);
+        }
+
+        .reading-page-counter {
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
     </style>
 </head>
 <body class="guest-locked">
@@ -1791,6 +1937,30 @@
                     <button type="button" id="btnGoCreditsOrOpenWa" class="btn-gold" style="margin-bottom:0;" onclick="handlePrivateCarePrimaryAction()">
                         Krediler Kısmına Git (5.000 Kredi Al)
                     </button>
+                </div>
+            </section>
+
+            <!-- 8. OTOMATİK 3-4 SAYFALIK SONUÇ OKUMA EKRANI -->
+            <section id="view-reading-book" class="view-panel">
+                <div class="reading-book-card" id="readingBookCard">
+                    <div class="reading-book-topbar">
+                        <button type="button" class="reading-book-action-btn" onclick="closeReadingBook()">‹ Geri Dön</button>
+                        <div style="display:flex; gap:6px; align-items:center;">
+                            <button type="button" class="reading-book-action-btn" id="btnToggleShowAll" onclick="toggleReadingShowAll()">Tümünü Gör</button>
+                            <button type="button" class="reading-book-action-btn" onclick="copyReadingBookText()">Kopyala</button>
+                        </div>
+                    </div>
+
+                    <div class="main-gold-heading" id="readingBookTitle" style="margin-bottom:12px;">ANALİZ SONUCU</div>
+
+                    <div class="reading-book-viewport" id="readingBookViewport"></div>
+
+                    <div class="reading-book-nav">
+                        <button type="button" class="reading-nav-btn" id="btnBookPrev" onclick="changeReadingPage(-1)">‹ Önceki</button>
+                        <div class="reading-dots" id="readingBookDots"></div>
+                        <button type="button" class="reading-nav-btn primary" id="btnBookNext" onclick="changeReadingPage(1)">Sonraki ›</button>
+                    </div>
+                    <div class="reading-page-counter" id="readingBookCounter">Sayfa 1 / 4</div>
                 </div>
             </section>
         </div>
@@ -2513,12 +2683,13 @@
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, images, { temperature: 0.92 });
                 const paras = normalizeReadingParagraphs(aiText);
 
-                box.innerHTML = `
-                    <div class="single-title-report">
-                        <div class="main-gold-heading">NERİAH KAHVE FALINIZI YORUMLADI..</div>
-                        <div class="reading-body-box">${paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}</div>
-                    </div>
-                `;
+                box.innerHTML = 'Kahve falı yorumun hazırlandı! Okuma ekranından sayfaları gezebilirsin.';
+                openReadingBook({
+                    title: 'NERİAH KAHVE FALINIZI YORUMLADI..',
+                    paragraphs: paras,
+                    sourceTab: 'coffee',
+                    themeLabels: ['Fincan & İlk İşaretler', 'Niyetin & Yakın Akış', 'Tabak İzleri & Sonuç', 'Genel Enerji']
+                });
             } catch (err) {
                 box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
             } finally {
@@ -2574,21 +2745,15 @@
                 const mainParas = normalizeReadingParagraphs(parts[0] || cleaned);
                 const advParas = normalizeReadingParagraphs(parts[1] || '');
 
-                box.innerHTML = `
-                    <div class="info-callout">
-                        <div class="single-title-report">
-                            <div class="main-gold-heading">NERİAH EL FALINI YORUMLADI..</div>
-                            <div class="reading-body-box">
-                                ${mainParas.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                            </div>
-                            ${advParas.length ? `
-                            <div class="advice-callout-box">
-                                <div class="advice-callout-title">NERİAH'IN SANA TAVSİYELERİ :</div>
-                                ${advParas.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                            </div>` : ''}
-                        </div>
-                    </div>
-                `;
+                box.innerHTML = `<div class="info-callout">El falı yorumun hazırlandı! Okuma ekranından sayfaları gezebilirsin.</div>`;
+                openReadingBook({
+                    title: 'NERİAH EL FALINI YORUMLADI..',
+                    paragraphs: mainParas,
+                    adviceTitle: "NERİAH'IN SANA TAVSİYELERİ :",
+                    adviceParagraphs: advParas,
+                    sourceTab: 'palm',
+                    themeLabels: ['Çizgilerin Dili', 'Karakter & İçsel Güç', 'Yaşam Akışı', "NERİAH'ın Tavsiyesi"]
+                });
             } catch (err) {
                 box.innerHTML = `<div class="info-callout" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
             } finally {
@@ -2814,14 +2979,13 @@
 
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.9 });
                 const paras = normalizeReadingParagraphs(aiText);
-                box.innerHTML = `
-                    <div class="single-title-report">
-                        <div class="main-gold-heading">NERİAH SEÇTİĞİN TAROT KARTLARINI YORUMLADI..</div>
-                        <div class="reading-body-box">
-                            ${paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                        </div>
-                    </div>
-                `;
+                box.innerHTML = 'Tarot yorumun hazırlandı! Okuma ekranından sayfaları gezebilirsin.';
+                openReadingBook({
+                    title: 'NERİAH SEÇTİĞİN TAROT KARTLARINI YORUMLADI..',
+                    paragraphs: paras,
+                    sourceTab: 'tarot',
+                    themeLabels: ['Kök & Mevcut Enerji', 'Gizli Etken & Denge', 'Çevre & Beklenen Adım', 'Dönüşüm & Nihai Sonuç']
+                });
             } catch (err) {
                 box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
             } finally {
@@ -3035,15 +3199,14 @@
                 const aiText = await aiPromise;
 
                 const paras = normalizeReadingParagraphs(aiText);
-                box.innerHTML = `
-                    <div class="single-title-report">
-                        <div class="main-gold-heading">DOĞUM HARİTASI ANALİZİ • ${escapeHtml(memberName.toUpperCase())}</div>
-                        <div class="reading-body-box">
-                            ${paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                        </div>
-                    </div>
-                `;
                 localStorage.setItem('neriah_natal_profile_v1', JSON.stringify({ dateVal, timeVal, country, city, district }));
+                box.innerHTML = 'Doğum haritası analizin hazırlandı! Okuma ekranından sayfaları gezebilirsin.';
+                openReadingBook({
+                    title: `DOĞUM HARİTASI ANALİZİ • ${memberName.toUpperCase()}`,
+                    paragraphs: paras,
+                    sourceTab: 'natal',
+                    themeLabels: ['Gökyüzü Kimliğin', 'Duygular & Zihin Dünyan', 'Aşk, İlişkiler & Kariyer', 'Yaşam Yönü & Mesajın']
+                });
             } catch (err) {
                 aiFinished = true;
                 box.innerHTML = `
@@ -3470,20 +3633,15 @@
                     ];
                 }
 
-                box.style.display = 'block';
-                box.innerHTML = `
-                    <div class="single-title-report">
-                        <div class="main-gold-heading">NERİAH PERİ SORUNUZU CEVAPLADI</div>
-                        <div class="reading-body-box">
-                            ${answerParas.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                        </div>
-                        <div class="advice-callout-box">
-                            <div class="advice-callout-title">NERİAH PERİ'NİN SANA TAVSİYESİ :</div>
-                            ${adviceParas.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                        </div>
-                    </div>
-                `;
-                box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                box.style.display = 'none';
+                openReadingBook({
+                    title: 'NERİAH PERİ SORUNUZU CEVAPLADI',
+                    paragraphs: answerParas,
+                    adviceTitle: "NERİAH PERİ'NİN SANA TAVSİYESİ :",
+                    adviceParagraphs: adviceParas,
+                    sourceTab: 'wand',
+                    themeLabels: ['İlk İşaret', 'Derin Bakış', 'Yakın Akış', 'Perinin Tavsiyesi']
+                });
             } catch (err) {
                 box.style.display = 'block';
                 box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
@@ -3600,6 +3758,229 @@
         if (document.readyState !== 'loading') {
             try { initNeriahAmbientLights(); initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
         }
+
+
+        /* === OTOMATİK 3-4 SAYFALIK OKUMA EKRANI (CONTROLLER) === */
+        let readingBookState = {
+            pages: [],
+            current: 0,
+            sourceTab: 'natal',
+            showAll: false,
+            rawText: ''
+        };
+
+        function splitTextIntoBalancedChunks(paragraphs, targetPages) {
+            const clean = (paragraphs || []).map(p => String(p || '').trim()).filter(Boolean);
+            if (!clean.length) return [];
+
+            // Eğer paragraf sayısı zaten targetPages veya üzerindeyse dengeli grupla
+            if (clean.length >= targetPages) {
+                const groups = Array.from({ length: targetPages }, () => []);
+                clean.forEach((p, idx) => {
+                    const gIdx = Math.min(targetPages - 1, Math.floor((idx * targetPages) / clean.length));
+                    groups[gIdx].push(p);
+                });
+                return groups.filter(g => g.length > 0);
+            }
+
+            // Eğer paragraf sayısı azsa cümlelere bölerek targetPages sayfaya dağıt
+            const joined = clean.join(' ');
+            const sentences = joined.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [joined];
+            const cleanSentences = sentences.map(s => s.trim()).filter(Boolean);
+            if (cleanSentences.length <= 1) return [clean];
+
+            const pageCount = Math.min(targetPages, Math.max(2, cleanSentences.length));
+            const totalChars = cleanSentences.reduce((sum, s) => sum + s.length, 0);
+            const targetCharsPerPage = totalChars / pageCount;
+
+            const pages = [];
+            let current = [];
+            let currentChars = 0;
+
+            for (let i = 0; i < cleanSentences.length; i++) {
+                const s = cleanSentences[i];
+                current.push(s);
+                currentChars += s.length;
+                const remainingSentences = cleanSentences.length - (i + 1);
+                const remainingPages = pageCount - (pages.length + 1);
+                if (remainingPages > 0 && currentChars >= targetCharsPerPage && remainingSentences >= remainingPages) {
+                    pages.push([current.join(' ')]);
+                    current = [];
+                    currentChars = 0;
+                }
+            }
+            if (current.length) pages.push([current.join(' ')]);
+            return pages;
+        }
+
+        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [] }) {
+            const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
+            const mainTargetPages = hasAdvice ? 3 : 4;
+            const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
+
+            const pages = mainChunks.map((paras, idx) => ({
+                label: themeLabels[idx] || `${idx + 1}. Bölüm`,
+                paras,
+                isAdvice: false,
+                adviceTitle: ''
+            }));
+
+            if (hasAdvice) {
+                pages.push({
+                    label: themeLabels[pages.length] || 'Tavsiye & Mesaj',
+                    paras: adviceParagraphs,
+                    isAdvice: true,
+                    adviceTitle: adviceTitle || "NERİAH'IN SANA TAVSİYELERİ :"
+                });
+            }
+
+            const rawLines = [title];
+            pages.forEach((p, i) => {
+                rawLines.push(`\n--- Sayfa ${i + 1}: ${p.label} ---`);
+                if (p.isAdvice && p.adviceTitle) rawLines.push(p.adviceTitle);
+                p.paras.forEach(t => rawLines.push(t));
+            });
+
+            readingBookState = {
+                pages,
+                current: 0,
+                sourceTab,
+                showAll: false,
+                rawText: rawLines.join('\n\n')
+            };
+
+            const card = document.getElementById('readingBookCard');
+            if (card) card.classList.remove('show-all');
+            const toggleBtn = document.getElementById('btnToggleShowAll');
+            if (toggleBtn) toggleBtn.textContent = 'Tümünü Gör';
+
+            const titleEl = document.getElementById('readingBookTitle');
+            if (titleEl) titleEl.textContent = title;
+
+            const viewport = document.getElementById('readingBookViewport');
+            if (viewport) {
+                viewport.innerHTML = pages.map((page, idx) => `
+                    <div class="reading-book-page ${idx === 0 ? 'active' : ''}" data-page-idx="${idx}">
+                        <span class="reading-book-page-badge">✦ ${escapeHtml(page.label)}</span>
+                        ${page.isAdvice ? `
+                            <div class="advice-callout-box" style="margin-top:0;">
+                                <div class="advice-callout-title">${escapeHtml(page.adviceTitle)}</div>
+                                ${page.paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
+                            </div>
+                        ` : `
+                            <div class="reading-body-box">
+                                ${page.paras.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
+                            </div>
+                        `}
+                    </div>
+                `).join('');
+            }
+
+            const dots = document.getElementById('readingBookDots');
+            if (dots) {
+                dots.innerHTML = pages.map((_, idx) => `
+                    <button type="button" class="reading-dot ${idx === 0 ? 'active' : ''}" aria-label="Sayfa ${idx + 1}" onclick="goToReadingPage(${idx})"></button>
+                `).join('');
+            }
+
+            updateReadingBookNav();
+
+            // Otomatik olarak yeni okuma sayfasına geçiş yap
+            document.querySelectorAll('.pill-tab').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
+            const bookPanel = document.getElementById('view-reading-book');
+            if (bookPanel) bookPanel.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function updateReadingBookNav() {
+            const { pages, current } = readingBookState;
+            const total = pages.length;
+
+            document.querySelectorAll('#readingBookViewport .reading-book-page').forEach((el, idx) => {
+                el.classList.toggle('active', idx === current);
+            });
+            document.querySelectorAll('#readingBookDots .reading-dot').forEach((dot, idx) => {
+                dot.classList.toggle('active', idx === current);
+            });
+
+            const prevBtn = document.getElementById('btnBookPrev');
+            const nextBtn = document.getElementById('btnBookNext');
+            const counter = document.getElementById('readingBookCounter');
+
+            if (prevBtn) prevBtn.disabled = current <= 0;
+            if (nextBtn) {
+                nextBtn.disabled = current >= total - 1;
+                nextBtn.textContent = current >= total - 1 ? 'Tamamlandı' : 'Sonraki ›';
+            }
+            if (counter) counter.textContent = `Sayfa ${current + 1} / ${total}`;
+        }
+
+        function goToReadingPage(idx) {
+            if (idx < 0 || idx >= readingBookState.pages.length) return;
+            readingBookState.current = idx;
+            updateReadingBookNav();
+            const card = document.getElementById('readingBookCard');
+            if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function changeReadingPage(delta) {
+            goToReadingPage(readingBookState.current + delta);
+        }
+
+        function toggleReadingShowAll() {
+            readingBookState.showAll = !readingBookState.showAll;
+            const card = document.getElementById('readingBookCard');
+            const btn = document.getElementById('btnToggleShowAll');
+            if (card) card.classList.toggle('show-all', readingBookState.showAll);
+            if (btn) btn.textContent = readingBookState.showAll ? 'Sayfalı Gör' : 'Tümünü Gör';
+            const counter = document.getElementById('readingBookCounter');
+            if (counter) {
+                counter.textContent = readingBookState.showAll
+                    ? `Tüm ${readingBookState.pages.length} sayfa görüntüleniyor`
+                    : `Sayfa ${readingBookState.current + 1} / ${readingBookState.pages.length}`;
+            }
+        }
+
+        function closeReadingBook() {
+            openTab(readingBookState.sourceTab || 'natal');
+        }
+
+        function copyReadingBookText() {
+            if (!readingBookState.rawText) return;
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(readingBookState.rawText).then(() => {
+                    const btn = event && event.target ? event.target : null;
+                    if (btn) {
+                        const old = btn.textContent;
+                        btn.textContent = 'Kopyalandı ✓';
+                        setTimeout(() => { btn.textContent = old; }, 1600);
+                    }
+                }).catch(() => {});
+            }
+        }
+
+        // Mobilde sağa/sola kaydırma (swipe) desteği
+        (function initReadingBookSwipe() {
+            let touchStartX = 0;
+            let touchStartY = 0;
+            document.addEventListener('touchstart', (e) => {
+                const vp = document.getElementById('readingBookViewport');
+                if (!vp || !vp.contains(e.target) || readingBookState.showAll) return;
+                touchStartX = e.changedTouches[0].clientX;
+                touchStartY = e.changedTouches[0].clientY;
+            }, { passive: true });
+            document.addEventListener('touchend', (e) => {
+                const vp = document.getElementById('readingBookViewport');
+                if (!vp || !vp.contains(e.target) || readingBookState.showAll) return;
+                const dx = e.changedTouches[0].clientX - touchStartX;
+                const dy = e.changedTouches[0].clientY - touchStartY;
+                if (Math.abs(dx) > 55 && Math.abs(dx) > Math.abs(dy)) {
+                    if (dx < 0) changeReadingPage(1);
+                    else changeReadingPage(-1);
+                }
+            }, { passive: true });
+        })();
 
         function openMedyumNeriahInstagram(e) {
             const webUrl = 'https://www.instagram.com/medyumneriah/';
