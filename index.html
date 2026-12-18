@@ -1793,10 +1793,10 @@
 
         /* Peri boyutu küçültüldü ve dört kenarı (üst, alt, sağ, sol) tamamen yumuşatıldı */
         #view-wand .wand-seamless-wrap {
-            max-width: 300px;
-            min-height: 330px;
+            max-width: 360px;
+            min-height: 400px;
             aspect-ratio: 4 / 4.8;
-            margin: 4px auto 8px auto;
+            margin: 6px auto 10px auto;
             background: transparent !important;
             border: none !important;
             box-shadow: none !important;
@@ -1824,7 +1824,7 @@
             height: 100%;
             object-fit: contain;
             object-position: 50% 50%;
-            transform: scale(0.96) !important;
+            transform: scale(1.06) !important;
             transform-origin: center center;
             border-radius: 0 !important;
             border: none !important;
@@ -2068,11 +2068,10 @@
                         <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
                     </div>
 
-                    <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
-                        <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
+                    <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" style="cursor: default;">
+                        <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage" style="cursor: default;">
                             <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto"></video>
                         </div>
-                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:12%; top:18%; width:76px; height:76px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
 
                     <div class="wand-latin-motto">Lux te semper protegit</div>
@@ -3709,8 +3708,17 @@
             if (isWandRunning) return;
 
             const qInput = document.getElementById('wandQuestion');
-            const question = qInput ? qInput.value.trim() : 'Şu an bilmem gereken genel mesaj ve rehberlik nedir?';
+            const question = qInput ? qInput.value.trim() : '';
             const box = document.getElementById('wandResult');
+
+            if (!question) {
+                if (qInput) {
+                    qInput.focus();
+                    qInput.style.borderColor = '#f59e0b';
+                    setTimeout(() => { qInput.style.borderColor = ''; }, 1400);
+                }
+                return;
+            }
 
             isWandRunning = true;
             wandCastCounter += 1;
