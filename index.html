@@ -60,8 +60,9 @@
             opacity: 0.45;
         }
 
-        body:not(.guest-locked) .locked-content,
-        body:not(.guest-locked) .tabs-row .pill-tab {
+        body.guest-locked #view-membership,
+        body.guest-locked #view-membership *,
+        body.guest-locked #headerUserPill {
             pointer-events: auto !important;
         }
 
@@ -716,36 +717,6 @@
             padding: 24px 20px;
             margin-bottom: 16px;
             box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(168, 125, 255, 0.16);
-        }
-
-        .register-submit-wrap {
-            position: relative;
-            width: 100%;
-            margin-bottom: 4px;
-        }
-        .register-invisible-hotspot {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            opacity: 0;
-            background: transparent;
-            border: none;
-            cursor: pointer;
-            z-index: 25;
-            pointer-events: auto !important;
-        }
-        .member-blink-particle {
-            position: absolute;
-            border-radius: 50%;
-            pointer-events: none;
-            background: radial-gradient(circle, #ffffff 0%, #fff5b8 42%, rgba(243, 220, 138, 0.18) 72%, rgba(192, 132, 252, 0) 100%);
-            box-shadow: 0 0 10px rgba(255, 250, 210, 0.95), 0 0 22px rgba(216, 180, 254, 0.78);
-            animation: memberParticleBlink var(--mb-dur, 2.4s) ease-in-out var(--mb-delay, 0s) infinite;
-        }
-        @keyframes memberParticleBlink {
-            0%, 100% { opacity: 0.05; transform: scale(0.45); }
-            45%, 62% { opacity: 1; transform: scale(1.35); }
         }
 
         .card-title {
@@ -1470,6 +1441,10 @@
             width: 28px;
             height: 28px;
         }
+
+        button, [role="button"], label.upload-slot, label.palm-upload-slot {
+            cursor: pointer;
+        }
     </style>
 </head>
 <body class="guest-locked">
@@ -1533,10 +1508,7 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <div class="register-submit-wrap">
-                        <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:0; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
-                        <button type="button" id="btnRegisterInvisibleHotspot" class="register-invisible-hotspot" aria-label="Üyeliği Tamamla"></button>
-                    </div>
+                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
                 </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
@@ -1973,7 +1945,9 @@
         }
 
         document.addEventListener('pointerdown', function(e) {
-            spawnTapSparkle(e.clientX, e.clientY);
+            if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
+                spawnTapSparkle(e.clientX, e.clientY);
+            }
         }, { passive: true });
 
         let memoryMemberFallback = null;
@@ -2101,10 +2075,16 @@
 
         function showMerchantIbanOnPayment() {
             if (!requireMember()) return;
-            const holder = (document.getElementById('cardHolderName').value || '').trim();
+            const holderInput = document.getElementById('cardHolderName');
+            const holder = (holderInput ? holderInput.value : '').trim();
+            const statusBox = document.getElementById('creditPaymentStatus');
             if (!holder) {
-                alert('Lütfen Ödeme Yapan Ad Soyad bilgisini girin.');
-                document.getElementById('cardHolderName').focus();
+                if (statusBox) {
+                    statusBox.style.display = 'block';
+                    statusBox.style.color = '#fca5a5';
+                    statusBox.textContent = 'Lütfen Ödeme Yapan Ad Soyad bilgisini girin.';
+                }
+                if (holderInput) holderInput.focus();
                 return;
             }
             const amount = parseInt(document.getElementById('creditAmountInput').value || '0', 10);
@@ -2183,7 +2163,10 @@
 
             const waMsg = `Merhaba NERİAH, ben ${holder}. ${fmtAmt} Kredi (${fmtAmt} TL) için IBAN hesabınıza ödemeyi yaptım.`;
             const waUrl = `https://wa.me/${WHATSAPP_PHONE_INTL}?text=${encodeURIComponent(waMsg)}`;
-            window.location.href = waUrl;
+            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
+            if (!opened) {
+                window.location.href = waUrl;
+            }
         }
 
         function syncTabLocks() {
@@ -2206,7 +2189,10 @@
         }
 
         function openTab(tabName) {
-            if (tabName !== 'membership' && !isMemberRegistered()) return;
+            if (tabName !== 'membership' && !isMemberRegistered()) {
+                showRegFeedback('Diğer bölümleri açmak için önce üyelik kaydını tamamlayın.');
+                return;
+            }
             document.querySelectorAll('.pill-tab').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
 
@@ -2214,6 +2200,7 @@
             const targetPanel = document.getElementById(`view-${tabName}`);
             if (targetBtn) targetBtn.classList.add('active');
             if (targetPanel) targetPanel.classList.add('active');
+            syncTabLocks();
         }
 
         function sendNewMemberNotification(member) {
@@ -2336,66 +2323,51 @@
                 dot.style.setProperty('--ms-delay', (-Math.random() * 3).toFixed(2) + 's');
                 frag.appendChild(dot);
             }
-            for (let j = 0; j < 28; j++) {
-                const mote = document.createElement('span');
-                mote.className = 'member-blink-particle';
-                const msz = (2.5 + Math.random() * 5.5).toFixed(1);
-                mote.style.width = msz + 'px';
-                mote.style.height = msz + 'px';
-                mote.style.left = (2 + Math.random() * 96).toFixed(1) + '%';
-                mote.style.top = (2 + Math.random() * 96).toFixed(1) + '%';
-                mote.style.setProperty('--mb-dur', (1.2 + Math.random() * 2.2).toFixed(2) + 's');
-                mote.style.setProperty('--mb-delay', (-Math.random() * 3.4).toFixed(2) + 's');
-                frag.appendChild(mote);
-            }
             host.appendChild(frag);
         }
 
         let isRegisteringMember = false;
 
         function registerMember(e) {
-            if (e && typeof e.preventDefault === 'function') {
-                e.preventDefault();
-                e.stopPropagation();
-            }
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
             if (isRegisteringMember) return;
 
-            const fullName = (document.getElementById('regFullName')?.value || '').trim();
-            const email = (document.getElementById('regEmail')?.value || '').trim();
-            const birthDate = (document.getElementById('regBirthDate')?.value || '').trim();
+            const nameEl = document.getElementById('regFullName');
+            const emailEl = document.getElementById('regEmail');
+            const birthEl = document.getElementById('regBirthDate');
             const fbBox = document.getElementById('regFeedbackMsg');
             if (fbBox) fbBox.style.display = 'none';
+
+            const fullName = nameEl ? nameEl.value.trim() : '';
+            const email = emailEl ? emailEl.value.trim() : '';
+            const birthDate = birthEl ? birthEl.value.trim() : '';
 
             if (!fullName || !email || !birthDate) {
                 showRegFeedback('Lütfen İsim Soyisim, E-posta ve Doğum Tarihi alanlarının tamamını doldurun.');
                 return;
             }
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
                 showRegFeedback('Lütfen geçerli bir e-posta adresi girin (örnek: ad@mail.com).');
                 return;
             }
 
             isRegisteringMember = true;
-            const memberData = { fullName, email, birthDate };
-            memoryMemberFallback = memberData;
-            window.__NERIAH_MEMBER_ACTIVE__ = true;
-            safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
+            try {
+                const memberData = { fullName, email, birthDate };
+                memoryMemberFallback = memberData;
+                window.__NERIAH_MEMBER_ACTIVE__ = true;
+                safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
 
-            // Kilidi anında aç (ağ isteği asla tıklamayı/geçişi bloklamasın)
-            document.body.classList.remove('guest-locked');
-            document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => {
-                btn.classList.remove('locked');
-                btn.style.pointerEvents = 'auto';
-            });
+                try { sendNewMemberNotification(memberData); } catch (err) {}
 
-            updateMembershipUI();
-            openTab('coffee');
-
-            // Bildirimi arka planda ateşle
-            setTimeout(() => {
-                try { sendNewMemberNotification(memberData); } catch (_) {}
-                isRegisteringMember = false;
-            }, 0);
+                document.body.classList.remove('guest-locked');
+                document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
+                updateMembershipUI();
+                openTab('coffee');
+            } finally {
+                setTimeout(() => { isRegisteringMember = false; }, 250);
+            }
         }
         window.registerMember = registerMember;
 
@@ -3603,16 +3575,6 @@
             if (regBtn && !regBtn.dataset.bound) {
                 regBtn.dataset.bound = '1';
                 regBtn.addEventListener('click', function(ev) {
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    registerMember(ev);
-                });
-            }
-
-            const regHotspot = document.getElementById('btnRegisterInvisibleHotspot');
-            if (regHotspot && !regHotspot.dataset.bound) {
-                regHotspot.dataset.bound = '1';
-                regHotspot.addEventListener('click', function(ev) {
                     ev.preventDefault();
                     ev.stopPropagation();
                     registerMember(ev);
