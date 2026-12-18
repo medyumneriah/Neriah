@@ -1787,8 +1787,32 @@
         .wand-ask-header .wand-ask-input {
             margin-bottom: 0;
             background: rgba(20, 12, 51, 0.92);
+            background-color: rgba(20, 12, 51, 0.92);
+            color: var(--text-main);
             border: 1px solid rgba(229, 193, 88, 0.48);
             backdrop-filter: blur(6px);
+            color-scheme: dark;
+        }
+        .wand-ask-header .wand-ask-input:focus,
+        .wand-ask-header .wand-ask-input:active,
+        .wand-ask-header .wand-ask-input:hover {
+            background: rgba(20, 12, 51, 0.92) !important;
+            background-color: rgba(20, 12, 51, 0.92) !important;
+            color: var(--text-main) !important;
+            border-color: var(--gold) !important;
+            box-shadow: 0 0 14px rgba(229, 193, 88, 0.22);
+            outline: none !important;
+        }
+        .wand-ask-header .wand-ask-input:-webkit-autofill,
+        .wand-ask-header .wand-ask-input:-webkit-autofill:hover,
+        .wand-ask-header .wand-ask-input:-webkit-autofill:focus,
+        .wand-ask-header .wand-ask-input:-webkit-autofill:active {
+            -webkit-box-shadow: 0 0 0 1000px #140c33 inset !important;
+            box-shadow: 0 0 0 1000px #140c33 inset !important;
+            -webkit-text-fill-color: #f5f3ff !important;
+            caret-color: #f5f3ff !important;
+            border-color: rgba(229, 193, 88, 0.48) !important;
+            transition: background-color 5000s ease-in-out 0s;
         }
 
         /* Peri boyutu küçültüldü ve dört kenarı (üst, alt, sağ, sol) tamamen yumuşatıldı */
@@ -2065,7 +2089,7 @@
                 <div class="wand-stage wand-edge-blend">
                     <div class="wand-ask-header" onclick="event.stopPropagation();">
                         <div class="wand-ask-title">SORU SORUN VE YILDIZA DOKUNUN</div>
-                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
+                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz..." autocomplete="off">
                     </div>
 
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" style="cursor: default;">
