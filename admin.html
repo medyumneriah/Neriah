@@ -183,33 +183,32 @@ async function syncFromSheet(showAlert) {
     if (data && Array.isArray(data.members)) {
       members = data.members;
     } else if (data && Array.isArray(data.rows) && data.rows.length > 1) {
-      const header = data.rows[0].map(h => String(h || '').trim().toLowerCase());
-      const findCol = (keywords, fallback) => {
-        const idx = header.findIndex(h => keywords.some(k => h.includes(k)));
-        return idx >= 0 ? idx : fallback;
-      };
-
-      const colEvent   = findCol(['olay', 'event', 'işlem'], 1);
-      const colName    = findCol(['ad', 'isim', 'name'], 2);
-      const colEmail   = findCol(['posta', 'mail'], 3);
-      const colStatus  = findCol(['durum', 'status'], 4);
-      const colCredits = findCol(['kredi', 'credit', 'bakiye'], 5);
-      const colNote    = findCol(['not', 'note', 'açıklama'], 6);
-
       const map = new Map();
       for (let i = 1; i < data.rows.length; i++) {
         const row = data.rows[i];
         if (!Array.isArray(row)) continue;
 
-        let event = String(row[colEvent] || '').trim().toUpperCase();
-        let name = String(row[colName] || '').trim();
-        let emailRaw = String(row[colEmail] || '').trim();
-        let status = String(row[colStatus] || 'aktif').trim().toLowerCase();
-        let credits = Number(row[colCredits]);
-        if (isNaN(credits)) credits = 0;
-        let note = String(row[colNote] || '').trim();
+        let event = '', name = '', emailRaw = '', status = 'aktif', credits = 0, note = '';
 
-        // Tarih veya olay metni yanlışlıkla Ad/E-posta sütununa geldiyse satırı atla
+        // 2. sütun (row[1]) bir e-posta ise: Ana siteden otomatik kayıt formatı
+        if (String(row[1] || '').includes('@')) {
+          name = String(row[0] || '').trim();
+          emailRaw = String(row[1] || '').trim();
+          status = String(row[3] || 'aktif').trim().toLowerCase();
+          credits = Number(row[4]);
+          if (isNaN(credits)) credits = 0;
+          note = String(row[5] || '').trim();
+        } else {
+          // Normal log formatı: Tarih | Olay | Ad Soyad | E-posta | Durum | Kredi | Not
+          event = String(row[1] || '').trim().toUpperCase();
+          name = String(row[2] || '').trim();
+          emailRaw = String(row[3] || '').trim();
+          status = String(row[4] || 'aktif').trim().toLowerCase();
+          credits = Number(row[5]);
+          if (isNaN(credits)) credits = 0;
+          note = String(row[6] || '').trim();
+        }
+
         if (!name || name.includes('GMT+') || /^\d{4}-\d{2}-\d{2}/.test(name)) continue;
 
         const key = emailRaw ? emailRaw.toLowerCase() : name.toLowerCase();
