@@ -1676,15 +1676,25 @@
         .wand-seamless-wrap {
             position: relative;
             width: 100%;
-            max-width: 420px;
+            max-width: 440px;
             margin: 0 auto;
-            aspect-ratio: 4 / 5.4;
-            min-height: 440px;
+            aspect-ratio: 4 / 5.6;
+            min-height: 460px;
             background: transparent !important;
             border: none !important;
             border-radius: 0 !important;
             box-shadow: none !important;
-            overflow: hidden;
+            overflow: visible !important;
+        }
+        .wand-seamless-wrap::before {
+            content: "";
+            position: absolute;
+            inset: 4% 6%;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(168, 125, 255, 0.22) 0%, rgba(229, 193, 88, 0.10) 48%, rgba(18, 10, 44, 0) 76%);
+            filter: blur(26px);
+            pointer-events: none;
+            z-index: 1;
         }
         .wand-seamless-stage {
             position: relative;
@@ -1705,16 +1715,24 @@
             height: 100%;
             object-fit: contain;
             object-position: 50% 50%;
-            transform: scale(1.0) !important;
+            transform: scale(1.04) !important;
             transform-origin: center center;
             border-radius: 0 !important;
             border: none !important;
             box-shadow: none !important;
             background: transparent !important;
             mix-blend-mode: screen;
-            -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 50%, #000 54%, rgba(0,0,0,0.82) 72%, rgba(0,0,0,0.32) 88%, rgba(0,0,0,0) 99%);
-            mask-image: radial-gradient(ellipse 76% 84% at 50% 50%, #000 54%, rgba(0,0,0,0.82) 72%, rgba(0,0,0,0.32) 88%, rgba(0,0,0,0) 99%);
-            filter: contrast(1.06) saturate(1.15) brightness(1.04);
+            -webkit-mask-image:
+                radial-gradient(ellipse 64% 72% at 50% 48%, #000 22%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 92%),
+                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%),
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                radial-gradient(ellipse 64% 72% at 50% 48%, #000 22%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 92%),
+                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%),
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+            mask-composite: intersect;
+            filter: contrast(1.14) saturate(1.18) brightness(1.08);
         }
 
     
@@ -1986,7 +2004,7 @@
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
                     <div class="wand-ask-header">
-                        <div class="wand-ask-title">SORU SOR VE BUTONA BAS</div>
+                        <div class="wand-ask-title">SORU SORUN VE YILDIZA DOKUNUN</div>
                         <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
                     </div>
 
