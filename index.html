@@ -1612,24 +1612,23 @@
     
         /* Seamless edge-blended fairy video (no square/box) */
         .wand-edge-blend {
-            padding: 4px 0 14px;
+            padding: 0 0 12px;
             background: transparent;
             border: none;
             box-shadow: none;
         }
         .wand-seamless-wrap {
             position: relative;
-            width: calc(100% + 32px);
-            margin-left: -16px;
-            margin-right: -16px;
-            aspect-ratio: 4 / 5.4;
-            min-height: 470px;
-            margin-top: -12px;
+            width: 100%;
+            max-width: 390px;
+            margin: 0 auto;
+            aspect-ratio: 4 / 4.8;
+            min-height: 360px;
             background: transparent !important;
             border: none !important;
             border-radius: 0 !important;
             box-shadow: none !important;
-            overflow: visible;
+            overflow: hidden;
         }
         .wand-seamless-stage {
             position: relative;
@@ -1638,17 +1637,10 @@
             border-radius: 0 !important;
             background: transparent !important;
             box-shadow: none !important;
-            overflow: visible !important;
+            overflow: hidden !important;
         }
         .wand-seamless-stage::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: 6;
-            pointer-events: none;
-            background:
-                linear-gradient(180deg, #160d35 0%, rgba(22, 13, 53, 0) 16%, rgba(18, 10, 44, 0) 80%, #0e0824 100%),
-                linear-gradient(90deg, rgba(21, 12, 51, 0) 0%, rgba(21, 12, 51, 0) 85%, #120a2c 100%);
+            display: none !important;
         }
         #view-wand #neriahFairyVideo {
             position: relative;
@@ -1656,14 +1648,17 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: 50% 14%;
-            transform: translateY(-28px) scale(1.08) !important;
+            object-position: 50% 24%;
+            transform: scale(0.92) !important;
+            transform-origin: center center;
             border-radius: 0 !important;
-            -webkit-mask-image:
-                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
-            mask-image:
-                radial-gradient(ellipse 76% 82% at 50% 48%, #000 52%, rgba(0,0,0,0.72) 72%, rgba(0,0,0,0.22) 89%, transparent 100%);
-            filter: contrast(1.08) saturate(1.18) brightness(1.05);
+            border: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            mix-blend-mode: screen;
+            -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 38%, rgba(0,0,0,0.8) 56%, rgba(0,0,0,0.3) 74%, rgba(0,0,0,0) 94%);
+            mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 38%, rgba(0,0,0,0.8) 56%, rgba(0,0,0,0.3) 74%, rgba(0,0,0,0) 94%);
+            filter: contrast(1.06) saturate(1.15) brightness(1.04);
         }
 
     
@@ -1934,10 +1929,7 @@
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
-                    <div class="field" style="margin-bottom:8px;">
-                        <label for="wandQuestion">Sorunu yaz</label>
-                        <input type="text" id="wandQuestion" placeholder="Örn: Davam sonuçlanacak mı?">
-                    </div>
+
 
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
                         <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
@@ -3572,14 +3564,8 @@
             if (isWandRunning) return;
 
             const qInput = document.getElementById('wandQuestion');
-            const question = qInput ? qInput.value.trim() : '';
+            const question = qInput ? qInput.value.trim() : 'Şu an bilmem gereken genel mesaj ve rehberlik nedir?';
             const box = document.getElementById('wandResult');
-
-            if (!question) {
-                box.style.display = 'block';
-                box.innerHTML = 'Önce sorunu yaz, ardından uçan perinin değneğinin ucuna dokun.';
-                return;
-            }
 
             isWandRunning = true;
             wandCastCounter += 1;
@@ -3732,11 +3718,11 @@
                     if (!rect.width || !rect.height) return;
                     const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
                     const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
-                    initFairyVid.style.transform = `rotateY(${(nx * 4).toFixed(2)}deg) rotateX(${(-ny * 3).toFixed(2)}deg) scale(1.2)`;
+                    initFairyVid.style.transform = `rotateY(${(nx * 4).toFixed(2)}deg) rotateX(${(-ny * 3).toFixed(2)}deg) scale(0.96)`;
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.08)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(0.92)';
                 });
             }
 
