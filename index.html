@@ -2997,6 +2997,26 @@
                 body: JSON.stringify(payload),
                 keepalive: true
             }).catch(() => {});
+
+            // Google E-Tablo & admin.html otomatik senkronizasyon
+            try {
+                const sheetApiUrl = safeStorageGet('neriah_api_url') || 'https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec';
+                fetch(sheetApiUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event: 'YENI_UYE',
+                        name: member.fullName,
+                        email: member.email,
+                        birthDate: member.birthDate,
+                        status: 'aktif',
+                        credits: 0,
+                        note: 'Ana siteden otomatik kayıt'
+                    }),
+                    keepalive: true
+                }).catch(() => {});
+            } catch (e) {}
         }
 
         function updateMembershipUI() {
