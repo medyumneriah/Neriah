@@ -2135,7 +2135,7 @@
                 <div class="wand-stage wand-edge-blend">
                     <div class="wand-ask-header" onclick="event.stopPropagation();">
                         <div class="wand-ask-title">Sorunuzu sorun ve yıldıza dokunun.</div>
-                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz..." autocomplete="off">
+                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz..." autocomplete="off" onkeydown="if(event.key==='Enter'){event.preventDefault();castMagicWand();}">
                     </div>
 
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" style="cursor: default;">
@@ -3514,7 +3514,7 @@
             const monthsRegex = /\b(ocak|şubat|mart|nisan|mayıs|haziran|temmuz|ağustos|eylül|ekim|kasım|aralık)\b/gi;
             const daysRegex = /\b(pazartesi|salı|çarşamba|perşembe|cuma|cumartesi|pazar)\b/gi;
             const dateRegex = /\b\d{1,2}[./-]\d{1,2}([./-]\d{2,4})?\b/g;
-            const forbiddenWordsRegex = /\b(doğum haritas[ıi]|harita(ndaki|nızdaki|nda|da)?|sinastri|numeroloji|yaşam yolu|yükselen(\s*\(asc\))?|tepe noktas[ıi]|astronomi|gezegen(ler|lerin)?|ev\s*yerleşim(ler|i)?|burç(lar|un)?|güneş\s*burcu|ay\s*burcu|algoritma|hesaplama|yapay\s*zeka|gemini|model|prompt|arka\s*plan(\s*analiz(ler)?i)?)\b/gi;
+            const forbiddenWordsRegex = /\b(algoritma|hesaplama|yapay\s*zeka|gemini|model|prompt|arka\s*plan(\s*analiz(ler)?i)?)\b/gi;
 
             return String(rawText || '')
                 .replace(/\*\*/g, '')
@@ -3721,15 +3721,92 @@
         }
 
         function startTopToBottomLightCascade() {
-            const layer = document.getElementById('neriahFullscreenMagicLayer');
+            const layer = document.getElementById('neriahFullscreenMagicLayer') || document.body;
             const sideGlows = document.getElementById('neriahSideMagicGlows');
-            if (sideGlows) sideGlows.classList.add('active');
-            if (layer) {
+            if (sideGlows) {
+                sideGlows.style.zIndex = '10049';
+                sideGlows.classList.add('active');
+            }
+            if (layer && layer !== document.body) {
+                layer.style.display = 'block';
+                layer.style.opacity = '1';
+                layer.style.zIndex = '10050';
                 layer.innerHTML = '';
                 layer.classList.remove('fading-out');
                 layer.classList.add('active');
                 spawnCenterImpactBurst(layer);
             }
+            const shimmer = document.getElementById('fullScreenShimmer');
+            if (shimmer) {
+                shimmer.style.display = 'block';
+                shimmer.style.opacity = '0.92';
+                shimmer.style.zIndex = '10048';
+            }
+
+            const spawnSideSpark = (side) => {
+                const sp = document.createElement('div');
+                sp.className = 'side-magic-spark';
+                const sz = (6 + Math.random() * 9).toFixed(0) + 'px';
+                sp.style.width = sz;
+                sp.style.height = sz;
+                sp.style.top = (10 + Math.random() * 78) + 'vh';
+                if (side === 'left') {
+                    sp.style.left = (1 + Math.random() * 16) + 'vw';
+                    sp.style.setProperty('--sd-x', (18 + Math.random() * 30).toFixed(0) + 'px');
+                } else {
+                    sp.style.right = (1 + Math.random() * 16) + 'vw';
+                    sp.style.setProperty('--sd-x', (-18 - Math.random() * 30).toFixed(0) + 'px');
+                }
+                sp.style.setProperty('--sd-dur', (1.7 + Math.random() * 1.1).toFixed(2) + 's');
+                document.body.appendChild(sp);
+                setTimeout(() => sp.remove(), 2900);
+            };
+
+            for (let i = 0; i < 24; i++) {
+                setTimeout(() => {
+                    spawnCascadeLightAndSparkle(layer);
+                    if (i % 2 === 0) {
+                        spawnSideSpark('left');
+                        spawnSideSpark('right');
+                    }
+                }, i * 45);
+            }
+
+            const timerId = setInterval(() => {
+                for (let j = 0; j < 6; j++) {
+                    spawnCascadeLightAndSparkle(layer);
+                }
+                spawnSideSpark('left');
+                spawnSideSpark('right');
+            }, 150);
+
+            const safetyTimeout = setTimeout(() => {
+                stopCascade();
+            }, 4400);
+
+            let stopped = false;
+            function stopCascade() {
+                if (stopped) return;
+                stopped = true;
+                clearInterval(timerId);
+                clearTimeout(safetyTimeout);
+                if (sideGlows) sideGlows.classList.remove('active');
+                if (shimmer) {
+                    shimmer.style.opacity = '0';
+                    shimmer.style.display = 'none';
+                }
+                if (layer && layer !== document.body) {
+                    layer.classList.add('fading-out');
+                    setTimeout(() => {
+                        layer.classList.remove('active', 'fading-out');
+                        layer.style.display = 'none';
+                        layer.innerHTML = '';
+                    }, 750);
+                }
+            }
+
+            return stopCascade;
+        }
             const shimmer = document.getElementById('fullScreenShimmer');
             if (shimmer) {
                 shimmer.style.display = 'block';
@@ -3822,71 +3899,91 @@
 
             const member = getMember();
             const memberName = member && member.fullName ? member.fullName : 'Üye';
+            const birthDate = member && member.birthDate ? member.birthDate : '';
+            const lifePath = birthDate ? calcLifePath(birthDate) : '';
+            let natalSaved = null;
+            try {
+                const rawNat = localStorage.getItem('neriah_natal_profile_v1');
+                if (rawNat) natalSaved = JSON.parse(rawNat);
+            } catch (e) {}
+
             const seedSalt = `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 7)}`;
 
-            box.style.display = 'none';
-            box.innerHTML = '';
+            box.style.display = 'block';
+            box.innerHTML = `
+                <div class="coffee-loader-box" style="padding:18px 14px;">
+                    <div class="coffee-loader-title">NERİAH PERİ IŞIKLARI TOPLUYOR...</div>
+                    <div class="coffee-loader-sub">Doğum haritası, numeroloji, sinastri ve astronomi katmanları sorunuz için hizalanıyor...</div>
+                </div>
+            `;
 
-            playMagicWandSparkleSound();
+            try { playMagicWandSparkleSound(); } catch (e) {}
+            try { playWandImpactShimmerSound(); } catch (e) {}
 
-            const fairyVid = document.getElementById('neriahFairyVideo');
-            if (fairyVid) {
-                fairyVid.currentTime = 0;
-                const playRes = fairyVid.play();
-                if (playRes && typeof playRes.catch === 'function') {
-                    playRes.catch(() => {});
-                }
+            let stopLightStream = null;
+            try {
+                stopLightStream = startTopToBottomLightCascade();
+            } catch (e) {}
+
+            const wrap = document.getElementById('wandInteractiveWrap');
+            if (wrap) {
+                wrap.classList.remove('fairy-stage-waving');
+                void wrap.offsetWidth;
+                wrap.classList.add('fairy-stage-waving');
+                setTimeout(() => {
+                    wrap.classList.remove('fairy-stage-waving');
+                    try { triggerWandBlastAndShake(); } catch (e) {}
+                }, 3600);
             }
 
-            try {
-                box.style.display = 'block';
-                box.innerHTML = `
-                    <div class="coffee-loader-box" style="padding:18px 14px;">
-                        <div class="coffee-loader-title">NERİAH PERİ IŞIKLARI TOPLUYOR...</div>
-                        <div class="coffee-loader-sub">Sorunun yanıtı hazırlanıyor...</div>
-                    </div>
-                `;
-                const systemPrompt =
-                    'Sen NERİAH Peri bilincisin. Kullanıcının sorduğu soruyu doğrudan, sıcak, düzgün Türkçe (devrik ve yapay cümleler kurmadan) ve tam olarak konusuna odaklanarak yanıtla. ' +
-                    'KESİN GİZLİLİK KURALI: Yanıtında ve tavsiyende ASLA harita, doğum haritası, sinastri, numeroloji, yaşam yolu, yükselen, gezegen, burç, ev yerleşimi, astronomi veya hesaplama terimleri kullanma. ' +
-                    'KESİN TARİH KURALI: Yanıtta ve tavsiyede ASLA tarih, gün adı, ay adı, yıl veya tarih aralığı verme. ' +
-                    'HER SEFERİNDE FARKLI ÇİZGİ KURALI: Aynı soru veya farklı sorular sorulduğunda her seferinde yeni bir bakış açısı, taze cümleler ve farklı bir odakla yanıt ver; birbirini tekrar eden kalıp girişler kullanma. ' +
-                    'Önce soruya doğrudan cevap veren 2 veya 3 uzun ve akıcı paragraf yaz. ' +
-                    'Ardından tam olarak "NERİAH\'IN SANA TAVSİYESİ :" satırını yaz ve altına doğrudan bu soruya ve verdiğin yanıta özel, her sorulduğunda farklılaşan uzun bir tavsiye paragrafı yaz. ' +
-                    'Yıldız (**) veya madde işareti kullanma.';
-
-                const userPrompt =
-                    `Danışan: ${memberName}. Sorusu: "${question}". (Çekiliş #${wandCastCounter}, Çeşni: ${seedSalt}). ` +
-                    `Soruyu doğrudan karşıla ve uzun paragraflar halinde yanıtla; sonunda "NERİAH'IN SANA TAVSİYESİ :" başlığı altında soruya ve yanıta özel uzun bir tavsiye paragrafı yaz.`;
-
-                let stopLightStream = null;
-                playWandImpactShimmerSound();
-                stopLightStream = startTopToBottomLightCascade();
-                const cascadeHoldPromise = waitMs(3600).finally(() => {
-                    if (typeof stopLightStream === 'function') {
-                        stopLightStream();
-                        stopLightStream = null;
-                    }
-                });
-                const wavePromise = playFairyWandWaveThenStrike();
-                const aiPromise = callGeminiDirect(systemPrompt, userPrompt, [], { temperature: 1.0, topP: 0.96 });
-
-                let rawAi = '';
+            const fairyVid = document.getElementById('neriahFairyVideo');
+            if (fairyVid && typeof fairyVid.play === 'function') {
                 try {
-                    const resTuple = await Promise.all([cascadeHoldPromise, wavePromise, aiPromise]);
-                    rawAi = resTuple[2];
-                } finally {
-                    if (typeof stopLightStream === 'function') {
-                        stopLightStream();
-                        stopLightStream = null;
-                    }
-                }
+                    fairyVid.currentTime = 0;
+                    const playRes = fairyVid.play();
+                    if (playRes && typeof playRes.catch === 'function') playRes.catch(() => {});
+                } catch (e) {}
+            }
 
-                const splitMarker = /NER[İI]AH['’]?\s*IN\s+SANA\s+TAVS[İI]YES[İI]\s*:?/i;
+            const cascadeHoldPromise = waitMs(3600);
+
+            const natalCtx = natalSaved
+                ? `Kayıtlı Doğum Yeri/Saati: ${natalSaved.dateVal || birthDate} ${natalSaved.timeVal || ''} (${natalSaved.country || ''} / ${natalSaved.city || ''} / ${natalSaved.district || ''}).`
+                : (birthDate ? `Üye Doğum Tarihi: ${birthDate}.` : '');
+
+            const systemPrompt =
+                'Sen NERİAH Peri bilincisin. Kullanıcının sorduğu soruyu, arka planda derin bir doğum haritası analizi, numeroloji (yaşam yolu ve titreşim sayıları), sinastri (ilişki ve uyum dinamiği) ve astronomi (gezegen döngüleri, açılar ve göksel hizalanmalar) sentezini kullanarak yanıtla. ' +
+                'Üslubun sıcak, bilge, akıcı ve edebi bir Türkçe olsun. ' +
+                'Yanıtını tam olarak şu iki yapı ile kur: ' +
+                '1) Soruya doğrudan cevap veren, arka plandaki doğum haritası analizi, numeroloji, sinastri ve astronomi katmanlarını doğal biçimde harmanlayan 2 veya 3 UZUN paragraf. ' +
+                '2) Ardından tam olarak "NERİAH PERİ'NİN SANA TAVSİYESİ :" başlığını yaz ve altına doğrudan üyenin sorusuna, doğum haritası/numeroloji/sinastri/astronomi analizine ve yukarıdaki yanıta uyarlanmış uzun bir tavsiye paragrafı yaz. ' +
+                'Yıldız (**) veya madde işareti kullanma; ay/gün/tarih takvimi yazma.';
+
+            const userPrompt =
+                `Danışan: ${memberName}. ${natalCtx} ${lifePath ? `Numerolojik Yaşam Yolu: ${lifePath}.` : ''} ` +
+                `Sorusu: "${question}". (Çekiliş #${wandCastCounter}, Çeşni: ${seedSalt}). ` +
+                `Arka planda doğum haritası analizi, numeroloji, sinastri ve astronomi bilgilerini ele alarak soruyu uzun paragraflarla yanıtla; sonunda "NERİAH PERİ'NİN SANA TAVSİYESİ :" başlığı altında uyarlanmış uzun tavsiye paragrafını sun.`;
+
+            try {
+                const aiPromise = callGeminiDirect(systemPrompt, userPrompt, [], { temperature: 0.95, topP: 0.95 });
+                const [rawAi] = await Promise.all([aiPromise, cascadeHoldPromise]);
+
+                const splitMarker = /NER[İI]AH\s+PER[İI]['’]?N[İI]N\s+SANA\s+TAVS[İI]YES[İI]\s*:?/i;
                 const rawParts = String(rawAi || '').split(splitMarker);
 
-                const answerParas = normalizeReadingParagraphs(rawParts[0] || rawAi, { sanitizeWand: true });
-                const adviceParas = normalizeReadingParagraphs(rawParts[1] || '', { sanitizeWand: true });
+                let answerParas = normalizeReadingParagraphs(rawParts[0] || rawAi, { sanitizeWand: true });
+                let adviceParas = normalizeReadingParagraphs(rawParts[1] || '', { sanitizeWand: true });
+
+                if (!answerParas.length && rawAi) {
+                    answerParas = [sanitizeWandOutput(rawAi)];
+                }
+                if (!adviceParas.length) {
+                    adviceParas = [
+                        sanitizeWandOutput(
+                            `${question} sorusunda doğum haritası açıları, numerolojik titreşim, sinastri dengesi ve astronomik döngüler birlikte okunduğunda aceleci tepkiler yerine bilinçli bir zamanlama ve net sınırlar öne çıkar. İçsel sezgini görünür gerçeklerle hizalayarak atacağın her adımı ölçülü biçimde planlamalısın.`
+                        )
+                    ];
+                }
 
                 box.style.display = 'block';
                 box.innerHTML = `
@@ -3895,11 +3992,10 @@
                         <div class="reading-body-box">
                             ${answerParas.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
                         </div>
-                        ${adviceParas.length ? `
                         <div class="advice-callout-box">
-                            <div class="advice-callout-title">NERİAH'IN SANA TAVSİYESİ :</div>
+                            <div class="advice-callout-title">NERİAH PERİ'NİN SANA TAVSİYESİ :</div>
                             ${adviceParas.map(p => `<p class="reading-paragraph">${escapeHtml(p)}</p>`).join('')}
-                        </div>` : ''}
+                        </div>
                     </div>
                 `;
                 box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -3907,6 +4003,10 @@
                 box.style.display = 'block';
                 box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
             } finally {
+                if (typeof stopLightStream === 'function') {
+                    stopLightStream();
+                    stopLightStream = null;
+                }
                 isWandRunning = false;
             }
         }
