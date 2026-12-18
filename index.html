@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>NERİAH — Astroloji, Tarot, Kahve ve El Falı Platformu</title>
     <meta name="description" content="NERİAH: Doğum haritası, 27 kartlık tarot açılımı, kahve falı, el falı, sihirli değnek ve özel bakım.">
-    <meta name="theme-color" content="#1a0f3c">
+    <meta name="theme-color" content="#140c33">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="NERİAH">
@@ -17,9 +17,9 @@
 
     <style>
         :root {
-            --bg-top: #1a0f3c;
-            --bg-mid: #120a2c;
-            --bg-bottom: #0b061d;
+            --bg-top: #140c33;
+            --bg-mid: #140c33;
+            --bg-bottom: #140c33;
             --card-bg: rgba(24, 15, 54, 0.9);
             --slot-bg: rgba(27, 17, 62, 0.92);
             --note-bg: rgba(29, 18, 66, 0.95);
@@ -44,7 +44,7 @@
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 48%, var(--bg-bottom) 100%);
+            background: var(--bg-top);
             color: var(--text-main);
             min-height: 100vh;
             padding: 18px 16px 88px;
@@ -1771,6 +1771,29 @@
     
         .app-shell { position: relative; z-index: 5; }
 
+
+        .wand-ask-overlay {
+            position: absolute;
+            top: 4%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: min(92%, 400px);
+            z-index: 15;
+            text-align: center;
+            pointer-events: auto;
+        }
+        .wand-ask-overlay .wand-ask-title {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+        .wand-ask-overlay .wand-ask-input {
+            background: rgba(20, 12, 51, 0.86);
+            backdrop-filter: blur(6px);
+        }
+        .wand-seamless-wrap::before {
+            background: radial-gradient(circle, rgba(243, 220, 138, 0.14) 0%, rgba(20, 12, 51, 0) 72%);
+        }
+
     </style>
 </head>
 <body class="guest-locked">
@@ -1997,16 +2020,15 @@
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
-                    <div class="wand-ask-header">
-                        <div class="wand-ask-title">SORU SORUN VE YILDIZA DOKUNUN</div>
-                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
-                    </div>
-
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
                         <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
                             <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto"></video>
                         </div>
-                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
+                        <div class="wand-ask-overlay" onclick="event.stopPropagation();">
+                            <div class="wand-ask-title">SORU SORUN VE YILDIZA DOKUNUN</div>
+                            <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
+                        </div>
+                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:18%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
 
                     <div class="wand-latin-motto">Lux te semper protegit</div>
