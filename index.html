@@ -286,6 +286,174 @@
         }
 
 
+
+        /* === PREMIUM YILDIZNAME RAPORU & PDF STİLLERİ === */
+        .yz-premium-report {
+            background: linear-gradient(180deg, rgba(20, 12, 51, 0.98) 0%, rgba(11, 6, 29, 0.99) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.55);
+            border-radius: 20px;
+            padding: 24px 20px;
+            margin-top: 16px;
+            box-shadow: 0 18px 46px rgba(0, 0, 0, 0.6), inset 0 0 32px rgba(229, 193, 88, 0.08);
+            color: var(--text-main);
+        }
+        .yz-report-header {
+            text-align: center;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid rgba(229, 193, 88, 0.35);
+        }
+        .yz-report-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.38rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fde047;
+            text-shadow: 0 0 18px rgba(253, 224, 71, 0.35);
+            margin-bottom: 6px;
+        }
+        .yz-report-meta {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+        .yz-toolbar {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 18px;
+        }
+        .yz-section {
+            background: rgba(16, 9, 38, 0.78);
+            border: 1px solid rgba(229, 193, 88, 0.22);
+            border-left: 3.5px solid var(--gold);
+            border-radius: 14px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            page-break-inside: avoid;
+        }
+        .yz-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #f3dc8a;
+            margin-bottom: 10px;
+            letter-spacing: 0.6px;
+        }
+        .yz-section p {
+            font-size: 0.89rem;
+            line-height: 1.78;
+            color: var(--text-main);
+            margin-bottom: 10px;
+        }
+        .yz-section p:last-child { margin-bottom: 0; }
+        .yz-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+            margin: 12px 0;
+        }
+        .yz-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.82rem;
+            text-align: center;
+        }
+        .yz-table th, .yz-table td {
+            border: 1px solid rgba(229, 193, 88, 0.28);
+            padding: 7px 6px;
+        }
+        .yz-table th {
+            background: rgba(88, 28, 135, 0.45);
+            color: #fde047;
+            font-weight: 700;
+        }
+        .yz-badge-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 10px 0;
+        }
+        .yz-stat-pill {
+            background: rgba(229, 193, 88, 0.12);
+            border: 1px solid rgba(229, 193, 88, 0.42);
+            color: #f3dc8a;
+            padding: 5px 11px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .yz-chart-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            margin: 14px 0;
+            padding: 14px;
+            background: rgba(11, 6, 29, 0.9);
+            border: 1px solid rgba(229, 193, 88, 0.3);
+            border-radius: 16px;
+        }
+        .yz-disclaimer {
+            font-size: 0.78rem;
+            color: #cbd5e1;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px solid rgba(148, 163, 184, 0.3);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-top: 16px;
+            line-height: 1.55;
+        }
+        .yz-saved-banner {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(52, 211, 153, 0.12);
+            border: 1px solid rgba(52, 211, 153, 0.42);
+            border-radius: 12px;
+            padding: 10px 14px;
+            margin-bottom: 14px;
+            font-size: 0.82rem;
+            color: #9df7cb;
+        }
+        @media print {
+            body {
+                background: #ffffff !important;
+                color: #111827 !important;
+                padding: 0 !important;
+            }
+            #neriahAmbientLightsLayer, .top-bar, .tabs-row, .pwa-install-banner,
+            #view-yildizname .card-title, #view-yildizname .card-sub,
+            #view-yildizname .grid-2, #view-yildizname .grid-3,
+            #view-yildizname .field, #btnAnalyzeYildizname, .yz-toolbar,
+            #yzSavedBanner, .yz-no-print, .neriah-lock-modal-bg {
+                display: none !important;
+            }
+            .yz-premium-report {
+                background: #ffffff !important;
+                border: none !important;
+                box-shadow: none !important;
+                color: #111827 !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .yz-report-title { color: #1e1b4b !important; text-shadow: none !important; }
+            .yz-section {
+                background: #ffffff !important;
+                border: 1px solid #d1d5db !important;
+                border-left: 4px solid #b45309 !important;
+                color: #111827 !important;
+            }
+            .yz-section-title { color: #92400e !important; }
+            .yz-section p, .yz-report-meta, .yz-disclaimer { color: #1f2937 !important; }
+            .yz-table th { background: #f3f4f6 !important; color: #111827 !important; }
+            .yz-table td { color: #111827 !important; border-color: #9ca3af !important; }
+            .yz-stat-pill { background: #fef3c7 !important; color: #92400e !important; border-color: #d97706 !important; }
+            .yz-chart-box { background: #ffffff !important; border-color: #d1d5db !important; }
+        }
+
         /* === SİHİRLİ KİTAP SAYFA ÇEVİRME ANİMASYONU === */
         .magic-book-stage {
             position: relative;
@@ -2058,8 +2226,13 @@
             <!-- 4B. YILDIZNAME -->
             <section id="view-yildizname" class="view-panel">
                 <div class="main-card">
-                    <div class="card-title">Yıldızname Analizi</div>
-                    <div class="card-sub">Kendi adınız, anne adınız, baba adınız ve doğum bilgilerinizle yıldızname açılımınızı oluşturun; kadersel döngülerinizi detaylıca keşfedin.</div>
+                    <div class="card-title">Yıldızname Analizi (Klasik İlm-i Nücum, Ebced &amp; Mizaç)</div>
+                    <div class="card-sub">Geleneksel yıldızname kültürü, büyük ebced hesabı, yedi klasik gezegen ve dört unsur mizaç teorisiyle ayrıntılı, 18 bölümlük kişiye özel rapor.</div>
+
+                    <div id="yzSavedBanner" class="yz-saved-banner">
+                        <span>✦ Önceden oluşturulmuş Yıldızname raporunuz hazır.</span>
+                        <button type="button" class="btn-mini-gold" onclick="reopenLastYildiznameReport()">Son Raporu Aç</button>
+                    </div>
 
                     <div class="grid-2">
                         <div class="field">
@@ -2067,47 +2240,62 @@
                             <input type="text" id="yzFullName" placeholder="Örn: Serhan Demirkan">
                         </div>
                         <div class="field">
-                            <label for="yzMotherName">Anne Adı *</label>
-                            <input type="text" id="yzMotherName" placeholder="Örn: Fatma">
+                            <label for="yzMotherName">Anne Adı (Ebced için önerilir)</label>
+                            <input type="text" id="yzMotherName" placeholder="Örn: Fatma (isteğe bağlı)">
                         </div>
                     </div>
 
                     <div class="grid-2">
-                        <div class="field">
-                            <label for="yzFatherName">Baba Adı</label>
-                            <input type="text" id="yzFatherName" placeholder="Örn: Mehmet (isteğe bağlı)">
-                        </div>
                         <div class="field">
                             <label for="yzBirthDate">Doğum Tarihi *</label>
                             <input type="date" id="yzBirthDate">
                         </div>
+                        <div class="field">
+                            <label for="yzBirthTime">Doğum Saati (Bilinmiyorsa boş bırakın)</label>
+                            <input type="time" id="yzBirthTime">
+                        </div>
+                    </div>
+
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="yzCountry">Doğum Ülkesi *</label>
+                            <input type="text" id="yzCountry" value="Türkiye" placeholder="Örn: Türkiye">
+                        </div>
+                        <div class="field">
+                            <label for="yzCity">Doğum Şehri *</label>
+                            <input type="text" id="yzCity" placeholder="Örn: İstanbul">
+                        </div>
+                        <div class="field">
+                            <label for="yzDistrict">Doğum İlçesi (Varsa)</label>
+                            <input type="text" id="yzDistrict" placeholder="Örn: Bakırköy">
+                        </div>
                     </div>
 
                     <div class="grid-2">
                         <div class="field">
-                            <label for="yzBirthTime">Doğum Saati</label>
-                            <input type="time" id="yzBirthTime">
+                            <label for="yzGender">Cinsiyet (İsteğe bağlı)</label>
+                            <select id="yzGender">
+                                <option value="">Belirtmek istemiyorum</option>
+                                <option value="Kadın">Kadın</option>
+                                <option value="Erkek">Erkek</option>
+                                <option value="Diğer">Diğer</option>
+                            </select>
                         </div>
                         <div class="field">
-                            <label for="yzBirthPlace">Doğum Yeri (İl / İlçe)</label>
-                            <input type="text" id="yzBirthPlace" placeholder="Örn: İstanbul / Bakırköy">
+                            <label for="yzIntent">Özel Niyet veya Odaklandığınız Konu</label>
+                            <input type="text" id="yzIntent" placeholder="Örn: Nasibim, kariyer yolum, aşk ve aile hayatım...">
                         </div>
                     </div>
 
-                    <div class="field">
-                        <label for="yzIntent">Özel Niyet veya Odaklandığınız Konu</label>
-                        <input type="text" id="yzIntent" placeholder="Örn: Nasibim, kariyer yolum, aşk ve aile hayatım...">
+                    <div class="info-callout yz-no-print" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#34d399; background:rgba(16, 42, 38, 0.45);">
+                        <strong style="color:#9df7cb;">🔒 Gizlilik &amp; Şeffaflık:</strong>
+                        Girdiğiniz bilgiler yalnızca size özel hesaplama ve yorum için kullanılır; başka üyelerin verileriyle karıştırılmaz. Doğum saati girilmezse Yükselen burç, MC/IC ve evler kesin hesaplanmış gibi sunulmaz.
                     </div>
 
-                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#34d399; background:rgba(16, 42, 38, 0.45);">
-                        <strong style="color:#9df7cb;">🔒 Gizlilik ve Kişisel Verilerin Korunması (KVKK):</strong>
-                        Girdiğiniz tüm kişisel bilgiler (ad, anne/baba adı, doğum bilgileri ve niyetiniz) <strong>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</strong> kapsamında tamamen gizli tutulur, hiçbir üçüncü kişi veya kurumla paylaşılmaz ve yalnızca size özel yıldızname yorumunun hazırlanması amacıyla anlık olarak işlenir.
-                    </div>
+                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">18 Bölümlük Yıldızname Raporumu Oluştur</button>
 
-                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">Yıldızname Yorumumu Oluştur</button>
-
-                    <div class="info-callout" id="yildiznameResult">
-                        Bilgilerinizi girerek yıldızname ve kadersel yol haritanızın detaylı, sayfa sayfa yorumunu alabilirsiniz.
+                    <div id="yildiznameResult">
+                        <div class="info-callout">Bilgilerinizi girerek deterministik Ebced tablosu, 7 klasik gezegen analizi, SVG harita görseli ve PDF çıktısına sahip kapsamlı Yıldızname raporunuzu oluşturabilirsiniz.</div>
                     </div>
                 </div>
             </section>
@@ -2628,6 +2816,7 @@
             if (inp) {
                 inp.value = val;
                 updateCreditTlPreview();
+            if (typeof refreshYildiznameSavedBanner === 'function') refreshYildiznameSavedBanner();
             }
         }
 
@@ -3713,51 +3902,503 @@
             return sum;
         }
 
-        /* 4B. YILDIZNAME (Arka planda gizli Ebced ve Cifir hesabı + sayfa sayfa yorum) */
-        function calcCifirReduction(num) {
-            let n = Math.abs(Math.floor(Number(num) || 0));
-            while (n > 9) {
-                n = String(n).split('').reduce((acc, ch) => acc + Number(ch), 0);
+        /* 4B. YILDIZNAME – DETERMINİSTİK EBCED, İLM-İ NÜCUM, MİZAÇ VE 18 BÖLÜMLÜK RAPOR MOTORU */
+        const YILDIZNAME_SAVED_KEY = 'neriah_yildizname_last_report_v2';
+
+        // Klasik Büyük Ebced (Abjad-ı Kebir) – 28 Arap Harfi
+        const ABJAD_VALUES = {
+            'ا': 1, 'أ': 1, 'إ': 1, 'آ': 1,
+            'ب': 2, 'پ': 2,
+            'ج': 3, 'چ': 3,
+            'د': 4,
+            'ه': 5, 'ة': 5,
+            'و': 6,
+            'ز': 7, 'ژ': 7,
+            'ح': 8,
+            'ط': 9,
+            'ي': 10, 'ى': 10,
+            'ك': 20, 'گ': 20,
+            'ل': 30,
+            'م': 40,
+            'ن': 50,
+            'س': 60,
+            'ع': 70,
+            'ف': 80,
+            'ص': 90,
+            'ق': 100,
+            'ر': 200,
+            'ش': 300,
+            'ت': 400,
+            'ث': 500,
+            'خ': 600,
+            'ذ': 700,
+            'ض': 800,
+            'ظ': 900,
+            'غ': 1000
+        };
+
+        const ARABIC_LETTER_NAMES = {
+            'ا': 'Elif', 'أ': 'Elif (Hemze)', 'إ': 'Elif (Hemze)', 'آ': 'Elif (Med)',
+            'ب': 'Be', 'ج': 'Cim', 'د': 'Dal', 'ه': 'He', 'و': 'Vav', 'ز': 'Ze',
+            'ح': 'Ha', 'ط': 'Tı', 'ي': 'Ya', 'ى': 'Ya', 'ك': 'Kef', 'ل': 'Lam',
+            'م': 'Mim', 'ن': 'Nun', 'س': 'Sin', 'ع': 'Ayn', 'ف': 'Fe', 'ص': 'Sad',
+            'ق': 'Kaf', 'ر': 'Ra', 'ش': 'Şın', 'ت': 'Te', 'ث': 'Se', 'خ': 'Hı',
+            'ذ': 'Zel', 'ض': 'Dad', 'ظ': 'Zı', 'غ': 'Gayn'
+        };
+
+        // Türkçe -> Arapça transliterasyon (standart + belirsiz harfler için alternatif)
+        const TR_TO_AR_PRIMARY = {
+            'a': 'ا', 'e': 'ه', 'ı': 'ي', 'i': 'ي', 'o': 'و', 'ö': 'و', 'u': 'و', 'ü': 'و',
+            'b': 'ب', 'p': 'ب', 'c': 'ج', 'ç': 'ج', 'd': 'د', 'f': 'ف', 'v': 'و',
+            'g': 'ك', 'ğ': 'غ', 'h': 'ح', 'j': 'ز', 'k': 'ك', 'l': 'ل', 'm': 'م',
+            'n': 'ن', 'r': 'ر', 's': 'س', 'ş': 'ش', 't': 'ت', 'y': 'ي', 'z': 'ز'
+        };
+        const TR_TO_AR_ALT = {
+            's': 'ص', 't': 'ط', 'h': 'ه', 'k': 'ق', 'z': 'ذ', 'a': 'ع', 'd': 'ض', 'e': 'ا'
+        };
+
+        function transliterateTrToArabic(text, useAlt = false) {
+            const clean = String(text || '').toLowerCase('tr-TR').replace(/[^a-zçğıöşü]/g, '');
+            let out = '';
+            const ambiguous = [];
+            for (const ch of clean) {
+                if (useAlt && TR_TO_AR_ALT[ch]) {
+                    out += TR_TO_AR_ALT[ch];
+                } else {
+                    out += TR_TO_AR_PRIMARY[ch] || '';
+                }
+                if (TR_TO_AR_ALT[ch] && !ambiguous.includes(ch)) ambiguous.push(ch);
             }
-            return n || 9;
+            return { arabic: out, ambiguous };
         }
 
-        function calcCifirMatrix(fullName, motherName, fatherName, birthDateStr) {
-            const nameEbced = calcEbcedValue(fullName);
-            const motherEbced = calcEbcedValue(motherName);
-            const fatherEbced = fatherName ? calcEbcedValue(fatherName) : { total: 0, reduced: 0 };
-            const totalEbced = nameEbced.total + motherEbced.total + fatherEbced.total;
-            const elementIndex = totalEbced % 4; // 0: Ateş, 1: Toprak, 2: Hava, 3: Su
-            const elements = ['Ateş', 'Toprak', 'Hava', 'Su'];
-            const burcIndex = totalEbced % 12;
-            const yildizBurc = ZODIAC_NAMES_TR[burcIndex];
-            const cifirRoot = calcCifirReduction(totalEbced);
-            const cifirBirth = birthDateStr ? calcLifePath(birthDateStr) : calcCifirReduction(motherEbced.total);
-            const cifirCombined = calcCifirReduction(cifirRoot + cifirBirth);
-            const planetMap = ['Güneş', 'Ay', 'Jüpiter', 'Uranüs', 'Merkür', 'Venüs', 'Neptün', 'Satürn', 'Mars'];
-            const rulingPlanet = planetMap[(cifirCombined - 1) % 9];
+        function calculateAbjadDetails(arabicStr) {
+            const items = [];
+            let total = 0;
+            for (const ch of arabicStr) {
+                const val = ABJAD_VALUES[ch] || 0;
+                if (val > 0) {
+                    items.push({ ch, name: ARABIC_LETTER_NAMES[ch] || ch, val });
+                    total += val;
+                }
+            }
+            return { items, total };
+        }
+
+        function runEbcedEngine(fullName, motherName) {
+            const namePrim = transliterateTrToArabic(fullName, false);
+            const nameAlt = transliterateTrToArabic(fullName, true);
+            const namePrimRes = calculateAbjadDetails(namePrim.arabic);
+            const nameAltRes = calculateAbjadDetails(nameAlt.arabic);
+
+            let motherPrimRes = { items: [], total: 0 };
+            let motherAltRes = { items: [], total: 0 };
+            let motherArabic = '';
+            let motherAltArabic = '';
+            let motherAmbiguous = [];
+
+            if (motherName && motherName.trim()) {
+                const mPrim = transliterateTrToArabic(motherName, false);
+                const mAlt = transliterateTrToArabic(motherName, true);
+                motherArabic = mPrim.arabic;
+                motherAltArabic = mAlt.arabic;
+                motherAmbiguous = mPrim.ambiguous;
+                motherPrimRes = calculateAbjadDetails(mPrim.arabic);
+                motherAltRes = calculateAbjadDetails(mAlt.arabic);
+            }
+
+            const combinedTotal = namePrimRes.total + motherPrimRes.total;
+            const combinedAltTotal = nameAltRes.total + motherAltRes.total;
+            const allAmbiguous = Array.from(new Set([...namePrim.ambiguous, ...motherAmbiguous]));
 
             return {
-                nameEbced: nameEbced.total,
-                motherEbced: motherEbced.total,
-                fatherEbced: fatherEbced.total,
-                totalEbced,
-                element: elements[elementIndex],
-                yildizBurc,
-                cifirRoot,
-                cifirCombined,
-                rulingPlanet
+                fullName,
+                motherName: motherName || '',
+                nameArabic: namePrim.arabic,
+                nameAltArabic: nameAlt.arabic,
+                nameItems: namePrimRes.items,
+                nameTotal: namePrimRes.total,
+                nameAltTotal: nameAltRes.total,
+                motherArabic,
+                motherAltArabic,
+                motherItems: motherPrimRes.items,
+                motherTotal: motherPrimRes.total,
+                motherAltTotal: motherAltRes.total,
+                combinedTotal,
+                combinedAltTotal,
+                ambiguousLetters: allAmbiguous
             };
         }
 
-        function sanitizeYildiznameOutput(rawText) {
-            const forbiddenRegex = /\b(yapay\s*zeka|ai|gemini|model|prompt|algoritma|arka\s*plan(da)?|ebced\s*hesab[ıi]|cifir\s*hesab[ıi]|hesapland[ıi]|hesaplama|kod)\b/gi;
-            return String(rawText || '')
-                .replace(/\*\*/g, '')
-                .replace(forbiddenRegex, '')
-                .replace(/\s+([.,!?;:])/g, '$1')
-                .replace(/\s{2,}/g, ' ')
-                .trim();
+        // 7 Klasik Gezegen (Tropikal Zodyak, Kepler yaklaşık efemeris)
+        const CLASSIC_PLANET_META = [
+            { key: 'Güneş', ar: 'Şems', glyph: '☉', elem: 'Ateş', quality: 'Sıcak-Kuru' },
+            { key: 'Ay', ar: 'Kamer', glyph: '☽', elem: 'Su', quality: 'Soğuk-Nemli' },
+            { key: 'Merkür', ar: 'Utarit', glyph: '☿', elem: 'Toprak/Hava', quality: 'Değişken' },
+            { key: 'Venüs', ar: 'Zühre', glyph: '♀', elem: 'Su/Toprak', quality: 'Soğuk-Nemli' },
+            { key: 'Mars', ar: 'Merih', glyph: '♂', elem: 'Ateş', quality: 'Sıcak-Kuru' },
+            { key: 'Jüpiter', ar: 'Müşteri', glyph: '♃', elem: 'Hava', quality: 'Sıcak-Nemli' },
+            { key: 'Satürn', ar: 'Zühal', glyph: '♄', elem: 'Toprak', quality: 'Soğuk-Kuru' }
+        ];
+
+        const ZODIAC_ELEMENTS = ['Ateş', 'Toprak', 'Hava', 'Su', 'Ateş', 'Toprak', 'Hava', 'Su', 'Ateş', 'Toprak', 'Hava', 'Su'];
+        const ZODIAC_MODALITIES = ['Öncü', 'Sabit', 'Değişken', 'Öncü', 'Sabit', 'Değişken', 'Öncü', 'Sabit', 'Değişken', 'Öncü', 'Sabit', 'Değişken'];
+        const SIGN_RULERS = ['Mars', 'Venüs', 'Merkür', 'Ay', 'Güneş', 'Merkür', 'Venüs', 'Mars', 'Jüpiter', 'Satürn', 'Satürn', 'Jüpiter'];
+
+        const DIGNITIES_MAP = {
+            'Güneş': { dom: [4], ex: [0], det: [10], fall: [6] },
+            'Ay': { dom: [3], ex: [1], det: [9], fall: [7] },
+            'Merkür': { dom: [2, 5], ex: [5], det: [8, 11], fall: [11] },
+            'Venüs': { dom: [1, 6], ex: [11], det: [0, 7], fall: [5] },
+            'Mars': { dom: [0, 7], ex: [9], det: [1, 6], fall: [3] },
+            'Jüpiter': { dom: [8, 11], ex: [3], det: [2, 5], fall: [9] },
+            'Satürn': { dom: [9, 10], ex: [6], det: [3, 4], fall: [0] }
+        };
+
+        function getDignityLabel(planetName, signIdx) {
+            const d = DIGNITIES_MAP[planetName];
+            if (!d) return 'Peregrin (Nötr)';
+            if (d.dom.includes(signIdx)) return 'Yönetici (Domicile)';
+            if (d.ex.includes(signIdx)) return 'Yücelim (Exaltation)';
+            if (d.det.includes(signIdx)) return 'Zararda (Detriment)';
+            if (d.fall.includes(signIdx)) return 'Düşüşte (Fall)';
+            return 'Peregrin (Nötr)';
+        }
+
+        function computeClassicalPlanets(jd) {
+            const d = jd - 2451545.0;
+            const norm = deg => ((deg % 360) + 360) % 360;
+            const rad = deg => deg * Math.PI / 180;
+
+            // Sun
+            const M_sun = norm(357.529 + 0.98560028 * d);
+            const sunLon = norm(280.460 + 0.9856474 * d + 1.915 * Math.sin(rad(M_sun)) + 0.020 * Math.sin(rad(2 * M_sun)));
+
+            // Moon
+            const M_moon = norm(134.963 + 13.064993 * d);
+            const L_moon = norm(218.316 + 13.176396 * d);
+            const moonLon = norm(L_moon + 6.289 * Math.sin(rad(M_moon)));
+
+            // Inner/outer mean-anomaly Keplerian geocentric approx (good to ~1-2° for classical sign/aspect analysis)
+            const helio = (L0, n, e, w) => {
+                const M = norm(L0 + n * d - w);
+                return norm(L0 + n * d + (180 / Math.PI) * (2 * e * Math.sin(rad(M))));
+            };
+            const geoLon = (planetL, planetR, earthL, earthR = 1.0) => {
+                const px = planetR * Math.cos(rad(planetL));
+                const py = planetR * Math.sin(rad(planetL));
+                const ex = earthR * Math.cos(rad(earthL));
+                const ey = earthR * Math.sin(rad(earthL));
+                return norm(Math.atan2(py - ey, px - ex) * 180 / Math.PI);
+            };
+            const earthL = norm(sunLon + 180);
+
+            const merLon = geoLon(helio(252.251, 4.09233445, 0.2056, 77.456), 0.387, earthL);
+            const venLon = geoLon(helio(181.980, 1.60213034, 0.0068, 131.564), 0.723, earthL);
+            const marLon = geoLon(helio(355.433, 0.52403295, 0.0934, 336.060), 1.524, earthL);
+            const jupLon = geoLon(helio(34.351, 0.08309121, 0.0489, 14.331), 5.203, earthL);
+            const satLon = geoLon(helio(50.077, 0.03345965, 0.0565, 93.057), 9.537, earthL);
+
+            const lons = [sunLon, moonLon, merLon, venLon, marLon, jupLon, satLon];
+            return CLASSIC_PLANET_META.map((meta, idx) => {
+                const lon = lons[idx];
+                const signIdx = Math.floor(lon / 30);
+                const degInSign = lon % 30;
+                const dInt = Math.floor(degInSign);
+                const mInt = Math.round((degInSign - dInt) * 60);
+                return {
+                    ...meta,
+                    lon,
+                    signIdx,
+                    sign: ZODIAC_NAMES_TR[signIdx],
+                    degStr: `${dInt}°${String(mInt).padStart(2, '0')}' ${ZODIAC_NAMES_TR[signIdx]}`,
+                    element: ZODIAC_ELEMENTS[signIdx],
+                    modality: ZODIAC_MODALITIES[signIdx],
+                    dignity: getDignityLabel(meta.key, signIdx)
+                };
+            });
+        }
+
+        function computeFullClassicalChart(dateStr, timeStr, country, city, district) {
+            const hasTime = Boolean(timeStr && timeStr.includes(':'));
+            const [y, m, d] = dateStr.split('-').map(Number);
+            const [hh, mm] = hasTime ? timeStr.split(':').map(Number) : [12, 0];
+
+            const normCity = (city || '').toLowerCase('tr-TR').trim();
+            let [lat, lon] = TURKEY_CITY_COORDS[normCity] || [41.008, 28.978];
+            const normDist = (district || '').toLowerCase('tr-TR').trim();
+            if (normCity === 'istanbul') {
+                if (normDist.includes('esenler')) { lat = 41.043; lon = 28.876; }
+                else if (normDist.includes('bakırköy')) { lat = 40.980; lon = 28.872; }
+                else if (normDist.includes('büyükçekmece')) { lat = 41.020; lon = 28.585; }
+                else if (normDist.includes('bayrampaşa')) { lat = 41.043; lon = 28.902; }
+                else if (normDist.includes('kadıköy')) { lat = 40.990; lon = 29.029; }
+            }
+
+            const tzOffset = getTurkeyTzOffset(y, m, d);
+            const hourUtc = hh + mm / 60 - tzOffset;
+
+            let jy = y, jm = m;
+            if (jm <= 2) { jy -= 1; jm += 12; }
+            const A = Math.floor(jy / 100);
+            const B = 2 - A + Math.floor(A / 4);
+            const jd = Math.floor(365.25 * (jy + 4716)) + Math.floor(30.6001 * (jm + 1)) + d + hourUtc / 24.0 + B - 1524.5;
+            const T = (jd - 2451545.0) / 36525.0;
+
+            const planets = computeClassicalPlanets(jd);
+
+            // Retro check (+1 day)
+            const planetsNext = computeClassicalPlanets(jd + 1);
+            planets.forEach((p, idx) => {
+                let diff = planetsNext[idx].lon - p.lon;
+                if (diff < -180) diff += 360;
+                if (diff > 180) diff -= 360;
+                p.isRetro = (p.key !== 'Güneş' && p.key !== 'Ay' && diff < 0);
+            });
+
+            // ASC, MC, IC & 12 Whole Sign Houses (ONLY when time is known)
+            let asc = null, mc = null, ic = null, ascSignIdx = null, houses = [];
+            if (hasTime) {
+                const gmst = (((280.46061837 + 360.98564736629 * (jd - 2451545.0) + 0.000387933 * T * T - (T * T * T) / 38710000.0) % 360) + 360) % 360;
+                const lst = ((gmst + lon) % 360 + 360) % 360;
+                const eps = (23.439291 - 0.0130042 * T) * Math.PI / 180;
+                const latRad = lat * Math.PI / 180;
+                const ramc = lst * Math.PI / 180;
+
+                const mcDeg = ((Math.atan2(Math.sin(ramc), Math.cos(ramc) * Math.cos(eps)) * 180 / Math.PI) % 360 + 360) % 360;
+                const icDeg = (mcDeg + 180) % 360;
+                const ascDeg = ((Math.atan2(Math.cos(ramc), -(Math.sin(ramc) * Math.cos(eps) + Math.tan(latRad) * Math.sin(eps))) * 180 / Math.PI) % 360 + 360) % 360;
+
+                asc = { deg: ascDeg, str: degToZodiacStr(ascDeg) };
+                mc = { deg: mcDeg, str: degToZodiacStr(mcDeg) };
+                ic = { deg: icDeg, str: degToZodiacStr(icDeg) };
+                ascSignIdx = Math.floor(ascDeg / 30);
+
+                for (let h = 1; h <= 12; h++) {
+                    const sIdx = (ascSignIdx + h - 1) % 12;
+                    houses.push({ house: h, sign: ZODIAC_NAMES_TR[sIdx], ruler: SIGN_RULERS[sIdx] });
+                }
+                planets.forEach(p => {
+                    p.house = ((p.signIdx - ascSignIdx + 12) % 12) + 1;
+                });
+            } else {
+                planets.forEach(p => { p.house = null; });
+            }
+
+            // Element & Modality counts
+            const elemCounts = { 'Ateş': 0, 'Toprak': 0, 'Hava': 0, 'Su': 0 };
+            const modCounts = { 'Öncü': 0, 'Sabit': 0, 'Değişken': 0 };
+            planets.forEach(p => {
+                elemCounts[p.element] = (elemCounts[p.element] || 0) + 1;
+                modCounts[p.modality] = (modCounts[p.modality] || 0) + 1;
+            });
+
+            // Classical Temperament (4 qualities)
+            const sicak = elemCounts['Ateş'] + elemCounts['Hava'];
+            const soguk = elemCounts['Toprak'] + elemCounts['Su'];
+            const kuru = elemCounts['Ateş'] + elemCounts['Toprak'];
+            const nemli = elemCounts['Hava'] + elemCounts['Su'];
+            let dominantTemp = 'Dengeli (Mutedil)';
+            if (sicak > soguk && nemli >= kuru) dominantTemp = 'Demevî (Sıcak-Nemli / Hava)';
+            else if (sicak > soguk && kuru > nemli) dominantTemp = 'Safravî (Sıcak-Kuru / Ateş)';
+            else if (soguk >= sicak && nemli > kuru) dominantTemp = 'Balgamî (Soğuk-Nemli / Su)';
+            else if (soguk >= sicak && kuru >= nemli) dominantTemp = 'Sevdavî (Soğuk-Kuru / Toprak)';
+
+            // Major classical aspects (Conjunction 0, Sextile 60, Square 90, Trine 120, Opposition 180)
+            const aspectDefs = [
+                { name: 'Kavuşum', deg: 0, orb: 8 },
+                { name: 'Altmışlık', deg: 60, orb: 6 },
+                { name: 'Kare', deg: 90, orb: 7 },
+                { name: 'Üçgen', deg: 120, orb: 7 },
+                { name: 'Karşıt', deg: 180, orb: 8 }
+            ];
+            const aspects = [];
+            for (let i = 0; i < planets.length; i++) {
+                for (let j = i + 1; j < planets.length; j++) {
+                    let diff = Math.abs(planets[i].lon - planets[j].lon);
+                    if (diff > 180) diff = 360 - diff;
+                    for (const ad of aspectDefs) {
+                        const orbDiff = Math.abs(diff - ad.deg);
+                        if (orbDiff <= ad.orb) {
+                            aspects.push(`${planets[i].key} ${ad.name} ${planets[j].key} (Orb: ${orbDiff.toFixed(1)}°)`);
+                            break;
+                        }
+                    }
+                }
+            }
+
+            // Annual Profection (Yıllık Profeksiyon)
+            const now = new Date();
+            let age = now.getFullYear() - y;
+            if (now.getMonth() + 1 < m || (now.getMonth() + 1 === m && now.getDate() < d)) age -= 1;
+            const profectionHouse = hasTime ? ((age % 12) + 1) : null;
+            const profectionSign = (hasTime && ascSignIdx !== null) ? ZODIAC_NAMES_TR[(ascSignIdx + age) % 12] : null;
+            const lordOfYear = (hasTime && ascSignIdx !== null) ? SIGN_RULERS[(ascSignIdx + age) % 12] : null;
+
+            return {
+                hasTime,
+                zodiacType: 'Tropikal Zodyak',
+                houseSystem: hasTime ? 'Tam Burç (Whole Sign)' : 'Saat bilinmediği için ev hesabı yapılmadı',
+                tzOffset,
+                lat: lat.toFixed(3),
+                lon: lon.toFixed(3),
+                placeFull: [country, city, district].filter(Boolean).join(' / '),
+                planets,
+                asc, mc, ic, houses,
+                elemCounts, modCounts,
+                temperament: { sicak, soguk, kuru, nemli, dominantTemp },
+                aspects,
+                profection: { age, profectionHouse, profectionSign, lordOfYear }
+            };
+        }
+
+        function buildNatalChartSvg(chart) {
+            const cx = 170, cy = 170, rOuter = 152, rInner = 116, rPlanet = 92;
+            const signGlyphs = ['♈','♉','♊','♋','♌','♍','♎','♏','♐','♑','♒','♓'];
+            let slices = '';
+            for (let i = 0; i < 12; i++) {
+                const a1 = (i * 30 - 90) * Math.PI / 180;
+                const a2 = ((i + 1) * 30 - 90) * Math.PI / 180;
+                const am = ((i * 30 + 15) - 90) * Math.PI / 180;
+                const x1 = cx + rOuter * Math.cos(a1), y1 = cy + rOuter * Math.sin(a1);
+                const x2 = cx + rInner * Math.cos(a1), y2 = cy + rInner * Math.sin(a1);
+                const gx = cx + ((rOuter + rInner) / 2) * Math.cos(am);
+                const gy = cy + ((rOuter + rInner) / 2) * Math.sin(am);
+                slices += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="rgba(229,193,88,0.4)" stroke-width="1"/>`;
+                slices += `<text x="${gx.toFixed(1)}" y="${(gy + 5).toFixed(1)}" fill="#fde047" font-size="14" text-anchor="middle">${signGlyphs[i]}</text>`;
+            }
+            let pDots = '';
+            chart.planets.forEach(p => {
+                const ang = (p.lon - 90) * Math.PI / 180;
+                const px = cx + rPlanet * Math.cos(ang);
+                const py = cy + rPlanet * Math.sin(ang);
+                pDots += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="10" fill="#2e1065" stroke="#fde047" stroke-width="1.2"/>`;
+                pDots += `<text x="${px.toFixed(1)}" y="${(py + 4).toFixed(1)}" fill="#ffffff" font-size="11" text-anchor="middle">${p.glyph}</text>`;
+            });
+            return `
+                <svg viewBox="0 0 340 340" width="290" height="290" aria-label="Doğum Haritası Şeması">
+                    <circle cx="${cx}" cy="${cy}" r="${rOuter}" fill="rgba(20,12,51,0.9)" stroke="#e5c158" stroke-width="2"/>
+                    <circle cx="${cx}" cy="${cy}" r="${rInner}" fill="rgba(12,6,30,0.92)" stroke="rgba(229,193,88,0.55)" stroke-width="1.2"/>
+                    <circle cx="${cx}" cy="${cy}" r="42" fill="rgba(88,28,135,0.22)" stroke="rgba(192,132,252,0.4)" stroke-width="1"/>
+                    ${slices}
+                    ${pDots}
+                    <text x="${cx}" y="${cy + 4}" fill="#f3dc8a" font-size="10" text-anchor="middle" font-family="Cinzel, serif">NERİAH</text>
+                </svg>
+            `;
+        }
+
+        function buildEbcedTableHtml(ebced) {
+            const rowsName = ebced.nameItems.map(it =>
+                `<tr><td>${escapeHtml(it.ch)}</td><td>${escapeHtml(it.name)}</td><td><strong>${it.val}</strong></td></tr>`
+            ).join('');
+            const rowsMother = ebced.motherItems.map(it =>
+                `<tr><td>${escapeHtml(it.ch)}</td><td>${escapeHtml(it.name)}</td><td><strong>${it.val}</strong></td></tr>`
+            ).join('');
+            return `
+                <div class="yz-badge-row">
+                    <span class="yz-stat-pill">İsim Toplamı: ${ebced.nameTotal}</span>
+                    ${ebced.motherName ? `<span class="yz-stat-pill">Anne Adı Toplamı: ${ebced.motherTotal}</span>` : ''}
+                    <span class="yz-stat-pill">Birleşik Toplam: ${ebced.combinedTotal}</span>
+                    ${ebced.ambiguousLetters.length ? `<span class="yz-stat-pill">Alternatif Yazım Toplamı: ${ebced.combinedAltTotal}</span>` : ''}
+                </div>
+                <div style="font-size:0.8rem; color:var(--text-muted); margin-bottom:8px;">
+                    <strong>Arapça Aktarım (İsim):</strong> ${escapeHtml(ebced.nameArabic)}
+                    ${ebced.motherArabic ? ` | <strong>Anne Adı:</strong> ${escapeHtml(ebced.motherArabic)}` : ''}
+                    ${ebced.ambiguousLetters.length ? `<br><strong>Belirsiz / Çoklu Yazım İhtimali Olan Harfler:</strong> ${ebced.ambiguousLetters.join(', ')} (Örnek alternatif yazım: ${escapeHtml(ebced.nameAltArabic)})` : ''}
+                </div>
+                <div class="yz-table-wrap">
+                    <table class="yz-table">
+                        <thead><tr><th>Arap Harfi</th><th>Harf Adı</th><th>Büyük Ebced Değeri</th></tr></thead>
+                        <tbody>
+                            ${rowsName}
+                            <tr style="background:rgba(229,193,88,0.12);"><td colspan="2"><strong>İsim Ebced Toplamı</strong></td><td><strong>${ebced.nameTotal}</strong></td></tr>
+                            ${ebced.motherName ? rowsMother + `<tr style="background:rgba(229,193,88,0.12);"><td colspan="2"><strong>Anne Adı Ebced Toplamı</strong></td><td><strong>${ebced.motherTotal}</strong></td></tr>` : ''}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        function renderPremiumYildiznameReport(reportData) {
+            const { meta, ebced, chart, sections } = reportData;
+            const planetRows = chart.planets.map(p =>
+                `<tr>
+                    <td>${p.glyph} <strong>${p.key}</strong> (${p.ar})</td>
+                    <td>${p.degStr}${p.isRetro ? ' (R)' : ''}</td>
+                    <td>${p.house ? p.house + '. Ev' : '—'}</td>
+                    <td>${p.element}</td>
+                    <td>${p.dignity}</td>
+                </tr>`
+            ).join('');
+
+            const sectionHtml = sections.map((sec, idx) => `
+                <div class="yz-section">
+                    <div class="yz-section-title">${escapeHtml(sec.title)}</div>
+                    ${idx === 1 ? buildEbcedTableHtml(ebced) : ''}
+                    ${idx === 0 ? `
+                        <div class="yz-badge-row">
+                            <span class="yz-stat-pill">Zodyak: ${chart.zodiacType}</span>
+                            <span class="yz-stat-pill">Ev Sistemi: ${chart.houseSystem}</span>
+                            <span class="yz-stat-pill">Mizaç: ${chart.temperament.dominantTemp}</span>
+                            ${chart.hasTime ? `<span class="yz-stat-pill">Yükselen: ${chart.asc.str}</span>` : `<span class="yz-stat-pill">Doğum Saati: Bilinmiyor</span>`}
+                            ${chart.hasTime ? `<span class="yz-stat-pill">Yıllık Profeksiyon: ${chart.profection.profectionHouse}. Ev (${chart.profection.lordOfYear})</span>` : ''}
+                        </div>
+                        <div class="yz-chart-box">
+                            ${buildNatalChartSvg(chart)}
+                            <div style="font-size:0.75rem; color:var(--text-muted); margin-top:6px;">Tropikal Zodyak • 7 Klasik Gezegen Şeması (Koordinat: ${chart.lat}, ${chart.lon})</div>
+                        </div>
+                        <div class="yz-table-wrap">
+                            <table class="yz-table">
+                                <thead><tr><th>Klasik Gezegen</th><th>Burç &amp; Derece</th><th>Ev</th><th>Unsur</th><th>Asalet / Durum</th></tr></thead>
+                                <tbody>${planetRows}</tbody>
+                            </table>
+                        </div>
+                    ` : ''}
+                    ${(sec.paragraphs || []).map(p => `<p>${escapeHtml(p)}</p>`).join('')}
+                </div>
+            `).join('');
+
+            const htmlOut = `
+                <div class="yz-premium-report">
+                    <div class="yz-report-header">
+                        <div class="yz-report-title">✦ NERİAH YILDIZNAME RAPORU ✦</div>
+                        <div class="yz-report-meta">
+                            <strong>${escapeHtml(meta.fullName)}</strong>${meta.motherName ? ' • Anne Adı: ' + escapeHtml(meta.motherName) : ''}<br>
+                            Doğum: ${escapeHtml(meta.birthDate)} ${meta.birthTime ? escapeHtml(meta.birthTime) + ' (UTC+' + chart.tzOffset + ')' : '(Saat Bilinmiyor)'} • ${escapeHtml(chart.placeFull)}<br>
+                            Oluşturulma: ${escapeHtml(meta.createdAt)}
+                        </div>
+                    </div>
+
+                    <div class="yz-toolbar yz-no-print">
+                        <button type="button" class="btn-mini-gold" onclick="window.print()">PDF Olarak Dışa Aktar / Yazdır</button>
+                    </div>
+
+                    ${sectionHtml}
+
+                    <div class="yz-disclaimer">
+                        <strong>Bilgilendirme:</strong> Bu Yıldızname raporu; klasik İslam astrolojisi, ilm-i nücum, büyük ebced ve dört unsur mizaç geleneğinin tarihsel ve sembolik bir yorumudur. Tıbbi teşhis, bilimsel kişilik testi, kesin gelecek/evlilik/zenginlik vaadi veya büyü iddiası taşımaz.
+                    </div>
+                </div>
+            `;
+            const box = document.getElementById('yildiznameResult');
+            if (box) box.innerHTML = htmlOut;
+        }
+
+        function reopenLastYildiznameReport() {
+            try {
+                const raw = safeStorageGet(YILDIZNAME_SAVED_KEY);
+                if (!raw) return;
+                const data = JSON.parse(raw);
+                renderPremiumYildiznameReport(data);
+                document.getElementById('yildiznameResult').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            } catch (e) {}
+        }
+
+        function refreshYildiznameSavedBanner() {
+            const banner = document.getElementById('yzSavedBanner');
+            if (!banner) return;
+            const raw = safeStorageGet(YILDIZNAME_SAVED_KEY);
+            banner.style.display = raw ? 'flex' : 'none';
         }
 
         let isYildiznameRunning = false;
@@ -3767,16 +4408,18 @@
 
             const fullName = (document.getElementById('yzFullName').value || '').trim();
             const motherName = (document.getElementById('yzMotherName').value || '').trim();
-            const fatherName = (document.getElementById('yzFatherName').value || '').trim();
             const birthDate = (document.getElementById('yzBirthDate').value || '').trim();
             const birthTime = (document.getElementById('yzBirthTime').value || '').trim();
-            const birthPlace = (document.getElementById('yzBirthPlace').value || '').trim();
+            const country = (document.getElementById('yzCountry').value || 'Türkiye').trim();
+            const city = (document.getElementById('yzCity').value || '').trim();
+            const district = (document.getElementById('yzDistrict').value || '').trim();
+            const gender = (document.getElementById('yzGender').value || '').trim();
             const intent = (document.getElementById('yzIntent').value || '').trim();
             const box = document.getElementById('yildiznameResult');
             const btn = document.getElementById('btnAnalyzeYildizname');
 
-            if (!fullName || !motherName || !birthDate) {
-                box.innerHTML = 'Lütfen Adınız ve Soyadınız, Anne Adı ve Doğum Tarihi alanlarını eksiksiz doldurun.';
+            if (!fullName || !birthDate || !country || !city) {
+                box.innerHTML = `<div class="info-callout" style="color:#fca5a5;">Lütfen <strong>Adınız ve Soyadınız</strong>, <strong>Doğum Tarihi</strong>, <strong>Doğum Ülkesi</strong> ve <strong>Doğum Şehri</strong> alanlarını doldurun.</div>`;
                 return;
             }
             if (!consumeServiceAccess('yildizname')) return;
@@ -3786,46 +4429,90 @@
 
             let aiFinished = false;
             try {
-                // Arka planda gizli Ebced ve Cifir hesaplamaları (üyeye gösterilmez)
-                const silentMatrix = calcCifirMatrix(fullName, motherName, fatherName, birthDate);
+                // 1) Deterministik Ebced Hesabı
+                const ebced = runEbcedEngine(fullName, motherName);
+                // 2) Deterministik Klasik İlm-i Nücum ve Mizaç Hesabı
+                const chart = computeFullClassicalChart(birthDate, birthTime, country, city, district);
+
+                const sectionTitles = [
+                    '1. Yıldızname Kimliği',
+                    '2. İsim ve Ebced Analizi',
+                    '3. Karakter ve Kişilik',
+                    '4. İç Dünya ve Duygusal Yapı',
+                    '5. Akıl, Zekâ ve İletişim',
+                    '6. Aşk ve Romantik Hayat',
+                    '7. Evlilik ve Eş Uyumu',
+                    '8. Para ve Maddi Kazanç',
+                    '9. Meslek ve Kariyer',
+                    '10. Aile ve Aile İlişkileri',
+                    '11. Sosyal Çevre ve Dostluklar',
+                    '12. Hayatın Dönüm Noktaları',
+                    '13. Geçmiş ve Mevcut Dönem',
+                    '14. Gelecek Dönem Sembolizmi',
+                    '15. Kişisel Yetenekler',
+                    '16. Güçlü ve Zorlayıcı Göstergeler',
+                    '17. Hayat Tavsiyeleri',
+                    '18. Genel Yıldızname Sonucu'
+                ];
 
                 const sysPrompt =
-                    'Sen kadim bir yıldızname ustasısın. Kullanıcıya son derece derin, ağırbaşlı, samimi, akıcı ve umut veren Türkçe ile kapsamlı bir yıldızname yorumu yaz. ' +
-                    'Sana verilen arka plan değerlerini (element, burç, gezegen, sayısal kökler) gizli bir pusula olarak kullan; ANCAK yanıtında "ebced, cifir, hesaplandı, hesaplama, algoritma, yapay zeka, model, arka plan" kelimelerini ASLA kullanma ve bu hesapların yapıldığını üyeye hissettirme. ' +
-                    'Kişinin kadersel olaylarına, ruhsal doğasına, nasip ve kısmet kapılarına, ilişkilerine, sınavlarına ve büyük dönüşüm dönemlerine uzunca ve doyurucu paragraflarla değin. ' +
-                    'Yanıtını iki bölümde ver: önce 4 uzun paragraftan oluşan kapsamlı kadersel yorum, ardından tam olarak "NERİAH\'IN SANA TAVSİYELERİ :" satırı ve altında 2 uzun tavsiye paragrafı. Yıldız (**) veya madde işareti kullanma.';
+                    'Sen klasik İslam astrolojisi, ilm-i nücum, Osmanlı yıldızname geleneği, ilm-i huruf, büyük ebced ve klasik mizaç teorisi alanında derin bilgiye sahip bir uzmansın. ' +
+                    'Sana verilen DETERMINİSTİK HESAPLAMA VERİLERİNİ ASLA değiştirme. ' +
+                    'Ölüm tarihi tahmini yapma, hastalık teşhisi koyma, büyü yapıldığını kesin söyleme, sadakatsizlik iddiasında bulunma, kesin evlilik veya zenginlik tarihi vaat etme. ' +
+                    'Edebi, akıcı, güven veren, kişiye doğrudan hitap eden ve her bölümde somut hesaplama verisini sembolik yorumla bağlayan Türkçe kullan. ' +
+                    'Yanıtını SADECE aşağıdaki 18 başlığı birebir kullanarak, her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Yıldız (**) kullanma:\n' +
+                    sectionTitles.join('\n');
+
+                const planetSummary = chart.planets
+                    .map(p => `${p.key} (${p.ar}): ${p.degStr}${p.isRetro ? ' R' : ''}, Ev: ${p.house || 'Bilinmiyor'}, Asalet: ${p.dignity}`)
+                    .join(' | ');
 
                 const usrPrompt =
-                    `Danışan: ${fullName} | Anne Adı: ${motherName}${fatherName ? ' | Baba Adı: ' + fatherName : ''} | ` +
-                    `Doğum Tarihi: ${birthDate}${birthTime ? ' | Saat: ' + birthTime : ''}${birthPlace ? ' | Yer: ' + birthPlace : ''} | ` +
-                    `Niyet: "${intent || 'Genel kadersel yol haritası, nasip ve yaşam akışı'}". ` +
-                    `[GİZLİ REFERANS - ASLA METİNDE İSİMLENDİRME: Toplam="${silentMatrix.totalEbced}", Element="${silentMatrix.element}", Burç="${silentMatrix.yildizBurc}", Gezegen="${silentMatrix.rulingPlanet}", Kök="${silentMatrix.cifirRoot}/${silentMatrix.cifirCombined}"]. ` +
-                    `Bu kadersel izleri doğrudan kişinin yaşamına, ilişkilerine, sınavlarına ve nasibine bağlayarak uzun paragraflarla yorumla.`;
+                    `Danışan: ${fullName}${gender ? ' (' + gender + ')' : ''} | Anne Adı: ${motherName || 'Girilmedi'} | ` +
+                    `Doğum: ${birthDate} ${chart.hasTime ? birthTime + ' UTC+' + chart.tzOffset : '(SAAT BİLİNMİYOR - yükselen/ev iddiası kurma)'} | Yer: ${chart.placeFull} (${chart.lat}, ${chart.lon}) | ` +
+                    `Niyet: "${intent || 'Genel yıldızname değerlendirmesi'}".\n` +
+                    `EBCED (Büyük Ebced): İsim=${ebced.nameTotal}, Anne=${ebced.motherTotal}, Birleşik=${ebced.combinedTotal}, Alternatif=${ebced.combinedAltTotal}.\n` +
+                    `7 KLASİK GEZEGEN (${chart.zodiacType}, ${chart.houseSystem}): ${planetSummary}.\n` +
+                    `Yükselen: ${chart.hasTime ? chart.asc.str : 'Bilinmiyor'}, MC: ${chart.hasTime ? chart.mc.str : 'Bilinmiyor'}, IC: ${chart.hasTime ? chart.ic.str : 'Bilinmiyor'}.\n` +
+                    `Element Dağılımı: Ateş=${chart.elemCounts['Ateş']}, Toprak=${chart.elemCounts['Toprak']}, Hava=${chart.elemCounts['Hava']}, Su=${chart.elemCounts['Su']}.\n` +
+                    `Klasik Mizaç: ${chart.temperament.dominantTemp} (Sıcak:${chart.temperament.sicak}, Soğuk:${chart.temperament.soguk}, Kuru:${chart.temperament.kuru}, Nemli:${chart.temperament.nemli}).\n` +
+                    `Başlıca Açılar: ${chart.aspects.slice(0, 8).join('; ') || 'Belirgin majör açı yok'}.\n` +
+                    `Yıllık Profeksiyon: ${chart.hasTime ? chart.profection.age + ' yaş, ' + chart.profection.profectionHouse + '. Ev (' + chart.profection.profectionSign + '), Yılın Efendisi: ' + chart.profection.lordOfYear : 'Saat bilinmediği için ev profeksiyonu hesaplanmadı'}.`;
 
-                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.88, topP: 0.94 })
+                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.78, topP: 0.92 })
                     .finally(() => { aiFinished = true; });
                 await playZodiacPlanetSequence(box, () => aiFinished);
                 const rawAi = await aiPromise;
 
-                const cleaned = sanitizeYildiznameOutput(rawAi);
-                const splitMarker = /NER[İI]AH['’]?\s*IN\s+SANA\s+TAVS[İI]YELER[İI]\s*:?/i;
-                const parts = cleaned.split(splitMarker);
-
-                const mainParas = normalizeReadingParagraphs(parts[0] || cleaned);
-                const advParas = normalizeReadingParagraphs(parts[1] || '');
-
-                box.innerHTML = 'Yıldızname yorumun hazırlandı! Okuma ekranından sayfaları gezebilirsin.';
-                openReadingBook({
-                    title: `YILDIZNAME ANALİZİ • ${fullName.toUpperCase()}`,
-                    paragraphs: mainParas,
-                    adviceTitle: "NERİAH'IN SANA TAVSİYELERİ :",
-                    adviceParagraphs: advParas,
-                    sourceTab: 'yildizname',
-                    themeLabels: ['Kadersel Doğuş & Tabiat', 'Nasip, İlişkiler & Sınavlar', 'Dönüşüm & Açılan Kapılar', "NERİAH'ın Tavsiyesi"]
+                // Parse 18 sections reliably
+                const parsedSections = sectionTitles.map((t, i) => {
+                    const num = i + 1;
+                    const regex = new RegExp(`###\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=###\\s*\\d+\\.|$)`, 'i');
+                    const m = rawAi.match(regex);
+                    const bodyText = m ? m[1].trim() : '';
+                    const paras = normalizeReadingParagraphs(bodyText);
+                    return {
+                        title: t,
+                        paragraphs: paras.length ? paras : ['Bu bölüm için hesaplama verileri üst tabloda özetlenmiştir.']
+                    };
                 });
+
+                const reportData = {
+                    meta: {
+                        fullName, motherName, birthDate, birthTime, country, city, district, gender, intent,
+                        createdAt: new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })
+                    },
+                    ebced,
+                    chart,
+                    sections: parsedSections
+                };
+
+                safeStorageSet(YILDIZNAME_SAVED_KEY, JSON.stringify(reportData));
+                refreshYildiznameSavedBanner();
+                renderPremiumYildiznameReport(reportData);
             } catch (err) {
                 aiFinished = true;
-                box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
+                box.innerHTML = `<div class="info-callout" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}<br>Hesaplama verileri güvendedir; lütfen biraz sonra tekrar deneyin.</div>`;
             } finally {
                 isYildiznameRunning = false;
                 if (btn) btn.disabled = false;
