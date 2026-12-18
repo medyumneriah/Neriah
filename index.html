@@ -138,7 +138,6 @@
             88% { transform: translate3d(-2px, 2px, 0); }
         }
 
-
         .neriah-wand-status-banner {
             display: none;
             margin: 14px auto 4px;
@@ -508,19 +507,11 @@
         #view-membership .member-card-sparkles,
         #view-membership .member-card-sparkles * {
             pointer-events: none !important;
-            user-select: none !important;
-        }
-        #btnRegisterMember {
-            position: relative;
-            z-index: 40;
-            pointer-events: auto !important;
-            touch-action: manipulation !important;
-            cursor: pointer !important;
         }
         .welcome-member-card {
             isolation: isolate;
         }
-                .member-card-sparkles {
+        .member-card-sparkles {
             position: absolute;
             inset: 0;
             pointer-events: none !important;
@@ -1409,7 +1400,7 @@
             22%  { opacity: 1; transform: translate3d(var(--sd-x, 18px), -18px, 0) scale(1.15); }
             100% { opacity: 0; transform: translate3d(calc(var(--sd-x, 18px) * 1.8), -95px, 0) scale(0.2); }
         }
-    
+
         .neriah-ig-footer {
             margin-top: 22px;
             display: flex;
@@ -1444,7 +1435,6 @@
             width: 28px;
             height: 28px;
         }
-
     </style>
 </head>
 <body class="guest-locked">
@@ -1494,7 +1484,7 @@
                 <div class="animated-membership-title" id="memberTitle">NERİAH ÜYELİK KAYDI</div>
                 <div class="card-sub" id="memberMeta" style="margin-bottom:16px;">Üyeliğini tamamladığın anda yukarıdaki tüm bölümler kilitsiz hale gelir ve kahve falı ekranı açılır.</div>
 
-                <form id="memberFormBox" onsubmit="event.preventDefault(); registerMember(event);">
+                <form id="memberFormBox" novalidate onsubmit="event.preventDefault(); registerMember(event);">
                     <div class="field">
                         <label for="regFullName">✨ İsim Soyisim *</label>
                         <input type="text" id="regFullName" placeholder="Adın ve Soyadın" autocomplete="name">
@@ -1508,9 +1498,7 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
-                </div>
-
+                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
                 </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
@@ -2227,40 +2215,50 @@
 
             syncTabLocks();
 
-            if (isMemberRegistered()) {
+            if (isMemberRegistered() && m) {
                 const bal = getCreditBalance().toLocaleString('tr-TR');
                 const hPill = document.getElementById('headerCreditPill');
                 if (hPill) {
                     hPill.textContent = `Bakiye: ${bal} Kredi`;
                     hPill.style.display = 'inline-flex';
                 }
-                pill.textContent = m.fullName;
-                pill.classList.remove('register-cta');
-                badge.style.display = 'inline-block';
-                title.textContent = `Hoş Geldin, ${m.fullName}`;
-                meta.textContent = '';
-                meta.style.display = 'none';
-                formBox.style.display = 'none';
-                activeBox.style.display = 'block';
-                summaryCard.innerHTML = `
-                    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
-                        <div><span style="display:block; font-size:0.74rem; color:var(--text-muted);">Ad Soyad</span><strong>${escapeHtml(m.fullName)}</strong></div>
-                        <div><span style="display:block; font-size:0.74rem; color:var(--text-muted);">E-posta</span><strong>${escapeHtml(m.email)}</strong></div>
-                        <div><span style="display:block; font-size:0.74rem; color:var(--text-muted);">Doğum Tarihi</span><strong>${escapeHtml(m.birthDate)}</strong></div>
-                    </div>
-                `;
+                if (pill) {
+                    pill.textContent = m.fullName;
+                    pill.classList.remove('register-cta');
+                }
+                if (badge) badge.style.display = 'inline-block';
+                if (title) title.textContent = `Hoş Geldin, ${m.fullName}`;
+                if (meta) {
+                    meta.textContent = '';
+                    meta.style.display = 'none';
+                }
+                if (formBox) formBox.style.display = 'none';
+                if (activeBox) activeBox.style.display = 'block';
+                if (summaryCard) {
+                    summaryCard.innerHTML = `
+                        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted);">Ad Soyad</span><strong>${escapeHtml(m.fullName)}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted);">E-posta</span><strong>${escapeHtml(m.email)}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted);">Doğum Tarihi</span><strong>${escapeHtml(m.birthDate)}</strong></div>
+                        </div>
+                    `;
+                }
                 openTab('coffee');
             } else {
                 const hPill = document.getElementById('headerCreditPill');
                 if (hPill) hPill.style.display = 'none';
-                meta.style.display = 'block';
-                pill.textContent = 'ÜYE OL';
-                pill.classList.add('register-cta');
-                badge.style.display = 'none';
-                title.textContent = 'NERİAH ÜYELİK KAYDI';
-                meta.textContent = 'Üyeliğini tamamladığın anda yukarıdaki tüm bölümler kilitsiz hale gelir ve kahve falı ekranı açılır.';
-                formBox.style.display = 'block';
-                activeBox.style.display = 'none';
+                if (meta) {
+                    meta.style.display = 'block';
+                    meta.textContent = 'Üyeliğini tamamladığın anda yukarıdaki tüm bölümler kilitsiz hale gelir ve kahve falı ekranı açılır.';
+                }
+                if (pill) {
+                    pill.textContent = 'ÜYE OL';
+                    pill.classList.add('register-cta');
+                }
+                if (badge) badge.style.display = 'none';
+                if (title) title.textContent = 'NERİAH ÜYELİK KAYDI';
+                if (formBox) formBox.style.display = 'block';
+                if (activeBox) activeBox.style.display = 'none';
                 document.querySelectorAll('.pill-tab').forEach(btn => btn.classList.remove('active'));
                 document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
                 const memberPanel = document.getElementById('view-membership');
@@ -2282,36 +2280,33 @@
             host.style.zIndex = '5';
             host.style.pointerEvents = 'none';
             const frag = document.createDocumentFragment();
-            for (let i = 0; i < 54; i++) {
+            for (let i = 0; i < 42; i++) {
                 const dot = document.createElement('span');
                 dot.className = 'member-spark-dot';
-                const isStar = i % 6 === 0;
-                const sz = (isStar ? 10 + Math.random() * 8 : 4.5 + Math.random() * 7.5).toFixed(1);
+                const sz = (4 + Math.random() * 7).toFixed(1);
                 dot.style.position = 'absolute';
                 dot.style.width = sz + 'px';
                 dot.style.height = sz + 'px';
-                dot.style.borderRadius = isStar ? '2px' : '50%';
-                dot.style.left = (2 + Math.random() * 96).toFixed(1) + '%';
-                dot.style.top = (2 + Math.random() * 96).toFixed(1) + '%';
-                dot.style.opacity = '0.95';
-                if (isStar) {
-                    dot.style.background = 'radial-gradient(circle, #ffffff 0%, #fde047 55%, rgba(245,198,76,0) 90%)';
-                    dot.style.transform = 'rotate(45deg)';
-                } else {
-                    dot.style.background = i % 3 === 0
-                        ? 'radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, rgba(168,125,255,0) 88%)'
-                        : 'radial-gradient(circle, #ffffff 0%, #fff3a8 55%, rgba(245,198,76,0) 88%)';
-                }
-                dot.style.boxShadow = '0 0 12px #fff8c4, 0 0 24px rgba(216,180,254,0.92)';
-                dot.style.setProperty('--ms-dur', (1.6 + Math.random() * 2.4).toFixed(2) + 's');
+                dot.style.borderRadius = '50%';
+                dot.style.left = (3 + Math.random() * 94).toFixed(1) + '%';
+                dot.style.top = (3 + Math.random() * 94).toFixed(1) + '%';
+                dot.style.background = i % 3 === 0
+                    ? 'radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, rgba(168,125,255,0) 85%)'
+                    : 'radial-gradient(circle, #ffffff 0%, #fff3a8 55%, rgba(245,198,76,0) 85%)';
+                dot.style.boxShadow = '0 0 10px #fff8c4, 0 0 20px rgba(216,180,254,0.85)';
+                dot.style.setProperty('--ms-dur', (1.8 + Math.random() * 2.6).toFixed(2) + 's');
                 dot.style.setProperty('--ms-delay', (-Math.random() * 3).toFixed(2) + 's');
                 frag.appendChild(dot);
             }
             host.appendChild(frag);
         }
 
+        let isRegisteringMember = false;
+
         function registerMember(e) {
             if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            if (isRegisteringMember) return;
+
             const nameEl = document.getElementById('regFullName');
             const emailEl = document.getElementById('regEmail');
             const birthEl = document.getElementById('regBirthDate');
@@ -2332,21 +2327,28 @@
                 return;
             }
 
-            const memberData = { fullName, email, birthDate };
-            memoryMemberFallback = memberData;
-            window.__NERIAH_MEMBER_ACTIVE__ = true;
-            safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
+            isRegisteringMember = true;
+            try {
+                const memberData = { fullName, email, birthDate };
+                memoryMemberFallback = memberData;
+                window.__NERIAH_MEMBER_ACTIVE__ = true;
+                safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
 
-            try { sendNewMemberNotification(memberData); } catch (err) {}
+                try { sendNewMemberNotification(memberData); } catch (err) {}
 
-            document.body.classList.remove('guest-locked');
-            document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
-            try { updateMembershipUI(); } catch (err) {}
-            openTab('coffee');
+                document.body.classList.remove('guest-locked');
+                document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
+                updateMembershipUI();
+                openTab('coffee');
+            } finally {
+                setTimeout(() => { isRegisteringMember = false; }, 250);
+            }
         }
         window.registerMember = registerMember;
 
         function logoutMember() {
+            memoryMemberFallback = null;
+            window.__NERIAH_MEMBER_ACTIVE__ = false;
             safeStorageRemove(MEMBER_KEY);
             safeStorageRemove('neriah_natal_profile_v1');
             document.getElementById('regFullName').value = '';
@@ -2361,6 +2363,9 @@
 
         function deleteAccountData() {
             if (!confirm('Üyelik bilgilerin ve kredi bakiyen bu cihazdan kalıcı olarak silinecek. Onaylıyor musun?')) return;
+            memoryMemberFallback = null;
+            window.__NERIAH_MEMBER_ACTIVE__ = false;
+            memoryCreditFallback = 0;
             safeStorageRemove(MEMBER_KEY);
             safeStorageRemove(CREDIT_KEY);
             safeStorageRemove('neriah_natal_profile_v1');
@@ -2558,7 +2563,7 @@
             try {
                 const sysPrompt =
                     'Sen NERİAH el falı yorumcususun. Yüklenen avuç içi fotoğraflarını inceleyerek akıcı, doğal ve uzun paragraflar halinde Türkçe yorum yaz. ' +
-                    'Yanıtını iki bölümde ver: önce 3 uzun yorum paragrafı, ardından tam olarak "NERİAH\'IN SANA TAVSİYELERİ :" satırı ve altında 2 uzun tavsiye paragrafı. Yıldız (**) kullanma.';
+                    'Yanıtını iki bölümde ver: önce 3 uzun yorum paragrafı, ardından tam olarak "NERİAH'IN SANA TAVSİYELERİ :" satırı ve altında 2 uzun tavsiye paragrafı. Yıldız (**) kullanma.';
                 const usrPrompt = `Danışan: ${memberName}. Yüklenen el fotoğrafı sayısı: ${activeSlots.length}. Avuç içi çizgileri ve genel enerjiye göre detaylı yorum ve tavsiyeler yaz.`;
 
                 const raw = await callGeminiDirect(sysPrompt, usrPrompt, images, { temperature: 0.9 });
@@ -3540,6 +3545,17 @@
         document.addEventListener('DOMContentLoaded', function() {
             initNeriahAmbientLights();
             initMemberCardSparkles();
+
+            const regBtn = document.getElementById('btnRegisterMember');
+            if (regBtn && !regBtn.dataset.bound) {
+                regBtn.dataset.bound = '1';
+                regBtn.addEventListener('click', function(ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    registerMember(ev);
+                });
+            }
+
             const regFormBox = document.getElementById('memberFormBox');
             if (regFormBox && !regFormBox.dataset.enterBound) {
                 regFormBox.dataset.enterBound = '1';
@@ -3580,6 +3596,7 @@
                 });
             }
         });
+
         if (document.readyState !== 'loading') {
             try { initNeriahAmbientLights(); initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
         }
@@ -3597,22 +3614,6 @@
                 }
             }, 900);
         }
-
-        window.addEventListener('DOMContentLoaded', function() {
-            const btn = document.getElementById('btnRegisterMember');
-            if (btn) {
-                const trigger = function(ev) {
-                    ev.preventDefault();
-                    ev.stopPropagation();
-                    if (typeof window.registerMember === 'function') {
-                        window.registerMember(ev);
-                    }
-                };
-                btn.addEventListener('click', trigger, true);
-                btn.addEventListener('pointerup', trigger, true);
-            }
-            initMemberCardSparkles();
-        });
     </script>
 </body>
 </html>
