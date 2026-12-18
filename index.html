@@ -1494,7 +1494,7 @@
                 <div class="animated-membership-title" id="memberTitle">NERİAH ÜYELİK KAYDI</div>
                 <div class="card-sub" id="memberMeta" style="margin-bottom:16px;">Üyeliğini tamamladığın anda yukarıdaki tüm bölümler kilitsiz hale gelir ve kahve falı ekranı açılır.</div>
 
-                <form id="memberFormBox" novalidate onsubmit="event.preventDefault(); registerMember(event);">
+                <form id="memberFormBox" novalidate>
                     <div class="field">
                         <label for="regFullName">✨ İsim Soyisim *</label>
                         <input type="text" id="regFullName" placeholder="Adın ve Soyadın" autocomplete="name">
@@ -1508,7 +1508,7 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
+                    <button type="submit" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
                 </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
@@ -3571,6 +3571,16 @@
             initNeriahAmbientLights();
             initMemberCardSparkles();
 
+            const regFormBox = document.getElementById('memberFormBox');
+            if (regFormBox && !regFormBox.dataset.bound) {
+                regFormBox.dataset.bound = '1';
+                regFormBox.addEventListener('submit', function(ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    registerMember(ev);
+                });
+            }
+
             const regBtn = document.getElementById('btnRegisterMember');
             if (regBtn && !regBtn.dataset.bound) {
                 regBtn.dataset.bound = '1';
@@ -3578,17 +3588,6 @@
                     ev.preventDefault();
                     ev.stopPropagation();
                     registerMember(ev);
-                });
-            }
-
-            const regFormBox = document.getElementById('memberFormBox');
-            if (regFormBox && !regFormBox.dataset.enterBound) {
-                regFormBox.dataset.enterBound = '1';
-                regFormBox.addEventListener('keydown', function(ev) {
-                    if (ev.key === 'Enter') {
-                        ev.preventDefault();
-                        registerMember(ev);
-                    }
                 });
             }
 
@@ -3621,6 +3620,16 @@
                 });
             }
         });
+
+        document.addEventListener('click', function(ev) {
+            const target = ev.target && ev.target.closest ? ev.target.closest('#btnRegisterMember') : null;
+            if (!target) return;
+            ev.preventDefault();
+            ev.stopPropagation();
+            if (typeof window.registerMember === 'function') {
+                window.registerMember(ev);
+            }
+        }, true);
 
         if (document.readyState !== 'loading') {
             try { initNeriahAmbientLights(); initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
