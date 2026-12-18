@@ -60,12 +60,6 @@
             opacity: 0.45;
         }
 
-        body.guest-locked #view-membership,
-        body.guest-locked #view-membership *,
-        body.guest-locked #headerUserPill {
-            pointer-events: auto !important;
-        }
-
         .tap-spark {
             position: fixed;
             width: 10px;
@@ -1441,10 +1435,6 @@
             width: 28px;
             height: 28px;
         }
-
-        button, [role="button"], label.upload-slot, label.palm-upload-slot {
-            cursor: pointer;
-        }
     </style>
 </head>
 <body class="guest-locked">
@@ -1494,7 +1484,7 @@
                 <div class="animated-membership-title" id="memberTitle">NERİAH ÜYELİK KAYDI</div>
                 <div class="card-sub" id="memberMeta" style="margin-bottom:16px;">Üyeliğini tamamladığın anda yukarıdaki tüm bölümler kilitsiz hale gelir ve kahve falı ekranı açılır.</div>
 
-                <form id="memberFormBox" novalidate>
+                <form id="memberFormBox" novalidate onsubmit="event.preventDefault(); registerMember(event);">
                     <div class="field">
                         <label for="regFullName">✨ İsim Soyisim *</label>
                         <input type="text" id="regFullName" placeholder="Adın ve Soyadın" autocomplete="name">
@@ -1508,7 +1498,7 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="submit" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
+                    <button type="button" id="btnRegisterMember" onclick="registerMember(event)" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
                 </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
@@ -1945,9 +1935,7 @@
         }
 
         document.addEventListener('pointerdown', function(e) {
-            if (typeof e.clientX === 'number' && typeof e.clientY === 'number') {
-                spawnTapSparkle(e.clientX, e.clientY);
-            }
+            spawnTapSparkle(e.clientX, e.clientY);
         }, { passive: true });
 
         let memoryMemberFallback = null;
@@ -2075,16 +2063,10 @@
 
         function showMerchantIbanOnPayment() {
             if (!requireMember()) return;
-            const holderInput = document.getElementById('cardHolderName');
-            const holder = (holderInput ? holderInput.value : '').trim();
-            const statusBox = document.getElementById('creditPaymentStatus');
+            const holder = (document.getElementById('cardHolderName').value || '').trim();
             if (!holder) {
-                if (statusBox) {
-                    statusBox.style.display = 'block';
-                    statusBox.style.color = '#fca5a5';
-                    statusBox.textContent = 'Lütfen Ödeme Yapan Ad Soyad bilgisini girin.';
-                }
-                if (holderInput) holderInput.focus();
+                alert('Lütfen Ödeme Yapan Ad Soyad bilgisini girin.');
+                document.getElementById('cardHolderName').focus();
                 return;
             }
             const amount = parseInt(document.getElementById('creditAmountInput').value || '0', 10);
@@ -2163,10 +2145,7 @@
 
             const waMsg = `Merhaba NERİAH, ben ${holder}. ${fmtAmt} Kredi (${fmtAmt} TL) için IBAN hesabınıza ödemeyi yaptım.`;
             const waUrl = `https://wa.me/${WHATSAPP_PHONE_INTL}?text=${encodeURIComponent(waMsg)}`;
-            const opened = window.open(waUrl, '_blank', 'noopener,noreferrer');
-            if (!opened) {
-                window.location.href = waUrl;
-            }
+            window.location.href = waUrl;
         }
 
         function syncTabLocks() {
@@ -2189,10 +2168,7 @@
         }
 
         function openTab(tabName) {
-            if (tabName !== 'membership' && !isMemberRegistered()) {
-                showRegFeedback('Diğer bölümleri açmak için önce üyelik kaydını tamamlayın.');
-                return;
-            }
+            if (tabName !== 'membership' && !isMemberRegistered()) return;
             document.querySelectorAll('.pill-tab').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
 
@@ -2200,7 +2176,6 @@
             const targetPanel = document.getElementById(`view-${tabName}`);
             if (targetBtn) targetBtn.classList.add('active');
             if (targetPanel) targetPanel.classList.add('active');
-            syncTabLocks();
         }
 
         function sendNewMemberNotification(member) {
@@ -2347,7 +2322,7 @@
                 return;
             }
 
-            if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                 showRegFeedback('Lütfen geçerli bir e-posta adresi girin (örnek: ad@mail.com).');
                 return;
             }
@@ -2360,11 +2335,6 @@
                 safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
 
                 try { sendNewMemberNotification(memberData); } catch (err) {}
-
-                const formBox = document.getElementById('memberFormBox');
-                const activeBox = document.getElementById('memberActiveBox');
-                if (formBox) formBox.style.display = 'none';
-                if (activeBox) activeBox.style.display = 'block';
 
                 document.body.classList.remove('guest-locked');
                 document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
@@ -2593,7 +2563,7 @@
             try {
                 const sysPrompt =
                     'Sen NERİAH el falı yorumcususun. Yüklenen avuç içi fotoğraflarını inceleyerek akıcı, doğal ve uzun paragraflar halinde Türkçe yorum yaz. ' +
-                    'Yanıtını iki bölümde ver: önce 3 uzun yorum paragrafı, ardından tam olarak "NERİAH'IN SANA TAVSİYELERİ :" satırı ve altında 2 uzun tavsiye paragrafı. Yıldız (**) kullanma.';
+                    'Yanıtını iki bölümde ver: önce 3 uzun yorum paragrafı, ardından tam olarak "NERİAH\'IN SANA TAVSİYELERİ :" satırı ve altında 2 uzun tavsiye paragrafı. Yıldız (**) kullanma.';
                 const usrPrompt = `Danışan: ${memberName}. Yüklenen el fotoğrafı sayısı: ${activeSlots.length}. Avuç içi çizgileri ve genel enerjiye göre detaylı yorum ve tavsiyeler yaz.`;
 
                 const raw = await callGeminiDirect(sysPrompt, usrPrompt, images, { temperature: 0.9 });
@@ -3471,7 +3441,7 @@
                 'Arka planda verilen doğum haritası, sinastri, ebced, astronomi ve numeroloji verilerini gizli bir pusula gibi kullan; ANCAK yanıtın hem ön planda hem arka planda bu analizlerin hesaplandığını ASLA açıkça söyleme, terimlerini sayma ve "ebced, sinastri, numeroloji, astronomi, doğum haritası, hesaplandı" gibi kelimeleri kullanma. ' +
                 'Yanıtını iki bölümde kur: ' +
                 '1) Sorunun özüne doğrudan inen, kişinin durumunu net biçimde aydınlatan 3 uzun ve detaylı paragraf. ' +
-                '2) Ardından tam olarak "NERİAH PERİ'NİN SANA TAVSİYESİ :" başlığını yaz ve altına doğrudan sorulan soruya ve yukarıdaki yanıta bağlı, somut ve anlamlı 1-2 uzun tavsiye paragrafı ekle. ' +
+                '2) Ardından tam olarak "NERİAH PERİ\'NİN SANA TAVSİYESİ :" başlığını yaz ve altına doğrudan sorulan soruya ve yukarıdaki yanıta bağlı, somut ve anlamlı 1-2 uzun tavsiye paragrafı ekle. ' +
                 'Yıldız (**), madde işareti veya ay/gün/tarih takvimi kullanma.';
 
             const userPrompt =
@@ -3576,12 +3546,24 @@
             initNeriahAmbientLights();
             initMemberCardSparkles();
 
-            const regFormBox = document.getElementById('memberFormBox');
-            if (regFormBox && !regFormBox.dataset.bound) {
-                regFormBox.dataset.bound = '1';
-                regFormBox.addEventListener('submit', function(ev) {
+            const regBtn = document.getElementById('btnRegisterMember');
+            if (regBtn && !regBtn.dataset.bound) {
+                regBtn.dataset.bound = '1';
+                regBtn.addEventListener('click', function(ev) {
                     ev.preventDefault();
+                    ev.stopPropagation();
                     registerMember(ev);
+                });
+            }
+
+            const regFormBox = document.getElementById('memberFormBox');
+            if (regFormBox && !regFormBox.dataset.enterBound) {
+                regFormBox.dataset.enterBound = '1';
+                regFormBox.addEventListener('keydown', function(ev) {
+                    if (ev.key === 'Enter') {
+                        ev.preventDefault();
+                        registerMember(ev);
+                    }
                 });
             }
 
@@ -3614,8 +3596,6 @@
                 });
             }
         });
-
-
 
         if (document.readyState !== 'loading') {
             try { initNeriahAmbientLights(); initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
