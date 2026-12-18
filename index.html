@@ -1500,10 +1500,8 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
+                    <button type="submit" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
                 </div>
-
-                </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
                     <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px;"></div>
@@ -2333,6 +2331,8 @@
 
         function logoutMember() {
             safeStorageRemove(MEMBER_KEY);
+            memoryMemberFallback = null;
+            window.__NERIAH_MEMBER_ACTIVE__ = false;
             safeStorageRemove('neriah_natal_profile_v1');
             document.getElementById('regFullName').value = '';
             document.getElementById('regEmail').value = '';
@@ -3585,6 +3585,7 @@
 
     </script>
 
+    <script>
         window.addEventListener('DOMContentLoaded', function() {
             const btn = document.getElementById('btnRegisterMember');
             if (btn) {
@@ -3597,8 +3598,8 @@
                 };
                 btn.addEventListener('click', trigger, true);
             }
-            initMemberCardSparkles();
         });
+    </script>
 
 </body>
 </html>
