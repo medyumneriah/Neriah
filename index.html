@@ -281,7 +281,7 @@
         }
 
         @keyframes zodiacBigSparkle {
-            0%   { transform: scale(0.92); filter: brightness(1); opacity: 0.86; }
+            0%   { transform: scale(1.0); filter: brightness(1); opacity: 0.86; }
             100% { transform: scale(1.06); filter: brightness(1.45); opacity: 1; }
         }
 
@@ -379,7 +379,7 @@
         }
 
         @keyframes cupPulse {
-            0% { transform: scale(0.92); filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.4)); }
+            0% { transform: scale(1.0); filter: drop-shadow(0 0 6px rgba(253, 224, 71, 0.4)); }
             100% { transform: scale(1.12); filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.95)); }
         }
 
@@ -1388,7 +1388,7 @@
             animation: neriahAuraPulse 4.8s ease-in-out infinite;
         }
         @keyframes neriahAuraPulse {
-            0%, 100% { transform: scale(0.96); opacity: 0.72; }
+            0%, 100% { transform: scale(1.03); opacity: 0.72; }
             50%      { transform: scale(1.08); opacity: 1; }
         }
         .fairy-layer-body {
@@ -1476,9 +1476,9 @@
             animation: coreStarSpin 6s linear infinite;
         }
         @keyframes coreStarSpin {
-            0%   { transform: rotate(0deg) scale(0.92); }
+            0%   { transform: rotate(0deg) scale(1.0); }
             50%  { transform: rotate(180deg) scale(1.08); }
-            100% { transform: rotate(360deg) scale(0.92); }
+            100% { transform: rotate(360deg) scale(1.0); }
         }
         .wand-tip-ring {
             position: absolute;
@@ -1611,6 +1611,62 @@
         }
     
         /* Seamless edge-blended fairy video (no square/box) */
+        .wand-ask-header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .wand-ask-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1rem;
+            font-weight: 900;
+            letter-spacing: 1.6px;
+            color: #f3dc8a;
+            margin-bottom: 8px;
+            text-shadow: 0 0 14px rgba(243, 220, 138, 0.35);
+        }
+        .wand-ask-input {
+            width: 100%;
+            height: 46px;
+            background: rgba(17, 10, 42, 0.96);
+            border: 1px solid rgba(229, 193, 88, 0.42);
+            border-radius: 13px;
+            padding: 0 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.9rem;
+            outline: none;
+            margin-bottom: 10px;
+        }
+        .wand-ask-input::placeholder { color: #9c94b8; }
+        .wand-ask-input:focus { border-color: var(--gold); box-shadow: 0 0 14px rgba(229, 193, 88, 0.22); }
+        .wand-latin-motto {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 0.86rem;
+            font-style: italic;
+            letter-spacing: 1.8px;
+            color: #f3dc8a;
+            margin-top: 6px;
+            margin-bottom: 10px;
+            opacity: 0.92;
+        }
+        .star-action-btn {
+            width: 64px;
+            height: 64px;
+            border: none;
+            background: transparent;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0;
+            filter: drop-shadow(0 0 14px rgba(253, 224, 71, 0.55)) drop-shadow(0 0 26px rgba(192, 132, 252, 0.45));
+            transition: transform 0.2s ease, filter 0.2s ease;
+        }
+        .star-action-btn:hover {
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 22px rgba(255, 245, 170, 0.9)) drop-shadow(0 0 34px rgba(192, 132, 252, 0.7));
+        }
         .wand-edge-blend {
             padding: 0 0 12px;
             background: transparent;
@@ -1620,10 +1676,10 @@
         .wand-seamless-wrap {
             position: relative;
             width: 100%;
-            max-width: 390px;
+            max-width: 420px;
             margin: 0 auto;
-            aspect-ratio: 4 / 4.8;
-            min-height: 360px;
+            aspect-ratio: 4 / 5.4;
+            min-height: 440px;
             background: transparent !important;
             border: none !important;
             border-radius: 0 !important;
@@ -1647,17 +1703,17 @@
             z-index: 4;
             width: 100%;
             height: 100%;
-            object-fit: cover;
-            object-position: 50% 24%;
-            transform: scale(0.92) !important;
+            object-fit: contain;
+            object-position: 50% 50%;
+            transform: scale(1.0) !important;
             transform-origin: center center;
             border-radius: 0 !important;
             border: none !important;
             box-shadow: none !important;
             background: transparent !important;
             mix-blend-mode: screen;
-            -webkit-mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 38%, rgba(0,0,0,0.8) 56%, rgba(0,0,0,0.3) 74%, rgba(0,0,0,0) 94%);
-            mask-image: radial-gradient(ellipse 68% 72% at 50% 50%, #000 38%, rgba(0,0,0,0.8) 56%, rgba(0,0,0,0.3) 74%, rgba(0,0,0,0) 94%);
+            -webkit-mask-image: radial-gradient(ellipse 76% 84% at 50% 50%, #000 54%, rgba(0,0,0,0.82) 72%, rgba(0,0,0,0.32) 88%, rgba(0,0,0,0) 99%);
+            mask-image: radial-gradient(ellipse 76% 84% at 50% 50%, #000 54%, rgba(0,0,0,0.82) 72%, rgba(0,0,0,0.32) 88%, rgba(0,0,0,0) 99%);
             filter: contrast(1.06) saturate(1.15) brightness(1.04);
         }
 
@@ -1929,7 +1985,10 @@
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
-
+                    <div class="wand-ask-header">
+                        <div class="wand-ask-title">SORU SOR VE BUTONA BAS</div>
+                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
+                    </div>
 
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
                         <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
@@ -1937,6 +1996,8 @@
                         </div>
                         <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
+
+                    <div class="wand-latin-motto">Lux te semper protegit</div>
 
                     <div class="info-callout" id="wandResult" style="display:none; margin-top:4px;"></div>
                 </div>
@@ -2018,13 +2079,18 @@
 
             <footer class="bottom-ig-footer">
                 <span class="ig-side-line left" aria-hidden="true"></span>
-                <a href="https://www.instagram.com/medyumneriah/" target="_blank" rel="noopener noreferrer" class="ig-icon-link" aria-label="Instagram @medyumneriah" title="@medyumneriah">
-                    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                <button type="button" class="star-action-btn" onclick="openTab('wand'); castMagicWand();" aria-label="Sihirli yıldız butonu" title="Soru sor ve yıldız butonuna bas">
+                    <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                        <defs>
+                            <linearGradient id="neriahStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                <stop offset="0%" stop-color="#fff8d6"/>
+                                <stop offset="45%" stop-color="#f3dc8a"/>
+                                <stop offset="100%" stop-color="#c084fc"/>
+                            </linearGradient>
+                        </defs>
+                        <polygon points="32,4 40.5,22.5 60.5,25 45.8,38.8 49.8,58.8 32,48.8 14.2,58.8 18.2,38.8 3.5,25 23.5,22.5" fill="url(#neriahStarGrad)" stroke="#fffef2" stroke-width="1.8"/>
                     </svg>
-                </a>
+                </button>
                 <span class="ig-side-line right" aria-hidden="true"></span>
             </footer>
         </div>
@@ -3718,11 +3784,11 @@
                     if (!rect.width || !rect.height) return;
                     const nx = Math.max(-0.5, Math.min(0.5, (clientX - rect.left) / rect.width - 0.5));
                     const ny = Math.max(-0.5, Math.min(0.5, (clientY - rect.top) / rect.height - 0.5));
-                    initFairyVid.style.transform = `rotateY(${(nx * 4).toFixed(2)}deg) rotateX(${(-ny * 3).toFixed(2)}deg) scale(0.96)`;
+                    initFairyVid.style.transform = `rotateY(${(nx * 4).toFixed(2)}deg) rotateX(${(-ny * 3).toFixed(2)}deg) scale(1.03)`;
                 };
                 fairyStage8D.addEventListener('pointermove', (ev) => applyFairy8DTilt(ev.clientX, ev.clientY), { passive: true });
                 fairyStage8D.addEventListener('pointerleave', () => {
-                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(0.92)';
+                    initFairyVid.style.transform = 'rotateY(0deg) rotateX(0deg) scale(1.0)';
                 });
             }
 
