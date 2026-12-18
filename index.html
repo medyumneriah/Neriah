@@ -1770,38 +1770,6 @@
     
         .app-shell { position: relative; z-index: 5; }
 
-    
-        /* =====================================================================
-           NERİAH GÖRSEL OLUŞTURMA (CANVAS + SVG) — SIFIR KESİM İZİ / DOĞAL BÜTÜNLEŞME
-           ===================================================================== */
-        .neriah-gen-wrap {
-            position: relative;
-            width: 100%;
-            max-width: 440px;
-            margin: 0 auto;
-            border-radius: 20px;
-            overflow: hidden;
-            background: transparent;
-            cursor: pointer;
-            /* Sert kenar/kutu hissi vermeyen tek geçişli yumuşak radyal maske */
-            -webkit-mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, rgba(0,0,0,0.45) 88%, transparent 100%);
-            mask-image: radial-gradient(ellipse 88% 92% at 50% 50%, #000 72%, rgba(0,0,0,0.45) 88%, transparent 100%);
-        }
-
-        #neriahGenCanvas {
-            display: block;
-            width: 100%;
-            height: auto;
-        }
-
-        .neriah-gen-overlay {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-        }
-
     </style>
 </head>
 <body class="guest-locked">
@@ -2033,33 +2001,14 @@
                         <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
                     </div>
 
-                    <!-- NERİAH Görsel Oluşturma (Canvas + SVG) Bileşeni -->
-                    <div id="wandInteractiveWrap" class="neriah-gen-wrap" onclick="pulseNeriahGeneratedArt()">
-                        <canvas id="neriahGenCanvas" width="900" height="1260" aria-label="NERİAH Peri ve Yıldız Görseli"></canvas>
-                        <svg class="neriah-gen-overlay" viewBox="0 0 900 1260" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
-                            <defs>
-                                <linearGradient id="genGoldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-                                    <stop offset="0%" stop-color="#c99b32" stop-opacity="0"/>
-                                    <stop offset="25%" stop-color="#f3dc8a" stop-opacity="0.9"/>
-                                    <stop offset="50%" stop-color="#fff7cc" stop-opacity="1"/>
-                                    <stop offset="75%" stop-color="#f3dc8a" stop-opacity="0.9"/>
-                                    <stop offset="100%" stop-color="#c99b32" stop-opacity="0"/>
-                                </linearGradient>
-                            </defs>
-                            <!-- Alt dekoratif çizgiler ve merkez yıldız -->
-                            <line x1="120" y1="1158" x2="412" y2="1158" stroke="url(#genGoldGrad)" stroke-width="2"/>
-                            <line x1="488" y1="1158" x2="780" y2="1158" stroke="url(#genGoldGrad)" stroke-width="2"/>
-                            <path d="M450 1112 L462 1146 L496 1158 L462 1170 L450 1204 L438 1170 L404 1158 L438 1146 Z"
-                                  fill="#fff5c0" opacity="0.95"/>
-                            <!-- Motto -->
-                            <text x="450" y="1068" text-anchor="middle"
-                                  fill="#f3dc8a" font-family="Cinzel, serif" font-size="34"
-                                  font-style="italic" letter-spacing="8">
-                                LUX TE SEMPER PROTEGIT
-                            </text>
-                        </svg>
-                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); pulseNeriahGeneratedArt();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
+                    <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
+                        <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
+                            <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto"></video>
+                        </div>
+                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:8%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
+
+                    <div class="wand-latin-motto">Lux te semper protegit</div>
 
                     <div class="info-callout" id="wandResult" style="display:none; margin-top:4px;"></div>
                 </div>
@@ -3866,168 +3815,5 @@
             }
         });
     </script>
-
-    <script>
-        (function () {
-            const canvas = document.getElementById("neriahGenCanvas");
-            if (!canvas) return;
-            const ctx = canvas.getContext("2d");
-            const W = canvas.width;
-            const H = canvas.height;
-
-            let pulseBoost = 0;
-            const stars = Array.from({ length: 140 }, (_, i) => ({
-                x: Math.random() * W,
-                y: Math.random() * (H * 0.92),
-                r: 0.8 + Math.random() * 2.6,
-                phase: Math.random() * Math.PI * 2,
-                speed: 0.015 + Math.random() * 0.025,
-                warm: i % 3 !== 0
-            }));
-
-            function drawWingPair(cx, cy, dir, time) {
-                ctx.save();
-                ctx.translate(cx, cy);
-                ctx.scale(dir, 1);
-
-                const flap = Math.sin(time * 0.03) * 0.035;
-                ctx.rotate(flap);
-
-                // Üst kanat
-                const upperGrad = ctx.createLinearGradient(0, 0, 290, -260);
-                upperGrad.addColorStop(0, "rgba(243, 220, 138, 0.34)");
-                upperGrad.addColorStop(0.55, "rgba(192, 132, 252, 0.24)");
-                upperGrad.addColorStop(1, "rgba(125, 211, 252, 0.05)");
-
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.bezierCurveTo(130, -190, 315, -270, 325, -155);
-                ctx.bezierCurveTo(332, -45, 195, 45, 0, 28);
-                ctx.closePath();
-                ctx.fillStyle = upperGrad;
-                ctx.fill();
-                ctx.strokeStyle = "rgba(255, 244, 190, 0.45)";
-                ctx.lineWidth = 2;
-                ctx.stroke();
-
-                // Alt kanat
-                const lowerGrad = ctx.createLinearGradient(0, 20, 230, 190);
-                lowerGrad.addColorStop(0, "rgba(192, 132, 252, 0.26)");
-                lowerGrad.addColorStop(1, "rgba(243, 220, 138, 0.04)");
-
-                ctx.beginPath();
-                ctx.moveTo(0, 22);
-                ctx.bezierCurveTo(145, 12, 255, 95, 215, 185);
-                ctx.bezierCurveTo(165, 235, 65, 145, 0, 72);
-                ctx.closePath();
-                ctx.fillStyle = lowerGrad;
-                ctx.fill();
-                ctx.strokeStyle = "rgba(243, 220, 138, 0.32)";
-                ctx.lineWidth = 1.6;
-                ctx.stroke();
-
-                ctx.restore();
-            }
-
-            function drawFairySilhouette(time) {
-                const hoverY = Math.sin(time * 0.04) * 10;
-                ctx.save();
-                ctx.translate(W * 0.5, H * 0.47 + hoverY);
-
-                // Merkez aura (kenarları eriten yumuşak ışıma)
-                const aura = ctx.createRadialGradient(0, -10, 20, 0, -10, 360);
-                aura.addColorStop(0, `rgba(255, 242, 186, ${0.22 + pulseBoost * 0.18})`);
-                aura.addColorStop(0.5, "rgba(139, 92, 246, 0.16)");
-                aura.addColorStop(1, "rgba(11, 6, 29, 0)");
-                ctx.fillStyle = aura;
-                ctx.beginPath();
-                ctx.arc(0, -10, 360, 0, Math.PI * 2);
-                ctx.fill();
-
-                drawWingPair(-18, -75, -1, time);
-                drawWingPair(18, -75, 1, time);
-
-                // İnce gövde ve uçuşan etek silüeti
-                const bodyGrad = ctx.createLinearGradient(0, -165, 0, 290);
-                bodyGrad.addColorStop(0, "rgba(255, 244, 204, 0.85)");
-                bodyGrad.addColorStop(0.45, "rgba(196, 181, 253, 0.58)");
-                bodyGrad.addColorStop(1, "rgba(129, 140, 248, 0.04)");
-
-                ctx.beginPath();
-                ctx.moveTo(0, -162);
-                ctx.bezierCurveTo(28, -158, 34, -115, 16, -96);
-                ctx.bezierCurveTo(68, -72, 118, -12, 195, 125);
-                ctx.bezierCurveTo(105, 130, 62, 198, 22, 295);
-                ctx.bezierCurveTo(6, 235, -8, 235, -26, 295);
-                ctx.bezierCurveTo(-75, 195, -135, 150, -210, 118);
-                ctx.bezierCurveTo(-115, -15, -62, -74, -16, -96);
-                ctx.bezierCurveTo(-34, -115, -28, -158, 0, -162);
-                ctx.closePath();
-                ctx.fillStyle = bodyGrad;
-                ctx.fill();
-
-                // Asa ve yıldız ucu
-                const wandWave = Math.sin(time * 0.07) * 0.08;
-                ctx.save();
-                ctx.translate(-128, -32);
-                ctx.rotate(-0.55 + wandWave);
-                ctx.strokeStyle = "rgba(243, 220, 138, 0.92)";
-                ctx.lineWidth = 6;
-                ctx.beginPath();
-                ctx.moveTo(0, 0);
-                ctx.lineTo(0, -165);
-                ctx.stroke();
-
-                const tipGlow = ctx.createRadialGradient(0, -172, 2, 0, -172, 68 + pulseBoost * 35);
-                tipGlow.addColorStop(0, "rgba(255, 255, 255, 1)");
-                tipGlow.addColorStop(0.35, "rgba(253, 224, 71, 0.85)");
-                tipGlow.addColorStop(1, "rgba(192, 132, 252, 0)");
-                ctx.fillStyle = tipGlow;
-                ctx.beginPath();
-                ctx.arc(0, -172, 68 + pulseBoost * 35, 0, Math.PI * 2);
-                ctx.fill();
-                ctx.restore();
-
-                ctx.restore();
-            }
-
-            let t = 0;
-            function render() {
-                t += 1;
-                pulseBoost = Math.max(0, pulseBoost - 0.03);
-
-                const bg = ctx.createLinearGradient(0, 0, 0, H);
-                bg.addColorStop(0, "#1a0f3c");
-                bg.addColorStop(0.55, "#120a2c");
-                bg.addColorStop(1, "#0b061d");
-                ctx.fillStyle = bg;
-                ctx.fillRect(0, 0, W, H);
-
-                for (const s of stars) {
-                    s.phase += s.speed;
-                    const alpha = 0.25 + (Math.sin(s.phase) * 0.5 + 0.5) * 0.7;
-                    ctx.fillStyle = s.warm
-                        ? `rgba(255, 240, 175, ${alpha.toFixed(2)})`
-                        : `rgba(216, 180, 254, ${alpha.toFixed(2)})`;
-                    ctx.beginPath();
-                    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-                    ctx.fill();
-                }
-
-                drawFairySilhouette(t);
-                requestAnimationFrame(render);
-            }
-
-            window.pulseNeriahGeneratedArt = function () {
-                pulseBoost = 1;
-                if (typeof castMagicWand === "function") {
-                    castMagicWand();
-                }
-            };
-
-            render();
-        })();
-    </script>
-
 </body>
 </html>
