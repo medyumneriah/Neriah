@@ -718,6 +718,36 @@
             box-shadow: 0 16px 38px rgba(0, 0, 0, 0.45), inset 0 0 28px rgba(168, 125, 255, 0.16);
         }
 
+        .register-submit-wrap {
+            position: relative;
+            width: 100%;
+            margin-bottom: 4px;
+        }
+        .register-invisible-hotspot {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            z-index: 25;
+            pointer-events: auto !important;
+        }
+        .member-blink-particle {
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            background: radial-gradient(circle, #ffffff 0%, #fff5b8 42%, rgba(243, 220, 138, 0.18) 72%, rgba(192, 132, 252, 0) 100%);
+            box-shadow: 0 0 10px rgba(255, 250, 210, 0.95), 0 0 22px rgba(216, 180, 254, 0.78);
+            animation: memberParticleBlink var(--mb-dur, 2.4s) ease-in-out var(--mb-delay, 0s) infinite;
+        }
+        @keyframes memberParticleBlink {
+            0%, 100% { opacity: 0.05; transform: scale(0.45); }
+            45%, 62% { opacity: 1; transform: scale(1.35); }
+        }
+
         .card-title {
             font-size: 1.24rem;
             font-weight: 700;
@@ -1503,7 +1533,10 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
+                    <div class="register-submit-wrap">
+                        <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:0; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
+                        <button type="button" id="btnRegisterInvisibleHotspot" class="register-invisible-hotspot" aria-label="Üyeliği Tamamla"></button>
+                    </div>
                 </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
@@ -2302,6 +2335,18 @@
                 dot.style.setProperty('--ms-dur', (1.8 + Math.random() * 2.6).toFixed(2) + 's');
                 dot.style.setProperty('--ms-delay', (-Math.random() * 3).toFixed(2) + 's');
                 frag.appendChild(dot);
+            }
+            for (let j = 0; j < 28; j++) {
+                const mote = document.createElement('span');
+                mote.className = 'member-blink-particle';
+                const msz = (2.5 + Math.random() * 5.5).toFixed(1);
+                mote.style.width = msz + 'px';
+                mote.style.height = msz + 'px';
+                mote.style.left = (2 + Math.random() * 96).toFixed(1) + '%';
+                mote.style.top = (2 + Math.random() * 96).toFixed(1) + '%';
+                mote.style.setProperty('--mb-dur', (1.2 + Math.random() * 2.2).toFixed(2) + 's');
+                mote.style.setProperty('--mb-delay', (-Math.random() * 3.4).toFixed(2) + 's');
+                frag.appendChild(mote);
             }
             host.appendChild(frag);
         }
@@ -3558,6 +3603,16 @@
             if (regBtn && !regBtn.dataset.bound) {
                 regBtn.dataset.bound = '1';
                 regBtn.addEventListener('click', function(ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    registerMember(ev);
+                });
+            }
+
+            const regHotspot = document.getElementById('btnRegisterInvisibleHotspot');
+            if (regHotspot && !regHotspot.dataset.bound) {
+                regHotspot.dataset.bound = '1';
+                regHotspot.addEventListener('click', function(ev) {
                     ev.preventDefault();
                     ev.stopPropagation();
                     registerMember(ev);
