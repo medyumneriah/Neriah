@@ -1617,10 +1617,11 @@
         }
         .wand-ask-title {
             font-family: 'Cinzel', serif;
-            font-size: 1rem;
+            font-size: 0.84rem;
             font-weight: 900;
-            letter-spacing: 1.6px;
+            letter-spacing: 1.2px;
             color: #f3dc8a;
+            margin-top: 14px;
             margin-bottom: 8px;
             text-shadow: 0 0 14px rgba(243, 220, 138, 0.35);
         }
@@ -2010,6 +2011,23 @@
 
                     <div class="wand-latin-motto">Lux te semper protegit</div>
 
+                    <div class="bottom-ig-footer" style="margin-top: 24px;">
+                        <span class="ig-side-line left" aria-hidden="true"></span>
+                        <button type="button" class="star-action-btn" onclick="openTab('wand'); castMagicWand();" aria-label="Sihirli yıldız butonu" title="Soru sor ve yıldız butonuna bas">
+                            <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
+                                <defs>
+                                    <linearGradient id="neriahStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                        <stop offset="0%" stop-color="#fff8d6"/>
+                                        <stop offset="45%" stop-color="#f3dc8a"/>
+                                        <stop offset="100%" stop-color="#c084fc"/>
+                                    </linearGradient>
+                                </defs>
+                                <polygon points="32,4 40.5,22.5 60.5,25 45.8,38.8 49.8,58.8 32,48.8 14.2,58.8 18.2,38.8 3.5,25 23.5,22.5" fill="url(#neriahStarGrad)" stroke="#fffef2" stroke-width="1.8"/>
+                            </svg>
+                        </button>
+                        <span class="ig-side-line right" aria-hidden="true"></span>
+                    </div>
+
                     <div class="info-callout" id="wandResult" style="display:none; margin-top:4px;"></div>
                 </div>
             </section>
@@ -2088,22 +2106,6 @@
                 </div>
             </section>
 
-            <footer class="bottom-ig-footer">
-                <span class="ig-side-line left" aria-hidden="true"></span>
-                <button type="button" class="star-action-btn" onclick="openTab('wand'); castMagicWand();" aria-label="Sihirli yıldız butonu" title="Soru sor ve yıldız butonuna bas">
-                    <svg viewBox="0 0 64 64" width="60" height="60" aria-hidden="true">
-                        <defs>
-                            <linearGradient id="neriahStarGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                                <stop offset="0%" stop-color="#fff8d6"/>
-                                <stop offset="45%" stop-color="#f3dc8a"/>
-                                <stop offset="100%" stop-color="#c084fc"/>
-                            </linearGradient>
-                        </defs>
-                        <polygon points="32,4 40.5,22.5 60.5,25 45.8,38.8 49.8,58.8 32,48.8 14.2,58.8 18.2,38.8 3.5,25 23.5,22.5" fill="url(#neriahStarGrad)" stroke="#fffef2" stroke-width="1.8"/>
-                    </svg>
-                </button>
-                <span class="ig-side-line right" aria-hidden="true"></span>
-            </footer>
         </div>
     </div>
 
