@@ -495,7 +495,35 @@
             margin: 0 auto;
             overflow-x: hidden;
             position: relative;
-            z-index: 5;
+            z-index: 20;
+        }
+        #view-membership, #view-membership * {
+            pointer-events: auto !important;
+        }
+        .welcome-member-card {
+            isolation: isolate;
+        }
+        .member-card-sparkles {
+            position: absolute;
+            inset: 0;
+            pointer-events: none !important;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .welcome-member-card > :not(.member-card-sparkles) {
+            position: relative;
+            z-index: 2;
+        }
+        .member-spark-dot {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #fff4b8 45%, rgba(245, 198, 76, 0) 75%);
+            box-shadow: 0 0 8px rgba(255, 244, 184, 0.9), 0 0 16px rgba(192, 132, 252, 0.55);
+            animation: memberSparkPulse var(--ms-dur, 3.2s) ease-in-out var(--ms-delay, 0s) infinite;
+        }
+        @keyframes memberSparkPulse {
+            0%, 100% { opacity: 0.15; transform: translateY(0px) scale(0.65); }
+            50% { opacity: 0.95; transform: translateY(-8px) scale(1.25); }
         }
 
         .tarot-deck-27 {
@@ -1285,7 +1313,7 @@
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            z-index: 2;
+            z-index: 6;
             overflow: hidden;
         }
         .neriah-twinkle-dot {
@@ -1442,6 +1470,7 @@
         <!-- ÜYELİK VE PROFİL KISMI -->
         <section id="view-membership" class="view-panel active">
             <div class="welcome-member-card">
+                <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
                 <div id="memberStatusBadge" class="badge-ok" style="display:none;">✦ Üyelik Aktif • Tüm Bölümler Açık</div>
 
                 <div class="animated-membership-title" id="memberTitle">NERİAH ÜYELİK KAYDI</div>
@@ -1898,7 +1927,6 @@
         }
 
         document.addEventListener('pointerdown', function(e) {
-            if (!isMemberRegistered() && !e.target.closest('#view-membership')) return;
             spawnTapSparkle(e.clientX, e.clientY);
         }, { passive: true });
 
@@ -2224,7 +2252,28 @@
             box.style.display = 'block';
         }
 
-        function registerMember() {
+        function initMemberCardSparkles() {
+            const host = document.getElementById('memberCardSparkles');
+            if (!host || host.dataset.ready === '1') return;
+            host.dataset.ready = '1';
+            const frag = document.createDocumentFragment();
+            for (let i = 0; i < 28; i++) {
+                const dot = document.createElement('span');
+                dot.className = 'member-spark-dot';
+                const sz = (3 + Math.random() * 5.5).toFixed(1);
+                dot.style.width = sz + 'px';
+                dot.style.height = sz + 'px';
+                dot.style.left = (4 + Math.random() * 92).toFixed(1) + '%';
+                dot.style.top = (4 + Math.random() * 92).toFixed(1) + '%';
+                dot.style.setProperty('--ms-dur', (2.2 + Math.random() * 3.2).toFixed(2) + 's');
+                dot.style.setProperty('--ms-delay', (-Math.random() * 4).toFixed(2) + 's');
+                frag.appendChild(dot);
+            }
+            host.appendChild(frag);
+        }
+
+        function registerMember(e) {
+            if (e && typeof e.preventDefault === 'function') e.preventDefault();
             const nameEl = document.getElementById('regFullName');
             const emailEl = document.getElementById('regEmail');
             const birthEl = document.getElementById('regBirthDate');
@@ -2249,8 +2298,7 @@
             memoryMemberFallback = memberData;
             safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
 
-            try { sendNewMemberNotification(memberData); } catch (e) {}
-            try { updateMembershipUI(); } catch (e) {}
+            try { sendNewMemberNotification(memberData); } catch (err) {}
 
             document.body.classList.remove('guest-locked');
             document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
@@ -2259,6 +2307,7 @@
             if (formBox) formBox.style.display = 'none';
             if (activeBox) activeBox.style.display = 'block';
 
+            try { updateMembershipUI(); } catch (err) {}
             openTab('coffee');
         }
         window.registerMember = registerMember;
@@ -3456,6 +3505,12 @@
 
         document.addEventListener('DOMContentLoaded', function() {
             initNeriahAmbientLights();
+            initMemberCardSparkles();
+            const regBtn = document.getElementById('btnRegisterMember');
+            if (regBtn && !regBtn.dataset.bound) {
+                regBtn.dataset.bound = '1';
+                regBtn.addEventListener('click', registerMember);
+            }
 
             const fairyStage8D = document.getElementById('neriahFairyStage');
             const initFairyImg = document.getElementById('neriahFairyVideo');
