@@ -60,16 +60,15 @@
       color: rgba(246, 242, 255, 0.65);
     }
 
-    /* Peri ve ışık patlaması sahnesi
-       isolation kaldırıldı: mix-blend-mode: screen doğrudan arka planla kaynaşır.
-       Opak kenar overlay (::after) kaldırıldı: kare gölge oluşmaz. */
+    /* Peri ve ışık patlaması sahnesi */
     .fairy-stage {
       position: relative;
       width: 100%;
       max-width: 540px;
       margin: 0 auto;
-      overflow: hidden;
-      cursor: pointer;
+      overflow: visible;
+      pointer-events: none;
+      isolation: isolate;
     }
 
     .fairy-video {
@@ -77,68 +76,65 @@
       height: auto;
       display: block;
       mix-blend-mode: screen;
-      filter: contrast(1.18) brightness(1.03);
+      filter: contrast(1.15) brightness(1.03);
       -webkit-mask-image:
         radial-gradient(
-          ellipse 43% 45% at 50% 50%,
-          #000 22%,
-          rgba(0, 0, 0, 0.72) 48%,
-          rgba(0, 0, 0, 0.20) 72%,
-          transparent 92%
-        ),
-        linear-gradient(
-          to right,
-          transparent 0%,
-          rgba(0, 0, 0, 0.35) 10%,
-          #000 24%,
-          #000 76%,
-          rgba(0, 0, 0, 0.35) 90%,
-          transparent 100%
+          ellipse 46% 44% at 50% 50%,
+          #000 35%,
+          rgba(0, 0, 0, 0.55) 68%,
+          transparent 96%
         ),
         linear-gradient(
           to bottom,
           transparent 0%,
-          rgba(0, 0, 0, 0.35) 10%,
-          #000 24%,
-          #000 76%,
-          rgba(0, 0, 0, 0.35) 90%,
+          #000 16%,
+          #000 84%,
           transparent 100%
         );
       -webkit-mask-composite: source-in;
       mask-image:
         radial-gradient(
-          ellipse 43% 45% at 50% 50%,
-          #000 22%,
-          rgba(0, 0, 0, 0.72) 48%,
-          rgba(0, 0, 0, 0.20) 72%,
-          transparent 92%
-        ),
-        linear-gradient(
-          to right,
-          transparent 0%,
-          rgba(0, 0, 0, 0.35) 10%,
-          #000 24%,
-          #000 76%,
-          rgba(0, 0, 0, 0.35) 90%,
-          transparent 100%
+          ellipse 46% 44% at 50% 50%,
+          #000 35%,
+          rgba(0, 0, 0, 0.55) 68%,
+          transparent 96%
         ),
         linear-gradient(
           to bottom,
           transparent 0%,
-          rgba(0, 0, 0, 0.35) 10%,
-          #000 24%,
-          #000 76%,
-          rgba(0, 0, 0, 0.35) 90%,
+          #000 16%,
+          #000 84%,
           transparent 100%
         );
       mask-composite: intersect;
       transition: filter 0.35s ease, transform 0.35s ease;
     }
 
-    /* Patlama anında ışıklar daha da yumuşak sönümlenir, kare çizgisi belli olmaz */
+    /* Patlama anında kare/kenar belirginliğini bastıran katman */
+    .fairy-stage::after {
+      content: "";
+      position: absolute;
+      inset: -2px;
+      pointer-events: none;
+      background:
+        radial-gradient(
+          ellipse 56% 54% at 50% 50%,
+          transparent 48%,
+          rgba(20, 11, 45, 0.55) 78%,
+          var(--bg-color) 100%
+        ),
+        linear-gradient(
+          to bottom,
+          var(--bg-color) 0%,
+          transparent 14%,
+          transparent 86%,
+          var(--bg-color) 100%
+        );
+    }
+
     .fairy-stage.is-bursting .fairy-video {
-      filter: contrast(1.24) brightness(1.07);
-      transform: scale(1.015);
+      filter: contrast(1.22) brightness(1.08);
+      transform: scale(1.02);
     }
 
     .motto {
