@@ -106,9 +106,8 @@
             opacity: 0;
             display: none;
             background:
-                radial-gradient(ellipse at 50% 0%, rgba(255, 252, 220, 0.85) 0%, rgba(255, 224, 115, 0.48) 38%, rgba(192, 132, 252, 0.28) 70%, rgba(18, 10, 44, 0.05) 100%),
-                linear-gradient(180deg, rgba(255, 248, 195, 0.64) 0%, rgba(243, 200, 90, 0.32) 50%, rgba(168, 85, 247, 0.22) 85%, rgba(11, 6, 29, 0.08) 100%);
-            box-shadow: inset 0 0 120px rgba(255, 240, 165, 0.72);
+                radial-gradient(ellipse at 50% 0%, rgba(255, 248, 205, 0.32) 0%, rgba(243, 220, 138, 0.16) 40%, rgba(192, 132, 252, 0.10) 72%, rgba(18, 10, 44, 0) 100%);
+            box-shadow: inset 0 0 80px rgba(255, 236, 158, 0.28);
         }
 
         .top-shimmer-wash.active {
@@ -1143,13 +1142,14 @@
 
         .field label {
             display: flex;
-            align-items: flex-end;
-            min-height: 28px;
-            font-size: 0.85rem;
-            color: var(--text-main);
-            margin-bottom: 7px;
+            align-items: center;
+            min-height: 22px;
+            font-size: 0.82rem;
+            color: var(--gold-soft);
+            margin-bottom: 6px;
             font-weight: 600;
-            line-height: 1.3;
+            line-height: 1.25;
+            letter-spacing: 0.2px;
         }
 
         .field input, .field select {
@@ -2227,7 +2227,7 @@
             <section id="view-yildizname" class="view-panel">
                 <div class="main-card">
                     <div class="card-title">Yıldızname Analizi (Klasik İlm-i Nücum, Ebced &amp; Mizaç)</div>
-                    <div class="card-sub">Geleneksel yıldızname kültürü, büyük ebced hesabı, yedi klasik gezegen ve dört unsur mizaç teorisiyle ayrıntılı, 18 bölümlük kişiye özel rapor.</div>
+                    <div class="card-sub">Bilgilerinizi eksiksiz girerek size özel hazırlanan kapsamlı ve detaylı Yıldızname yorumunuzu alabilirsiniz.</div>
 
                     <div id="yzSavedBanner" class="yz-saved-banner">
                         <span>✦ Önceden oluşturulmuş Yıldızname raporunuz hazır.</span>
@@ -2236,12 +2236,12 @@
 
                     <div class="grid-2">
                         <div class="field">
-                            <label for="yzFullName">Adınız ve Soyadınız *</label>
-                            <input type="text" id="yzFullName" placeholder="Örn: Serhan Demirkan">
+                            <label for="yzFullName">Adı ve Soyadı *</label>
+                            <input type="text" id="yzFullName" placeholder="Adınız ve Soyadınız">
                         </div>
                         <div class="field">
-                            <label for="yzMotherName">Anne Adı (Ebced için önerilir)</label>
-                            <input type="text" id="yzMotherName" placeholder="Örn: Fatma (isteğe bağlı)">
+                            <label for="yzMotherName">Anne Adı *</label>
+                            <input type="text" id="yzMotherName" placeholder="Anne Adı">
                         </div>
                     </div>
 
@@ -2256,7 +2256,7 @@
                         </div>
                     </div>
 
-                    <div class="grid-3">
+                    <div class="grid-2">
                         <div class="field">
                             <label for="yzCountry">Doğum Ülkesi *</label>
                             <input type="text" id="yzCountry" value="Türkiye" placeholder="Örn: Türkiye">
@@ -2265,13 +2265,13 @@
                             <label for="yzCity">Doğum Şehri *</label>
                             <input type="text" id="yzCity" placeholder="Örn: İstanbul">
                         </div>
+                    </div>
+
+                    <div class="grid-2">
                         <div class="field">
                             <label for="yzDistrict">Doğum İlçesi (Varsa)</label>
                             <input type="text" id="yzDistrict" placeholder="Örn: Bakırköy">
                         </div>
-                    </div>
-
-                    <div class="grid-2">
                         <div class="field">
                             <label for="yzGender">Cinsiyet (İsteğe bağlı)</label>
                             <select id="yzGender">
@@ -2281,10 +2281,10 @@
                                 <option value="Diğer">Diğer</option>
                             </select>
                         </div>
-                        <div class="field">
-                            <label for="yzIntent">Özel Niyet veya Odaklandığınız Konu</label>
-                            <input type="text" id="yzIntent" placeholder="Örn: Nasibim, kariyer yolum, aşk ve aile hayatım...">
-                        </div>
+                    </div>
+
+                    <div class="field" style="display:none;">
+                        <input type="text" id="yzIntent" value="">
                     </div>
 
                     <div class="info-callout yz-no-print" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#34d399; background:rgba(16, 42, 38, 0.45);">
@@ -2292,10 +2292,10 @@
                         Girdiğiniz bilgiler yalnızca size özel hesaplama ve yorum için kullanılır; başka üyelerin verileriyle karıştırılmaz. Doğum saati girilmezse Yükselen burç, MC/IC ve evler kesin hesaplanmış gibi sunulmaz.
                     </div>
 
-                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">18 Bölümlük Yıldızname Raporumu Oluştur</button>
+                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">Yıldızname Yorumumu Oluştur</button>
 
                     <div id="yildiznameResult">
-                        <div class="info-callout">Bilgilerinizi girerek deterministik Ebced tablosu, 7 klasik gezegen analizi, SVG harita görseli ve PDF çıktısına sahip kapsamlı Yıldızname raporunuzu oluşturabilirsiniz.</div>
+                        <div class="info-callout">Bilgilerinizi girerek size özel uzun ve detaylı Yıldızname yorumunuzu oluşturabilirsiniz.</div>
                     </div>
                 </div>
             </section>
@@ -2450,13 +2450,39 @@
 
         /* === ÜCRETSİZ 1 HAK (ÜYE + IP) VE KREDİ KİLİT SİSTEMİ === */
         const SERVICE_COSTS = {
-            coffee: { name: 'Kahve Falı', cost: 500 },
-            palm:   { name: 'El Falı', cost: 500 },
-            tarot:  { name: 'Tarot', cost: 500 },
-            natal:  { name: 'Doğum Haritası Analizi', cost: 500 },
-            yildizname: { name: 'Yıldızname', cost: 500 },
-            wand:   { name: 'Sihirli Değnek Aktifleştirme', cost: 1200 }
+            coffee:     { name: 'Kahve Falı', cost: 500, freeOnce: true },
+            palm:       { name: 'El Falı', cost: 500, freeOnce: false },
+            tarot:      { name: 'Tarot Destesi', cost: 500, freeOnce: false },
+            natal:      { name: 'Doğum Haritası Analizi', cost: 500, freeOnce: true },
+            yildizname: { name: 'Yıldızname', cost: 2000, freeOnce: false },
+            wand:       { name: 'Sihirli Değnek', cost: 1200, freeOnce: false }
         };
+
+        const UNLOCK_ONCE_KEY = 'neriah_unlocked_once_v2';
+        function getUnlockedOnceMap() {
+            try {
+                const raw = safeStorageGet(UNLOCK_ONCE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) { return {}; }
+        }
+        function setServiceUnlockedOnce(serviceId, val) {
+            const map = getUnlockedOnceMap();
+            const key = `${getMemberEmailKey()}:${serviceId}`;
+            if (val) map[key] = true;
+            else delete map[key];
+            safeStorageSet(UNLOCK_ONCE_KEY, JSON.stringify(map));
+        }
+        function isServiceUnlockedOnce(serviceId) {
+            const map = getUnlockedOnceMap();
+            return Boolean(map[`${getMemberEmailKey()}:${serviceId}`]);
+        }
+        function isServiceLocked(serviceId) {
+            const svc = SERVICE_COSTS[serviceId];
+            if (!svc) return false;
+            if (isServiceUnlockedOnce(serviceId)) return false;
+            if (svc.freeOnce && !hasUsedFreeService(serviceId)) return false;
+            return true;
+        }
 
         const FREE_USAGE_STORAGE_KEY = 'neriah_free_usage_v1';
         let userPublicIP = 'unknown';
@@ -2554,17 +2580,17 @@
             const modal = document.getElementById('neriahLockModal');
             const primaryBtn = modal ? modal.querySelector('.btn-gold') : null;
 
-            if (bal >= svc.cost && serviceId === 'wand') {
+            if (bal >= svc.cost) {
                 if (textEl) {
-                    textEl.textContent = `${svc.name} için 1 ücretsiz hakkınızı kullandınız. Kilidi açmak için ${svc.cost.toLocaleString('tr-TR')} kredi ödemeniz gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
+                    textEl.textContent = `${svc.name} kilidini açmak için ${svc.cost.toLocaleString('tr-TR')} kredi düşülecektir. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi). Tek kullanımlık hizmetten sonra sekme tekrar kilitlenecektir.`;
                 }
                 if (primaryBtn) {
-                    primaryBtn.textContent = `${svc.cost.toLocaleString('tr-TR')} Kredi Öde ve Kilidi Aç`;
+                    primaryBtn.textContent = 'KİLİDİ AÇ';
                     primaryBtn.onclick = confirmUnlockFromModal;
                 }
             } else {
                 if (textEl) {
-                    textEl.textContent = `${svc.name} için 1 ücretsiz hakkınızı kullandınız. Devam etmek için kredi satın almanız gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
+                    textEl.textContent = `${svc.name} kilitlidir. Kilidi açmak için ${svc.cost.toLocaleString('tr-TR')} kredi gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
                 }
                 if (primaryBtn) {
                     primaryBtn.textContent = 'Kredi Satın Al';
@@ -2589,10 +2615,11 @@
             const newBal = bal - svc.cost;
             setCreditBalance(newBal);
             syncCreditsToSheet(newBal);
-            if (serviceId === 'wand') setWandUnlocked(true);
+            setServiceUnlockedOnce(serviceId, true);
             updateServiceLockBadges();
             notifyServiceUsage('KREDI_HARCAMA', svc.name, svc.cost);
             closeLockModal();
+            openTab(serviceId);
         }
 
         function closeLockModal() {
@@ -2607,15 +2634,10 @@
 
         function updateServiceLockBadges() {
             if (!isMemberRegistered()) return;
-            const bal = getCreditBalance();
             Object.keys(SERVICE_COSTS).forEach(id => {
-                const svc = SERVICE_COSTS[id];
                 const tabBtn = document.querySelector(`.pill-tab[data-tab="${id}"]`);
                 if (!tabBtn) return;
-                const locked = (id === 'wand')
-                    ? (hasUsedFreeService('wand') && !isWandUnlocked())
-                    : (hasUsedFreeService(id) && bal < svc.cost);
-                tabBtn.classList.toggle('service-locked', locked);
+                tabBtn.classList.toggle('service-locked', isServiceLocked(id));
             });
         }
 
@@ -2623,27 +2645,18 @@
             const svc = SERVICE_COSTS[serviceId];
             if (!svc) return true;
 
-            if (!hasUsedFreeService(serviceId)) {
-                markFreeServiceUsed(serviceId);
-                notifyServiceUsage('UCRETSIZ_KULLANIM', svc.name, 0);
+            // Eğer tek kullanımlık kilit açma hakkı varsa tüket ve tekrar kilitle
+            if (isServiceUnlockedOnce(serviceId)) {
+                setServiceUnlockedOnce(serviceId, false);
+                updateServiceLockBadges();
                 return true;
             }
 
-            if (serviceId === 'wand') {
-                if (isWandUnlocked()) {
-                    return true;
-                }
-                openLockModal('wand');
-                return false;
-            }
-
-            const bal = getCreditBalance();
-            if (bal >= svc.cost) {
-                const newBal = bal - svc.cost;
-                setCreditBalance(newBal);
-                syncCreditsToSheet(newBal);
+            // Sadece Kahve Falı ve Doğum Haritası yeni üyeye 1 kere ücretsizdir
+            if (svc.freeOnce && !hasUsedFreeService(serviceId)) {
+                markFreeServiceUsed(serviceId);
+                notifyServiceUsage('UCRETSIZ_KULLANIM', svc.name, 0);
                 updateServiceLockBadges();
-                notifyServiceUsage('KREDI_HARCAMA', svc.name, svc.cost);
                 return true;
             }
 
@@ -3091,6 +3104,10 @@
 
         function tryOpenTab(tabName) {
             if (!isMemberRegistered()) return;
+            if (SERVICE_COSTS[tabName] && isServiceLocked(tabName)) {
+                openLockModal(tabName);
+                return;
+            }
             openTab(tabName);
         }
 
@@ -4569,8 +4586,8 @@
             const box = document.getElementById('yildiznameResult');
             const btn = document.getElementById('btnAnalyzeYildizname');
 
-            if (!fullName || !birthDate || !country || !city) {
-                box.innerHTML = `<div class="info-callout" style="color:#fca5a5;">Lütfen <strong>Adınız ve Soyadınız</strong>, <strong>Doğum Tarihi</strong>, <strong>Doğum Ülkesi</strong> ve <strong>Doğum Şehri</strong> alanlarını doldurun.</div>`;
+            if (!fullName || !motherName || !birthDate || !country || !city) {
+                box.innerHTML = `<div class="info-callout" style="color:#fca5a5;">Lütfen <strong>Adı ve Soyadı</strong>, <strong>Anne Adı</strong>, <strong>Doğum Tarihi</strong>, <strong>Doğum Ülkesi</strong> ve <strong>Doğum Şehri</strong> alanlarını doldurun.</div>`;
                 return;
             }
             if (!consumeServiceAccess('yildizname')) return;
@@ -4630,37 +4647,42 @@
                     `Başlıca Açılar: ${chart.aspects.slice(0, 8).join('; ') || 'Belirgin majör açı yok'}.\n` +
                     `Yıllık Profeksiyon: ${chart.hasTime ? chart.profection.age + ' yaş, ' + chart.profection.profectionHouse + '. Ev (' + chart.profection.profectionSign + '), Yılın Efendisi: ' + chart.profection.lordOfYear : 'Saat bilinmediği için ev profeksiyonu hesaplanmadı'}.`;
 
-                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.78, topP: 0.92 })
+                // YILDIZNAMENİZ YORUMLANIYOR... animasyonu + en az 9 sn bekleme
+                box.innerHTML = `
+                    <div class="coffee-loader-box" style="padding:36px 20px;">
+                        <div class="coffee-orbit-ring"><span class="coffee-orbit-cup">✦</span></div>
+                        <div class="coffee-loader-title" style="letter-spacing:1.4px;">YILDIZNAMENİZ YORUMLANIYOR...</div>
+                        <div class="coffee-loader-sub">Lütfen bekleyin, size özel yorumunuz hazırlanıyor.</div>
+                    </div>
+                `;
+                const waitPromise = waitMs(9000);
+                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.82, topP: 0.94 })
                     .finally(() => { aiFinished = true; });
-                await playZodiacPlanetSequence(box, () => aiFinished);
-                const rawAi = await aiPromise;
+                const [rawAi] = await Promise.all([aiPromise, waitPromise]);
 
-                // Parse 18 sections reliably
-                const parsedSections = sectionTitles.map((t, i) => {
+                // 18 bölümü ön planda teknik tablo/hesaplama olmadan uzun paragraflar halinde sayfa sayfa sun
+                const parsedParagraphs = [];
+                sectionTitles.forEach((t, i) => {
                     const num = i + 1;
                     const regex = new RegExp(`###\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=###\\s*\\d+\\.|$)`, 'i');
                     const m = rawAi.match(regex);
                     const bodyText = m ? m[1].trim() : '';
                     const paras = normalizeReadingParagraphs(bodyText);
-                    return {
-                        title: t,
-                        paragraphs: paras.length ? paras : ['Bu bölüm için hesaplama verileri üst tabloda özetlenmiştir.']
-                    };
+                    if (paras.length) {
+                        parsedParagraphs.push(`${t}`);
+                        paras.forEach(p => parsedParagraphs.push(p));
+                    }
                 });
 
-                const reportData = {
-                    meta: {
-                        fullName, motherName, birthDate, birthTime, country, city, district, gender, intent,
-                        createdAt: new Date().toLocaleString('tr-TR', { timeZone: 'Europe/Istanbul' })
-                    },
-                    ebced,
-                    chart,
-                    sections: parsedSections
-                };
+                const finalParas = parsedParagraphs.length ? parsedParagraphs : normalizeReadingParagraphs(rawAi);
 
-                safeStorageSet(YILDIZNAME_SAVED_KEY, JSON.stringify(reportData));
-                refreshYildiznameSavedBanner();
-                renderPremiumYildiznameReport(reportData);
+                box.innerHTML = `<div class="info-callout">Yıldızname yorumunuz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.</div>`;
+                openReadingBook({
+                    title: `YILDIZNAME YORUMU • ${fullName.toUpperCase()}`,
+                    paragraphs: finalParas,
+                    sourceTab: 'yildizname',
+                    themeLabels: ['Kimlik & Kişilik', 'Duygular & İlişkiler', 'Kariyer & Yaşam Akışı', 'Dönüm Noktaları & Sonuç']
+                });
             } catch (err) {
                 aiFinished = true;
                 box.innerHTML = `<div class="info-callout" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}<br>Hesaplama verileri güvendedir; lütfen biraz sonra tekrar deneyin.</div>`;
@@ -4938,8 +4960,22 @@
                 }
             };
 
-            const safetyTimeout = setTimeout(stopCascade, 4400);
+            const safetyTimeout = setTimeout(stopCascade, 4800);
             return stopCascade;
+        }
+
+        function isValidQuestionInput(text) {
+            const clean = String(text || '').trim();
+            if (clean.length < 4) return false;
+            // Sadece rakam/sembol veya tekrarlı anlamsız harfler
+            if (!/[a-zA-ZçğıöşüÇĞİÖŞÜ]{2,}/.test(clean)) return false;
+            const words = clean.split(/\s+/).filter(Boolean);
+            const lower = clean.toLowerCase('tr-TR');
+            const hasQuestionMark = clean.includes('?');
+            const questionPattern = /(^|\s)(mı|mi|mu|mü|mıyım|miyim|muyum|müyüm|mısın|misin|musun|müsün|mıyız|miyiz|ne|nasıl|neden|niçin|niye|kim|kimin|kimi|nerede|nereye|nereden|ne zaman|hangi|hangisi|kaç|olur mu|olacak mı|gelir mi|döner mi|gider mi|var mı|yok mu|edebilir miyim|yapabilir miyim|kazanır mıyım|sonuçlanır mı|açılır mı|biter mi|başlar mı|çıkar mı|bulur muyum|alır mıyım|verir mi|seviyor mu|özlüyor mu|gelecek mi|olmalı mı|kalmalı mı)(\s|[?!.,]|$)/i;
+            if (hasQuestionMark && words.length >= 2) return true;
+            if (questionPattern.test(lower) && words.length >= 2) return true;
+            return false;
         }
 
         async function castMagicWand() {
@@ -4949,11 +4985,13 @@
             const question = qInput ? qInput.value.trim() : '';
             const box = document.getElementById('wandResult');
 
-            if (!question) {
+            if (!isValidQuestionInput(question)) {
+                box.style.display = 'block';
+                box.innerHTML = `<div style="color:#fde047; font-weight:700; text-align:center;">soru şeklinde sorunuz</div>`;
                 if (qInput) {
                     qInput.focus();
                     qInput.style.borderColor = '#f59e0b';
-                    setTimeout(() => { qInput.style.borderColor = ''; }, 1400);
+                    setTimeout(() => { qInput.style.borderColor = ''; }, 1600);
                 }
                 return;
             }
@@ -4997,18 +5035,7 @@
             let stopLightStream = null;
             try { stopLightStream = startTopToBottomLightCascade(); } catch (e) {}
 
-            const wrap = document.getElementById('wandInteractiveWrap');
-            if (wrap) {
-                wrap.classList.remove('fairy-stage-waving');
-                void wrap.offsetWidth;
-                wrap.classList.add('fairy-stage-waving');
-                setTimeout(() => {
-                    wrap.classList.remove('fairy-stage-waving');
-                    try { triggerWandBlastAndShake(); } catch (e) {}
-                }, 3600);
-            }
-
-            const cascadeHoldPromise = waitMs(3600);
+            const cascadeHoldPromise = waitMs(4500);
 
             const systemPrompt =
                 'Sen NERİAH Peri bilincisin. Kullanıcının sorduğu soruya doğrudan, detaylı ve samimi bir Türkçe ile yanıt ver. ' +
