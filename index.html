@@ -4950,16 +4950,12 @@
                 'Yıldız (**) kullanma.';
 
             const usrPrompt =
-                `Danışan: ${fullName} | Anne Adı: ${motherName || 'Bilinmiyor'} | Doğum: ${birthDate} ${birthTime || ''} (${city} ${district}).
-` +
+                `Danışan: ${fullName} | Anne Adı: ${motherName || 'Bilinmiyor'} | Doğum: ${birthDate} ${birthTime || ''} (${city} ${district}).\n` +
                 `Arka Plan Verileri: Ebced Toplamı=${ebcedInfo.combinedTotal} (İsim=${ebcedInfo.nameTotal}, Anne=${ebcedInfo.motherTotal}), ${qEbceds.join(', ')}, ` +
                 `Yaşam Yolu=${lifePath}, İsim Numerolojisi=${nameNum}, Cifir Öz Sayısı=${cifirTotal}, Sinastri Uyum=${synastryScore}/10, ` +
-                `Mizaç=${chartInfo.temperament.dominantTemp}, Yükselen=${chartInfo.hasTime ? chartInfo.asc.str : 'Bilinmiyor'}.
-` +
-                `Danışanın Soruları:
-` +
-                questions.map((q, i) => `${i + 1}. ${q}`).join('
-');
+                `Mizaç=${chartInfo.temperament.dominantTemp}, Yükselen=${chartInfo.hasTime ? chartInfo.asc.str : 'Bilinmiyor'}.\n` +
+                `Danışanın Soruları:\n` +
+                questions.map((q, i) => `${i + 1}. ${q}`).join('\n');
 
             try {
                 const wait5s = waitMs(5000);
