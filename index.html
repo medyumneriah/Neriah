@@ -1772,26 +1772,69 @@
         .app-shell { position: relative; z-index: 5; }
 
 
-        .wand-ask-overlay {
-            position: absolute;
-            top: 4%;
-            left: 50%;
-            transform: translateX(-50%);
-            width: min(92%, 400px);
+        /* Soru kutusu perinin yukarısında, kesinlikle önüne geçmez */
+        .wand-ask-header {
+            position: relative;
             z-index: 15;
+            width: min(94%, 400px);
+            margin: 0 auto 14px auto;
             text-align: center;
-            pointer-events: auto;
         }
-        .wand-ask-overlay .wand-ask-title {
-            margin-top: 0;
+        .wand-ask-header .wand-ask-title {
+            margin-top: 4px;
             margin-bottom: 8px;
         }
-        .wand-ask-overlay .wand-ask-input {
-            background: rgba(20, 12, 51, 0.86);
+        .wand-ask-header .wand-ask-input {
+            margin-bottom: 0;
+            background: rgba(20, 12, 51, 0.92);
+            border: 1px solid rgba(229, 193, 88, 0.48);
             backdrop-filter: blur(6px);
         }
-        .wand-seamless-wrap::before {
-            background: radial-gradient(circle, rgba(243, 220, 138, 0.14) 0%, rgba(20, 12, 51, 0) 72%);
+
+        /* Peri boyutu küçültüldü ve dört kenarı (üst, alt, sağ, sol) tamamen yumuşatıldı */
+        #view-wand .wand-seamless-wrap {
+            max-width: 300px;
+            min-height: 330px;
+            aspect-ratio: 4 / 4.8;
+            margin: 4px auto 8px auto;
+            background: transparent !important;
+            border: none !important;
+            box-shadow: none !important;
+            overflow: hidden !important;
+        }
+        #view-wand .wand-seamless-wrap::before {
+            background: radial-gradient(circle, rgba(243, 220, 138, 0.12) 0%, rgba(20, 12, 51, 0) 70%);
+        }
+        #view-wand .wand-seamless-stage {
+            overflow: hidden !important;
+            background: transparent !important;
+            -webkit-mask-image:
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+            -webkit-mask-composite: source-in;
+            mask-image:
+                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%);
+            mask-composite: intersect;
+        }
+        #view-wand #neriahFairyVideo {
+            position: relative;
+            z-index: 4;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            object-position: 50% 50%;
+            transform: scale(0.96) !important;
+            transform-origin: center center;
+            border-radius: 0 !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            background: transparent !important;
+            mix-blend-mode: lighten;
+            -webkit-mask-image: radial-gradient(ellipse 45% 47% at 50% 50%, #000 50%, rgba(0,0,0,0.68) 68%, rgba(0,0,0,0.18) 84%, transparent 100%);
+            mask-image: radial-gradient(ellipse 45% 47% at 50% 50%, #000 50%, rgba(0,0,0,0.68) 68%, rgba(0,0,0,0.18) 84%, transparent 100%);
+            filter: contrast(1.12) saturate(1.22) brightness(1.16) drop-shadow(0 0 22px rgba(243, 220, 138, 0.28));
         }
 
     </style>
@@ -2020,15 +2063,16 @@
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
+                    <div class="wand-ask-header" onclick="event.stopPropagation();">
+                        <div class="wand-ask-title">SORU SORUN VE YILDIZA DOKUNUN</div>
+                        <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
+                    </div>
+
                     <div id="wandInteractiveWrap" class="wand-interactive-wrap wand-seamless-wrap" onclick="castMagicWand()">
                         <div id="neriahFairyStage" class="neriah-fairy-stage wand-seamless-stage">
                             <video id="neriahFairyVideo" src="./fairy.mp4" autoplay loop muted playsinline preload="auto"></video>
                         </div>
-                        <div class="wand-ask-overlay" onclick="event.stopPropagation();">
-                            <div class="wand-ask-title">SORU SORUN VE YILDIZA DOKUNUN</div>
-                            <input type="text" id="wandQuestion" class="wand-ask-input" placeholder="Sorunu buraya yaz...">
-                        </div>
-                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:8%; top:18%; width:84px; height:84px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
+                        <button type="button" id="wandStarTriggerBtn" onclick="event.stopPropagation(); castMagicWand();" aria-label="Sihirli değneğin ucuna dokun ve soruyu yanıtla" style="position:absolute; right:12%; top:18%; width:76px; height:76px; border-radius:50%; opacity:0.01; cursor:pointer; z-index:20; border:none; background:transparent;"></button>
                     </div>
 
                     <div class="wand-latin-motto">Lux te semper protegit</div>
