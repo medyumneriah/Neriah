@@ -2530,20 +2530,69 @@
             }
         }
 
+        const WAND_UNLOCK_KEY = 'neriah_wand_unlocked_v1';
+        let pendingUnlockServiceId = null;
+
+        function isWandUnlocked() {
+            const emailKey = getMemberEmailKey();
+            return safeStorageGet(`${WAND_UNLOCK_KEY}:${emailKey}`) === '1';
+        }
+
+        function setWandUnlocked(val) {
+            const emailKey = getMemberEmailKey();
+            if (val) safeStorageSet(`${WAND_UNLOCK_KEY}:${emailKey}`, '1');
+            else safeStorageRemove(`${WAND_UNLOCK_KEY}:${emailKey}`);
+        }
+
         function openLockModal(serviceId) {
             const svc = SERVICE_COSTS[serviceId];
             if (!svc) return;
+            pendingUnlockServiceId = serviceId;
             const bal = getCreditBalance();
             const textEl = document.getElementById('lockModalText');
             const priceEl = document.getElementById('lockModalPrice');
             const modal = document.getElementById('neriahLockModal');
-            if (textEl) {
-                textEl.textContent = `${svc.name} için 1 ücretsiz hakkınızı kullandınız. Devam etmek için kredi satın almanız gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
+            const primaryBtn = modal ? modal.querySelector('.btn-gold') : null;
+
+            if (bal >= svc.cost && serviceId === 'wand') {
+                if (textEl) {
+                    textEl.textContent = `${svc.name} için 1 ücretsiz hakkınızı kullandınız. Kilidi açmak için ${svc.cost.toLocaleString('tr-TR')} kredi ödemeniz gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
+                }
+                if (primaryBtn) {
+                    primaryBtn.textContent = `${svc.cost.toLocaleString('tr-TR')} Kredi Öde ve Kilidi Aç`;
+                    primaryBtn.onclick = confirmUnlockFromModal;
+                }
+            } else {
+                if (textEl) {
+                    textEl.textContent = `${svc.name} için 1 ücretsiz hakkınızı kullandınız. Devam etmek için kredi satın almanız gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
+                }
+                if (primaryBtn) {
+                    primaryBtn.textContent = 'Kredi Satın Al';
+                    primaryBtn.onclick = goToCreditsFromLock;
+                }
             }
             if (priceEl) {
                 priceEl.textContent = `${svc.cost.toLocaleString('tr-TR')} Kredi (${svc.cost.toLocaleString('tr-TR')} TL)`;
             }
             if (modal) modal.classList.add('active');
+        }
+
+        function confirmUnlockFromModal() {
+            const serviceId = pendingUnlockServiceId;
+            const svc = SERVICE_COSTS[serviceId];
+            if (!svc) return;
+            const bal = getCreditBalance();
+            if (bal < svc.cost) {
+                goToCreditsFromLock();
+                return;
+            }
+            const newBal = bal - svc.cost;
+            setCreditBalance(newBal);
+            syncCreditsToSheet(newBal);
+            if (serviceId === 'wand') setWandUnlocked(true);
+            updateServiceLockBadges();
+            notifyServiceUsage('KREDI_HARCAMA', svc.name, svc.cost);
+            closeLockModal();
         }
 
         function closeLockModal() {
@@ -2563,7 +2612,9 @@
                 const svc = SERVICE_COSTS[id];
                 const tabBtn = document.querySelector(`.pill-tab[data-tab="${id}"]`);
                 if (!tabBtn) return;
-                const locked = hasUsedFreeService(id) && bal < svc.cost;
+                const locked = (id === 'wand')
+                    ? (hasUsedFreeService('wand') && !isWandUnlocked())
+                    : (hasUsedFreeService(id) && bal < svc.cost);
                 tabBtn.classList.toggle('service-locked', locked);
             });
         }
@@ -2578,9 +2629,19 @@
                 return true;
             }
 
+            if (serviceId === 'wand') {
+                if (isWandUnlocked()) {
+                    return true;
+                }
+                openLockModal('wand');
+                return false;
+            }
+
             const bal = getCreditBalance();
             if (bal >= svc.cost) {
-                setCreditBalance(bal - svc.cost);
+                const newBal = bal - svc.cost;
+                setCreditBalance(newBal);
+                syncCreditsToSheet(newBal);
                 updateServiceLockBadges();
                 notifyServiceUsage('KREDI_HARCAMA', svc.name, svc.cost);
                 return true;
@@ -2778,6 +2839,30 @@
 
 
         const DEFAULT_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzI_lNpNgQ0B8oxW_JNm77WiJKQKhCCafQbBLOuGZBCvvmaBNJY6h2JNJCtsDrYIXBggg/exec';
+
+        async function syncCreditsToSheet(newBalance) {
+            const member = getMember();
+            if (!member || !member.email) return;
+            const sheetApiUrl = safeStorageGet('neriah_api_url') || DEFAULT_SHEET_API_URL;
+            if (!sheetApiUrl) return;
+            try {
+                await fetch(sheetApiUrl, {
+                    method: 'POST',
+                    mode: 'no-cors',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        event: 'DUZENLEME',
+                        name: member.fullName || '',
+                        email: member.email.trim().toLowerCase(),
+                        birthDate: member.birthDate || '',
+                        status: 'aktif',
+                        credits: Math.max(0, Math.floor(Number(newBalance) || 0)),
+                        note: 'Siteden kredi harcaması'
+                    }),
+                    keepalive: true
+                });
+            } catch (e) {}
+        }
 
         async function syncCreditsFromSheet() {
   
