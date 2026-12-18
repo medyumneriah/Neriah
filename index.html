@@ -1679,6 +1679,7 @@
             <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')">El Falı</button>
             <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')">Tarot Destesi</button>
             <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')">Doğum Haritası</button>
+            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')">Yıldızname</button>
             <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')">Sihirli Değnek</button>
             <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(229,193,88,0.38); color:#f3dc8a; font-weight:600;">Krediler</button>
             <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(229,193,88,0.45); color:#f3dc8a; font-weight:700;">ÖZEL BAKIM</button>
@@ -1887,6 +1888,63 @@
                 </div>
             </section>
 
+            <!-- 4B. YILDIZNAME -->
+            <section id="view-yildizname" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Yıldızname Analizi</div>
+                    <div class="card-sub">Kendi adınız, anne adınız, baba adınız ve doğum bilgilerinizle yıldızname açılımınızı oluşturun; kadersel döngülerinizi detaylıca keşfedin.</div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="yzFullName">Adınız ve Soyadınız *</label>
+                            <input type="text" id="yzFullName" placeholder="Örn: Serhan Demirkan">
+                        </div>
+                        <div class="field">
+                            <label for="yzMotherName">Anne Adı *</label>
+                            <input type="text" id="yzMotherName" placeholder="Örn: Fatma">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="yzFatherName">Baba Adı</label>
+                            <input type="text" id="yzFatherName" placeholder="Örn: Mehmet (isteğe bağlı)">
+                        </div>
+                        <div class="field">
+                            <label for="yzBirthDate">Doğum Tarihi *</label>
+                            <input type="date" id="yzBirthDate">
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="yzBirthTime">Doğum Saati</label>
+                            <input type="time" id="yzBirthTime">
+                        </div>
+                        <div class="field">
+                            <label for="yzBirthPlace">Doğum Yeri (İl / İlçe)</label>
+                            <input type="text" id="yzBirthPlace" placeholder="Örn: İstanbul / Bakırköy">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="yzIntent">Özel Niyet veya Odaklandığınız Konu</label>
+                        <input type="text" id="yzIntent" placeholder="Örn: Nasibim, kariyer yolum, aşk ve aile hayatım...">
+                    </div>
+
+                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#34d399; background:rgba(16, 42, 38, 0.45);">
+                        <strong style="color:#9df7cb;">🔒 Gizlilik ve Kişisel Verilerin Korunması (KVKK):</strong>
+                        Girdiğiniz tüm kişisel bilgiler (ad, anne/baba adı, doğum bilgileri ve niyetiniz) <strong>6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK)</strong> kapsamında tamamen gizli tutulur, hiçbir üçüncü kişi veya kurumla paylaşılmaz ve yalnızca size özel yıldızname yorumunun hazırlanması amacıyla anlık olarak işlenir.
+                    </div>
+
+                    <button type="button" class="btn-gold" id="btnAnalyzeYildizname" onclick="analyzeYildizname()">Yıldızname Yorumumu Oluştur</button>
+
+                    <div class="info-callout" id="yildiznameResult">
+                        Bilgilerinizi girerek yıldızname ve kadersel yol haritanızın detaylı, sayfa sayfa yorumunu alabilirsiniz.
+                    </div>
+                </div>
+            </section>
+
             <!-- 5. SİHİRLİ DEĞNEK -->
             <section id="view-wand" class="view-panel">
                 <div class="wand-stage wand-edge-blend">
@@ -2041,6 +2099,7 @@
             palm:   { name: 'El Falı', cost: 500 },
             tarot:  { name: 'Tarot', cost: 500 },
             natal:  { name: 'Doğum Haritası Analizi', cost: 500 },
+            yildizname: { name: 'Yıldızname', cost: 500 },
             wand:   { name: 'Sihirli Değnek Aktifleştirme', cost: 1200 }
         };
 
@@ -3473,6 +3532,125 @@
                 sum = String(sum).split('').reduce((acc, ch) => acc + Number(ch), 0);
             }
             return sum;
+        }
+
+        /* 4B. YILDIZNAME (Arka planda gizli Ebced ve Cifir hesabı + sayfa sayfa yorum) */
+        function calcCifirReduction(num) {
+            let n = Math.abs(Math.floor(Number(num) || 0));
+            while (n > 9) {
+                n = String(n).split('').reduce((acc, ch) => acc + Number(ch), 0);
+            }
+            return n || 9;
+        }
+
+        function calcCifirMatrix(fullName, motherName, fatherName, birthDateStr) {
+            const nameEbced = calcEbcedValue(fullName);
+            const motherEbced = calcEbcedValue(motherName);
+            const fatherEbced = fatherName ? calcEbcedValue(fatherName) : { total: 0, reduced: 0 };
+            const totalEbced = nameEbced.total + motherEbced.total + fatherEbced.total;
+            const elementIndex = totalEbced % 4; // 0: Ateş, 1: Toprak, 2: Hava, 3: Su
+            const elements = ['Ateş', 'Toprak', 'Hava', 'Su'];
+            const burcIndex = totalEbced % 12;
+            const yildizBurc = ZODIAC_NAMES_TR[burcIndex];
+            const cifirRoot = calcCifirReduction(totalEbced);
+            const cifirBirth = birthDateStr ? calcLifePath(birthDateStr) : calcCifirReduction(motherEbced.total);
+            const cifirCombined = calcCifirReduction(cifirRoot + cifirBirth);
+            const planetMap = ['Güneş', 'Ay', 'Jüpiter', 'Uranüs', 'Merkür', 'Venüs', 'Neptün', 'Satürn', 'Mars'];
+            const rulingPlanet = planetMap[(cifirCombined - 1) % 9];
+
+            return {
+                nameEbced: nameEbced.total,
+                motherEbced: motherEbced.total,
+                fatherEbced: fatherEbced.total,
+                totalEbced,
+                element: elements[elementIndex],
+                yildizBurc,
+                cifirRoot,
+                cifirCombined,
+                rulingPlanet
+            };
+        }
+
+        function sanitizeYildiznameOutput(rawText) {
+            const forbiddenRegex = /\b(yapay\s*zeka|ai|gemini|model|prompt|algoritma|arka\s*plan(da)?|ebced\s*hesab[ıi]|cifir\s*hesab[ıi]|hesapland[ıi]|hesaplama|kod)\b/gi;
+            return String(rawText || '')
+                .replace(/\*\*/g, '')
+                .replace(forbiddenRegex, '')
+                .replace(/\s+([.,!?;:])/g, '$1')
+                .replace(/\s{2,}/g, ' ')
+                .trim();
+        }
+
+        let isYildiznameRunning = false;
+
+        async function analyzeYildizname() {
+            if (!requireMember() || isYildiznameRunning) return;
+
+            const fullName = (document.getElementById('yzFullName').value || '').trim();
+            const motherName = (document.getElementById('yzMotherName').value || '').trim();
+            const fatherName = (document.getElementById('yzFatherName').value || '').trim();
+            const birthDate = (document.getElementById('yzBirthDate').value || '').trim();
+            const birthTime = (document.getElementById('yzBirthTime').value || '').trim();
+            const birthPlace = (document.getElementById('yzBirthPlace').value || '').trim();
+            const intent = (document.getElementById('yzIntent').value || '').trim();
+            const box = document.getElementById('yildiznameResult');
+            const btn = document.getElementById('btnAnalyzeYildizname');
+
+            if (!fullName || !motherName || !birthDate) {
+                box.innerHTML = 'Lütfen Adınız ve Soyadınız, Anne Adı ve Doğum Tarihi alanlarını eksiksiz doldurun.';
+                return;
+            }
+            if (!consumeServiceAccess('yildizname')) return;
+
+            isYildiznameRunning = true;
+            if (btn) btn.disabled = true;
+
+            let aiFinished = false;
+            try {
+                // Arka planda gizli Ebced ve Cifir hesaplamaları (üyeye gösterilmez)
+                const silentMatrix = calcCifirMatrix(fullName, motherName, fatherName, birthDate);
+
+                const sysPrompt =
+                    'Sen kadim bir yıldızname ustasısın. Kullanıcıya son derece derin, ağırbaşlı, samimi, akıcı ve umut veren Türkçe ile kapsamlı bir yıldızname yorumu yaz. ' +
+                    'Sana verilen arka plan değerlerini (element, burç, gezegen, sayısal kökler) gizli bir pusula olarak kullan; ANCAK yanıtında "ebced, cifir, hesaplandı, hesaplama, algoritma, yapay zeka, model, arka plan" kelimelerini ASLA kullanma ve bu hesapların yapıldığını üyeye hissettirme. ' +
+                    'Kişinin kadersel olaylarına, ruhsal doğasına, nasip ve kısmet kapılarına, ilişkilerine, sınavlarına ve büyük dönüşüm dönemlerine uzunca ve doyurucu paragraflarla değin. ' +
+                    'Yanıtını iki bölümde ver: önce 4 uzun paragraftan oluşan kapsamlı kadersel yorum, ardından tam olarak "NERİAH'IN SANA TAVSİYELERİ :" satırı ve altında 2 uzun tavsiye paragrafı. Yıldız (**) veya madde işareti kullanma.';
+
+                const usrPrompt =
+                    `Danışan: ${fullName} | Anne Adı: ${motherName}${fatherName ? ' | Baba Adı: ' + fatherName : ''} | ` +
+                    `Doğum Tarihi: ${birthDate}${birthTime ? ' | Saat: ' + birthTime : ''}${birthPlace ? ' | Yer: ' + birthPlace : ''} | ` +
+                    `Niyet: "${intent || 'Genel kadersel yol haritası, nasip ve yaşam akışı'}". ` +
+                    `[GİZLİ REFERANS - ASLA METİNDE İSİMLENDİRME: Toplam="${silentMatrix.totalEbced}", Element="${silentMatrix.element}", Burç="${silentMatrix.yildizBurc}", Gezegen="${silentMatrix.rulingPlanet}", Kök="${silentMatrix.cifirRoot}/${silentMatrix.cifirCombined}"]. ` +
+                    `Bu kadersel izleri doğrudan kişinin yaşamına, ilişkilerine, sınavlarına ve nasibine bağlayarak uzun paragraflarla yorumla.`;
+
+                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.88, topP: 0.94 })
+                    .finally(() => { aiFinished = true; });
+                await playZodiacPlanetSequence(box, () => aiFinished);
+                const rawAi = await aiPromise;
+
+                const cleaned = sanitizeYildiznameOutput(rawAi);
+                const splitMarker = /NER[İI]AH['’]?\s*IN\s+SANA\s+TAVS[İI]YELER[İI]\s*:?/i;
+                const parts = cleaned.split(splitMarker);
+
+                const mainParas = normalizeReadingParagraphs(parts[0] || cleaned);
+                const advParas = normalizeReadingParagraphs(parts[1] || '');
+
+                box.innerHTML = 'Yıldızname yorumun hazırlandı! Okuma ekranından sayfaları gezebilirsin.';
+                openReadingBook({
+                    title: `YILDIZNAME ANALİZİ • ${fullName.toUpperCase()}`,
+                    paragraphs: mainParas,
+                    adviceTitle: "NERİAH'IN SANA TAVSİYELERİ :",
+                    adviceParagraphs: advParas,
+                    sourceTab: 'yildizname',
+                    themeLabels: ['Kadersel Doğuş & Tabiat', 'Nasip, İlişkiler & Sınavlar', 'Dönüşüm & Açılan Kapılar', "NERİAH'ın Tavsiyesi"]
+                });
+            } catch (err) {
+                aiFinished = true;
+                box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
+            } finally {
+                isYildiznameRunning = false;
+                if (btn) btn.disabled = false;
+            }
         }
 
         /* 5. SİHİRLİ DEĞNEK */
