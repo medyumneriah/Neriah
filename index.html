@@ -518,8 +518,9 @@
             position: absolute;
             border-radius: 50%;
             background: radial-gradient(circle, #ffffff 0%, #fff4b8 45%, rgba(245, 198, 76, 0) 75%);
-            box-shadow: 0 0 8px rgba(255, 244, 184, 0.9), 0 0 16px rgba(192, 132, 252, 0.55);
-            animation: memberSparkPulse var(--ms-dur, 3.2s) ease-in-out var(--ms-delay, 0s) infinite;
+            box-shadow: 0 0 10px rgba(255, 244, 184, 0.95), 0 0 20px rgba(192, 132, 252, 0.72);
+            opacity: 0.85;
+            animation: memberSparkPulse var(--ms-dur, 2.8s) ease-in-out var(--ms-delay, 0s) infinite;
         }
         @keyframes memberSparkPulse {
             0%, 100% { opacity: 0.15; transform: translateY(0px) scale(0.65); }
@@ -1940,6 +1941,9 @@
         function safeStorageSet(key, val) {
             try { window.localStorage.setItem(key, val); return true; } catch (e) { return false; }
         }
+        function safeStorageRemove(key) {
+            try { window.localStorage.removeItem(key); } catch (e) {}
+        }
 
         function getMember() {
             try {
@@ -1951,7 +1955,7 @@
 
         function isMemberRegistered() {
             const m = getMember();
-            return Boolean(m && m.fullName && m.email && m.birthDate);
+            return Boolean((m && m.fullName && m.email && m.birthDate) || (window.__NERIAH_MEMBER_ACTIVE__ && memoryMemberFallback));
         }
 
         function getCreditBalance() {
@@ -2296,6 +2300,7 @@
 
             const memberData = { fullName, email, birthDate };
             memoryMemberFallback = memberData;
+            window.__NERIAH_MEMBER_ACTIVE__ = true;
             safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
 
             try { sendNewMemberNotification(memberData); } catch (err) {}
@@ -2313,8 +2318,8 @@
         window.registerMember = registerMember;
 
         function logoutMember() {
-            localStorage.removeItem(MEMBER_KEY);
-            localStorage.removeItem('neriah_natal_profile_v1');
+            safeStorageRemove(MEMBER_KEY);
+            safeStorageRemove('neriah_natal_profile_v1');
             document.getElementById('regFullName').value = '';
             document.getElementById('regEmail').value = '';
             document.getElementById('regBirthDate').value = '';
@@ -2327,9 +2332,9 @@
 
         function deleteAccountData() {
             if (!confirm('Üyelik bilgilerin ve kredi bakiyen bu cihazdan kalıcı olarak silinecek. Onaylıyor musun?')) return;
-            localStorage.removeItem(MEMBER_KEY);
-            localStorage.removeItem(CREDIT_KEY);
-            localStorage.removeItem('neriah_natal_profile_v1');
+            safeStorageRemove(MEMBER_KEY);
+            safeStorageRemove(CREDIT_KEY);
+            safeStorageRemove('neriah_natal_profile_v1');
             updateMembershipUI();
         }
 
@@ -3541,6 +3546,9 @@
                 });
             }
         });
+        if (document.readyState !== 'loading') {
+            try { initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
+        }
 
         function openMedyumNeriahInstagram(e) {
             const webUrl = 'https://www.instagram.com/medyumneriah/';
