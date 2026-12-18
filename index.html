@@ -497,30 +497,39 @@
             position: relative;
             z-index: 20;
         }
-        #view-membership, #view-membership * {
+        #view-membership {
+            position: relative;
+            z-index: 30;
             pointer-events: auto !important;
+        }
+        #view-membership, #view-membership * {
+            pointer-events: auto;
+        }
+        #view-membership .member-card-sparkles,
+        #view-membership .member-card-sparkles * {
+            pointer-events: none !important;
         }
         .welcome-member-card {
             isolation: isolate;
         }
-        .member-card-sparkles {
+                .member-card-sparkles {
             position: absolute;
             inset: 0;
             pointer-events: none !important;
-            z-index: 1;
+            z-index: 5;
             overflow: hidden;
         }
         .welcome-member-card > :not(.member-card-sparkles) {
             position: relative;
-            z-index: 2;
+            z-index: 10;
         }
         .member-spark-dot {
             position: absolute;
             border-radius: 50%;
-            background: radial-gradient(circle, #ffffff 0%, #fff4b8 45%, rgba(245, 198, 76, 0) 75%);
-            box-shadow: 0 0 10px rgba(255, 244, 184, 0.95), 0 0 20px rgba(192, 132, 252, 0.72);
-            opacity: 0.85;
-            animation: memberSparkPulse var(--ms-dur, 2.8s) ease-in-out var(--ms-delay, 0s) infinite;
+            background: radial-gradient(circle, #ffffff 0%, #fff4b8 48%, rgba(245, 198, 76, 0) 78%);
+            box-shadow: 0 0 12px rgba(255, 248, 196, 1), 0 0 24px rgba(216, 180, 254, 0.85);
+            opacity: 0.95;
+            animation: memberSparkPulse var(--ms-dur, 2.6s) ease-in-out var(--ms-delay, 0s) infinite;
         }
         @keyframes memberSparkPulse {
             0%, 100% { opacity: 0.15; transform: translateY(0px) scale(0.65); }
@@ -1314,7 +1323,7 @@
             width: 100vw;
             height: 100vh;
             pointer-events: none;
-            z-index: 6;
+            z-index: 1;
             overflow: hidden;
         }
         .neriah-twinkle-dot {
@@ -1477,7 +1486,7 @@
                 <div class="animated-membership-title" id="memberTitle">NERİAH ÜYELİK KAYDI</div>
                 <div class="card-sub" id="memberMeta" style="margin-bottom:16px;">Üyeliğini tamamladığın anda yukarıdaki tüm bölümler kilitsiz hale gelir ve kahve falı ekranı açılır.</div>
 
-                <div id="memberFormBox">
+                <form id="memberFormBox" onsubmit="event.preventDefault(); registerMember(event);">
                     <div class="field">
                         <label for="regFullName">✨ İsim Soyisim *</label>
                         <input type="text" id="regFullName" placeholder="Adın ve Soyadın" autocomplete="name">
@@ -1493,6 +1502,8 @@
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
                     <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
                 </div>
+
+                </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
                     <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px;"></div>
@@ -2258,19 +2269,27 @@
 
         function initMemberCardSparkles() {
             const host = document.getElementById('memberCardSparkles');
-            if (!host || host.dataset.ready === '1') return;
-            host.dataset.ready = '1';
+            if (!host) return;
+            host.innerHTML = '';
+            host.style.zIndex = '5';
+            host.style.pointerEvents = 'none';
             const frag = document.createDocumentFragment();
-            for (let i = 0; i < 28; i++) {
+            for (let i = 0; i < 42; i++) {
                 const dot = document.createElement('span');
                 dot.className = 'member-spark-dot';
-                const sz = (3 + Math.random() * 5.5).toFixed(1);
+                const sz = (4 + Math.random() * 7).toFixed(1);
+                dot.style.position = 'absolute';
                 dot.style.width = sz + 'px';
                 dot.style.height = sz + 'px';
-                dot.style.left = (4 + Math.random() * 92).toFixed(1) + '%';
-                dot.style.top = (4 + Math.random() * 92).toFixed(1) + '%';
-                dot.style.setProperty('--ms-dur', (2.2 + Math.random() * 3.2).toFixed(2) + 's');
-                dot.style.setProperty('--ms-delay', (-Math.random() * 4).toFixed(2) + 's');
+                dot.style.borderRadius = '50%';
+                dot.style.left = (3 + Math.random() * 94).toFixed(1) + '%';
+                dot.style.top = (3 + Math.random() * 94).toFixed(1) + '%';
+                dot.style.background = i % 3 === 0
+                    ? 'radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, rgba(168,125,255,0) 85%)'
+                    : 'radial-gradient(circle, #ffffff 0%, #fff3a8 55%, rgba(245,198,76,0) 85%)';
+                dot.style.boxShadow = '0 0 10px #fff8c4, 0 0 20px rgba(216,180,254,0.85)';
+                dot.style.setProperty('--ms-dur', (1.8 + Math.random() * 2.6).toFixed(2) + 's');
+                dot.style.setProperty('--ms-delay', (-Math.random() * 3).toFixed(2) + 's');
                 frag.appendChild(dot);
             }
             host.appendChild(frag);
@@ -2307,11 +2326,6 @@
 
             document.body.classList.remove('guest-locked');
             document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
-            const formBox = document.getElementById('memberFormBox');
-            const activeBox = document.getElementById('memberActiveBox');
-            if (formBox) formBox.style.display = 'none';
-            if (activeBox) activeBox.style.display = 'block';
-
             try { updateMembershipUI(); } catch (err) {}
             openTab('coffee');
         }
@@ -3511,10 +3525,15 @@
         document.addEventListener('DOMContentLoaded', function() {
             initNeriahAmbientLights();
             initMemberCardSparkles();
-            const regBtn = document.getElementById('btnRegisterMember');
-            if (regBtn && !regBtn.dataset.bound) {
-                regBtn.dataset.bound = '1';
-                regBtn.addEventListener('click', registerMember);
+            const regFormBox = document.getElementById('memberFormBox');
+            if (regFormBox && !regFormBox.dataset.enterBound) {
+                regFormBox.dataset.enterBound = '1';
+                regFormBox.addEventListener('keydown', function(ev) {
+                    if (ev.key === 'Enter') {
+                        ev.preventDefault();
+                        registerMember(ev);
+                    }
+                });
             }
 
             const fairyStage8D = document.getElementById('neriahFairyStage');
@@ -3547,7 +3566,7 @@
             }
         });
         if (document.readyState !== 'loading') {
-            try { initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
+            try { initNeriahAmbientLights(); initMemberCardSparkles(); updateMembershipUI(); } catch (e) {}
         }
 
         function openMedyumNeriahInstagram(e) {
@@ -3565,5 +3584,21 @@
         }
 
     </script>
+
+        window.addEventListener('DOMContentLoaded', function() {
+            const btn = document.getElementById('btnRegisterMember');
+            if (btn) {
+                const trigger = function(ev) {
+                    ev.preventDefault();
+                    ev.stopPropagation();
+                    if (typeof window.registerMember === 'function') {
+                        window.registerMember(ev);
+                    }
+                };
+                btn.addEventListener('click', trigger, true);
+            }
+            initMemberCardSparkles();
+        });
+
 </body>
 </html>
