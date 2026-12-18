@@ -508,6 +508,14 @@
         #view-membership .member-card-sparkles,
         #view-membership .member-card-sparkles * {
             pointer-events: none !important;
+            user-select: none !important;
+        }
+        #btnRegisterMember {
+            position: relative;
+            z-index: 40;
+            pointer-events: auto !important;
+            touch-action: manipulation !important;
+            cursor: pointer !important;
         }
         .welcome-member-card {
             isolation: isolate;
@@ -1500,8 +1508,10 @@
                         <input type="date" id="regBirthDate">
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="submit" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">ÜYELİĞİ TAMAMLA</button>
+                    <button type="button" id="btnRegisterMember" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);" onclick="registerMember()">ÜYELİĞİ TAMAMLA</button>
                 </div>
+
+                </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
                     <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px;"></div>
@@ -2272,21 +2282,28 @@
             host.style.zIndex = '5';
             host.style.pointerEvents = 'none';
             const frag = document.createDocumentFragment();
-            for (let i = 0; i < 42; i++) {
+            for (let i = 0; i < 54; i++) {
                 const dot = document.createElement('span');
                 dot.className = 'member-spark-dot';
-                const sz = (4 + Math.random() * 7).toFixed(1);
+                const isStar = i % 6 === 0;
+                const sz = (isStar ? 10 + Math.random() * 8 : 4.5 + Math.random() * 7.5).toFixed(1);
                 dot.style.position = 'absolute';
                 dot.style.width = sz + 'px';
                 dot.style.height = sz + 'px';
-                dot.style.borderRadius = '50%';
-                dot.style.left = (3 + Math.random() * 94).toFixed(1) + '%';
-                dot.style.top = (3 + Math.random() * 94).toFixed(1) + '%';
-                dot.style.background = i % 3 === 0
-                    ? 'radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, rgba(168,125,255,0) 85%)'
-                    : 'radial-gradient(circle, #ffffff 0%, #fff3a8 55%, rgba(245,198,76,0) 85%)';
-                dot.style.boxShadow = '0 0 10px #fff8c4, 0 0 20px rgba(216,180,254,0.85)';
-                dot.style.setProperty('--ms-dur', (1.8 + Math.random() * 2.6).toFixed(2) + 's');
+                dot.style.borderRadius = isStar ? '2px' : '50%';
+                dot.style.left = (2 + Math.random() * 96).toFixed(1) + '%';
+                dot.style.top = (2 + Math.random() * 96).toFixed(1) + '%';
+                dot.style.opacity = '0.95';
+                if (isStar) {
+                    dot.style.background = 'radial-gradient(circle, #ffffff 0%, #fde047 55%, rgba(245,198,76,0) 90%)';
+                    dot.style.transform = 'rotate(45deg)';
+                } else {
+                    dot.style.background = i % 3 === 0
+                        ? 'radial-gradient(circle, #ffffff 0%, #e9d5ff 55%, rgba(168,125,255,0) 88%)'
+                        : 'radial-gradient(circle, #ffffff 0%, #fff3a8 55%, rgba(245,198,76,0) 88%)';
+                }
+                dot.style.boxShadow = '0 0 12px #fff8c4, 0 0 24px rgba(216,180,254,0.92)';
+                dot.style.setProperty('--ms-dur', (1.6 + Math.random() * 2.4).toFixed(2) + 's');
                 dot.style.setProperty('--ms-delay', (-Math.random() * 3).toFixed(2) + 's');
                 frag.appendChild(dot);
             }
@@ -2331,8 +2348,6 @@
 
         function logoutMember() {
             safeStorageRemove(MEMBER_KEY);
-            memoryMemberFallback = null;
-            window.__NERIAH_MEMBER_ACTIVE__ = false;
             safeStorageRemove('neriah_natal_profile_v1');
             document.getElementById('regFullName').value = '';
             document.getElementById('regEmail').value = '';
@@ -3583,9 +3598,6 @@
             }, 900);
         }
 
-    </script>
-
-    <script>
         window.addEventListener('DOMContentLoaded', function() {
             const btn = document.getElementById('btnRegisterMember');
             if (btn) {
@@ -3597,9 +3609,10 @@
                     }
                 };
                 btn.addEventListener('click', trigger, true);
+                btn.addEventListener('pointerup', trigger, true);
             }
+            initMemberCardSparkles();
         });
     </script>
-
 </body>
 </html>
