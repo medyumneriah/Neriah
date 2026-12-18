@@ -1336,9 +1336,7 @@
             width: 100%;
         }
 
-        .ig-side-line { flex: 1; max-width: 140px; height: 1px; }
-        .ig-side-line.left { background: linear-gradient(90deg, rgba(229, 193, 88, 0) 0%, rgba(243, 220, 138, 0.55) 100%); }
-        .ig-side-line.right { background: linear-gradient(270deg, rgba(229, 193, 88, 0) 0%, rgba(243, 220, 138, 0.55) 100%); }
+        .ig-side-line { display: none !important; }
 
         .ig-icon-link {
             width: 48px;
@@ -1723,16 +1721,16 @@
             background: transparent !important;
             mix-blend-mode: screen;
             -webkit-mask-image:
-                radial-gradient(ellipse 64% 72% at 50% 48%, #000 22%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 92%),
-                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%),
-                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                radial-gradient(ellipse 40% 42% at 50% 50%, #000 18%, rgba(0,0,0,0.65) 42%, rgba(0,0,0,0.12) 66%, transparent 84%),
+                linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 14%, #000 28%, #000 72%, rgba(0,0,0,0.15) 86%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.15) 14%, #000 28%, #000 72%, rgba(0,0,0,0.15) 86%, transparent 100%);
             -webkit-mask-composite: source-in;
             mask-image:
-                radial-gradient(ellipse 64% 72% at 50% 48%, #000 22%, rgba(0,0,0,0.72) 48%, rgba(0,0,0,0.22) 72%, rgba(0,0,0,0) 92%),
-                linear-gradient(to bottom, transparent 0%, #000 16%, #000 84%, transparent 100%),
-                linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+                radial-gradient(ellipse 40% 42% at 50% 50%, #000 18%, rgba(0,0,0,0.65) 42%, rgba(0,0,0,0.12) 66%, transparent 84%),
+                linear-gradient(to right, transparent 0%, rgba(0,0,0,0.15) 14%, #000 28%, #000 72%, rgba(0,0,0,0.15) 86%, transparent 100%),
+                linear-gradient(to bottom, transparent 0%, rgba(0,0,0,0.15) 14%, #000 28%, #000 72%, rgba(0,0,0,0.15) 86%, transparent 100%);
             mask-composite: intersect;
-            filter: contrast(1.14) saturate(1.18) brightness(1.08);
+            filter: contrast(1.18) saturate(1.18) brightness(1.03);
         }
 
     
