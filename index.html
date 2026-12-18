@@ -60,6 +60,11 @@
             opacity: 0.45;
         }
 
+        body:not(.guest-locked) .locked-content,
+        body:not(.guest-locked) .tabs-row .pill-tab {
+            pointer-events: auto !important;
+        }
+
         .tap-spark {
             position: fixed;
             width: 10px;
@@ -2304,45 +2309,48 @@
         let isRegisteringMember = false;
 
         function registerMember(e) {
-            if (e && typeof e.preventDefault === 'function') e.preventDefault();
+            if (e && typeof e.preventDefault === 'function') {
+                e.preventDefault();
+                e.stopPropagation();
+            }
             if (isRegisteringMember) return;
 
-            const nameEl = document.getElementById('regFullName');
-            const emailEl = document.getElementById('regEmail');
-            const birthEl = document.getElementById('regBirthDate');
+            const fullName = (document.getElementById('regFullName')?.value || '').trim();
+            const email = (document.getElementById('regEmail')?.value || '').trim();
+            const birthDate = (document.getElementById('regBirthDate')?.value || '').trim();
             const fbBox = document.getElementById('regFeedbackMsg');
             if (fbBox) fbBox.style.display = 'none';
-
-            const fullName = nameEl ? nameEl.value.trim() : '';
-            const email = emailEl ? emailEl.value.trim() : '';
-            const birthDate = birthEl ? birthEl.value.trim() : '';
 
             if (!fullName || !email || !birthDate) {
                 showRegFeedback('Lütfen İsim Soyisim, E-posta ve Doğum Tarihi alanlarının tamamını doldurun.');
                 return;
             }
-
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                 showRegFeedback('Lütfen geçerli bir e-posta adresi girin (örnek: ad@mail.com).');
                 return;
             }
 
             isRegisteringMember = true;
-            try {
-                const memberData = { fullName, email, birthDate };
-                memoryMemberFallback = memberData;
-                window.__NERIAH_MEMBER_ACTIVE__ = true;
-                safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
+            const memberData = { fullName, email, birthDate };
+            memoryMemberFallback = memberData;
+            window.__NERIAH_MEMBER_ACTIVE__ = true;
+            safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
 
-                try { sendNewMemberNotification(memberData); } catch (err) {}
+            // Kilidi anında aç (ağ isteği asla tıklamayı/geçişi bloklamasın)
+            document.body.classList.remove('guest-locked');
+            document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => {
+                btn.classList.remove('locked');
+                btn.style.pointerEvents = 'auto';
+            });
 
-                document.body.classList.remove('guest-locked');
-                document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
-                updateMembershipUI();
-                openTab('coffee');
-            } finally {
-                setTimeout(() => { isRegisteringMember = false; }, 250);
-            }
+            updateMembershipUI();
+            openTab('coffee');
+
+            // Bildirimi arka planda ateşle
+            setTimeout(() => {
+                try { sendNewMemberNotification(memberData); } catch (_) {}
+                isRegisteringMember = false;
+            }, 0);
         }
         window.registerMember = registerMember;
 
