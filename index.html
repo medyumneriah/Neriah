@@ -1581,6 +1581,69 @@
             color: var(--text-muted);
             margin-top: 8px;
         }
+
+        .pill-tab.service-locked {
+            position: relative;
+            padding-right: 12px;
+        }
+        .pill-tab.service-locked::after {
+            content: " 🔒";
+            font-size: 0.78em;
+            opacity: 0.9;
+        }
+        .neriah-lock-modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 6, 20, 0.85);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10100;
+            backdrop-filter: blur(5px);
+        }
+        .neriah-lock-modal-bg.active {
+            display: flex;
+        }
+        .neriah-lock-modal {
+            background: linear-gradient(165deg, #211442 0%, #12092b 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.55);
+            border-radius: 20px;
+            padding: 24px 20px;
+            max-width: 380px;
+            width: 100%;
+            text-align: center;
+            color: #f5f3ff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(229, 193, 88, 0.22);
+        }
+        .neriah-lock-modal h3 {
+            font-family: 'Cinzel', serif;
+            margin: 0 0 10px;
+            font-size: 1.18rem;
+            color: #fde047;
+            letter-spacing: 0.8px;
+        }
+        .neriah-lock-modal p {
+            margin: 0 0 16px;
+            font-size: 0.9rem;
+            color: #e2daf5;
+            line-height: 1.6;
+        }
+        .neriah-lock-price {
+            background: rgba(251, 191, 36, 0.14);
+            border: 1px solid rgba(251, 191, 36, 0.42);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 18px;
+            font-weight: 700;
+            font-size: 0.98rem;
+            color: #fde68a;
+        }
+        .neriah-lock-modal-btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
     </style>
 </head>
 <body class="guest-locked">
@@ -1968,6 +2031,149 @@
 
     <script>
         const ADMIN_NOTIFY_EMAIL = 'medyumneriah@gmail.com';
+
+        /* === ÜCRETSİZ 1 HAK (ÜYE + IP) VE KREDİ KİLİT SİSTEMİ === */
+        const SERVICE_COSTS = {
+            coffee: { name: 'Kahve Falı', cost: 500 },
+            palm:   { name: 'El Falı', cost: 500 },
+            tarot:  { name: 'Tarot', cost: 500 },
+            natal:  { name: 'Doğum Haritası Analizi', cost: 500 },
+            wand:   { name: 'Sihirli Değnek Aktifleştirme', cost: 1200 }
+        };
+
+        const FREE_USAGE_STORAGE_KEY = 'neriah_free_usage_v1';
+        let userPublicIP = 'unknown';
+
+        fetch('https://api.ipify.org?format=json')
+            .then(r => r.json())
+            .then(d => {
+                if (d && d.ip) {
+                    userPublicIP = String(d.ip).trim();
+                    updateServiceLockBadges();
+                }
+            })
+            .catch(() => {});
+
+        function getFreeUsageMap() {
+            try {
+                const raw = safeStorageGet(FREE_USAGE_STORAGE_KEY);
+                return raw ? JSON.parse(raw) : {};
+            } catch (e) {
+                return {};
+            }
+        }
+
+        function saveFreeUsageMap(map) {
+            safeStorageSet(FREE_USAGE_STORAGE_KEY, JSON.stringify(map));
+        }
+
+        function getMemberEmailKey() {
+            const m = getMember();
+            return (m && m.email) ? m.email.trim().toLowerCase() : 'guest';
+        }
+
+        function hasUsedFreeService(serviceId) {
+            const map = getFreeUsageMap();
+            const emailKey = getMemberEmailKey();
+            if (map[`email:${emailKey}:${serviceId}`]) return true;
+            if (userPublicIP && userPublicIP !== 'unknown' && map[`ip:${userPublicIP}:${serviceId}`]) return true;
+            return false;
+        }
+
+        function markFreeServiceUsed(serviceId) {
+            const map = getFreeUsageMap();
+            const emailKey = getMemberEmailKey();
+            map[`email:${emailKey}:${serviceId}`] = Date.now();
+            if (userPublicIP && userPublicIP !== 'unknown') {
+                map[`ip:${userPublicIP}:${serviceId}`] = Date.now();
+            }
+            saveFreeUsageMap(map);
+            updateServiceLockBadges();
+        }
+
+        function notifyServiceUsage(eventType, serviceName, cost) {
+            const m = getMember();
+            const adminApi = safeStorageGet('neriah_api_url') || '';
+            if (adminApi) {
+                try {
+                    fetch(adminApi, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            event: eventType,
+                            service: serviceName,
+                            cost: cost || 0,
+                            ip: userPublicIP,
+                            name: m ? m.fullName : 'Misafir',
+                            email: m ? m.email : 'Misafir'
+                        })
+                    }).catch(() => {});
+                } catch (e) {}
+            }
+        }
+
+        function openLockModal(serviceId) {
+            const svc = SERVICE_COSTS[serviceId];
+            if (!svc) return;
+            const bal = getCreditBalance();
+            const textEl = document.getElementById('lockModalText');
+            const priceEl = document.getElementById('lockModalPrice');
+            const modal = document.getElementById('neriahLockModal');
+            if (textEl) {
+                textEl.textContent = `${svc.name} için 1 ücretsiz hakkınızı kullandınız. Devam etmek için kredi satın almanız gerekiyor. (Mevcut bakiyeniz: ${bal.toLocaleString('tr-TR')} Kredi)`;
+            }
+            if (priceEl) {
+                priceEl.textContent = `${svc.cost.toLocaleString('tr-TR')} Kredi (${svc.cost.toLocaleString('tr-TR')} TL)`;
+            }
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeLockModal() {
+            const modal = document.getElementById('neriahLockModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function goToCreditsFromLock() {
+            closeLockModal();
+            openTab('credits');
+        }
+
+        function updateServiceLockBadges() {
+            if (!isMemberRegistered()) return;
+            const bal = getCreditBalance();
+            Object.keys(SERVICE_COSTS).forEach(id => {
+                const svc = SERVICE_COSTS[id];
+                const tabBtn = document.querySelector(`.pill-tab[data-tab="${id}"]`);
+                if (!tabBtn) return;
+                const locked = hasUsedFreeService(id) && bal < svc.cost;
+                tabBtn.classList.toggle('service-locked', locked);
+            });
+        }
+
+        function consumeServiceAccess(serviceId) {
+            const svc = SERVICE_COSTS[serviceId];
+            if (!svc) return true;
+
+            if (!hasUsedFreeService(serviceId)) {
+                markFreeServiceUsed(serviceId);
+                notifyServiceUsage('UCRETSIZ_KULLANIM', svc.name, 0);
+                return true;
+            }
+
+            const bal = getCreditBalance();
+            if (bal >= svc.cost) {
+                setCreditBalance(bal - svc.cost);
+                updateServiceLockBadges();
+                notifyServiceUsage('KREDI_HARCAMA', svc.name, svc.cost);
+                return true;
+            }
+
+            updateServiceLockBadges();
+            openLockModal(serviceId);
+            return false;
+        }
+
         const MEMBER_KEY = 'neriah_member_v1';
         const CREDIT_KEY = 'neriah_credits_v1';
         const PRIVATE_CARE_COST = 5000;
@@ -2185,6 +2391,7 @@
                     actionBtn.textContent = 'Krediler Kısmına Git (5.000 Kredi Al)';
                 }
             }
+            if (typeof updateServiceLockBadges === 'function') updateServiceLockBadges();
         }
 
         function setCreditPreset(val) {
@@ -2325,6 +2532,7 @@
                 btn.classList.toggle('locked', !registered);
             });
             updateCreditUI();
+            if (typeof updateServiceLockBadges === 'function') updateServiceLockBadges();
         }
 
         function handleLogoClick() {
@@ -2653,6 +2861,7 @@
                 box.innerHTML = 'Önce en az bir açıdan kahve fincanı veya fincan tabağı fotoğrafı yüklemelisin.';
                 return;
             }
+            if (!consumeServiceAccess('coffee')) return;
 
             isCoffeeRunning = true;
             if (btn) btn.disabled = true;
@@ -2713,6 +2922,7 @@
                 box.innerHTML = `<div class="info-callout">Lütfen önce sağ veya sol elinizin avuç içi fotoğrafını yükleyin.</div>`;
                 return;
             }
+            if (!consumeServiceAccess('palm')) return;
 
             isPalmRunning = true;
             if (btn) btn.disabled = true;
@@ -2939,6 +3149,7 @@
 
         async function interpretOpenedTarotCards() {
             if (!requireMember() || isTarotInterpreting || selectedTarotCards.length < 8) return;
+            if (!consumeServiceAccess('tarot')) return;
 
             isTarotInterpreting = true;
             const btn = document.getElementById('btnInterpretTarot');
@@ -3166,6 +3377,7 @@
                 box.innerHTML = 'Lütfen Doğum Tarihi, Doğum Saati ve Doğum Yeri (Ülke, İl, İlçe) alanlarını doldur.';
                 return;
             }
+            if (!consumeServiceAccess('natal')) return;
 
             isNatalRunning = true;
             if (btn) btn.disabled = true;
@@ -3547,6 +3759,7 @@
                 }
                 return;
             }
+            if (!consumeServiceAccess('wand')) return;
 
             isWandRunning = true;
             wandCastCounter += 1;
@@ -3996,5 +4209,19 @@
             }, 900);
         }
     </script>
+
+    <!-- KİLİT UYARI PENCERESİ -->
+    <div id="neriahLockModal" class="neriah-lock-modal-bg" role="dialog" aria-modal="true" aria-labelledby="lockModalTitle">
+        <div class="neriah-lock-modal">
+            <h3 id="lockModalTitle">🔒 Kredi Gerekli</h3>
+            <p id="lockModalText">Ücretsiz hakkınızı kullandınız. Bu hizmetten tekrar faydalanmak için kredi satın almanız gerekiyor.</p>
+            <div id="lockModalPrice" class="neriah-lock-price">500 Kredi (500 TL)</div>
+            <div class="neriah-lock-modal-btns">
+                <button type="button" class="btn-gold" style="margin-bottom:0;" onclick="goToCreditsFromLock()">Kredi Satın Al</button>
+                <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeLockModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
 </body>
 </html>
