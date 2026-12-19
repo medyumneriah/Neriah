@@ -4967,7 +4967,24 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     if (nat && nat.dateVal) return String(nat.dateVal).trim();
                 }
             } catch (e) {}
+            try {
+                const domIds = ['regBirthDate', 'natDate', 'yzBirthDate', 'numBirthDate'];
+                for (const id of domIds) {
+                    const el = document.getElementById(id);
+                    if (el && el.value && el.value.trim()) return el.value.trim();
+                }
+            } catch (e) {}
             return '';
+        }
+
+        function autofillMemberBirthDateFields(birthDateVal) {
+            const val = String(birthDateVal || '').trim();
+            if (!val) return;
+            const isoVal = /^\d{4}-\d{2}-\d{2}/.test(val) ? val.slice(0, 10) : val;
+            ['regBirthDate', 'natDate', 'yzBirthDate', 'numBirthDate'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el && !el.value) el.value = isoVal;
+            });
         }
 
         function formatBirthDateTR(dateStr) {
@@ -5399,10 +5416,13 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 if (formBox) formBox.style.display = 'none';
                 if (activeBox) activeBox.style.display = 'block';
                 const resolvedBirthDate = resolveMemberBirthDate(m);
-                if (resolvedBirthDate && m.birthDate !== resolvedBirthDate) {
-                    m.birthDate = resolvedBirthDate;
-                    memoryMemberFallback = m;
-                    safeStorageSet(MEMBER_KEY, JSON.stringify(m));
+                if (resolvedBirthDate) {
+                    if (m.birthDate !== resolvedBirthDate) {
+                        m.birthDate = resolvedBirthDate;
+                        memoryMemberFallback = m;
+                        safeStorageSet(MEMBER_KEY, JSON.stringify(m));
+                    }
+                    autofillMemberBirthDateFields(resolvedBirthDate);
                 }
                 if (summaryCard) {
                     summaryCard.innerHTML = `
