@@ -3642,13 +3642,54 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
         function deleteAccountData() {
             if (!confirm('Üyelik bilgilerin ve kredi bakiyen bu cihazdan kalıcı olarak silinecek. Onaylıyor musun?')) return;
+            const prevMember = getMember();
+            const prevEmail = (prevMember && prevMember.email) ? prevMember.email.trim().toLowerCase() : '';
+
+            // Bellek değişkenlerini ve oturum kilidini sıfırla
             memoryMemberFallback = null;
             window.__NERIAH_MEMBER_ACTIVE__ = false;
             memoryCreditFallback = 0;
+
+            // Üyelik, kredi, harita ve kilit verilerini cihazdan tamamen sil
             safeStorageRemove(MEMBER_KEY);
             safeStorageRemove(CREDIT_KEY);
             safeStorageRemove('neriah_natal_profile_v1');
+            safeStorageRemove(YILDIZNAME_SAVED_KEY);
+            safeStorageRemove(UNLOCK_ONCE_KEY);
+            safeStorageRemove(FREE_USAGE_STORAGE_KEY);
+            if (prevEmail) {
+                safeStorageRemove(`${WAND_UNLOCK_KEY}:${prevEmail}`);
+            }
+
+            // Her ihtimale karşı tarayıcıdaki tüm neriah_ önekli kayıtları temizle
+            try {
+                const keysToRemove = [];
+                for (let i = 0; i < window.localStorage.length; i++) {
+                    const k = window.localStorage.key(i);
+                    if (k && k.startsWith('neriah_') && k !== 'neriah_api_url') {
+                        keysToRemove.push(k);
+                    }
+                }
+                keysToRemove.forEach(k => window.localStorage.removeItem(k));
+            } catch (e) {}
+
+            // Önceki form alanlarını ve sonuç ekranlarını temizle
+            const fName = document.getElementById('regFullName');
+            const fEmail = document.getElementById('regEmail');
+            const fBirth = document.getElementById('regBirthDate');
+            if (fName) fName.value = '';
+            if (fEmail) fEmail.value = '';
+            if (fBirth) fBirth.value = '';
+            const wandRes = document.getElementById('wandResult');
+            if (wandRes) { wandRes.style.display = 'none'; wandRes.innerHTML = ''; }
+            const palmRes = document.getElementById('palmResult');
+            if (palmRes) { palmRes.style.display = 'none'; palmRes.innerHTML = ''; }
+            const yzRes = document.getElementById('yildiznameResult');
+            if (yzRes) { yzRes.innerHTML = '<div class="info-callout">Bilgilerinizi girerek size özel uzun ve detaylı Yıldızname yorumunuzu oluşturabilirsiniz.</div>'; }
+
+            // Üyelik ekranını ilk kez giriş yapılıyormuş gibi kilitle ve yönlendir
             updateMembershipUI();
+            openTab('membership');
         }
 
         function requireMember() {
