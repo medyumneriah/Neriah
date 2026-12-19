@@ -3025,6 +3025,77 @@
             height: 20px;
             flex-shrink: 0;
         }
+        /* === ÜYELİK SAYFASI DÜZENİ (KOMPAKT & NİZAMİ) === */
+        #view-membership .welcome-member-card {
+            max-width: 460px;
+            margin: 0 auto 14px;
+            padding: 16px 18px 14px;
+            border-radius: 18px;
+        }
+        #view-membership .membership-top-row {
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+        }
+        #view-membership .animated-membership-title.centered {
+            font-size: 1.28rem;
+            letter-spacing: 2px;
+            margin-bottom: 4px;
+        }
+        #view-membership .membership-sub-centered {
+            font-size: 0.82rem;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+        #view-membership .field {
+            margin-bottom: 10px;
+        }
+        #view-membership .field label {
+            min-height: 16px;
+            font-size: 0.78rem;
+            margin-bottom: 4px;
+        }
+        #view-membership .field input {
+            height: 40px;
+            font-size: 0.86rem;
+            border-radius: 11px;
+        }
+        #view-membership .pwd-hint-text {
+            font-size: 0.7rem;
+            margin-top: 3px;
+            line-height: 1.25;
+        }
+        #view-membership .btn-gold {
+            padding: 11px 16px;
+            font-size: 0.92rem;
+            margin-top: 4px;
+            margin-bottom: 2px;
+            border-radius: 11px;
+        }
+        #view-membership .auth-switch-row {
+            margin-top: 8px;
+            font-size: 0.8rem;
+        }
+        #view-membership .neriah-ig-footer {
+            margin-top: 12px;
+            gap: 12px;
+        }
+        #view-membership .neriah-ig-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 13px;
+        }
+        #view-membership .neriah-ig-btn svg {
+            width: 22px;
+            height: 22px;
+        }
+        #view-membership #memberActiveBox {
+            margin-bottom: 2px !important;
+        }
+        #view-membership #memberSummaryCard {
+            padding: 14px 14px;
+            margin-bottom: 10px !important;
+        }
+
         .membership-hamburger-lines span {
             display: block;
             width: 100%;
@@ -3109,7 +3180,6 @@
                 <div class="membership-top-row">
                     <div class="brand-logo" onclick="handleLogoClick()">NERİAH</div>
                     <div class="membership-top-right">
-                        <span class="membership-top-signup">ÜYE OL</span>
                         <span class="membership-hamburger-lines" aria-hidden="true">
                             <span></span>
                             <span></span>
@@ -4093,7 +4163,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
         function isMemberRegistered() {
             const m = getMember();
-            return Boolean((m && m.fullName && m.email && m.birthDate) || (window.__NERIAH_MEMBER_ACTIVE__ && memoryMemberFallback));
+            return Boolean((m && m.fullName && m.email) || (window.__NERIAH_MEMBER_ACTIVE__ && memoryMemberFallback));
         }
 
         function getCreditBalance() {
