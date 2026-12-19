@@ -3260,6 +3260,244 @@
             overflow: visible !important;
         }
 
+
+        /* === ANASAYFA (HOME) STİLLERİ === */
+        .home-hero-card {
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 82% 14%, rgba(192, 132, 252, 0.24) 0%, rgba(229, 193, 88, 0.14) 40%, rgba(20, 12, 51, 0.96) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.5);
+            border-radius: 22px;
+            padding: 28px 22px 24px;
+            margin-bottom: 18px;
+            text-align: center;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5), inset 0 0 32px rgba(168, 125, 255, 0.14);
+        }
+        .home-hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            background: rgba(229, 193, 88, 0.14);
+            border: 1px solid rgba(243, 220, 138, 0.5);
+            color: #fde047;
+            font-size: 0.74rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+            margin-bottom: 14px;
+        }
+        .home-hero-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.52rem;
+            font-weight: 900;
+            letter-spacing: 1.2px;
+            color: #fde047;
+            text-shadow: 0 0 18px rgba(253, 224, 71, 0.35);
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+        .home-hero-sub {
+            font-size: 0.92rem;
+            color: #e9e2ff;
+            line-height: 1.65;
+            max-width: 660px;
+            margin: 0 auto 20px;
+        }
+        .home-hero-actions {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .home-section-head {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 6px 0 14px;
+            flex-wrap: wrap;
+        }
+        .home-section-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.14rem;
+            font-weight: 800;
+            color: #fde047;
+            letter-spacing: 0.8px;
+        }
+        .home-section-sub {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 16px;
+        }
+        .home-services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 12px;
+        }
+        .home-service-card {
+            background: rgba(16, 9, 38, 0.88);
+            border: 1px solid rgba(229, 193, 88, 0.28);
+            border-radius: 16px;
+            padding: 16px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.18s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+            text-align: left;
+            color: var(--text-main);
+        }
+        .home-service-card:hover {
+            transform: translateY(-2px);
+            border-color: rgba(253, 224, 71, 0.78);
+            box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 18px rgba(229, 193, 88, 0.18);
+        }
+        .home-service-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .home-service-icon {
+            font-size: 1.45rem;
+            line-height: 1;
+        }
+        .home-service-tag {
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 3px 9px;
+            border-radius: 999px;
+            background: rgba(229, 193, 88, 0.14);
+            border: 1px solid rgba(229, 193, 88, 0.42);
+            color: #f3dc8a;
+            white-space: nowrap;
+        }
+        .home-service-tag.free {
+            background: rgba(52, 211, 153, 0.14);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #9df7cb;
+        }
+        .home-service-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #f3dc8a;
+        }
+        .home-service-desc {
+            font-size: 0.81rem;
+            color: #d8d0ec;
+            line-height: 1.52;
+        }
+        .home-trust-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 12px;
+        }
+        .home-trust-card {
+            background: rgba(16, 9, 38, 0.86);
+            border: 1px solid rgba(192, 132, 252, 0.28);
+            border-left: 3.5px solid var(--gold);
+            border-radius: 15px;
+            padding: 16px 15px;
+        }
+        .home-trust-card h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 0.94rem;
+            color: #fde047;
+            margin-bottom: 6px;
+        }
+        .home-trust-card p {
+            font-size: 0.83rem;
+            color: #e2daf5;
+            line-height: 1.6;
+        }
+        .home-team-box {
+            background: linear-gradient(155deg, rgba(46, 23, 98, 0.55) 0%, rgba(16, 9, 38, 0.95) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.42);
+            border-radius: 18px;
+            padding: 20px 18px;
+        }
+        .home-team-pillars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 10px;
+            margin-top: 14px;
+        }
+        .home-team-pillar {
+            background: rgba(11, 6, 29, 0.78);
+            border: 1px solid rgba(229, 193, 88, 0.24);
+            border-radius: 12px;
+            padding: 12px;
+        }
+        .home-team-pillar strong {
+            display: block;
+            color: #f3dc8a;
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+        .home-team-pillar span {
+            font-size: 0.79rem;
+            color: #d8d0ec;
+            line-height: 1.48;
+        }
+        .home-contact-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            background: radial-gradient(circle at 12% 50%, rgba(229, 193, 88, 0.16) 0%, rgba(24, 15, 54, 0.96) 68%);
+            border: 1.5px solid rgba(243, 220, 138, 0.45);
+            border-radius: 18px;
+            padding: 20px 18px;
+        }
+        .home-contact-info h4 {
+            font-family: 'Cinzel', serif;
+            font-size: 1.04rem;
+            color: #fde047;
+            margin-bottom: 5px;
+        }
+        .home-contact-info p {
+            font-size: 0.84rem;
+            color: #e2daf5;
+            line-height: 1.55;
+            max-width: 520px;
+        }
+        .home-social-btns {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .home-ig-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #e7c35a 0%, #c8a037 100%);
+            color: #160e2e;
+            font-weight: 800;
+            font-size: 0.86rem;
+            text-decoration: none;
+            box-shadow: 0 8px 20px rgba(229, 193, 88, 0.28);
+        }
+        .home-wa-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 11px 18px;
+            border-radius: 12px;
+            background: rgba(52, 211, 153, 0.16);
+            border: 1px solid rgba(52, 211, 153, 0.55);
+            color: #9df7cb;
+            font-weight: 700;
+            font-size: 0.86rem;
+            text-decoration: none;
+        }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -3316,6 +3554,7 @@
         </header>
 
         <nav class="tabs-row" id="mainTabsRow" aria-label="Ana Bölümler">
+            <button type="button" class="pill-tab" data-tab="home" id="tabHomeBtn" onclick="tryOpenTab('home')" style="border-color:rgba(253,224,71,0.62); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fff6c2; font-weight:700; box-shadow:0 0 10px rgba(243,220,138,0.22);">Anasayfa</button>
             <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Kahve Falı</button>
             <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">El Falı</button>
             <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Tarot Destesi</button>
@@ -3493,6 +3732,198 @@
         </section>
 
         <div class="locked-content">
+            <!-- 0. ANASAYFA -->
+            <section id="view-home" class="view-panel">
+                <div class="home-hero-card">
+                    <div class="home-hero-badge">✦ NERİAH • Spiritüel Rehberlik Platformu</div>
+                    <h1 class="home-hero-title" id="homeWelcomeTitle">Hoş Geldin</h1>
+                    <p class="home-hero-sub">
+                        Astroloji, yıldızname, tarot, kahve falı, el falı, numeroloji ve rüya tabiri alanlarında
+                        size özel hazırlanan analizlerle yolculuğunuza ışık tutuyoruz.
+                        Tüm yorumlar arka planda <strong>gerçek bir ekip</strong> tarafından titizlikle ele alınır ve
+                        kişisel gizliliğiniz en üst düzeyde korunur.
+                    </p>
+                    <div class="home-hero-actions">
+                        <button type="button" class="btn-gold" style="width:auto; margin-bottom:0; padding:12px 22px;" onclick="document.getElementById('homeServicesSection').scrollIntoView({behavior:'smooth'});">Hizmetlerimizi İncele</button>
+                        <button type="button" class="btn-dark-gold" style="width:auto; margin-bottom:0; padding:12px 20px;" onclick="handlePrivateCareTabClick()">Özel Bakım Al</button>
+                    </div>
+                </div>
+
+                <!-- HİZMETLERİMİZ -->
+                <div class="main-card" id="homeServicesSection">
+                    <div class="home-section-head">
+                        <div class="home-section-title">✦ Verdiğimiz Hizmetler</div>
+                    </div>
+                    <div class="home-section-sub">
+                        Aşağıdaki kartlara dokunarak doğrudan ilgili bakım sekmesine geçebilirsiniz. Yeni üyelerimiz için <strong>Kahve Falı</strong> ve <strong>Sihirli Değnek</strong> ilk kullanımda ücretsizdir.
+                    </div>
+                    <div class="home-services-grid">
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('coffee')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">☕</span>
+                                <span class="home-service-tag free">İlk Hak Ücretsiz</span>
+                            </div>
+                            <div class="home-service-name">Kahve Falı</div>
+                            <div class="home-service-desc">4 farklı açıdan fincan ve tabak fotoğraflarınız niyetinizle birlikte incelenir.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('wand')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">✨</span>
+                                <span class="home-service-tag free">İlk Hak Ücretsiz</span>
+                            </div>
+                            <div class="home-service-name">Sihirli Değnek</div>
+                            <div class="home-service-desc">Aklınızdaki soruyu sorun; doğrudan sorunuzun özüne inen detaylı bir yanıt ve tavsiye alın.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('tarot')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">🃏</span>
+                                <span class="home-service-tag">500 Kredi</span>
+                            </div>
+                            <div class="home-service-name">Tarot Destesi</div>
+                            <div class="home-service-desc">Büyük ve Küçük Arkana kartlarıyla pozisyon bazlı derinlikli tarot açılımı ve yorum.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('palm')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">✋</span>
+                                <span class="home-service-tag">500 Kredi</span>
+                            </div>
+                            <div class="home-service-name">El Falı</div>
+                            <div class="home-service-desc">Sağ ve sol elinizin avuç içi çizgileri karakter ve yaşam akışı odağında yorumlanır.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('natal')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">🌌</span>
+                                <span class="home-service-tag">500 Kredi</span>
+                            </div>
+                            <div class="home-service-name">Doğum Haritası</div>
+                            <div class="home-service-desc">Güneş, Yükselen (ASC) ve Tepe Noktası (MC) yerleşimleriyle kapsamlı harita analizi.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('yildizname')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">۞</span>
+                                <span class="home-service-tag">2.000 Kredi</span>
+                            </div>
+                            <div class="home-service-name">Yıldızname</div>
+                            <div class="home-service-desc">Klasik ilm-i nücum, büyük ebced, mizaç analizi ve 3 özel soru hakkıyla tam rapor.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('numerology')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">🔢</span>
+                                <span class="home-service-tag">500 Kredi</span>
+                            </div>
+                            <div class="home-service-name">Numeroloji</div>
+                            <div class="home-service-desc">Ad soyad ve doğum tarihinizle yaşam yolu, kader ve ruh arzusu sayılarınızın analizi.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('katina')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">🌙</span>
+                                <span class="home-service-tag">500 Kredi</span>
+                            </div>
+                            <div class="home-service-name">Katina Falı</div>
+                            <div class="home-service-desc">Aşk, kalp bağları ve yakın gelecek için kadim Katina destesinden kart açılımı.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('dream')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">💤</span>
+                                <span class="home-service-tag free">Ücretsiz</span>
+                            </div>
+                            <div class="home-service-name">Rüya Tabiri</div>
+                            <div class="home-service-desc">Yazılı veya sesli olarak anlattığınız rüyaların yazılı ve sesli mistik tabiri.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="handlePrivateCareTabClick()" style="border-color:rgba(253,224,71,0.58); background:linear-gradient(155deg, rgba(88,28,135,0.42), rgba(16,9,38,0.94));">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">👑</span>
+                                <span class="home-service-tag">Özel Hizmet</span>
+                            </div>
+                            <div class="home-service-name">Özel Bakım</div>
+                            <div class="home-service-desc">Birebir ve kapsamlı özel danışmanlık talepleriniz için WhatsApp üzerinden doğrudan iletişim.</div>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- GERÇEK EKİP VURGUSU -->
+                <div class="main-card">
+                    <div class="home-team-box">
+                        <div class="home-section-title" style="margin-bottom:8px;">✦ Arka Planda Gerçek Bir Ekip Var</div>
+                        <p style="font-size:0.88rem; color:#e9e2ff; line-height:1.68;">
+                            NERİAH olarak size sıradan, kopyala-yapıştır ya da otomatik kalıp cümleler sunmuyoruz.
+                            Her bir bakım talebiniz; arka planda <strong>astroloji, yıldızname, tarot, kahve falı ve enerji yorumculuğu</strong>
+                            alanında çalışan <strong>gerçek bir ekip</strong> tarafından incelenerek size özel olarak hazırlanır.
+                        </p>
+                        <div class="home-team-pillars">
+                            <div class="home-team-pillar">
+                                <strong>Kişiye Özel İnceleme</strong>
+                                <span>Gönderdiğiniz fotoğraf, soru ve doğum bilgileriniz yalnızca sizin için okunur.</span>
+                            </div>
+                            <div class="home-team-pillar">
+                                <strong>Uzman Bakış Açısı</strong>
+                                <span>Geleneksel kaynaklar ve modern yorumlama dili dengeli bir üslupla birleştirilir.</span>
+                            </div>
+                            <div class="home-team-pillar">
+                                <strong>Şeffaf ve Güvenilir Süreç</strong>
+                                <span>Tüm bakımlarınıza dilediğiniz zaman <em>Bakım Arşivim</em> sekmesinden ulaşabilirsiniz.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GİZLİLİK VE GÜVENLİK -->
+                <div class="main-card">
+                    <div class="home-section-title" style="margin-bottom:6px;">🔒 Gizliliğiniz Bizim İçin Kutsaldır</div>
+                    <div class="home-section-sub">
+                        Kişisel verilerinizi, fotoğraflarınızı ve bizimle paylaştığınız özel konularınızı korumak en büyük önceliğimizdir.
+                    </div>
+                    <div class="home-trust-grid">
+                        <div class="home-trust-card">
+                            <h4>Üçüncü Şahıslarla Paylaşılmaz</h4>
+                            <p>Adınız, iletişim bilgileriniz, fincan/el fotoğraflarınız ve sorduğunuz sorular hiçbir kişi veya kurumla kesinlikle paylaşılmaz.</p>
+                        </div>
+                        <div class="home-trust-card">
+                            <h4>Tamamen Size Özel Alan</h4>
+                            <p>Girdiğiniz her bilgi yalnızca sizin bakımınız için işlenir; başka üyelerin kayıtları veya analizleriyle asla karıştırılmaz.</p>
+                        </div>
+                        <div class="home-trust-card">
+                            <h4>Kontrol Her Zaman Sizde</h4>
+                            <p>Profil sayfanızdan veya <em>Bakım Arşivim</em> bölümünden geçmiş kayıtlarınızı ve hesabınızı istediğiniz an kalıcı olarak silebilirsiniz.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INSTAGRAM & İLETİŞİM -->
+                <div class="main-card" style="margin-bottom:0;">
+                    <div class="home-contact-card">
+                        <div class="home-contact-info">
+                            <h4>Bizi Instagram'da Takip Edin: @medyumneriah</h4>
+                            <p>
+                                Günlük paylaşımlar, duyurular, özel bakım randevuları ve doğrudan iletişim için resmi Instagram hesabımızdan bize ulaşabilirsiniz.
+                            </p>
+                        </div>
+                        <div class="home-social-btns">
+                            <a class="home-ig-link" href="https://www.instagram.com/medyumneriah/" target="_blank" rel="noopener noreferrer" onclick="openMedyumNeriahInstagram(event)">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="2.5" y="2.5" width="19" height="19" rx="5.2" ry="5.2"></rect>
+                                    <circle cx="12" cy="12" r="4.3"></circle>
+                                    <circle cx="17.5" cy="6.5" r="1.15" fill="currentColor" stroke="none"></circle>
+                                </svg>
+                                <span>@medyumneriah</span>
+                            </a>
+                            <a class="home-wa-link" href="https://wa.me/905335091145" target="_blank" rel="noopener noreferrer">
+                                <span>WhatsApp Destek</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
             <!-- 1. KAHVE FALI -->
             <section id="view-coffee" class="view-panel">
                 <div class="main-card">
@@ -4695,7 +5126,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
         function handleLogoClick() {
             if (!isMemberRegistered()) return;
-            openTab('coffee');
+            openTab('home');
         }
 
         function tryOpenTab(tabName) {
@@ -4810,8 +5241,10 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     `;
                 }
                 const savedTab = safeStorageGet(ACTIVE_TAB_KEY);
-                const validTabs = ['coffee', 'palm', 'tarot', 'natal', 'yildizname', 'numerology', 'katina', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
-                const targetTab = (savedTab && validTabs.includes(savedTab)) ? savedTab : 'coffee';
+                const validTabs = ['home', 'coffee', 'palm', 'tarot', 'natal', 'yildizname', 'numerology', 'katina', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
+                const targetTab = (savedTab && validTabs.includes(savedTab)) ? savedTab : 'home';
+                const homeWelcome = document.getElementById('homeWelcomeTitle');
+                if (homeWelcome && m.fullName) homeWelcome.textContent = `Hoş Geldin, ${m.fullName}`;
                 openTab(targetTab);
             } else {
                 const menuBtn = document.getElementById('headerMenuBtn');
@@ -4980,7 +5413,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             touchLastActive();
             updateMembershipUI();
             updateServiceLockBadges();
-            openTab('coffee');
+            openTab('home');
         }
         window.loginMember = loginMember;
 
@@ -5058,7 +5491,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 } catch (err) {}
                 updateMembershipUI();
                 updateServiceLockBadges();
-                openTab('coffee');
+                openTab('home');
             } finally {
                 setTimeout(() => { isRegisteringMember = false; }, 250);
             }
