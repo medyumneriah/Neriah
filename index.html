@@ -3198,7 +3198,8 @@
             const svc = SERVICE_COSTS[serviceId];
             if (!svc) return false;
             if (isServiceUnlockedOnce(serviceId)) return false;
-            if (svc.freeOnce && !hasUsedFreeService(serviceId)) return false;
+            // İlk üyeliğe özel sadece Kahve Falı ve Sihirli Değnek ortak 1 hak olarak açıktır
+            if (svc.freeOnce && !hasUsedFreeService('coffee') && !hasUsedFreeService('wand')) return false;
             return true;
         }
 
@@ -3374,9 +3375,10 @@
                 return true;
             }
 
-            // Sadece Kahve Falı ve Sihirli Değnek yeni üyeye 1 kere ücretsizdir
-            if (svc.freeOnce && !hasUsedFreeService(serviceId)) {
-                markFreeServiceUsed(serviceId);
+            // Sadece Kahve Falı ve Sihirli Değnek yeni üyeye 1 kere ücretsizdir; biri kullanılınca ikisi de otomatik kilitlenir
+            if (svc.freeOnce && !hasUsedFreeService('coffee') && !hasUsedFreeService('wand')) {
+                markFreeServiceUsed('coffee');
+                markFreeServiceUsed('wand');
                 notifyServiceUsage('UCRETSIZ_KULLANIM', svc.name, 0);
                 updateServiceLockBadges();
                 return true;
@@ -7058,6 +7060,7 @@ async function neriahGokyuzuGetir() {
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
+
     <!-- PAYLAŞIM PENCERESİ -->
     <div id="neriahShareModal" class="neriah-share-modal-bg" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" onclick="if(event.target===this) closeArchiveShareModal();">
         <div class="neriah-share-modal">
@@ -7144,47 +7147,68 @@ async function neriahGokyuzuGetir() {
             }
             if (statusEl) {
                 statusEl.style.color = '#fde047';
-                statusEl.textContent = 'PDF hazırlanıyor ve gönderiliyor...';
+                statusEl.textContent = 'E-posta gönderiliyor...';
             }
 
-            const pdfBlob = buildArchivePdfBlob(item);
-            const formData = new FormData();
-            formData.append('_subject', `NERİAH Bakım Arşiviniz (PDF): ${item.serviceName} (${item.dateStr} ${item.timeStr})`);
-            formData.append('_template', 'table');
-            formData.append('_captcha', 'false');
-            formData.append('Hizmet', item.serviceName);
-            formData.append('Tarih_Saat', `${item.dateStr} ${item.timeStr}`);
-            formData.append('Kredi', item.cost > 0 ? `${item.cost.toLocaleString('tr-TR')} Kredi` : 'Ücretsiz');
-            formData.append('Bakim_Icerigi', item.rawText);
-            if (pdfBlob) {
-                const safeFile = `NERIAH-${String(item.serviceName || 'Bakim').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_')}.pdf`;
-                formData.append('attachment', pdfBlob, safeFile);
-            }
+            const subject = `NERİAH Bakım Arşiviniz: ${item.serviceName} (${item.dateStr} ${item.timeStr})`;
+            const cleanBody = String(item.rawText || '').replace(/\[\[HEADING\]\]/g, '').trim();
 
             const controller = new AbortController();
-            const timeoutId = setTimeout(() => controller.abort(), 9000);
+            const timeoutId = setTimeout(() => controller.abort(), 15000);
             try {
-                await fetch(`https://formsubmit.co/${encodeURIComponent(targetEmail)}`, {
+                const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
                     method: 'POST',
-                    mode: 'no-cors',
-                    body: formData,
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: subject,
+                        _template: 'table',
+                        _captcha: 'false',
+                        Hizmet: item.serviceName,
+                        Tarih_Saat: `${item.dateStr} ${item.timeStr}`,
+                        Kredi: item.cost > 0 ? `${item.cost.toLocaleString('tr-TR')} Kredi` : 'Ücretsiz',
+                        Bakim_Icerigi: cleanBody
+                    }),
                     signal: controller.signal
                 });
                 clearTimeout(timeoutId);
+
+                const data = await res.json().catch(() => ({}));
+                const ok = res.ok && (data.success === true || data.success === 'true');
+                if (ok) {
+                    if (statusEl) {
+                        statusEl.style.color = '#9df7cb';
+                        statusEl.textContent = '✓ Mail gönderildi. Spam/Gereksiz kutusunu da kontrol edebilirsiniz.';
+                    }
+                } else {
+                    const msg = String(data.message || '');
+                    if (/activat/i.test(msg)) {
+                        if (statusEl) {
+                            statusEl.style.color = '#fde047';
+                            statusEl.textContent = 'Bu e-posta adresine FormSubmit aktivasyon maili gönderildi. Lütfen gelen kutunuzdaki linki onaylayıp tekrar "Gönder" deyin.';
+                        }
+                    } else {
+                        if (statusEl) {
+                            statusEl.style.color = '#fca5a5';
+                            statusEl.textContent = msg || 'Mail gönderilemedi. Lütfen tekrar deneyin.';
+                        }
+                    }
+                }
             } catch (e) {
                 clearTimeout(timeoutId);
+                if (statusEl) {
+                    statusEl.style.color = '#fca5a5';
+                    statusEl.textContent = 'Bağlantı hatası: Mail gönderilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.';
+                }
             }
-            // Google E-Tablo / Worker üzerinden de sessiz yedek bildirim
+
             try {
                 if (typeof notifyServiceUsage === 'function') {
                     notifyServiceUsage('MAIL_PDF_GONDERIM', `${item.serviceName} -> ${targetEmail}`, 0);
                 }
             } catch (e) {}
-
-            if (statusEl) {
-                statusEl.style.color = '#9df7cb';
-                statusEl.textContent = '✓ Mail gönderildi';
-            }
         }
 
         let currentShareArchiveId = null;
