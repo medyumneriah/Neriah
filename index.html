@@ -3173,9 +3173,9 @@
         /* Katina Falı kart ızgarası */
         .katina-deck-grid {
             display: grid;
-            grid-template-columns: repeat(7, minmax(0, 1fr));
-            gap: 3px;
-            padding: 4px;
+            grid-template-columns: repeat(5, minmax(0, 1fr));
+            gap: 4px;
+            padding: 6px;
             width: 100%;
             box-sizing: border-box;
             background: rgba(13, 7, 31, 0.92);
@@ -3445,7 +3445,7 @@
                 </form>
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
-                    <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px; background: linear-gradient(180deg, #e7c35a 0%, #c8a037 100%); border: none; border-left: none; color: #160e2e; font-weight: 600;"></div>
+                    <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px; background:rgba(16, 9, 38, 0.88); border:1px solid rgba(229,193,88,0.35); border-radius:12px; padding:12px 14px; color:var(--text-main); font-weight:600;"></div>
                     <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:rgba(16, 9, 38, 0.88); border:1px solid rgba(229,193,88,0.35); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
                         <div>
                             <span style="display:block; font-size:0.74rem; color:var(--text-muted);">Bakiye</span>
@@ -4794,9 +4794,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 if (summaryCard) {
                     summaryCard.innerHTML = `
                         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
-                            <div><span style="display:block; font-size:0.74rem; color:rgba(22,14,46,0.75); font-weight:600;">Ad Soyad</span><strong style="color:#160e2e;">${escapeHtml(m.fullName)}</strong></div>
-                            <div><span style="display:block; font-size:0.74rem; color:rgba(22,14,46,0.75); font-weight:600;">E-posta</span><strong style="color:#160e2e;">${escapeHtml(m.email)}</strong></div>
-                            <div><span style="display:block; font-size:0.74rem; color:rgba(22,14,46,0.75); font-weight:600;">Doğum Tarihi</span><strong style="color:#160e2e;">${escapeHtml(m.birthDate)}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Ad Soyad</span><strong style="color:#f3dc8a;">${escapeHtml(m.fullName)}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">E-posta</span><strong style="color:#f3dc8a;">${escapeHtml(m.email)}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong style="color:#f3dc8a;">${escapeHtml(m.birthDate)}</strong></div>
                         </div>
                     `;
                 }
@@ -8451,8 +8451,7 @@ neriahGokyuzuGetir();
             { name: 'Kuşlar', glyph: '🕊', mean: 'Konuşmalar, haberleşme ve heyecan.' },
             { name: 'Ağaç', glyph: '🌳', mean: 'Köklü bağ, sabır ve zamanla büyüme.' },
             { name: 'Kılıç', glyph: '⚔', mean: 'Keskin karar, yüzleşme veya kırgınlık.' },
-            { name: 'Zaman', glyph: '⏳', mean: 'Bekleyiş, sabır ve doğru anın gelişi.' },
-            { name: 'Ayna', glyph: '◈', mean: 'Gerçeği görme, empati ve içsel yansıma.' }
+            { name: 'Zaman', glyph: '⏳', mean: 'Bekleyiş, sabır ve doğru anın gelişi.' }
         ];
         let activeKatinaDeck = [...KATINA_CARDS];
         let selectedKatinaCards = [];
