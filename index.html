@@ -4945,6 +4945,43 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             try { window.localStorage.removeItem(key); } catch (e) {}
         }
 
+        function resolveMemberBirthDate(member) {
+            if (!member) return '';
+            let b = (member.birthDate || member.birthdate || member.birth_date || member.dogumTarihi || member.dob || '').trim();
+            if (b) return b;
+            try {
+                const emailKey = (member.email || '').trim().toLowerCase();
+                if (emailKey) {
+                    const accounts = getSavedAccounts();
+                    const found = accounts.find(a => String(a.email || '').trim().toLowerCase() === emailKey);
+                    if (found) {
+                        const fb = (found.birthDate || found.birthdate || found.birth_date || found.dogumTarihi || found.dob || '').trim();
+                        if (fb) return fb;
+                    }
+                }
+            } catch (e) {}
+            try {
+                const natRaw = safeStorageGet('neriah_natal_profile_v1');
+                if (natRaw) {
+                    const nat = JSON.parse(natRaw);
+                    if (nat && nat.dateVal) return String(nat.dateVal).trim();
+                }
+            } catch (e) {}
+            return '';
+        }
+
+        function formatBirthDateTR(dateStr) {
+            const b = String(dateStr || '').trim();
+            if (!b) return 'Belirtilmedi';
+            if (/^\d{4}-\d{2}-\d{2}$/.test(b)) {
+                return b.split('-').reverse().join('.');
+            }
+            if (b.includes('T') && /^\d{4}-\d{2}-\d{2}/.test(b)) {
+                return b.slice(0, 10).split('-').reverse().join('.');
+            }
+            return b;
+        }
+
         function getMember() {
             try {
                 const raw = safeStorageGet(MEMBER_KEY);
@@ -5036,6 +5073,38 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     if (found && typeof found.credits !== 'undefined') {
                         foundCredits = Number(found.credits);
                     }
+                }
+
+                let foundBirthDate = '';
+                const extractBirth = (obj) => {
+                    if (!obj || typeof obj !== 'object') return '';
+                    return String(obj.birthDate || obj.birthdate || obj.birth_date || obj.dogumTarihi || obj.dob || '').trim();
+                };
+                if (data) {
+                    foundBirthDate = extractBirth(data) || extractBirth(data.member);
+                    if (!foundBirthDate && Array.isArray(data.members)) {
+                        const targetEmail = member.email.trim().toLowerCase();
+                        const foundM = data.members.find(u => u && u.email && String(u.email).trim().toLowerCase() === targetEmail);
+                        if (foundM) foundBirthDate = extractBirth(foundM);
+                    } else if (!foundBirthDate && Array.isArray(data)) {
+                        const targetEmail = member.email.trim().toLowerCase();
+                        const foundM = data.find(u => u && u.email && String(u.email).trim().toLowerCase() === targetEmail);
+                        if (foundM) foundBirthDate = extractBirth(foundM);
+                    }
+                }
+                if (foundBirthDate && (!member.birthDate || member.birthDate !== foundBirthDate)) {
+                    member.birthDate = foundBirthDate;
+                    memoryMemberFallback = member;
+                    safeStorageSet(MEMBER_KEY, JSON.stringify(member));
+                    try {
+                        const accs = getSavedAccounts();
+                        const idx = accs.findIndex(a => String(a.email || '').trim().toLowerCase() === member.email.trim().toLowerCase());
+                        if (idx !== -1) {
+                            accs[idx].birthDate = foundBirthDate;
+                            saveAccounts(accs);
+                        }
+                    } catch (e) {}
+                    updateMembershipUI();
                 }
 
                 if (foundCredits !== null && !isNaN(foundCredits) && foundCredits >= 0) {
@@ -5329,12 +5398,18 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 }
                 if (formBox) formBox.style.display = 'none';
                 if (activeBox) activeBox.style.display = 'block';
+                const resolvedBirthDate = resolveMemberBirthDate(m);
+                if (resolvedBirthDate && m.birthDate !== resolvedBirthDate) {
+                    m.birthDate = resolvedBirthDate;
+                    memoryMemberFallback = m;
+                    safeStorageSet(MEMBER_KEY, JSON.stringify(m));
+                }
                 if (summaryCard) {
                     summaryCard.innerHTML = `
                         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
                             <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Ad Soyad</span><strong style="color:#f3dc8a;">${escapeHtml(m.fullName)}</strong></div>
                             <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">E-posta</span><strong style="color:#f3dc8a;">${escapeHtml(m.email)}</strong></div>
-                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong style="color:#f3dc8a;">${escapeHtml(m.birthDate ? (m.birthDate.includes('-') ? m.birthDate.split('-').reverse().join('.') : m.birthDate) : 'Belirtilmedi')}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong style="color:#f3dc8a;">${escapeHtml(formatBirthDateTR(resolvedBirthDate))}</strong></div>
                         </div>
                     `;
                 }
