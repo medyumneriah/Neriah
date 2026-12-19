@@ -1,8 +1,8 @@
 {
   "tarih": "2026-12-19",
-  "ayBurcu": "Koc",
-  "ayFazi": "Buyuyen Ay",
   "gunesBurcu": "Yay",
-  "retroGezegenler": ["Jupiter", "Uranus"],
+  "ayBurcu": "Koç",
+  "ayFazi": "Büyüyen Ay (%74)",
+  "gununNumerolojiSayisi": 5,
   "guncelleme": "Otomatik 06:00"
 }
