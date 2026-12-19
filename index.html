@@ -2803,6 +2803,105 @@
             color: #fecaca;
         }
 
+    
+        /* === ÖZEL DÜZENLEMELER: SARI PARILTILI SEKMELER & NERİAH İ LOGOSU === */
+        .pill-tab.gold-sparkle {
+            border: 1.5px solid rgba(253, 224, 71, 0.85) !important;
+            background: linear-gradient(115deg, rgba(229, 193, 88, 0.22) 0%, rgba(253, 224, 71, 0.42) 35%, rgba(255, 248, 196, 0.52) 50%, rgba(229, 193, 88, 0.24) 75%, rgba(168, 125, 255, 0.18) 100%) !important;
+            background-size: 220% auto !important;
+            color: #fff6c2 !important;
+            font-weight: 800 !important;
+            text-shadow: 0 0 10px rgba(253, 224, 71, 0.65);
+            box-shadow: 0 0 14px rgba(253, 224, 71, 0.45), 0 0 26px rgba(229, 193, 88, 0.28), inset 0 0 10px rgba(255, 248, 196, 0.22) !important;
+            animation: goldTabShimmer 2.8s linear infinite, goldTabGlow 2.2s ease-in-out infinite alternate;
+        }
+        @keyframes goldTabShimmer {
+            0% { background-position: 0% center; }
+            100% { background-position: 220% center; }
+        }
+        @keyframes goldTabGlow {
+            0% { box-shadow: 0 0 12px rgba(253, 224, 71, 0.38), 0 0 22px rgba(229, 193, 88, 0.22), inset 0 0 8px rgba(255, 248, 196, 0.18); }
+            100% { box-shadow: 0 0 20px rgba(253, 224, 71, 0.72), 0 0 34px rgba(229, 193, 88, 0.45), inset 0 0 14px rgba(255, 248, 196, 0.35); }
+        }
+
+        .brand-logo {
+            padding-top: 14px;
+            line-height: 1.05;
+        }
+        .neriah-i-wrap {
+            position: relative;
+            display: inline-block;
+            letter-spacing: 0;
+            margin-right: 6px;
+        }
+        .neriah-i-dot-logo {
+            position: absolute;
+            top: -0.44em;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0.62em;
+            height: 0.62em;
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center;
+            border: 1.5px solid rgba(243, 220, 138, 0.85);
+            box-shadow: 0 0 10px rgba(253, 224, 71, 0.7), 0 0 16px rgba(147, 197, 253, 0.45);
+            pointer-events: none;
+            -webkit-text-fill-color: initial;
+        }
+
+        .membership-top-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding-bottom: 14px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(229, 193, 88, 0.22);
+            gap: 10px;
+        }
+        .membership-top-row .brand-logo {
+            font-size: 1.52rem;
+            letter-spacing: 5px;
+            padding-top: 12px;
+        }
+        .membership-top-row .neriah-i-wrap {
+            margin-right: 5px;
+        }
+        .membership-top-right {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            flex-shrink: 0;
+        }
+        .membership-top-signup {
+            color: #f6dc88;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1;
+            white-space: nowrap;
+        }
+        .membership-hamburger-lines {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            width: 22px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+        .membership-hamburger-lines span {
+            display: block;
+            width: 100%;
+            height: 2.2px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #e5c158, #fff3b0);
+            box-shadow: 0 0 6px rgba(253, 224, 71, 0.45);
+        }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -2832,9 +2931,7 @@
 
         <header class="top-bar">
             <div class="brand-logo-wrap" onclick="handleLogoClick()">
-                <img src="logo.jpg" alt="NERİAH Logo" class="brand-logo-img">
-
-                <div class="brand-logo">NERİAH</div>
+                <div class="brand-logo">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERİAH Logo" class="neriah-i-dot-logo"></span>AH</div>
             </div>
             <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; justify-content:flex-end;">
                 <button type="button" class="user-pill register-cta" id="headerUserPill" onclick="openTab('membership')">ÜYE OL</button>
@@ -2851,14 +2948,25 @@
             <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Sihirli Değnek</button>
             <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Rüya Tabiri</button>
             <button type="button" class="pill-tab" data-tab="archive" id="tabArchiveBtn" onclick="tryOpenTab('archive'); renderArchiveList();" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Bakım Arşivim</button>
-            <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Krediler</button>
-            <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">ÖZEL BAKIM</button>
+            <button type="button" class="pill-tab gold-sparkle" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')">KREDİLER</button>
+            <button type="button" class="pill-tab gold-sparkle" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()">ÖZEL BAKIM</button>
         </nav>
 
         <!-- ÜYELİK VE PROFİL KISMI -->
         <section id="view-membership" class="view-panel active">
             <div class="welcome-member-card">
                 <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
+                <div class="membership-top-row">
+                    <div class="brand-logo" onclick="handleLogoClick()">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERİAH Logo" class="neriah-i-dot-logo"></span>AH</div>
+                    <div class="membership-top-right">
+                        <span class="membership-top-signup">Üye Ol</span>
+                        <span class="membership-hamburger-lines" aria-hidden="true">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </span>
+                    </div>
+                </div>
                 <div class="membership-hero-logo-wrap">
                     <div class="membership-hero-logo-ring">
                         <img src="logo.jpg" alt="NERİAH Logo" class="membership-hero-logo">
