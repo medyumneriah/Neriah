@@ -2839,10 +2839,10 @@
         }
         .brand-logo {
             display: inline-flex !important;
-            align-items: baseline !important;
+            align-items: center !important;
             white-space: nowrap !important;
             flex-wrap: nowrap !important;
-            padding-top: 0.92em;
+            padding-top: 0;
             line-height: 1;
         }
         .neriah-i-wrap {
@@ -2990,9 +2990,10 @@
             gap: 10px;
         }
         .membership-top-row .brand-logo {
-            font-size: 1.52rem;
-            letter-spacing: 5px;
-            padding-top: 0.9em;
+            font-size: 1.25rem;
+            letter-spacing: 3px;
+            padding-top: 0;
+            line-height: 1;
         }
         .membership-top-row .neriah-i-wrap {
             margin-right: 5px;
@@ -3006,11 +3007,13 @@
         .membership-top-signup {
             color: #f6dc88;
             font-family: 'Cinzel', serif;
-            font-size: 0.92rem;
-            font-weight: 800;
-            letter-spacing: 1px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 2px;
             line-height: 1;
             white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
         }
         .membership-hamburger-lines {
             display: inline-flex;
@@ -3060,7 +3063,7 @@
 
         <header class="top-bar">
             <div class="brand-logo-wrap" onclick="handleLogoClick()">
-                <div class="brand-logo">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERIAH Logo" class="neriah-i-dot-logo"></span>AH</div>
+                <div class="brand-logo">NERİAH</div>
             </div>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="user-pill register-cta" id="headerUserPill" onclick="openTab('membership')">ÜYE OL</button>
@@ -3104,9 +3107,9 @@
             <div class="welcome-member-card">
                 <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
                 <div class="membership-top-row">
-                    <div class="brand-logo" onclick="handleLogoClick()">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERIAH Logo" class="neriah-i-dot-logo"></span>AH</div>
+                    <div class="brand-logo" onclick="handleLogoClick()">NERİAH</div>
                     <div class="membership-top-right">
-                        <span class="membership-top-signup">Üye Ol</span>
+                        <span class="membership-top-signup">ÜYE OL</span>
                         <span class="membership-hamburger-lines" aria-hidden="true">
                             <span></span>
                             <span></span>
@@ -3180,7 +3183,7 @@
                     </button>
                     <div class="auth-switch-row">
                         <span>Zaten üye misiniz?</span>
-                        <button type="button" class="auth-switch-btn" onclick="switchAuthMode('login')">GİRİŞ YAP</button>
+                        <button type="button" class="auth-switch-btn" onclick="switchAuthMode('login')" style="display:inline-flex; align-items:center; gap:5px;"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink:0;"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg><span>GİRİŞ YAP</span></button>
                     </div>
                 </form>
 
@@ -3207,7 +3210,7 @@
                         </div>
                     </div>
                     <div id="loginFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnLoginMember" onclick="loginMember(event)" class="btn-gold" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">GİRİŞ YAP</button>
+                    <button type="button" id="btnLoginMember" onclick="loginMember(event)" class="btn-gold btn-gold-with-icon" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg><span>GİRİŞ YAP</span></button>
                     <div class="auth-switch-row">
                         <span>Hesabınız yok mu?</span>
                         <button type="button" class="auth-switch-btn" onclick="switchAuthMode('register')">ÜYE OL</button>
