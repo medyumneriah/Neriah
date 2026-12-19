@@ -2662,6 +2662,57 @@
             max-height: 92vh;
             overflow-y: auto;
         }
+        .share-mode-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            max-width: 300px;
+            margin: 0 auto 10px;
+        }
+        .share-mode-btn {
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(243, 220, 138, 0.35);
+            background: rgba(255, 255, 255, 0.05);
+            color: #d8d0ec;
+            transition: all 0.18s ease;
+        }
+        .share-mode-btn.active {
+            background: linear-gradient(135deg, rgba(243, 220, 138, 0.25), rgba(168, 125, 255, 0.28));
+            border-color: #fde047;
+            color: #fff6c2;
+            box-shadow: 0 0 12px rgba(253, 224, 71, 0.25);
+        }
+        .share-page-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            max-width: 270px;
+            margin: 0 auto 12px;
+        }
+        .share-page-nav-btn {
+            padding: 6px 12px;
+            border-radius: 9px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid rgba(243, 220, 138, 0.45);
+            background: rgba(255, 255, 255, 0.06);
+            color: #f3dc8a;
+        }
+        .share-page-nav-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+        }
+        .share-page-indicator {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #e2daf5;
+        }
         .share-card-preview-wrap {
             position: relative;
             width: 100%;
@@ -4447,7 +4498,7 @@
                         <button type="button" class="reading-book-action-btn" onclick="closeReadingBook()">‹ Geri Dön</button>
                         <div style="display:flex; gap:6px; align-items:center;">
                             <button type="button" class="reading-book-action-btn" id="btnToggleShowAll" onclick="toggleReadingShowAll()">Tümünü Gör</button>
-                            <button type="button" class="reading-book-action-btn" onclick="openShareCardFromReadingBook()">✦ Paylaş Kartı</button>
+                            <button type="button" class="reading-book-action-btn" onclick="openShareCardFromReadingBook()">Paylaş Kartı</button>
                             <button type="button" class="reading-book-action-btn" onclick="copyReadingBookText()">Kopyala</button>
                         </div>
                     </div>
@@ -8777,14 +8828,137 @@ async function neriahGokyuzuGetir() {
             ctx.closePath();
         }
 
+        let neriahShareMode = 'paged'; // 'paged' | 'single'
+        let neriahSharePages = [''];
+        let neriahShareCurrentPage = 0;
+
+        function cleanShareText(raw) {
+            return String(raw || '')
+                .replace(/\[\[HEADING\]\]/g, '')
+                .replace(/^\s*[İI]LK\s+[İI][ŞS]ARET\s*$/gim, '')
+                .replace(/\b[İI]LK\s+[İI][ŞS]ARET\b\s*[:\-–—•]?/gi, '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+        }
+
+        function splitTextToShareLines(ctx, text, maxWidth) {
+            const paragraphs = String(text || '').split(/\n+/);
+            const allLines = [];
+            for (const p of paragraphs) {
+                const trimmed = p.trim();
+                if (!trimmed) continue;
+                const wrapped = wrapCanvasText(ctx, trimmed, maxWidth);
+                for (const line of wrapped) {
+                    allLines.push(line);
+                }
+                allLines.push('');
+            }
+            while (allLines.length > 0 && allLines[allLines.length - 1] === '') {
+                allLines.pop();
+            }
+            return allLines;
+        }
+
+        function buildSharePagesFromText(ctx, fullText, maxWidth, linesPerPage) {
+            const allLines = splitTextToShareLines(ctx, fullText, maxWidth);
+            if (allLines.length === 0) return [['']];
+            const pages = [];
+            for (let i = 0; i < allLines.length; i += linesPerPage) {
+                const chunk = allLines.slice(i, i + linesPerPage);
+                while (chunk.length > 0 && chunk[0] === '') chunk.shift();
+                while (chunk.length > 0 && chunk[chunk.length - 1] === '') chunk.pop();
+                if (chunk.length > 0) pages.push(chunk);
+            }
+            return pages.length ? pages : [['']];
+        }
+
+        function updateShareModeUI() {
+            const pagedBtn = document.getElementById('shareModePagedBtn');
+            const singleBtn = document.getElementById('shareModeSingleBtn');
+            const nav = document.getElementById('sharePageNav');
+            const prevBtn = document.getElementById('sharePrevPageBtn');
+            const nextBtn = document.getElementById('shareNextPageBtn');
+            const ind = document.getElementById('sharePageIndicator');
+            if (pagedBtn) pagedBtn.classList.toggle('active', neriahShareMode === 'paged');
+            if (singleBtn) singleBtn.classList.toggle('active', neriahShareMode === 'single');
+            if (nav) {
+                nav.style.display = (neriahShareMode === 'paged' && neriahSharePages.length > 1) ? 'flex' : 'none';
+            }
+            if (ind) ind.textContent = `Sayfa ${neriahShareCurrentPage + 1} / ${Math.max(1, neriahSharePages.length)}`;
+            if (prevBtn) prevBtn.disabled = neriahShareCurrentPage <= 0;
+            if (nextBtn) nextBtn.disabled = neriahShareCurrentPage >= neriahSharePages.length - 1;
+        }
+
+        function setNeriahShareMode(mode) {
+            neriahShareMode = mode === 'single' ? 'single' : 'paged';
+            neriahShareCurrentPage = 0;
+            if (currentCustomShareData) {
+                renderNeriahShareCard(currentCustomShareData);
+            } else if (currentShareArchiveId) {
+                const item = getArchiveItems().find(it => it.id === currentShareArchiveId);
+                if (item) {
+                    renderNeriahShareCard({
+                        serviceName: item.serviceName,
+                        dateStr: item.dateStr,
+                        excerpt: item.rawText || ''
+                    });
+                }
+            }
+        }
+
+        function changeNeriahSharePage(delta) {
+            const next = neriahShareCurrentPage + delta;
+            if (next < 0 || next >= neriahSharePages.length) return;
+            neriahShareCurrentPage = next;
+            if (currentCustomShareData) {
+                renderNeriahShareCard(currentCustomShareData);
+            } else if (currentShareArchiveId) {
+                const item = getArchiveItems().find(it => it.id === currentShareArchiveId);
+                if (item) {
+                    renderNeriahShareCard({
+                        serviceName: item.serviceName,
+                        dateStr: item.dateStr,
+                        excerpt: item.rawText || ''
+                    });
+                }
+            }
+        }
+
         function renderNeriahShareCard(data) {
             const canvas = document.getElementById('neriahShareCardCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
-            const W = 1080, H = 1920;
+            const W = 1080;
+
+            const cleanedFull = cleanShareText(data.excerpt || '');
+            const lineHeight = 56;
+            const textMaxW = W - 310;
+            ctx.font = '500 36px "Plus Jakarta Sans", Arial, sans-serif';
+
+            let displayLines = [];
+            let H = 1920;
+
+            if (neriahShareMode === 'single') {
+                displayLines = splitTextToShareLines(ctx, cleanedFull, textMaxW);
+                const contentH = Math.max(820, displayLines.length * lineHeight + 220);
+                H = Math.max(1920, 578 + contentH + 340);
+                neriahSharePages = [displayLines];
+                neriahShareCurrentPage = 0;
+            } else {
+                const linesPerPage = 14;
+                neriahSharePages = buildSharePagesFromText(ctx, cleanedFull, textMaxW, linesPerPage);
+                if (neriahShareCurrentPage >= neriahSharePages.length) {
+                    neriahShareCurrentPage = Math.max(0, neriahSharePages.length - 1);
+                }
+                displayLines = neriahSharePages[neriahShareCurrentPage] || [''];
+                H = 1920;
+            }
+
+            if (canvas.width !== W) canvas.width = W;
+            if (canvas.height !== H) canvas.height = H;
 
             // Arka plan gradient
-            const bgGrad = ctx.createRadialGradient(W * 0.5, H * 0.18, 60, W * 0.5, H * 0.5, H * 0.82);
+            const bgGrad = ctx.createRadialGradient(W * 0.5, Math.min(H * 0.18, 360), 60, W * 0.5, H * 0.5, H * 0.85);
             bgGrad.addColorStop(0, '#3a1d78');
             bgGrad.addColorStop(0.45, '#1b1046');
             bgGrad.addColorStop(1, '#0b061d');
@@ -8792,7 +8966,8 @@ async function neriahGokyuzuGetir() {
             ctx.fillRect(0, 0, W, H);
 
             // Mistik parıltı noktaları
-            for (let i = 0; i < 65; i++) {
+            const starCount = neriahShareMode === 'single' ? Math.min(180, Math.round(H / 24)) : 65;
+            for (let i = 0; i < starCount; i++) {
                 const sx = (Math.sin(i * 12.9898) * 43758.5453) % 1;
                 const sy = (Math.sin(i * 78.233) * 43758.5453) % 1;
                 const px = Math.abs(sx) * W;
@@ -8845,65 +9020,70 @@ async function neriahGokyuzuGetir() {
             ctx.fillStyle = 'rgba(229, 193, 88, 0.16)';
             ctx.strokeStyle = 'rgba(243, 220, 138, 0.65)';
             ctx.lineWidth = 2.5;
-            drawRoundRect(ctx, W / 2 - 270, 386, 540, 80, 40);
+            drawRoundRect(ctx, W / 2 - 300, 386, 600, 80, 40);
             ctx.fill();
             ctx.stroke();
 
             ctx.fillStyle = '#fff6c2';
-            ctx.font = '700 32px Cinzel, Georgia, serif';
-            ctx.fillText('✦ ' + serviceLabel + ' ✦', W / 2, 438);
+            ctx.font = '700 30px Cinzel, Georgia, serif';
+            ctx.fillText('✦ ' + serviceLabel + ' ✦', W / 2, 437);
 
-            // Tarih
+            // Tarih ve (sayfalıysa) sayfa numarası
             ctx.fillStyle = '#b4adc9';
             ctx.font = '500 26px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText(String(data.dateStr || ''), W / 2, 520);
+            const dateLine = (neriahShareMode === 'paged' && neriahSharePages.length > 1)
+                ? `${String(data.dateStr || '')}  •  Sayfa ${neriahShareCurrentPage + 1} / ${neriahSharePages.length}`
+                : String(data.dateStr || '');
+            ctx.fillText(dateLine, W / 2, 520);
 
             // Orta İçerik Kartı
+            const cardTop = 578;
+            const cardH = H - cardTop - 340;
             ctx.fillStyle = 'rgba(18, 10, 44, 0.82)';
             ctx.strokeStyle = 'rgba(229, 193, 88, 0.42)';
             ctx.lineWidth = 2.5;
-            drawRoundRect(ctx, 110, 578, W - 220, 960, 36);
+            drawRoundRect(ctx, 110, cardTop, W - 220, cardH, 36);
             ctx.fill();
             ctx.stroke();
 
             // Büyük tırnak işareti
             ctx.fillStyle = 'rgba(253, 224, 71, 0.35)';
-            ctx.font = '900 120px Georgia, serif';
-            ctx.fillText('“', W / 2, 690);
+            ctx.font = '900 110px Georgia, serif';
+            ctx.fillText('“', W / 2, cardTop + 102);
 
-            // Öne çıkan yorum metni
-            const rawExcerpt = String(data.excerpt || '')
-                .replace(/\[\[HEADING\]\]/g, '')
-                .replace(/\s+/g, ' ')
-                .trim();
-            const clipped = rawExcerpt.length > 380 ? (rawExcerpt.slice(0, 377).trim() + '...') : rawExcerpt;
-
+            // Yorum metni (tamamı kesintisiz)
             ctx.fillStyle = '#f5f3ff';
-            ctx.font = '500 38px "Plus Jakarta Sans", Arial, sans-serif';
-            const lines = wrapCanvasText(ctx, clipped, W - 330);
-            const maxLines = Math.min(lines.length, 13);
-            const lineHeight = 58;
-            const totalTextH = maxLines * lineHeight;
-            let startY = 1058 - (totalTextH / 2) + 28;
-            if (startY < 755) startY = 755;
+            ctx.font = '500 36px "Plus Jakarta Sans", Arial, sans-serif';
+            const totalTextH = displayLines.length * lineHeight;
+            let startY = cardTop + 145;
+            if (neriahShareMode === 'paged') {
+                const availH = cardH - 190;
+                if (totalTextH < availH) {
+                    startY = cardTop + 145 + (availH - totalTextH) / 2;
+                }
+            }
 
-            for (let i = 0; i < maxLines; i++) {
-                ctx.fillText(lines[i], W / 2, startY + i * lineHeight);
+            for (let i = 0; i < displayLines.length; i++) {
+                if (displayLines[i]) {
+                    ctx.fillText(displayLines[i], W / 2, startY + i * lineHeight);
+                }
             }
 
             // Alt yıldız süsü
             ctx.fillStyle = '#f3dc8a';
             ctx.font = '600 40px Georgia, serif';
-            ctx.fillText('✦   ☽   ✦', W / 2, 1615);
+            ctx.fillText('✦   ☽   ✦', W / 2, H - 295);
 
             // Alt İmza
             ctx.fillStyle = '#fde047';
             ctx.font = '700 38px Cinzel, Georgia, serif';
-            ctx.fillText('@medyumneriah', W / 2, 1710);
+            ctx.fillText('@medyumneriah', W / 2, H - 205);
 
             ctx.fillStyle = '#b4adc9';
             ctx.font = '500 24px "Plus Jakarta Sans", Arial, sans-serif';
-            ctx.fillText('Lux te semper protegit', W / 2, 1762);
+            ctx.fillText('Lux te semper protegit', W / 2, H - 152);
+
+            updateShareModeUI();
         }
 
         function downloadNeriahShareCard() {
@@ -8916,8 +9096,11 @@ async function neriahGokyuzuGetir() {
                 const slug = (currentCustomShareData && currentCustomShareData.serviceName)
                     ? currentCustomShareData.serviceName.toLowerCase('tr-TR').replace(/[^a-z0-9çğıöşü]+/g, '-')
                     : 'bakim';
+                const suffix = (neriahShareMode === 'paged' && neriahSharePages.length > 1)
+                    ? `-sayfa-${neriahShareCurrentPage + 1}`
+                    : '-tumu';
                 a.href = url;
-                a.download = `neriah-paylasim-${slug}.png`;
+                a.download = `neriah-paylasim-${slug}${suffix}.png`;
                 document.body.appendChild(a);
                 a.click();
                 a.remove();
@@ -8931,21 +9114,20 @@ async function neriahGokyuzuGetir() {
             const canvas = document.getElementById('neriahShareCardCanvas');
             const fb = document.getElementById('shareModalFeedback');
             if (!canvas) return;
-            const shareText = currentCustomShareData
-                ? `✦ NERİAH — ${currentCustomShareData.serviceName}\n\n@medyumneriah`
-                : '✦ NERİAH — @medyumneriah';
-
             try {
-                const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+                const blob = await new Promise(res => canvas.toBlob(res, 'image/png'));
                 if (blob && navigator.canShare) {
-                    const file = new File([blob], 'neriah-paylasim-karti.png', { type: 'image/png' });
+                    const suffix = (neriahShareMode === 'paged' && neriahSharePages.length > 1)
+                        ? `-sayfa-${neriahShareCurrentPage + 1}`
+                        : '-tumu';
+                    const file = new File([blob], `neriah-paylasim${suffix}.png`, { type: 'image/png' });
                     if (navigator.canShare({ files: [file] })) {
                         await navigator.share({
-                            files: [file],
                             title: 'NERİAH Paylaşım Kartı',
-                            text: shareText
+                            text: 'NERİAH yorumumu seninle paylaşıyorum ✦ @medyumneriah',
+                            files: [file]
                         });
-                        if (fb) fb.textContent = 'Paylaşım menüsü açıldı!';
+                        if (fb) fb.textContent = 'Kart başarıyla paylaşıldı!';
                         return;
                     }
                 }
@@ -8960,14 +9142,36 @@ async function neriahGokyuzuGetir() {
             const titleEl = document.getElementById('readingBookTitle');
             const viewport = document.getElementById('readingBookViewport');
             const title = titleEl ? titleEl.textContent.trim() : 'NERİAH YORUMU';
-            const rawText = viewport ? viewport.innerText.trim() : '';
+
+            // Tüm sayfaların metnini sayfa rozetleri (İLK İŞARET vb.) olmadan topla
+            let fullText = '';
+            if (viewport) {
+                const pageEls = viewport.querySelectorAll('.reading-book-page');
+                if (pageEls && pageEls.length > 0) {
+                    const parts = [];
+                    pageEls.forEach(pEl => {
+                        const clone = pEl.cloneNode(true);
+                        clone.querySelectorAll('.reading-book-page-badge').forEach(b => b.remove());
+                        const t = clone.innerText.trim();
+                        if (t) parts.push(t);
+                    });
+                    fullText = parts.join('\n\n');
+                } else {
+                    const clone = viewport.cloneNode(true);
+                    clone.querySelectorAll('.reading-book-page-badge').forEach(b => b.remove());
+                    fullText = clone.innerText.trim();
+                }
+            }
+
             const dateStr = new Date().toLocaleDateString('tr-TR', { day: '2-digit', month: 'long', year: 'numeric' });
             currentShareArchiveId = null;
             currentCustomShareData = {
                 serviceName: title.replace(/^NER[İI]AH\s+/i, '').replace(/\.{2,}$/g, '').trim() || 'Özel Bakım',
                 dateStr,
-                excerpt: rawText
+                excerpt: cleanShareText(fullText)
             };
+            neriahShareMode = 'paged';
+            neriahShareCurrentPage = 0;
             const modal = document.getElementById('neriahShareModal');
             const fb = document.getElementById('shareModalFeedback');
             if (fb) fb.textContent = '';
@@ -9316,8 +9520,17 @@ neriahGokyuzuGetir();
         <div class="neriah-share-modal">
             <h3 id="shareModalTitle">✦ Bakımını Paylaş</h3>
             <p>Sana özel hazırlanan paylaşım kartını indirebilir veya doğrudan paylaşabilirsin:</p>
+            <div class="share-mode-tabs" role="tablist" aria-label="Paylaşım Modu">
+                <button type="button" class="share-mode-btn active" id="shareModePagedBtn" onclick="setNeriahShareMode('paged')">Sayfa Sayfa</button>
+                <button type="button" class="share-mode-btn" id="shareModeSingleBtn" onclick="setNeriahShareMode('single')">Tek Kartta Tümü</button>
+            </div>
             <div class="share-card-preview-wrap">
                 <canvas id="neriahShareCardCanvas" width="1080" height="1920" aria-label="NERİAH Özel Paylaşım Kartı"></canvas>
+            </div>
+            <div class="share-page-nav" id="sharePageNav">
+                <button type="button" class="share-page-nav-btn" id="sharePrevPageBtn" onclick="changeNeriahSharePage(-1)">‹ Önceki</button>
+                <span class="share-page-indicator" id="sharePageIndicator">Sayfa 1 / 1</span>
+                <button type="button" class="share-page-nav-btn" id="shareNextPageBtn" onclick="changeNeriahSharePage(1)">Sonraki ›</button>
             </div>
             <div class="share-card-actions">
                 <button type="button" class="share-card-btn primary" onclick="downloadNeriahShareCard()">⬇ Kartı İndir</button>
