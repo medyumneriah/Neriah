@@ -972,8 +972,7 @@
             border: 1.5px solid rgba(243, 220, 138, 0.55) !important;
             box-shadow: inset 0 0 14px rgba(14, 24, 58, 0.45) !important;
             display: block;
-            -webkit-mask-image: radial-gradient(circle at center, #000 66%, rgba(0,0,0,0.88) 84%, transparent 100%);
-            mask-image: radial-gradient(circle at center, #000 66%, rgba(0,0,0,0.88) 84%, transparent 100%);
+            /* mask removed for cross-browser visibility */
         }
 
         .animated-membership-title {
@@ -3247,6 +3246,17 @@
             color: var(--text-muted);
             margin-top: 4px;
         }
+    
+        .membership-hero-logo-wrap,
+        .membership-hero-logo-ring,
+        .membership-hero-logo {
+            opacity: 1 !important;
+            visibility: visible !important;
+        }
+        .brand-logo {
+            overflow: visible !important;
+        }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -3262,7 +3272,7 @@
     <div class="app-shell">
         <div id="pwaInstallBanner" class="pwa-install-banner" style="display:none !important;">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <img src="./icon-192.png" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
+                <img src="./icon-192.png" alt="NERİAH uygulama simgesi" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%232e1a6b'/%3E%3Cstop offset='75%25' stop-color='%23140c33'/%3E%3Cstop offset='100%25' stop-color='%230b061d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='96' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%23f3dc8a' stroke-opacity='0.45' stroke-width='1.5' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='92' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='44' font-weight='bold' letter-spacing='4'%3EN%3C/text%3E%3Ctext x='100' y='136' text-anchor='middle' fill='%23f3dc8a' font-family='Georgia,serif' font-size='18' letter-spacing='5'%3ENER%C4%B0AH%3C/text%3E%3Ctext x='100' y='52' text-anchor='middle' fill='%23fff6c2' font-size='18'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E';}" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:50%; flex-shrink:0;">
                 <div style="min-width:0;">
                     <strong style="display:block; color:#f3dc8a; font-size:0.86rem;">NERİAH Mobil Uygulama</strong>
                     <span style="font-size:0.74rem; color:#d8d0ec;">Ana ekranına yükleyip tam ekran kullan.</span>
@@ -3335,7 +3345,7 @@
 
                                 <div class="membership-hero-logo-wrap">
                     <div class="membership-hero-logo-ring">
-                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo">
+                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%232e1a6b'/%3E%3Cstop offset='75%25' stop-color='%23140c33'/%3E%3Cstop offset='100%25' stop-color='%230b061d'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='100' cy='100' r='96' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Ccircle cx='100' cy='100' r='82' fill='none' stroke='%23f3dc8a' stroke-opacity='0.45' stroke-width='1.5' stroke-dasharray='6 6'/%3E%3Ctext x='100' y='92' text-anchor='middle' fill='%23fde047' font-family='Georgia,serif' font-size='44' font-weight='bold' letter-spacing='4'%3EN%3C/text%3E%3Ctext x='100' y='136' text-anchor='middle' fill='%23f3dc8a' font-family='Georgia,serif' font-size='18' letter-spacing='5'%3ENER%C4%B0AH%3C/text%3E%3Ctext x='100' y='52' text-anchor='middle' fill='%23fff6c2' font-size='18'%3E%E2%9C%A6%3C/text%3E%3C/svg%3E';}">
                     </div>
                 </div>
                 <div class="animated-membership-title centered" id="memberTitle">ÜYE OL</div>
