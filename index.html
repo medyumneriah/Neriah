@@ -5796,6 +5796,23 @@
                 }
             }, 900);
         }
+        // NERIAH - Her sabah 06:00'da güncellenen gökyüzü verisini sessizce okur
+window.neriahGokyuzu = null;
+
+async function neriahGokyuzuGetir() {
+  try {
+    const cevap = await fetch('./gunluk-veri.json?t=' + Date.now());
+    if (!cevap.ok) return null;
+    window.neriahGokyuzu = await cevap.json();
+    return window.neriahGokyuzu;
+  } catch (e) {
+    return null;
+  }
+}
+
+// Sayfa açıldığında arka planda sessizce hazırla
+neriahGokyuzuGetir();
+
     </script>
 
     <!-- KİLİT UYARI PENCERESİ -->
