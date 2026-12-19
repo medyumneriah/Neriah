@@ -3174,10 +3174,9 @@
         /* Katina Falı kart ızgarası */
         .katina-deck-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
-            gap: 5px;
-            padding: 6px;
-            width: 100%;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            padding: 10px;
             background: rgba(13, 7, 31, 0.92);
             border: 1px solid rgba(229, 193, 88, 0.34);
             border-radius: 16px;
@@ -3186,8 +3185,6 @@
         @media (max-width: 600px) {
             .katina-deck-grid {
                 grid-template-columns: repeat(5, minmax(0, 1fr));
-                gap: 5px;
-                padding: 6px;
             }
         }
         .katina-card {
@@ -3265,7 +3262,7 @@
     <div class="app-shell">
         <div id="pwaInstallBanner" class="pwa-install-banner" style="display:none !important;">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <img src="./icon-192.png" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2750%25%27 cy=%2745%25%27 r=%2755%25%27%3E%3Cstop offset='0%25' stop-color=%27%233b1d7a%27/%3E%3Cstop offset='100%25' stop-color=%27%2312082b%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill=%27url(%23g)%27 stroke=%27%23e5c158%27 stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill=%27%23f3dc8a%27/%3E%3Ccircle cx='64' cy='58' r='10' fill=%27%23fff6c9%27/%3E%3C/svg%3E';" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
+                <img src="./icon-192.png" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
                 <div style="min-width:0;">
                     <strong style="display:block; color:#f3dc8a; font-size:0.86rem;">NERİAH Mobil Uygulama</strong>
                     <span style="font-size:0.74rem; color:#d8d0ec;">Ana ekranına yükleyip tam ekran kullan.</span>
@@ -3334,11 +3331,11 @@
                         </span>
                     </div>
                 </div>
-                <div id="memberStatusBadge" class="badge-ok" style="display:none; color:#ffffff !important; border-color:rgba(255,255,255,0.45) !important; background:rgba(255,255,255,0.12) !important;">✦ Üyelik aktif</div>
+                <div id="memberStatusBadge" class="badge-ok" style="display:none;">✦ Üyelik Aktif • Tüm Bölümler Açık</div>
 
                                 <div class="membership-hero-logo-wrap">
                     <div class="membership-hero-logo-ring">
-                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo" data-logo-fixed="1" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2750%25%27 cy=%2745%25%27 r=%2755%25%27%3E%3Cstop offset='0%25' stop-color=%27%233b1d7a%27/%3E%3Cstop offset='100%25' stop-color=%27%2312082b%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill=%27url(%23g)%27 stroke=%27%23e5c158%27 stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill=%27%23f3dc8a%27/%3E%3Ccircle cx='64' cy='58' r='10' fill=%27%23fff6c9%27/%3E%3C/svg%3E';">
+                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo">
                     </div>
                 </div>
                 <div class="animated-membership-title centered" id="memberTitle">ÜYE OL</div>
@@ -3436,10 +3433,10 @@
 
                 <div id="memberActiveBox" style="display:none; margin-bottom:6px;">
                     <div class="info-callout" id="memberSummaryCard" style="margin-bottom:12px;"></div>
-                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:linear-gradient(180deg, #e7c35a 0%, #c8a037 100%); border:1px solid #f3dc8a; color:#160e2e; border-radius:12px; padding:12px 14px; margin-bottom:12px;">
+                    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px; background:rgba(16, 9, 38, 0.88); border:1px solid rgba(229,193,88,0.35); border-radius:12px; padding:12px 14px; margin-bottom:12px;">
                         <div>
-                            <span style="display:block; font-size:0.74rem; color:#160e2e; font-weight:700;">Bakiye</span>
-                            <strong id="memberPageCreditText" style="color:#160e2e; font-size:0.96rem;">0 Kredi</strong>
+                            <span style="display:block; font-size:0.74rem; color:var(--text-muted);">Bakiye</span>
+                            <strong id="memberPageCreditText" style="color:#f3dc8a; font-size:0.96rem;">0 Kredi</strong>
                         </div>
                         <div style="display:flex; gap:8px; flex-wrap:wrap;">
                             <button type="button" class="btn-gold" style="width:auto; margin-bottom:0; padding:10px 16px; font-size:0.86rem;" onclick="openTab('credits')">KREDİ YÜKLE</button>
@@ -3909,14 +3906,14 @@
 
                     <div class="grid-2" style="margin-bottom:12px;">
                         <div class="field" style="margin-bottom:8px;">
-                            <label for="katinaSpreadCount">Açılım tipi : </label>
+                            <label for="katinaSpreadCount">Açılım Tipi</label>
                             <select id="katinaSpreadCount" onchange="resetKatinaDeck()">
                                 <option value="3">3 Kartlık Hızlı Açılım</option>
                                 <option value="5">5 Kartlık Aşk &amp; Kader Açılımı</option>
                             </select>
                         </div>
                         <div class="field" style="margin-bottom:8px;">
-                            <label for="katinaQuestion">Niyetin veya Sorun : </label>
+                            <label for="katinaQuestion">Niyetin veya Sorun</label>
                             <input type="text" id="katinaQuestion" placeholder="Örn: Aklımdaki kişi ve beni neler bekliyor?">
                         </div>
                     </div>
@@ -4710,7 +4707,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             // Google E-Tablo & admin.html otomatik senkronizasyon
             try {
-                const sheetApiUrl = safeStorageGet('neriah_api_url') || 'https://script.google.com/macros/s/AKfycbzI_lNpNgQ0B8oxW_JNm77WiJKQKhCCafQbBLOuGZBCvvmaBNJY6h2JNJCtsDrYIXBggg/exec';
+                const sheetApiUrl = safeStorageGet('neriah_api_url') || 'https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec';
                 fetch(sheetApiUrl, {
                     method: 'POST',
                     mode: 'no-cors',
@@ -6446,10 +6443,10 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 let cautionParagraphs = [];
                 sectionTitles.forEach((t, i) => {
                     const num = i + 1;
-                    const regex = new RegExp(`#{1,6}\s*${num}\\.\s*[^\n]*\n([\\s\\S]*?)(?=#{1,6}\s*\d+\\.|$)`, 'i');
+                    const regex = new RegExp(`#{1,6}\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=#{1,6}\\s*\\d+\\.|$)`, 'i');
                     const m = rawAi.match(regex);
-                    const rawBody = m ? m[1].replace(/^#{1,6}\s*/gm, '').replace(/#+/g, '').trim() : '';
-                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\s*/g, '').replace(/\\b(###|####)\\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\\s+Kimli[ğg]i/i.test(p));
+                    const rawBody = m ? m[1].replace(/^#{1,6}\\s*/gm, '').replace(/#+/g, '').trim() : '';
+                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\\s*/g, '').replace(/\\b(###|####)\\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\\s+Kimli[ğg]i/i.test(p));
                     if (paras.length) {
                         if (num === 18) {
                             cautionParagraphs = paras;
@@ -8060,75 +8057,6 @@ async function neriahGokyuzuGetir() {
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
-
-
-<script id="neriah-runtime-safety-patch">
-(function(){
-  if (typeof window.openReadingBook !== 'function') {
-    window.openReadingBook = function(cfg) {
-      try {
-        const panel = document.getElementById('view-reading-book');
-        const titleEl = document.getElementById('readingBookTitle');
-        const vp = document.getElementById('readingBookViewport');
-        if (titleEl && cfg && cfg.title) titleEl.textContent = cfg.title;
-        if (vp) {
-          const paras = Array.isArray(cfg && cfg.paragraphs) ? cfg.paragraphs : [];
-          const adv = Array.isArray(cfg && cfg.adviceParagraphs) ? cfg.adviceParagraphs : [];
-          const htmlParas = paras.map(p => String(p).startsWith('[[HEADING]]')
-            ? '<div class="reading-section-heading">' + String(p).replace('[[HEADING]]','') + '</div>'
-            : '<p class="reading-paragraph">' + p + '</p>').join('');
-          const htmlAdv = adv.length ? '<div class="advice-callout-box"><div class="advice-callout-title">' + (cfg.adviceTitle || 'TAVSİYELER :') + '</div>' + adv.map(p => '<p class="reading-paragraph">' + p + '</p>').join('') + '</div>' : '';
-          vp.innerHTML = '<div class="reading-book-page active">' + htmlParas + htmlAdv + '</div>';
-        }
-        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
-        if (panel) panel.classList.add('active');
-      } catch(e) {}
-    };
-  }
-  if (typeof window.closeReadingBook !== 'function') {
-    window.closeReadingBook = function() {
-      if (typeof openTab === 'function') openTab('coffee');
-    };
-  }
-  if (typeof window.toggleReadingShowAll !== 'function') {
-    window.toggleReadingShowAll = function() {
-      const card = document.getElementById('readingBookCard');
-      if (card) card.classList.toggle('show-all');
-    };
-  }
-  if (typeof window.copyReadingBookText !== 'function') {
-    window.copyReadingBookText = function() {
-      const vp = document.getElementById('readingBookViewport');
-      if (vp && navigator.clipboard) navigator.clipboard.writeText(vp.innerText || '').catch(()=>{});
-    };
-  }
-  if (typeof window.changeReadingPage !== 'function') {
-    window.changeReadingPage = function() {};
-  }
-  if (typeof window.getArchiveItems !== 'function') {
-    window.getArchiveItems = function() {
-      try { return JSON.parse(localStorage.getItem('neriah_archive_v1') || '[]'); } catch(e) { return []; }
-    };
-  }
-  if (typeof window.saveArchiveItems !== 'function') {
-    window.saveArchiveItems = function(arr) {
-      try { localStorage.setItem('neriah_archive_v1', JSON.stringify(arr || [])); } catch(e) {}
-    };
-  }
-  if (typeof window.renderArchiveList !== 'function') {
-    window.renderArchiveList = function() {
-      const c = document.getElementById('archiveListContainer');
-      if (!c) return;
-      const items = window.getArchiveItems();
-      if (!items.length) {
-        c.innerHTML = '<div class="archive-empty">Henüz arşivlenmiş bakım bulunmuyor.</div>';
-        return;
-      }
-      c.innerHTML = items.map(it => '<div class="archive-card"><div class="archive-service-name">' + (it.title || 'Bakım') + '</div><div class="reading-paragraph">' + (it.rawText || '').slice(0, 400) + '</div></div>').join('');
-    };
-  }
-})();
-</script>
 
 </body>
 </html>`);
