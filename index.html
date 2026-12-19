@@ -2573,33 +2573,51 @@
         }
         .neriah-share-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            margin-bottom: 14px;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 14px auto 16px;
+            max-width: 280px;
         }
         .neriah-share-opt {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 7px;
-            padding: 11px 10px;
-            border-radius: 12px;
+            width: 58px;
+            height: 58px;
+            margin: 0 auto;
+            padding: 0;
+            border-radius: 16px;
             border: 1px solid rgba(255, 255, 255, 0.16);
             background: rgba(255, 255, 255, 0.06);
             color: #ffffff;
-            font-size: 0.84rem;
-            font-weight: 600;
             cursor: pointer;
-            transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+            transition: transform 0.15s ease, filter 0.18s ease, box-shadow 0.18s ease;
         }
         .neriah-share-opt:hover {
-            transform: translateY(-1px);
-            border-color: rgba(243, 220, 138, 0.55);
+            transform: translateY(-2px) scale(1.06);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
         }
-        .neriah-share-opt.wa { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.45); }
-        .neriah-share-opt.ig { background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.45); }
-        .neriah-share-opt.tt { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.42); }
-        .neriah-share-opt.xx { background: rgba(148, 163, 184, 0.18); border-color: rgba(226, 232, 240, 0.42); }
+        .neriah-share-opt svg {
+            width: 28px;
+            height: 28px;
+            display: block;
+        }
+        .neriah-share-opt.ig {
+            background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285AEB 90%);
+            border: none;
+        }
+        .neriah-share-opt.wa {
+            background: #25D366;
+            border: none;
+        }
+        .neriah-share-opt.tt {
+            background: #010101;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
+        .neriah-share-opt.xx {
+            background: #000000;
+            border: 1px solid rgba(255, 255, 255, 0.22);
+        }
         .neriah-share-feedback {
             font-size: 0.78rem;
             color: #9df7cb;
@@ -7188,10 +7206,12 @@ async function neriahGokyuzuGetir() {
                 }
             } catch (e) {
                 clearTimeout(timeoutId);
+                const mailtoUrl = `mailto:${encodeURIComponent(targetEmail)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(cleanBody)}`;
                 if (statusEl) {
-                    statusEl.style.color = '#fca5a5';
-                    statusEl.textContent = 'Bağlantı hatası: Mail gönderilemedi. Lütfen internet bağlantınızı kontrol edip tekrar deneyin.';
+                    statusEl.style.color = '#fde047';
+                    statusEl.innerHTML = `Otomatik gönderim sunucusuna ulaşılamadı. <a href="${mailtoUrl}" style="color:#9df7cb; text-decoration:underline; font-weight:700;">E-posta uygulaması ile göndermek için buraya dokunun</a>.`;
                 }
+                try { window.location.href = mailtoUrl; } catch (_) {}
             }
 
             try {
@@ -7221,10 +7241,11 @@ async function neriahGokyuzuGetir() {
         function getSharePayloadForArchive() {
             const item = getArchiveItems().find(it => it.id === currentShareArchiveId);
             if (!item) return null;
-            const snippet = String(item.rawText || '').replace(/\[\[HEADING\]\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 260);
-            const text = `✦ NERİAH — ${item.serviceName} (${item.dateStr})
-${snippet}...
-@medyumneriah`;
+            const fullText = String(item.rawText || '')
+                .replace(/\[\[HEADING\]\]/g, '')
+                .replace(/\n{3,}/g, '\n\n')
+                .trim();
+            const text = `✦ NERİAH — ${item.serviceName} (${item.dateStr})\n\n${fullText}\n\n@medyumneriah`;
             return { item, text };
         }
 
@@ -7327,10 +7348,30 @@ neriahGokyuzuGetir();
             <h3 id="shareModalTitle">✦ Bakımını Paylaş</h3>
             <p>Paylaşmak istediğin platformu seç:</p>
             <div class="neriah-share-grid">
-                <button type="button" class="neriah-share-opt ig" onclick="shareArchiveTo('instagram')">📸 Instagram</button>
-                <button type="button" class="neriah-share-opt wa" onclick="shareArchiveTo('whatsapp')">💬 WhatsApp</button>
-                <button type="button" class="neriah-share-opt tt" onclick="shareArchiveTo('tiktok')">🎵 TikTok</button>
-                <button type="button" class="neriah-share-opt xx" onclick="shareArchiveTo('x')">𝕏 X</button>
+                <button type="button" class="neriah-share-opt ig" onclick="shareArchiveTo('instagram')" aria-label="Instagram" title="Instagram">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                        <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                    </svg>
+                </button>
+                <button type="button" class="neriah-share-opt wa" onclick="shareArchiveTo('whatsapp')" aria-label="WhatsApp" title="WhatsApp">
+                    <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                        <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.51.08-1.15.11-1.85-.11-.42-.14-.97-.32-1.67-.62-2.94-1.27-4.86-4.24-5.01-4.44-.15-.2-1.2-1.6-1.2-3.05 0-1.45.76-2.16 1.03-2.46.27-.3.59-.37.79-.37.2 0 .4 0 .57.01.18.01.43-.07.67.51.24.59.84 2.04.91 2.19.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.44.52-.15.15-.3.31-.13.6.17.3.76 1.25 1.63 2.03 1.12 1 2.06 1.31 2.36 1.46.3.15.47.12.64-.07.17-.2.74-.86.94-1.16.2-.3.4-.25.67-.15.27.1 1.73.82 2.03.97.3.15.49.22.57.35.07.12.07.72-.17 1.4z"/>
+                    </svg>
+                </button>
+                <button type="button" class="neriah-share-opt tt" onclick="shareArchiveTo('tiktok')" aria-label="TikTok" title="TikTok">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#25F4EE" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(-0.4,-0.4)"/>
+                        <path fill="#FE2C55" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z" transform="translate(0.4,0.4)"/>
+                        <path fill="#FFFFFF" d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/>
+                    </svg>
+                </button>
+                <button type="button" class="neriah-share-opt xx" onclick="shareArchiveTo('x')" aria-label="X" title="X">
+                    <svg viewBox="0 0 24 24" fill="#ffffff" aria-hidden="true">
+                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                    </svg>
+                </button>
             </div>
             <div id="shareModalFeedback" class="neriah-share-feedback"></div>
             <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeArchiveShareModal()">Kapat</button>
