@@ -938,6 +938,27 @@
             100% { background-position: 220% center; }
         }
 
+        .membership-hero-logo-wrap {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 2px auto 14px;
+            width: 100%;
+        }
+        .membership-hero-logo {
+            width: min(140px, 36vw);
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: transparent !important;
+            border: none !important;
+            border-radius: 0 !important;
+            box-shadow: none !important;
+            mix-blend-mode: screen;
+            filter: drop-shadow(0 0 18px rgba(243, 220, 138, 0.55)) drop-shadow(0 0 32px rgba(192, 132, 252, 0.35));
+            display: block;
+        }
+
         .animated-membership-title {
             font-family: 'Cinzel', serif;
             font-size: 1.24rem;
@@ -1496,8 +1517,8 @@
         .ig-side-line.left { background: linear-gradient(90deg, rgba(229, 193, 88, 0) 0%, rgba(243, 220, 138, 0.55) 100%); }
         .ig-side-line.right { background: linear-gradient(270deg, rgba(229, 193, 88, 0) 0%, rgba(243, 220, 138, 0.55) 100%); }
 
-        .pwa-install-banner {
-            display: none;
+        .pwa-install-banner, #pwaInstallBanner {
+            display: none !important;
             align-items: center;
             justify-content: space-between;
             gap: 10px;
@@ -2739,7 +2760,7 @@
     <div id="neriahSideMagicGlows" aria-hidden="true"><div class="side-magic-beam left"></div><div class="side-magic-beam right"></div></div>
 
     <div class="app-shell">
-        <div id="pwaInstallBanner" class="pwa-install-banner" style="display:flex;">
+        <div id="pwaInstallBanner" class="pwa-install-banner" style="display:none !important;">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
                 <img src="./icon-192.png" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
                 <div style="min-width:0;">
@@ -2755,7 +2776,7 @@
 
         <header class="top-bar">
             <div class="brand-logo-wrap" onclick="handleLogoClick()">
-                <img src="./icon-192.png" alt="NERİAH Logo" class="brand-logo-img" onerror="this.style.display='none'">
+                <img src="./icon-192.png" alt="NERİAH Logo" class="brand-logo-img" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./icon-512.png';}">
                 <div class="brand-logo">NERİAH</div>
             </div>
             <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; justify-content:flex-end;">
@@ -2781,6 +2802,9 @@
         <section id="view-membership" class="view-panel active">
             <div class="welcome-member-card">
                 <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
+                <div class="membership-hero-logo-wrap">
+                    <img src="./icon-512.png" alt="NERİAH Logo" class="membership-hero-logo" onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./icon-192.png';}">
+                </div>
                 <div id="memberStatusBadge" class="badge-ok" style="display:none;">✦ Üyelik Aktif • Tüm Bölümler Açık</div>
 
                 <div class="animated-membership-title" id="memberTitle">NERİAH ÜYELİK KAYDI</div>
@@ -3284,7 +3308,7 @@
                         <div class="card-title" style="margin-bottom:0;">Bakım Arşivim</div>
                         <button type="button" class="archive-btn danger" id="btnClearArchiveAll" onclick="clearAllArchive()" style="display:none;">Tüm Arşivi Temizle</button>
                     </div>
-                    <div class="card-sub">Daha önce yaptırdığınız tüm bakımlara buradan ulaşabilir, PDF olarak indirebilir, e-posta adresinize gönderebilir veya arşivden silebilirsiniz.</div>
+                    <div class="card-sub">Daha önce yaptırdığınız tüm bakımlara buradan ulaşabilir, tekrar okuyabilir, PDF olarak indirebilir, paylaşabilir veya arşivden silebilirsiniz.</div>
                     <div id="archiveListContainer" class="archive-list"></div>
                 </div>
             </section>
@@ -3664,7 +3688,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             e.preventDefault();
             deferredInstallPrompt = e;
             const banner = document.getElementById('pwaInstallBanner');
-            if (banner) banner.style.display = 'flex';
+            if (banner) banner.style.display = 'none';
         });
 
         const installBtn = document.getElementById('pwaInstallBtn');
@@ -7622,15 +7646,9 @@ async function neriahGokyuzuGetir() {
                         <span class="archive-badge">🕒 ${escapeHtml(item.timeStr)}</span>
                     </div>
                     <div class="archive-actions">
-                        <button type="button" class="archive-btn primary" onclick="openArchiveItem('${escapeHtml(item.id)}')">Oku</button>
+                        <button type="button" class="archive-btn" onclick="openArchiveItem('${escapeHtml(item.id)}')">Tekrar Oku</button>
                         <button type="button" class="archive-btn" onclick="downloadArchivePdf('${escapeHtml(item.id)}')">📄 PDF İndir</button>
-                        <button type="button" class="archive-btn" onclick="toggleArchiveMailBox('${escapeHtml(item.id)}')">✉️ Mailime Gönder</button>
                         <button type="button" class="archive-btn share" onclick="openArchiveShareModal('${escapeHtml(item.id)}')" aria-label="Paylaş" title="Paylaş"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Paylaş</button>
-                    </div>
-                    <div class="archive-mail-box" id="arc-mail-box-${escapeHtml(item.id)}">
-                        <input type="email" class="archive-mail-input" id="arc-mail-inp-${escapeHtml(item.id)}" placeholder="ornek@mail.com">
-                        <button type="button" class="archive-btn primary" onclick="sendArchiveToEmail('${escapeHtml(item.id)}')">Gönder</button>
-                        <div id="arc-mail-status-${escapeHtml(item.id)}" style="width:100%; font-size:0.76rem; color:#9df7cb;"></div>
                     </div>
                 </div>
             `).join('');
