@@ -2400,6 +2400,126 @@
             color: #c4b5fd;
         }
 
+
+        /* === BAKIM ARŞİVİM STİLLERİ === */
+        .archive-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .archive-card {
+            background: rgba(16, 9, 38, 0.88);
+            border: 1px solid rgba(229, 193, 88, 0.35);
+            border-left: 4px solid #fde047;
+            border-radius: 14px;
+            padding: 14px 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .archive-card-head {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .archive-service-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.98rem;
+            font-weight: 800;
+            color: #fde047;
+        }
+        .archive-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-size: 0.78rem;
+            color: #d8d0ec;
+        }
+        .archive-badge {
+            background: rgba(229, 193, 88, 0.14);
+            border: 1px solid rgba(229, 193, 88, 0.4);
+            color: #f3dc8a;
+            padding: 3px 9px;
+            border-radius: 999px;
+            font-weight: 600;
+        }
+        .archive-badge.free {
+            background: rgba(52, 211, 153, 0.14);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #9df7cb;
+        }
+        .archive-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+        }
+        .archive-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 193, 88, 0.42);
+            color: #f3dc8a;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .archive-btn:hover {
+            background: rgba(229, 193, 88, 0.18);
+            border-color: #fde047;
+        }
+        .archive-btn.primary {
+            background: linear-gradient(180deg, #e7c35a 0%, #c8a037 100%);
+            color: #160e2e;
+            border-color: #fde047;
+            font-weight: 700;
+        }
+        .archive-btn.danger {
+            border-color: rgba(248, 113, 113, 0.5);
+            color: #fca5a5;
+            background: rgba(248, 113, 113, 0.08);
+        }
+        .archive-btn.danger:hover {
+            background: rgba(248, 113, 113, 0.2);
+        }
+        .archive-mail-box {
+            display: none;
+            margin-top: 6px;
+            padding: 10px;
+            border-radius: 10px;
+            background: rgba(11, 6, 29, 0.92);
+            border: 1px solid rgba(192, 132, 252, 0.4);
+            gap: 8px;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+        .archive-mail-box.active {
+            display: flex;
+        }
+        .archive-mail-input {
+            flex: 1;
+            min-width: 190px;
+            height: 38px;
+            border-radius: 9px;
+            border: 1px solid rgba(229, 193, 88, 0.4);
+            background: rgba(20, 12, 51, 0.95);
+            color: #f5f3ff;
+            padding: 0 11px;
+            font-size: 0.84rem;
+            outline: none;
+        }
+        .archive-empty {
+            text-align: center;
+            padding: 28px 14px;
+            color: var(--text-muted);
+            font-size: 0.88rem;
+            background: rgba(16, 9, 38, 0.65);
+            border: 1px dashed rgba(229, 193, 88, 0.3);
+            border-radius: 14px;
+        }
     </style>
 </head>
 <body class="guest-locked">
@@ -2431,16 +2551,16 @@
         </header>
 
         <nav class="tabs-row" id="mainTabsRow" aria-label="Ana Bölümler">
+            <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Kahve Falı</button>
+            <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">El Falı</button>
+            <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Tarot Destesi</button>
+            <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Doğum Haritası</button>
             <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Yıldızname</button>
-            <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')">Kahve Falı</button>
-            <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')">El Falı</button>
-            <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')">Tarot Destesi</button>
-            <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')">Doğum Haritası</button>
-            
-            <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')">Sihirli Değnek</button>
-            <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')">Rüya Tabiri</button>
-            <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(229,193,88,0.38); color:#f3dc8a; font-weight:600;">Krediler</button>
-            <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(229,193,88,0.45); color:#f3dc8a; font-weight:700;">ÖZEL BAKIM</button>
+            <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Sihirli Değnek</button>
+            <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Rüya Tabiri</button>
+            <button type="button" class="pill-tab" data-tab="archive" id="tabArchiveBtn" onclick="tryOpenTab('archive'); renderArchiveList();" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Bakım Arşivim</button>
+            <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Krediler</button>
+            <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">ÖZEL BAKIM</button>
         </nav>
 
         <!-- ÜYELİK VE PROFİL KISMI -->
@@ -2579,15 +2699,7 @@
                     <div class="card-title">78 Kartlık Tam Tarot Açılımı</div>
                     <div class="card-sub">Büyük Arkana (22 kart) ve Küçük Arkana (56 kart: Asalar, Kupalar, Kılıçlar, Tılsımlar) ile düz ve ters kart destekli gerçek tarot deneyimi.</div>
 
-                    <div class="grid-3" style="margin-bottom:12px;">
-                        <div class="field" style="margin-bottom:8px;">
-                            <label for="tarotDeckMode">Deste Seçimi</label>
-                            <select id="tarotDeckMode" onchange="resetTarotDeck()">
-                                <option value="full">78 Kart (Tam Deste)</option>
-                                <option value="major">Büyük Arkana (22 Kart)</option>
-                                <option value="minor">Küçük Arkana (56 Kart)</option>
-                            </select>
-                        </div>
+                    <div class="grid-2" style="margin-bottom:12px;">
                         <div class="field" style="margin-bottom:8px;">
                             <label for="tarotSpreadCount">Açılım Tipi</label>
                             <select id="tarotSpreadCount" onchange="resetTarotDeck()">
@@ -2622,7 +2734,7 @@
                         <button type="button" class="btn-mini-gold" onclick="resetTarotDeck()">Desteyi Karıştır &amp; Yenile</button>
                     </div>
 
-                    <div id="tarotDeckGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(36px, 1fr)); gap:5px; padding:10px; background:rgba(13,7,31,0.92); border:1px solid rgba(168,125,255,0.36); border-radius:16px; margin-bottom:14px; max-height:290px; overflow-y:auto;"></div>
+                    <div id="tarotDeckGrid" style="display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:6px; padding:10px; background:rgba(13,7,31,0.92); border:1px solid rgba(168,125,255,0.36); border-radius:16px; margin-bottom:14px;"></div>
 
                     <div class="selected-summary-eight" id="selectedSummarySpots" style="grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));"></div>
 
@@ -2899,6 +3011,18 @@
                     <button type="button" id="btnGoCreditsOrOpenWa" class="btn-gold" style="margin-bottom:0;" onclick="handlePrivateCarePrimaryAction()">
                         Krediler Kısmına Git (5.000 Kredi Al)
                     </button>
+                </div>
+            </section>
+
+            <!-- 8B. BAKIM ARŞİVİM -->
+            <section id="view-archive" class="view-panel">
+                <div class="main-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <div class="card-title" style="margin-bottom:0;">Bakım Arşivim</div>
+                        <button type="button" class="archive-btn danger" id="btnClearArchiveAll" onclick="clearAllArchive()" style="display:none;">Tüm Arşivi Temizle</button>
+                    </div>
+                    <div class="card-sub">Daha önce yaptırdığınız tüm bakımlara buradan ulaşabilir, PDF olarak indirebilir, e-posta adresinize gönderebilir veya arşivden silebilirsiniz.</div>
+                    <div id="archiveListContainer" class="archive-list"></div>
                 </div>
             </section>
 
@@ -4142,7 +4266,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 'Değnek Ası': { glyph: '🔥', roman: 'ACE', tag: 'ACE OF WANDS', sub: 'KIVILCIM' },
                 'Kılıç Ası': { glyph: '⚔', roman: 'ACE', tag: 'ACE OF SWORDS', sub: 'KESKİN KARAR' },
                 'Tılsım Ası': { glyph: '🪙', roman: 'ACE', tag: 'ACE OF PENTACLES', sub: 'MADDİ FIRSAT' },
-                'Kupa Kraliçesi': { glyph: '🌊', roman: 'QUEEN', tag: 'QUEEN OF CUPS', sub: 'ŞEFKAT' }
+                'Kupa Kraliçesi': { glyph: '🌊', roman: 'QUEEN', tag: 'QUEEN OF CUPS', sub: 'ŞEFKAT' },
+                'Kılıç Kraliçesi': { glyph: '🗡', roman: 'QUEEN', tag: 'QUEEN OF SWORDS', sub: 'NETLİK & AKIL' }
             };
             const info = emblemMap[cardKey] || emblemMap['Güneş'];
             if (compact) {
@@ -4187,7 +4312,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             { num: 'ACE', name: 'Değnek Ası', meaning: 'Yaratıcı kıvılcım, cesur girişim ve taze yaşam enerjisi.' },
             { num: 'ACE', name: 'Kılıç Ası', meaning: 'Zihinsel berraklık, kesin karar ve gerçeğin ortaya çıkışı.' },
             { num: 'ACE', name: 'Tılsım Ası', meaning: 'Somut fırsat, bereket tohumu ve maddi güvence başlangıcı.' },
-            { num: 'QUEEN', name: 'Kupa Kraliçesi', meaning: 'Derin empati, duygusal bilgelik ve şefkatli sezgi.' }
+            { num: 'QUEEN', name: 'Kupa Kraliçesi', meaning: 'Derin empati, duygusal bilgelik ve şefkatli sezgi.' },
+            { num: 'QUEEN', name: 'Kılıç Kraliçesi', meaning: 'Berrak zihin, doğru sınırlar, keskin sezgi ve dürüst karar.' }
         ];
 
         let ACTIVE_TAROT_DECK = [...TWENTY_SEVEN_TAROT_BASE];
@@ -6254,6 +6380,17 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 rawText: rawLines.join('\n\n')
             };
 
+            try {
+                if (sourceTab !== 'archive') {
+                    saveReadingToArchive({
+                        title,
+                        sourceTab,
+                        pages,
+                        rawText: readingBookState.rawText
+                    });
+                }
+            } catch (e) {}
+
             const card = document.getElementById('readingBookCard');
             if (card) card.classList.remove('show-all');
             const toggleBtn = document.getElementById('btnToggleShowAll');
@@ -6658,6 +6795,265 @@ async function neriahGokyuzuGetir() {
     return null;
   }
 }
+
+
+        /* === BAKIM ARŞİVİM SİSTEMİ (KAYIT, SİLME, PDF İNDİRME, E-POSTA GÖNDERME) === */
+        const ARCHIVE_STORAGE_KEY = 'neriah_reading_archive_v1';
+
+        function getArchiveStorageKey() {
+            return `${ARCHIVE_STORAGE_KEY}:${getMemberEmailKey()}`;
+        }
+
+        function getArchiveItems() {
+            try {
+                const raw = safeStorageGet(getArchiveStorageKey());
+                const parsed = raw ? JSON.parse(raw) : [];
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveArchiveItems(items) {
+            safeStorageSet(getArchiveStorageKey(), JSON.stringify(items || []));
+        }
+
+        function getServiceMetaForArchive(sourceTab) {
+            const labels = {
+                coffee: 'Kahve Falı',
+                palm: 'El Falı',
+                tarot: 'Tarot Destesi',
+                natal: 'Doğum Haritası',
+                yildizname: 'Yıldızname',
+                wand: 'Sihirli Değnek',
+                dream: 'Rüya Tabiri'
+            };
+            const svc = SERVICE_COSTS[sourceTab];
+            const cost = svc ? Number(svc.cost || 0) : 0;
+            return {
+                serviceName: labels[sourceTab] || (svc ? svc.name : 'Bakım'),
+                cost
+            };
+        }
+
+        function saveReadingToArchive(entry) {
+            const items = getArchiveItems();
+            const now = new Date();
+            const dateStr = now.toLocaleDateString('tr-TR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = now.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+            const meta = getServiceMetaForArchive(entry.sourceTab);
+            const record = {
+                id: 'arc_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                sourceTab: entry.sourceTab || 'natal',
+                serviceName: meta.serviceName,
+                cost: meta.cost,
+                title: entry.title || meta.serviceName,
+                dateStr,
+                timeStr,
+                createdAtTs: Date.now(),
+                rawText: entry.rawText || '',
+                pages: entry.pages || []
+            };
+            items.unshift(record);
+            saveArchiveItems(items.slice(0, 100));
+            return record;
+        }
+
+        function deleteArchiveItem(id) {
+            if (!confirm('Bu bakımı arşivinizden silmek istediğinize emin misiniz?')) return;
+            const filtered = getArchiveItems().filter(it => it.id !== id);
+            saveArchiveItems(filtered);
+            renderArchiveList();
+        }
+
+        function clearAllArchive() {
+            if (!confirm('Arşivinizdeki tüm bakımlar kalıcı olarak silinecek. Onaylıyor musunuz?')) return;
+            saveArchiveItems([]);
+            renderArchiveList();
+        }
+
+        function openArchiveItem(id) {
+            const item = getArchiveItems().find(it => it.id === id);
+            if (!item) return;
+            readingBookState = {
+                pages: item.pages || [],
+                current: 0,
+                sourceTab: 'archive',
+                showAll: false,
+                rawText: item.rawText || ''
+            };
+            const card = document.getElementById('readingBookCard');
+            if (card) card.classList.remove('show-all');
+            const toggleBtn = document.getElementById('btnToggleShowAll');
+            if (toggleBtn) toggleBtn.textContent = 'Tümünü Gör';
+            const titleEl = document.getElementById('readingBookTitle');
+            if (titleEl) titleEl.textContent = item.title || item.serviceName;
+
+            const viewport = document.getElementById('readingBookViewport');
+            if (viewport) {
+                viewport.innerHTML = (item.pages || []).map((page, idx) => `
+                    <div class="reading-book-page ${idx === 0 ? 'active' : ''}" data-page-idx="${idx}">
+                        <span class="reading-book-page-badge">✦ ${escapeHtml(page.label || (idx + 1) + '. Bölüm')}</span>
+                        <div class="reading-body-box">
+                            ${(page.paras || []).map(p => {
+                                const str = String(p || '').trim();
+                                if (str.startsWith('[[HEADING]]')) {
+                                    return `<div class="reading-section-heading">${escapeHtml(str.replace('[[HEADING]]', '').trim())}</div>`;
+                                }
+                                return `<p class="reading-paragraph">${escapeHtml(str)}</p>`;
+                            }).join('')}
+                        </div>
+                    </div>
+                `).join('');
+            }
+            const dots = document.getElementById('readingBookDots');
+            if (dots) {
+                dots.innerHTML = (item.pages || []).map((_, idx) => `
+                    <button type="button" class="reading-dot ${idx === 0 ? 'active' : ''}" aria-label="Sayfa ${idx + 1}" onclick="goToReadingPage(${idx})"></button>
+                `).join('');
+            }
+            updateReadingBookNav();
+            document.querySelectorAll('.pill-tab').forEach(btn => btn.classList.remove('active'));
+            document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
+            const bookPanel = document.getElementById('view-reading-book');
+            if (bookPanel) bookPanel.classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function downloadArchivePdf(id) {
+            const item = getArchiveItems().find(it => it.id === id);
+            if (!item) return;
+            const win = window.open('', '_blank', 'width=820,height=920');
+            if (!win) {
+                alert('PDF penceresi açılamadı. Lütfen tarayıcı açılır pencere (pop-up) iznini kontrol edin.');
+                return;
+            }
+            const safeContent = escapeHtml(item.rawText || '')
+                .replace(/\[\[HEADING\]\]/g, '')
+                .replace(/
+
+/g, '</p><p>')
+                .replace(/
+/g, '<br>');
+            win.document.write(`<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<title>NERİAH - ${escapeHtml(item.serviceName)}</title>
+<style>
+  body { font-family: Georgia, serif; padding: 36px; color: #1e1b4b; line-height: 1.7; max-width: 760px; margin: 0 auto; }
+  .head { border-bottom: 2px solid #b45309; padding-bottom: 12px; margin-bottom: 22px; }
+  .title { font-size: 22px; font-weight: bold; color: #92400e; margin: 0 0 6px; }
+  .meta { font-size: 13px; color: #475569; }
+  p { margin: 0 0 14px; font-size: 14px; text-align: justify; }
+</style>
+</head>
+<body>
+  <div class="head">
+    <div class="title">NERİAH — ${escapeHtml(item.title || item.serviceName)}</div>
+    <div class="meta">Hizmet: <strong>${escapeHtml(item.serviceName)}</strong> &bull; Ücret: <strong>${item.cost > 0 ? item.cost.toLocaleString('tr-TR') + ' Kredi' : 'Ücretsiz'}</strong> &bull; Tarih: <strong>${escapeHtml(item.dateStr)} ${escapeHtml(item.timeStr)}</strong></div>
+  </div>
+  <p>${safeContent}</p>
+  <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
+</body>
+</html>`);
+            win.document.close();
+        }
+
+        function toggleArchiveMailBox(id) {
+            const box = document.getElementById('arc-mail-box-' + id);
+            if (!box) return;
+            box.classList.toggle('active');
+            if (box.classList.contains('active')) {
+                const inp = document.getElementById('arc-mail-inp-' + id);
+                const m = getMember();
+                if (inp && !inp.value && m && m.email) inp.value = m.email;
+                if (inp) inp.focus();
+            }
+        }
+
+        async function sendArchiveToEmail(id) {
+            const item = getArchiveItems().find(it => it.id === id);
+            const inp = document.getElementById('arc-mail-inp-' + id);
+            const statusEl = document.getElementById('arc-mail-status-' + id);
+            if (!item || !inp) return;
+            const targetEmail = inp.value.trim();
+            if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
+                if (statusEl) {
+                    statusEl.style.color = '#fca5a5';
+                    statusEl.textContent = 'Lütfen geçerli bir e-posta adresi girin.';
+                }
+                return;
+            }
+            if (statusEl) {
+                statusEl.style.color = '#fde047';
+                statusEl.textContent = 'Gönderiliyor...';
+            }
+            try {
+                await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                    body: JSON.stringify({
+                        _subject: `NERİAH Bakım Arşiviniz: ${item.serviceName} (${item.dateStr} ${item.timeStr})`,
+                        _template: 'table',
+                        _captcha: 'false',
+                        Hizmet: item.serviceName,
+                        Tarih_Saat: `${item.dateStr} ${item.timeStr}`,
+                        Kredi: item.cost > 0 ? `${item.cost.toLocaleString('tr-TR')} Kredi` : 'Ücretsiz',
+                        Bakim_Icerigi: item.rawText
+                    })
+                });
+                if (statusEl) {
+                    statusEl.style.color = '#9df7cb';
+                    statusEl.textContent = `✓ ${targetEmail} adresine gönderildi (PDF olarak yazdırmak için PDF İndir butonunu da kullanabilirsiniz).`;
+                }
+            } catch (e) {
+                if (statusEl) {
+                    statusEl.style.color = '#fca5a5';
+                    statusEl.textContent = 'Gönderim sırasında bağlantı hatası oluştu. Lütfen tekrar deneyin.';
+                }
+            }
+        }
+
+        function renderArchiveList() {
+            const container = document.getElementById('archiveListContainer');
+            const clearAllBtn = document.getElementById('btnClearArchiveAll');
+            if (!container) return;
+            const items = getArchiveItems();
+            if (clearAllBtn) clearAllBtn.style.display = items.length ? 'inline-flex' : 'none';
+
+            if (!items.length) {
+                container.innerHTML = `<div class="archive-empty">Henüz arşivlenmiş bir bakımınız bulunmuyor.<br>Kahve Falı, El Falı, Tarot, Doğum Haritası, Yıldızname, Sihirli Değnek veya Rüya Tabiri baktırdığınızda otomatik olarak buraya kaydedilir.</div>`;
+                return;
+            }
+
+            container.innerHTML = items.map(item => `
+                <div class="archive-card" id="arc-card-${escapeHtml(item.id)}">
+                    <div class="archive-card-head">
+                        <div>
+                            <div class="archive-service-name">✦ ${escapeHtml(item.serviceName)}</div>
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:2px;">${escapeHtml(item.title)}</div>
+                        </div>
+                        <button type="button" class="archive-btn danger" onclick="deleteArchiveItem('${escapeHtml(item.id)}')">🗑 Sil</button>
+                    </div>
+                    <div class="archive-meta-row">
+                        <span class="archive-badge ${item.cost > 0 ? '' : 'free'}">${item.cost > 0 ? item.cost.toLocaleString('tr-TR') + ' Kredi' : 'Ücretsiz'}</span>
+                        <span class="archive-badge">📅 ${escapeHtml(item.dateStr)}</span>
+                        <span class="archive-badge">🕒 ${escapeHtml(item.timeStr)}</span>
+                    </div>
+                    <div class="archive-actions">
+                        <button type="button" class="archive-btn primary" onclick="openArchiveItem('${escapeHtml(item.id)}')">Oku</button>
+                        <button type="button" class="archive-btn" onclick="downloadArchivePdf('${escapeHtml(item.id)}')">📄 PDF İndir</button>
+                        <button type="button" class="archive-btn" onclick="toggleArchiveMailBox('${escapeHtml(item.id)}')">✉ Mailime Gönder</button>
+                    </div>
+                    <div class="archive-mail-box" id="arc-mail-box-${escapeHtml(item.id)}">
+                        <input type="email" class="archive-mail-input" id="arc-mail-inp-${escapeHtml(item.id)}" placeholder="ornek@mail.com">
+                        <button type="button" class="archive-btn primary" onclick="sendArchiveToEmail('${escapeHtml(item.id)}')">Gönder</button>
+                        <div id="arc-mail-status-${escapeHtml(item.id)}" style="width:100%; font-size:0.76rem; color:#9df7cb;"></div>
+                    </div>
+                </div>
+            `).join('');
+        }
 
 // Sayfa açıldığında arka planda sessizce hazırla
 neriahGokyuzuGetir();
