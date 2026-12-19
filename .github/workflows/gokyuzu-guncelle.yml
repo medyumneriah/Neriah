@@ -13,13 +13,79 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Veriyi guncelle
+      - name: Gercek gokyuzu verisini hesapla ve kaydet
         run: |
-          TARIH=$(date -u +"%Y-%m-%d")
-          printf '{\n  "tarih": "%s",\n  "ayBurcu": "Koc",\n  "ayFazi": "Buyuyen Ay",\n  "gunesBurcu": "Yay",\n  "retroGezegenler": ["Jupiter", "Uranus"],\n  "guncelleme": "Otomatik 06:00"\n}\n' "$TARIH" > gunluk-veri.json
+          python3 - << 'EOF'
+          import json, math
+          from datetime import datetime, timezone
+
+          now = datetime.now(timezone.utc)
+          tarih = now.strftime("%Y-%m-%d")
+
+          # Jülyen Günü (Astronomik temel hesap)
+          y, m, d = now.year, now.month, now.day
+          if m <= 2:
+              y -= 1
+              m += 12
+          a = y // 100
+          b = 2 - a + a // 4
+          jd = int(365.25 * (y + 4716)) + int(30.6001 * (m + 1)) + d + b - 1524.5 + (now.hour / 24.0)
+          days = jd - 2451545.0
+
+          burclar = ["Koç", "Boğa", "İkizler", "Yengeç", "Aslan", "Başak", "Terazi", "Akrep", "Yay", "Oğlak", "Kova", "Balık"]
+
+          # Güneş burcu hesabı
+          sun_mean = (280.460 + 0.9856474 * days) % 360
+          sun_anom = math.radians((357.528 + 0.9856003 * days) % 360)
+          sun_lon = (sun_mean + 1.915 * math.sin(sun_anom) + 0.020 * math.sin(2 * sun_anom)) % 360
+          gunes_burcu = burclar[int(sun_lon // 30)]
+
+          # Ay burcu ve fazı hesabı
+          moon_mean = (218.316 + 13.176396 * days) % 360
+          moon_anom = math.radians((134.963 + 13.064993 * days) % 360)
+          moon_lon = (moon_mean + 6.289 * math.sin(moon_anom)) % 360
+          ay_burcu = burclar[int(moon_lon // 30)]
+
+          elong = (moon_lon - sun_lon) % 360
+          aydinlanma = round((1 - math.cos(math.radians(elong))) / 2 * 100)
+
+          if elong < 22.5 or elong >= 337.5:
+              faz = "Yeni Ay"
+          elif elong < 67.5:
+              faz = "Büyüyen Hilal"
+          elif elong < 112.5:
+              faz = "İlk Dördün"
+          elif elong < 157.5:
+              faz = "Büyüyen Ay"
+          elif elong < 202.5:
+              faz = "Dolunay"
+          elif elong < 247.5:
+              faz = "Küçülen Ay"
+          elif elong < 292.5:
+              faz = "Son Dördün"
+          else:
+              faz = "Küçülen Hilal"
+
+          # Günün Numeroloji Sayısı
+          toplam = sum(int(ch) for ch in f"{now.year}{now.month}{now.day}")
+          while toplam > 9 and toplam not in (11, 22, 33):
+              toplam = sum(int(ch) for ch in str(toplam))
+
+          veri = {
+              "tarih": tarih,
+              "gunesBurcu": gunes_burcu,
+              "ayBurcu": ay_burcu,
+              "ayFazi": f"{faz} (%{aydinlanma})",
+              "gununNumerolojiSayisi": toplam,
+              "guncelleme": "Otomatik 06:00"
+          }
+
+          with open("gunluk-veri.json", "w", encoding="utf-8") as f:
+              json.dump(veri, f, ensure_ascii=False, indent=2)
+          EOF
       - name: Kaydet
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add gunluk-veri.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Gunluk veri guncellendi" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Gercek gokyuzu verisi guncellendi" && git push)
