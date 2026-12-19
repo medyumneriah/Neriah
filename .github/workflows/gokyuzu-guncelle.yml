@@ -1,1 +1,25 @@
+name: Gunluk Gokyuzu Guncelle
 
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  guncelle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Veriyi guncelle
+        run: |
+          TARIH=$(date -u +"%Y-%m-%d")
+          printf '{\n  "tarih": "%s",\n  "ayBurcu": "Koc",\n  "ayFazi": "Buyuyen Ay",\n  "gunesBurcu": "Yay",\n  "retroGezegenler": ["Jupiter", "Uranus"],\n  "guncelleme": "Otomatik 06:00"\n}\n' "$TARIH" > gunluk-veri.json
+      - name: Kaydet
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add gunluk-veri.json
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Gunluk veri guncellendi" && git push)
