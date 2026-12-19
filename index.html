@@ -3063,7 +3063,7 @@
 
         <header class="top-bar">
             <div class="brand-logo-wrap" onclick="handleLogoClick()">
-                <div class="brand-logo">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="" class="neriah-i-dot-logo"></span>AH</div>
+                <div class="brand-logo">NERİAH</div>
             </div>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="user-pill register-cta" id="headerUserPill" onclick="openTab('membership')">ÜYE OL</button>
@@ -3107,7 +3107,7 @@
             <div class="welcome-member-card">
                 <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
                 <div class="membership-top-row">
-                    <div class="brand-logo" onclick="handleLogoClick()">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="" class="neriah-i-dot-logo"></span>AH</div>
+                    <div class="brand-logo" onclick="handleLogoClick()">NERİAH</div>
                     <div class="membership-top-right">
                         <span class="membership-top-signup">ÜYE OL</span>
                         <span class="membership-hamburger-lines" aria-hidden="true">
@@ -3115,11 +3115,6 @@
                             <span></span>
                             <span></span>
                         </span>
-                    </div>
-                </div>
-                <div class="membership-hero-logo-wrap">
-                    <div class="membership-hero-logo-ring">
-                        <img src="logo.jpg" alt="NERİAH Logo" class="membership-hero-logo">
                     </div>
                 </div>
                 <div id="memberStatusBadge" class="badge-ok" style="display:none;">✦ Üyelik Aktif • Tüm Bölümler Açık</div>
@@ -4379,8 +4374,11 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             openTab(tabName);
         }
 
+        const ACTIVE_TAB_KEY = 'neriah_active_tab_v1';
+
         function openTab(tabName) {
             if (tabName !== 'membership' && !isMemberRegistered()) return;
+            safeStorageSet(ACTIVE_TAB_KEY, tabName);
             if (typeof stopDreamVoiceNarration === 'function') stopDreamVoiceNarration();
             const dvBarTab = document.getElementById('dreamVoicePlayerBar');
             if (dvBarTab) dvBarTab.classList.remove('active');
@@ -4478,7 +4476,10 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                         </div>
                     `;
                 }
-                openTab('coffee');
+                const savedTab = safeStorageGet(ACTIVE_TAB_KEY);
+                const validTabs = ['coffee', 'palm', 'tarot', 'natal', 'yildizname', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
+                const targetTab = (savedTab && validTabs.includes(savedTab)) ? savedTab : 'coffee';
+                openTab(targetTab);
             } else {
                 const menuBtn = document.getElementById('headerMenuBtn');
                 if (menuBtn) menuBtn.style.display = 'none';
@@ -4734,6 +4735,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             window.__NERIAH_MEMBER_ACTIVE__ = false;
             safeStorageRemove(MEMBER_KEY);
             safeStorageRemove(LAST_ACTIVE_KEY);
+            safeStorageRemove(ACTIVE_TAB_KEY);
             safeStorageRemove('neriah_natal_profile_v1');
             const fName = document.getElementById('regFullName');
             const fEmail = document.getElementById('regEmail');
