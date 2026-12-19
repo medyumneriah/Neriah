@@ -951,18 +951,16 @@
             width: 100%;
         }
         .membership-hero-logo-ring {
-            width: 108px !important;
-            height: 108px !important;
-            aspect-ratio: 1 / 1;
+            width: min(148px, 38vw);
+            height: min(148px, 38vw);
             border-radius: 50%;
             padding: 3px;
-            background: radial-gradient(circle, rgba(168, 210, 255, 0.35) 0%, rgba(243, 220, 138, 0.65) 68%, rgba(20, 12, 51, 0) 100%);
-            box-shadow: 0 0 26px rgba(147, 197, 253, 0.45), 0 0 42px rgba(243, 220, 138, 0.32);
+            background: radial-gradient(circle, rgba(168, 210, 255, 0.35) 0%, rgba(243, 220, 138, 0.55) 68%, rgba(20, 12, 51, 0) 100%);
+            box-shadow: 0 0 26px rgba(147, 197, 253, 0.45), 0 0 42px rgba(243, 220, 138, 0.25);
             display: flex;
             align-items: center;
             justify-content: center;
             overflow: hidden;
-            flex-shrink: 0;
         }
         .membership-hero-logo {
             width: 100%;
@@ -3267,7 +3265,7 @@
     <div class="app-shell">
         <div id="pwaInstallBanner" class="pwa-install-banner" style="display:none !important;">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <img src="./icon-192.png" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2750%25%27 cy=%2745%25%27 r=%2755%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%233b1d7a%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2312082b%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2764%27 cy=%2764%27 r=%2760%27 fill=%27url(%23g)%27 stroke=%27%23e5c158%27 stroke-width=%274%27/%3E%3Cpath d=%27M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z%27 fill=%27%23f3dc8a%27/%3E%3Ccircle cx=%2764%27 cy=%2758%27 r=%2710%27 fill=%27%23fff6c9%27/%3E%3C/svg%3E';" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
+                <img src="./icon-192.png" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1d7a'/%3E%3Cstop offset='100%25' stop-color='%2312082b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill='%23f3dc8a'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23fff6c9'/%3E%3C/svg%3E';" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
                 <div style="min-width:0;">
                     <strong style="display:block; color:#f3dc8a; font-size:0.86rem;">NERİAH Mobil Uygulama</strong>
                     <span style="font-size:0.74rem; color:#d8d0ec;">Ana ekranına yükleyip tam ekran kullan.</span>
@@ -3340,7 +3338,7 @@
 
                                 <div class="membership-hero-logo-wrap">
                     <div class="membership-hero-logo-ring">
-                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo" data-logo-fixed="1" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 128 128%27%3E%3Cdefs%3E%3CradialGradient id=%27g%27 cx=%2750%25%27 cy=%2745%25%27 r=%2755%25%27%3E%3Cstop offset=%270%25%27 stop-color=%27%233b1d7a%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%2312082b%27/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx=%2764%27 cy=%2764%27 r=%2760%27 fill=%27url(%23g)%27 stroke=%27%23e5c158%27 stroke-width=%274%27/%3E%3Cpath d=%27M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z%27 fill=%27%23f3dc8a%27/%3E%3Ccircle cx=%2764%27 cy=%2758%27 r=%2710%27 fill=%27%23fff6c9%27/%3E%3C/svg%3E';">
+                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo" data-logo-fixed="1" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1d7a'/%3E%3Cstop offset='100%25' stop-color='%2312082b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill='%23f3dc8a'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23fff6c9'/%3E%3C/svg%3E';">
                     </div>
                 </div>
                 <div class="animated-membership-title centered" id="memberTitle">ÜYE OL</div>
@@ -4863,8 +4861,6 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             const loginBox = document.getElementById('memberLoginBox');
             const title = document.getElementById('memberTitle');
             const meta = document.getElementById('memberMeta');
-            const logoWrap = document.querySelector('#view-membership .membership-hero-logo-wrap');
-            if (logoWrap) logoWrap.style.display = 'flex';
             if (mode === 'login') {
                 if (formBox) formBox.style.display = 'none';
                 if (loginBox) loginBox.style.display = 'block';
@@ -5567,6 +5563,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             selectedTarotCards = [];
             ACTIVE_TAROT_DECK = [...TWENTY_SEVEN_TAROT_BASE].sort(() => Math.random() - 0.5);
             buildTarotDeck();
+            resetKatinaDeck();
             for (let i = 0; i < 8; i++) {
                 const pos = EIGHT_POSITIONS[i];
                 const labelParts = pos.full.split(' • ');
@@ -6453,7 +6450,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     const regex = new RegExp(`#{1,6}\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=#{1,6}\\s*\\d+\\.|$)`, 'i');
                     const m = rawAi.match(regex);
                     const rawBody = m ? m[1].replace(/^#{1,6}\\s*/gm, '').replace(/#+/g, '').trim() : '';
-                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\s*/g, '').replace(/\b(###|####)\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\s+Kimli[ğg]i/i.test(p));
+                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\\s*/g, '').replace(/\\b(###|####)\\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\\s+Kimli[ğg]i/i.test(p));
                     if (paras.length) {
                         if (num === 18) {
                             cautionParagraphs = paras;
@@ -7360,6 +7357,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             }
 
             buildTarotDeck();
+            resetKatinaDeck();
             updateMembershipUI();
             updateCreditUI();
             updateCreditTlPreview();
@@ -7843,7 +7841,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             if (!readingBookState.rawText) return;
             if (navigator.clipboard && navigator.clipboard.writeText) {
                 navigator.clipboard.writeText(readingBookState.rawText).then(() => {
-                    const btn = (typeof event !== 'undefined' && event && event.target) ? event.target : null;
+                    const btn = event && event.target ? event.target : null;
                     if (btn) {
                         const old = btn.textContent;
                         btn.textContent = 'Kopyalandı ✓';
