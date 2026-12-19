@@ -3374,6 +3374,15 @@
                         </div>
                     </div>
                     <div class="field">
+                        <label for="regBirthDate">Doğum Tarihi *</label>
+                        <div class="input-icon-wrap">
+                            <span class="field-left-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+                            </span>
+                            <input type="date" id="regBirthDate" autocomplete="bday">
+                        </div>
+                    </div>
+                    <div class="field">
                         <label for="regPassword">Şifre *</label>
                         <div class="pwd-input-wrap input-icon-wrap has-right-btn">
                             <span class="field-left-icon" aria-hidden="true">
@@ -4796,7 +4805,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
                             <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Ad Soyad</span><strong style="color:#f3dc8a;">${escapeHtml(m.fullName)}</strong></div>
                             <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">E-posta</span><strong style="color:#f3dc8a;">${escapeHtml(m.email)}</strong></div>
-                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong style="color:#f3dc8a;">${escapeHtml(m.birthDate)}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong style="color:#f3dc8a;">${escapeHtml(m.birthDate ? (m.birthDate.includes('-') ? m.birthDate.split('-').reverse().join('.') : m.birthDate) : 'Belirtilmedi')}</strong></div>
                         </div>
                     `;
                 }
@@ -4981,6 +4990,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             const nameEl = document.getElementById('regFullName');
             const emailEl = document.getElementById('regEmail');
+            const birthEl = document.getElementById('regBirthDate');
             const pwdEl = document.getElementById('regPassword');
             const pwdConfirmEl = document.getElementById('regPasswordConfirm');
             const fbBox = document.getElementById('regFeedbackMsg');
@@ -4988,11 +4998,12 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             const fullName = nameEl ? nameEl.value.trim() : '';
             const email = emailEl ? emailEl.value.trim() : '';
+            const birthDate = birthEl ? birthEl.value.trim() : '';
             const password = pwdEl ? pwdEl.value : '';
             const passwordConfirm = pwdConfirmEl ? pwdConfirmEl.value : '';
 
-            if (!fullName || !email || !password || !passwordConfirm) {
-                showRegFeedback('Lütfen Ad Soyad, E-posta, Şifre ve Şifre Tekrar alanlarının tamamını doldurun.');
+            if (!fullName || !email || !birthDate || !password || !passwordConfirm) {
+                showRegFeedback('Lütfen Ad Soyad, E-posta, Doğum Tarihi, Şifre ve Şifre Tekrar alanlarının tamamını doldurun.');
                 return;
             }
 
@@ -5013,9 +5024,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             isRegisteringMember = true;
             try {
-                const memberData = { fullName, email, birthDate: '' };
+                const memberData = { fullName, email, birthDate };
                 const accounts = getSavedAccounts().filter(a => String(a.email || '').toLowerCase() !== email.toLowerCase());
-                accounts.push({ fullName, email, password, birthDate: '' });
+                accounts.push({ fullName, email, password, birthDate });
                 saveAccounts(accounts);
 
                 memoryMemberFallback = memberData;
@@ -5063,10 +5074,12 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             safeStorageRemove('neriah_natal_profile_v1');
             const fName = document.getElementById('regFullName');
             const fEmail = document.getElementById('regEmail');
+            const fBirth = document.getElementById('regBirthDate');
             const fPwd = document.getElementById('regPassword');
             const fPwdC = document.getElementById('regPasswordConfirm');
             if (fName) fName.value = '';
             if (fEmail) fEmail.value = '';
+            if (fBirth) fBirth.value = '';
             if (fPwd) fPwd.value = '';
             if (fPwdC) fPwdC.value = '';
             const wandRes = document.getElementById('wandResult');
