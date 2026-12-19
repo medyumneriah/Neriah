@@ -6930,11 +6930,8 @@ async function neriahGokyuzuGetir() {
             }
             const safeContent = escapeHtml(item.rawText || '')
                 .replace(/\[\[HEADING\]\]/g, '')
-                .replace(/
-
-/g, '</p><p>')
-                .replace(/
-/g, '<br>');
+                .replace(/\n\n/g, '</p><p>')
+                .replace(/\n/g, '<br>');
             win.document.write(`<!DOCTYPE html>
 <html lang="tr">
 <head>
