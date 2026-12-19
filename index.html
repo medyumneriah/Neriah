@@ -2259,6 +2259,147 @@
             transition: opacity 0.55s ease;
         }
 
+    
+        /* === RÜYA SESLİ YORUMLAMA OYNATICISI === */
+        .btn-dream-voice-cta {
+            width: 100%;
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.38) 0%, rgba(229, 193, 88, 0.24) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.68);
+            color: #fff6c9;
+            padding: 13px 18px;
+            border-radius: 13px;
+            font-size: 0.94rem;
+            font-weight: 700;
+            cursor: pointer;
+            margin-bottom: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.28), inset 0 0 18px rgba(243, 220, 138, 0.14);
+            transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+        }
+        .btn-dream-voice-cta:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 28px rgba(229, 193, 88, 0.35), inset 0 0 22px rgba(243, 220, 138, 0.24);
+        }
+        .btn-dream-voice-cta:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .dream-audio-player-bar {
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 14px;
+            padding: 13px 14px;
+            border-radius: 15px;
+            background: radial-gradient(circle at 12% 50%, rgba(168, 125, 255, 0.24) 0%, rgba(20, 11, 48, 0.96) 65%);
+            border: 1.2px solid rgba(243, 220, 138, 0.55);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.42), inset 0 0 16px rgba(243, 220, 138, 0.1);
+        }
+        .dream-audio-player-bar.active {
+            display: flex;
+        }
+        .dream-audio-player-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .dream-audio-title {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.82rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            color: #f3dc8a;
+        }
+        .dream-audio-orb {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #fde047;
+            box-shadow: 0 0 10px #fde047, 0 0 18px #c084fc;
+        }
+        .dream-audio-player-bar.speaking .dream-audio-orb {
+            animation: dreamOrbPulse 1.1s ease-in-out infinite alternate;
+        }
+        @keyframes dreamOrbPulse {
+            0% { transform: scale(0.85); opacity: 0.65; }
+            100% { transform: scale(1.32); opacity: 1; }
+        }
+        .dream-audio-controls {
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            flex-wrap: wrap;
+        }
+        .dream-audio-btn {
+            background: rgba(243, 220, 138, 0.14);
+            border: 1px solid rgba(243, 220, 138, 0.48);
+            color: #fff6c9;
+            border-radius: 999px;
+            padding: 6px 13px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .dream-audio-btn:hover {
+            background: rgba(243, 220, 138, 0.28);
+            border-color: #fde047;
+        }
+        .dream-audio-btn.primary {
+            background: linear-gradient(180deg, #e7c35a 0%, #c8a037 100%);
+            color: #160e2e;
+            border-color: #fff3b0;
+        }
+        .dream-speed-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+            flex-wrap: wrap;
+            padding-top: 8px;
+            border-top: 1px solid rgba(229, 193, 88, 0.2);
+        }
+        .dream-speed-label {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+        .dream-speed-group {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dream-speed-btn {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(192, 132, 252, 0.35);
+            color: #e9d5ff;
+            border-radius: 8px;
+            padding: 4px 9px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+        .dream-speed-btn.active {
+            background: linear-gradient(135deg, #c084fc 0%, #e5c158 100%);
+            color: #160e2e;
+            border-color: #fff6c9;
+            box-shadow: 0 0 12px rgba(243, 220, 138, 0.4);
+        }
+        .dream-audio-status {
+            font-size: 0.73rem;
+            color: #c4b5fd;
+        }
+
     </style>
 </head>
 <body class="guest-locked">
@@ -2644,7 +2785,8 @@
                         <audio id="dreamAudioPreview" class="dream-audio-preview" controls style="display:none;"></audio>
                     </div>
 
-                    <button type="button" class="btn-gold" id="btnAnalyzeDream" onclick="analyzeDream()">Rüyamı Yorumla</button>
+                    <button type="button" class="btn-gold" id="btnAnalyzeDream" style="margin-bottom:10px;" onclick="analyzeDream(false)">Rüyamı Yorumla</button>
+                    <button type="button" class="btn-dream-voice-cta" id="btnAnalyzeDreamVoice" onclick="analyzeDream(true)">🌙 Rüyanızı sesli yorumlatın</button>
 
                     <div class="info-callout" id="dreamResult">
                         Rüyanızı yazarak veya ses kaydı bırakarak ücretsiz ve derinlemesine rüya tabirinizi alabilirsiniz.
@@ -2741,6 +2883,29 @@
                     </div>
 
                     <div class="main-gold-heading" id="readingBookTitle" style="margin-bottom:12px;">ANALİZ SONUCU</div>
+
+                    <div id="dreamVoicePlayerBar" class="dream-audio-player-bar" aria-live="polite">
+                        <div class="dream-audio-player-top">
+                            <div class="dream-audio-title">
+                                <span class="dream-audio-orb" aria-hidden="true"></span>
+                                <span>✦ MİSTİK SESLİ RÜYA ANLATIMI</span>
+                            </div>
+                            <div class="dream-audio-controls">
+                                <button type="button" class="dream-audio-btn primary" id="btnDreamVoicePlay" onclick="toggleDreamVoicePlayPause()">▶ Dinle</button>
+                                <button type="button" class="dream-audio-btn" id="btnDreamVoiceStop" onclick="stopDreamVoiceNarration()">■ Durdur</button>
+                            </div>
+                        </div>
+                        <div class="dream-speed-row">
+                            <span class="dream-speed-label">Anlatım Hızı:</span>
+                            <div class="dream-speed-group" role="group" aria-label="Ses hızı">
+                                <button type="button" class="dream-speed-btn" data-speed="0.5" onclick="setDreamVoiceSpeed(0.5)">0.5x</button>
+                                <button type="button" class="dream-speed-btn active" data-speed="1.0" onclick="setDreamVoiceSpeed(1.0)">1.0x</button>
+                                <button type="button" class="dream-speed-btn" data-speed="1.2" onclick="setDreamVoiceSpeed(1.2)">1.2x</button>
+                                <button type="button" class="dream-speed-btn" data-speed="1.5" onclick="setDreamVoiceSpeed(1.5)">1.5x</button>
+                            </div>
+                            <span id="dreamVoicePlayerStatus" class="dream-audio-status">Hazır</span>
+                        </div>
+                    </div>
 
                     <div class="reading-book-viewport" id="readingBookViewport"></div>
 
@@ -5337,12 +5502,13 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             }
         }
 
-        async function analyzeDream() {
+        async function analyzeDream(withVoice = false) {
             if (!requireMember() || isDreamRunning) return;
 
             const dreamText = (document.getElementById('dreamText')?.value || '').trim();
             const box = document.getElementById('dreamResult');
             const btn = document.getElementById('btnAnalyzeDream');
+            const btnVoice = document.getElementById('btnAnalyzeDreamVoice');
 
             if (!dreamText && !dreamAudioBase64) {
                 box.innerHTML = 'Lütfen önce rüyanızı yazın veya ses kaydı olarak anlatın.';
@@ -5351,6 +5517,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             isDreamRunning = true;
             if (btn) btn.disabled = true;
+            if (btnVoice) btnVoice.disabled = true;
 
             const member = getMember();
             const memberName = member && member.fullName ? member.fullName : 'Üye';
@@ -5400,19 +5567,23 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 const [aiText] = await Promise.all([aiPromise, animPromise]);
                 const paras = normalizeReadingParagraphs(aiText);
 
-                box.innerHTML = 'Rüya tabiriniz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.';
+                box.innerHTML = withVoice
+                    ? 'Sesli rüya tabiriniz hazırlandı! Mistik anlatımı dinleyebilirsiniz.'
+                    : 'Rüya tabiriniz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.';
                 openReadingBook({
                     title: 'RÜYA TABİRİNİZ',
                     paragraphs: paras,
                     sourceTab: 'dream',
                     themeLabels: ['Rüyanın Eşiği', 'Kadim İşaretler', 'Ruhun & Bilinçaltının Dili', 'Saklı Mesaj']
                 });
+                prepareDreamVoicePlayer(paras.join(' '), Boolean(withVoice));
             } catch (err) {
                 aiFinished = true;
                 box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
             } finally {
                 isDreamRunning = false;
                 if (btn) btn.disabled = false;
+                if (btnVoice) btnVoice.disabled = false;
             }
         }
 
@@ -6164,7 +6335,201 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             }
         }
 
+
+        /* === MİSTİK SESLİ RÜYA ANLATIM MOTORU (Web Speech API) === */
+        const dreamVoiceState = {
+            sentences: [],
+            index: 0,
+            speed: 1.0,
+            isPlaying: false,
+            isPaused: false,
+            sessionId: 0
+        };
+
+        function pickMysticTurkishFemaleVoice() {
+            if (!('speechSynthesis' in window)) return null;
+            const voices = window.speechSynthesis.getVoices() || [];
+            if (!voices.length) return null;
+
+            const trVoices = voices.filter(v => String(v.lang || '').toLowerCase().startsWith('tr'));
+            if (!trVoices.length) return null;
+
+            const preferredNames = ['emel', 'yelda', 'filiz', 'seda', 'zeynep', 'ayşe', 'ayse', 'google türkçe', 'google turkish', 'female', 'kadın', 'kadin'];
+            for (const p of preferredNames) {
+                const found = trVoices.find(v => String(v.name || '').toLowerCase().includes(p));
+                if (found) return found;
+            }
+            return trVoices[0];
+        }
+
+        function splitNarrationSentences(text) {
+            const cleaned = String(text || '')
+                .replace(/\[\[HEADING\]\]/g, '. ')
+                .replace(/\s+/g, ' ')
+                .trim();
+            if (!cleaned) return [];
+            const parts = cleaned.match(/[^.!?…]+[.!?…]+(?:\s|$)|[^.!?…]+$/g) || [cleaned];
+            return parts.map(s => s.trim()).filter(Boolean);
+        }
+
+        function updateDreamVoiceUI() {
+            const bar = document.getElementById('dreamVoicePlayerBar');
+            const playBtn = document.getElementById('btnDreamVoicePlay');
+            const statusEl = document.getElementById('dreamVoicePlayerStatus');
+            if (!bar) return;
+
+            bar.classList.toggle('speaking', dreamVoiceState.isPlaying && !dreamVoiceState.isPaused);
+
+            if (playBtn) {
+                if (dreamVoiceState.isPlaying && !dreamVoiceState.isPaused) {
+                    playBtn.textContent = '⏸ Duraklat';
+                } else if (dreamVoiceState.isPaused) {
+                    playBtn.textContent = '▶ Devam Et';
+                } else {
+                    playBtn.textContent = '▶ Dinle';
+                }
+            }
+
+            if (statusEl) {
+                if (!('speechSynthesis' in window)) {
+                    statusEl.textContent = 'Tarayıcı sesli okumayı desteklemiyor';
+                } else if (dreamVoiceState.isPlaying && !dreamVoiceState.isPaused) {
+                    statusEl.textContent = `Okunuyor • ${dreamVoiceState.index + 1}/${dreamVoiceState.sentences.length} (${dreamVoiceState.speed.toFixed(1)}x)`;
+                } else if (dreamVoiceState.isPaused) {
+                    statusEl.textContent = `Duraklatıldı (${dreamVoiceState.speed.toFixed(1)}x)`;
+                } else if (dreamVoiceState.sentences.length > 0 && dreamVoiceState.index >= dreamVoiceState.sentences.length) {
+                    statusEl.textContent = 'Anlatım tamamlandı';
+                } else {
+                    statusEl.textContent = `Hazır (${dreamVoiceState.speed.toFixed(1)}x)`;
+                }
+            }
+
+            document.querySelectorAll('#dreamVoicePlayerBar .dream-speed-btn').forEach(btn => {
+                const spd = parseFloat(btn.dataset.speed || '1');
+                btn.classList.toggle('active', Math.abs(spd - dreamVoiceState.speed) < 0.01);
+            });
+        }
+
+        function prepareDreamVoicePlayer(fullText, autoPlay = false) {
+            stopDreamVoiceNarration();
+            const bar = document.getElementById('dreamVoicePlayerBar');
+            if (!bar) return;
+
+            dreamVoiceState.sentences = splitNarrationSentences(fullText);
+            dreamVoiceState.index = 0;
+            bar.classList.add('active');
+            updateDreamVoiceUI();
+
+            if (autoPlay && dreamVoiceState.sentences.length > 0 && ('speechSynthesis' in window)) {
+                setTimeout(() => startDreamVoiceNarration(0), 280);
+            }
+        }
+
+        function speakNextDreamSentence(sessionId) {
+            if (sessionId !== dreamVoiceState.sessionId) return;
+            if (!dreamVoiceState.isPlaying || dreamVoiceState.isPaused) return;
+            if (!('speechSynthesis' in window)) return;
+
+            if (dreamVoiceState.index >= dreamVoiceState.sentences.length) {
+                dreamVoiceState.isPlaying = false;
+                dreamVoiceState.isPaused = false;
+                updateDreamVoiceUI();
+                return;
+            }
+
+            const sentence = dreamVoiceState.sentences[dreamVoiceState.index];
+            const utter = new SpeechSynthesisUtterance(sentence);
+            utter.lang = 'tr-TR';
+
+            const voice = pickMysticTurkishFemaleVoice();
+            if (voice) utter.voice = voice;
+
+            // Masalsı, mistik, sakin ve düzgün diksiyon için dengeli perde ve hız ayarı
+            utter.pitch = 0.94;
+            utter.rate = Math.max(0.45, Math.min(1.9, 0.92 * dreamVoiceState.speed));
+            utter.volume = 1.0;
+
+            utter.onend = () => {
+                if (sessionId !== dreamVoiceState.sessionId) return;
+                if (!dreamVoiceState.isPlaying || dreamVoiceState.isPaused) return;
+                dreamVoiceState.index += 1;
+                setTimeout(() => speakNextDreamSentence(sessionId), 140);
+            };
+
+            utter.onerror = () => {
+                if (sessionId !== dreamVoiceState.sessionId) return;
+                dreamVoiceState.index += 1;
+                setTimeout(() => speakNextDreamSentence(sessionId), 140);
+            };
+
+            updateDreamVoiceUI();
+            window.speechSynthesis.speak(utter);
+        }
+
+        function startDreamVoiceNarration(startIndex = 0) {
+            if (!('speechSynthesis' in window) || !dreamVoiceState.sentences.length) {
+                updateDreamVoiceUI();
+                return;
+            }
+            window.speechSynthesis.cancel();
+            dreamVoiceState.sessionId += 1;
+            dreamVoiceState.index = Math.max(0, Math.min(startIndex, dreamVoiceState.sentences.length - 1));
+            dreamVoiceState.isPlaying = true;
+            dreamVoiceState.isPaused = false;
+            speakNextDreamSentence(dreamVoiceState.sessionId);
+        }
+
+        function toggleDreamVoicePlayPause() {
+            if (!('speechSynthesis' in window) || !dreamVoiceState.sentences.length) return;
+
+            if (dreamVoiceState.isPlaying && !dreamVoiceState.isPaused) {
+                dreamVoiceState.isPaused = true;
+                window.speechSynthesis.pause();
+                updateDreamVoiceUI();
+            } else if (dreamVoiceState.isPaused) {
+                dreamVoiceState.isPaused = false;
+                window.speechSynthesis.resume();
+                updateDreamVoiceUI();
+            } else {
+                const startAt = dreamVoiceState.index >= dreamVoiceState.sentences.length ? 0 : dreamVoiceState.index;
+                startDreamVoiceNarration(startAt);
+            }
+        }
+
+        function stopDreamVoiceNarration() {
+            dreamVoiceState.sessionId += 1;
+            dreamVoiceState.isPlaying = false;
+            dreamVoiceState.isPaused = false;
+            dreamVoiceState.index = 0;
+            if ('speechSynthesis' in window) {
+                try { window.speechSynthesis.cancel(); } catch (e) {}
+            }
+            updateDreamVoiceUI();
+        }
+
+        function setDreamVoiceSpeed(speed) {
+            const parsed = Number(speed);
+            if (!isFinite(parsed) || parsed <= 0) return;
+            dreamVoiceState.speed = parsed;
+
+            if (dreamVoiceState.isPlaying && !dreamVoiceState.isPaused && ('speechSynthesis' in window)) {
+                const resumeIdx = dreamVoiceState.index;
+                startDreamVoiceNarration(resumeIdx);
+            } else {
+                updateDreamVoiceUI();
+            }
+        }
+
+        if ('speechSynthesis' in window && typeof window.speechSynthesis.onvoiceschanged !== 'undefined') {
+            window.speechSynthesis.onvoiceschanged = () => {
+                pickMysticTurkishFemaleVoice();
+            };
+        }
+
         function closeReadingBook() {
+            stopDreamVoiceNarration();
+            const bar = document.getElementById('dreamVoicePlayerBar');
+            if (bar) bar.classList.remove('active');
             openTab(readingBookState.sourceTab || 'natal');
         }
 
