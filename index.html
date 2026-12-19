@@ -3105,6 +3105,148 @@
             box-shadow: 0 0 6px rgba(253, 224, 71, 0.45);
         }
 
+
+        /* === DÜZELTME: NERİAH İ HARFİ NOKTASI & ÜYELİK ORTALAMA === */
+        .neriah-i-wrap {
+            position: relative !important;
+            display: inline-block !important;
+            letter-spacing: 0 !important;
+            line-height: 1 !important;
+            margin-right: 6px !important;
+            background: inherit;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+        .membership-top-row .neriah-i-wrap {
+            margin-right: 3px !important;
+        }
+        .neriah-i-dot {
+            position: absolute !important;
+            top: -0.26em !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            width: 0.22em !important;
+            height: 0.22em !important;
+            border-radius: 50% !important;
+            background: linear-gradient(135deg, #fff8d6 0%, #f5df8d 55%, #cfa33a 100%) !important;
+            box-shadow: 0 0 8px rgba(253, 224, 71, 0.85), 0 0 14px rgba(229, 193, 88, 0.45) !important;
+            pointer-events: none !important;
+            -webkit-text-fill-color: initial !important;
+            display: block !important;
+        }
+        body.guest-locked {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: 100vh !important;
+            padding: 16px !important;
+        }
+        body.guest-locked .app-shell {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            min-height: calc(100vh - 32px) !important;
+            width: 100% !important;
+        }
+        #view-membership.active {
+            display: flex !important;
+            flex-direction: column !important;
+            align-items: center !important;
+            justify-content: center !important;
+            width: 100% !important;
+        }
+        #view-membership .welcome-member-card {
+            width: 100% !important;
+            max-width: 440px !important;
+            margin: 0 auto !important;
+        }
+        #view-membership .membership-hero-logo-wrap {
+            margin: 6px auto 14px !important;
+        }
+        #view-membership .membership-hero-logo-ring {
+            width: 104px !important;
+            height: 104px !important;
+        }
+        /* Katina Falı kart ızgarası */
+        .katina-deck-grid {
+            display: grid;
+            grid-template-columns: repeat(7, minmax(0, 1fr));
+            gap: 6px;
+            padding: 10px;
+            background: rgba(13, 7, 31, 0.92);
+            border: 1px solid rgba(229, 193, 88, 0.34);
+            border-radius: 16px;
+            margin-bottom: 14px;
+        }
+        @media (max-width: 600px) {
+            .katina-deck-grid {
+                grid-template-columns: repeat(5, minmax(0, 1fr));
+            }
+        }
+        .katina-card {
+            aspect-ratio: 2 / 3.1;
+            min-height: 54px;
+            border-radius: 8px;
+            border: 1px solid rgba(229, 193, 88, 0.48);
+            background: linear-gradient(155deg, rgba(64, 24, 98, 0.95) 0%, rgba(20, 10, 46, 0.98) 100%);
+            color: #fde047;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1rem;
+            padding: 4px;
+            text-align: center;
+            transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+        }
+        .katina-card:hover:not(.picked) {
+            transform: translateY(-2px);
+            border-color: #fde047;
+            box-shadow: 0 6px 16px rgba(229, 193, 88, 0.32);
+        }
+        .katina-card.picked {
+            background: linear-gradient(165deg, #3b176c 0%, #160a34 100%);
+            border-color: #8df0c8;
+            color: #f3dc8a;
+            box-shadow: 0 0 12px rgba(141, 240, 200, 0.4);
+        }
+        .katina-card-name {
+            font-size: 0.54rem;
+            line-height: 1.1;
+            font-weight: 700;
+            color: #f3dc8a;
+            margin-top: 2px;
+        }
+        .num-stat-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .num-stat-box {
+            background: rgba(16, 9, 38, 0.88);
+            border: 1px solid rgba(229, 193, 88, 0.36);
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+        }
+        .num-stat-val {
+            font-family: 'Cinzel', serif;
+            font-size: 1.7rem;
+            font-weight: 900;
+            color: #fde047;
+            line-height: 1.1;
+        }
+        .num-stat-lbl {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -3134,7 +3276,7 @@
 
         <header class="top-bar">
             <div class="brand-logo-wrap" onclick="handleLogoClick()">
-                <div class="brand-logo">NERİAH</div>
+                <div class="brand-logo">NER<span class="neriah-i-wrap">I<span class="neriah-i-dot" aria-hidden="true"></span></span>AH</div>
             </div>
             <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="user-pill register-cta" id="headerUserPill" onclick="openTab('membership')">ÜYE OL</button>
@@ -3166,6 +3308,8 @@
             <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Tarot Destesi</button>
             <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Doğum Haritası</button>
             <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Yıldızname</button>
+            <button type="button" class="pill-tab" data-tab="numerology" onclick="tryOpenTab('numerology')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Numeroloji</button>
+            <button type="button" class="pill-tab" data-tab="katina" onclick="tryOpenTab('katina')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Katina Falı</button>
             <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Sihirli Değnek</button>
             <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Rüya Tabiri</button>
             <button type="button" class="pill-tab" data-tab="archive" id="tabArchiveBtn" onclick="tryOpenTab('archive'); renderArchiveList();" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Bakım Arşivim</button>
@@ -3178,7 +3322,7 @@
             <div class="welcome-member-card">
                 <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
                 <div class="membership-top-row">
-                    <div class="brand-logo" onclick="handleLogoClick()">NERİAH</div>
+                    <div class="brand-logo" onclick="handleLogoClick()">NER<span class="neriah-i-wrap">I<span class="neriah-i-dot" aria-hidden="true"></span></span>AH</div>
                     <div class="membership-top-right">
                         <span class="membership-hamburger-lines" aria-hidden="true">
                             <span></span>
@@ -3189,6 +3333,11 @@
                 </div>
                 <div id="memberStatusBadge" class="badge-ok" style="display:none;">✦ Üyelik Aktif • Tüm Bölümler Açık</div>
 
+                                <div class="membership-hero-logo-wrap">
+                    <div class="membership-hero-logo-ring">
+                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo">
+                    </div>
+                </div>
                 <div class="animated-membership-title centered" id="memberTitle">ÜYE OL</div>
                 <div class="card-sub membership-sub-centered" id="memberMeta">Yeni üyelerimize kahve falı ve sihirli değnek sekmesi ücretsizdir.</div>
 
@@ -3719,6 +3868,75 @@
                 </div>
             </section>
 
+            <!-- 8C. NUMEROLOJİ -->
+            <section id="view-numerology" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Numeroloji Analizi</div>
+                    <div class="card-sub">Ad soyadınız ve doğum tarihinizle Yaşam Yolu, İfade (Kader), Ruh Arzusu ve Kişilik sayılarınızı hesaplayıp derinlemesine yorum alın.</div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="numFullName">Ad Soyad *</label>
+                            <input type="text" id="numFullName" placeholder="Örn: Ayşe Yılmaz">
+                        </div>
+                        <div class="field">
+                            <label for="numBirthDate">Doğum Tarihi *</label>
+                            <input type="date" id="numBirthDate">
+                        </div>
+                    </div>
+
+                    <div class="field">
+                        <label for="numFocus">Odak Konusu (İsteğe bağlı)</label>
+                        <input type="text" id="numFocus" placeholder="Örn: Kariyer, aşk, kişisel gelişim...">
+                    </div>
+
+                    <button type="button" class="btn-gold" id="btnAnalyzeNumerology" onclick="analyzeNumerology()">Numeroloji Analizimi Oluştur</button>
+
+                    <div id="numerologyResult" class="info-callout">
+                        Bilgilerinizi girerek sayıların hayatınızdaki rehberliğini keşfedebilirsiniz.
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8D. KATİNA FALI -->
+            <section id="view-katina" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Katina Falı</div>
+                    <div class="card-sub">Katina'nın kadim aşk ve kader destesinden kartlarınızı seçerek ilişkileriniz, kalbiniz ve geleceğiniz için derin yorum alın.</div>
+
+                    <div class="grid-2" style="margin-bottom:12px;">
+                        <div class="field" style="margin-bottom:8px;">
+                            <label for="katinaSpreadCount">Açılım Tipi</label>
+                            <select id="katinaSpreadCount" onchange="resetKatinaDeck()">
+                                <option value="3">3 Kartlık Hızlı Açılım</option>
+                                <option value="5">5 Kartlık Aşk &amp; Kader Açılımı</option>
+                            </select>
+                        </div>
+                        <div class="field" style="margin-bottom:8px;">
+                            <label for="katinaQuestion">Niyetin veya Sorun</label>
+                            <input type="text" id="katinaQuestion" placeholder="Örn: Aklımdaki kişi ve beni neler bekliyor?">
+                        </div>
+                    </div>
+
+                    <div class="deck-status-bar">
+                        <span id="katinaCounterText">Seçilen Kart: 0 / 3</span>
+                        <button type="button" class="btn-mini-gold" onclick="resetKatinaDeck()">Desteyi Karıştır</button>
+                    </div>
+
+                    <div id="katinaDeckGrid" class="katina-deck-grid"></div>
+
+                    <div id="katinaInterpretBtnWrap" style="display:none;">
+                        <button type="button" id="btnInterpretKatina" class="btn-interpret-tarot" onclick="interpretKatinaCards()">
+                            KATİNA KARTLARIMI YORUMLA
+                        </button>
+                    </div>
+
+                    <div class="info-callout" id="katinaResult" style="margin-top:14px;">
+                        Niyetinize odaklanıp desteden kartlarınızı seçerek Katina falı yorumunuzu alabilirsiniz.
+                    </div>
+                </div>
+            </section>
+
             <!-- 8. OTOMATİK 3-4 SAYFALIK SONUÇ OKUMA EKRANI -->
             <section id="view-reading-book" class="view-panel">
                 <div class="reading-book-card" id="readingBookCard">
@@ -3778,6 +3996,8 @@
             tarot:      { name: 'Tarot Destesi', cost: 500, freeOnce: false },
             natal:      { name: 'Doğum Haritası Analizi', cost: 500, freeOnce: false },
             yildizname: { name: 'Yıldızname', cost: 2000, freeOnce: false },
+            numerology: { name: 'Numeroloji', cost: 500, freeOnce: false },
+            katina:     { name: 'Katina Falı', cost: 500, freeOnce: false },
             wand:       { name: 'Sihirli Değnek', cost: 500, freeOnce: true }
         };
 
@@ -4547,7 +4767,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     `;
                 }
                 const savedTab = safeStorageGet(ACTIVE_TAB_KEY);
-                const validTabs = ['coffee', 'palm', 'tarot', 'natal', 'yildizname', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
+                const validTabs = ['coffee', 'palm', 'tarot', 'natal', 'yildizname', 'numerology', 'katina', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
                 const targetTab = (savedTab && validTabs.includes(savedTab)) ? savedTab : 'coffee';
                 openTab(targetTab);
             } else {
@@ -8088,6 +8308,219 @@ neriahGokyuzuGetir();
                 closeHeaderProfileMenu();
             }
         });
+    
+        /* === NUMEROLOJİ ANALİZİ === */
+        let isNumerologyRunning = false;
+
+        function calcSoulUrge(name) {
+            const vowels = 'aeıioöuü';
+            const map = { a:1, e:5, ı:9, i:9, o:6, ö:6, u:3, ü:3 };
+            let sum = String(name || '').toLowerCase('tr-TR').split('').reduce((acc, ch) => acc + (vowels.includes(ch) ? (map[ch] || 0) : 0), 0);
+            if (!sum) return 1;
+            while (sum > 9 && sum !== 11 && sum !== 22) {
+                sum = String(sum).split('').reduce((acc, ch) => acc + Number(ch), 0);
+            }
+            return sum;
+        }
+
+        function calcPersonalityNum(name) {
+            const vowels = 'aeıioöuü';
+            const map = { b:2,c:3,ç:3,d:4,f:6,g:7,ğ:7,h:8,j:1,k:2,l:3,m:4,n:5,p:7,q:8,r:9,s:1,ş:1,t:2,v:4,w:5,x:6,y:7,z:8 };
+            let sum = String(name || '').toLowerCase('tr-TR').split('').reduce((acc, ch) => acc + (!vowels.includes(ch) ? (map[ch] || 0) : 0), 0);
+            if (!sum) return 1;
+            while (sum > 9 && sum !== 11 && sum !== 22) {
+                sum = String(sum).split('').reduce((acc, ch) => acc + Number(ch), 0);
+            }
+            return sum;
+        }
+
+        async function analyzeNumerology() {
+            if (!requireMember() || isNumerologyRunning) return;
+            const fullName = (document.getElementById('numFullName')?.value || '').trim();
+            const birthDate = (document.getElementById('numBirthDate')?.value || '').trim();
+            const focus = (document.getElementById('numFocus')?.value || '').trim();
+            const box = document.getElementById('numerologyResult');
+            const btn = document.getElementById('btnAnalyzeNumerology');
+
+            if (!fullName || !birthDate) {
+                box.innerHTML = 'Lütfen <strong>Ad Soyad</strong> ve <strong>Doğum Tarihi</strong> alanlarını doldurun.';
+                return;
+            }
+            if (!consumeServiceAccess('numerology')) return;
+
+            isNumerologyRunning = true;
+            if (btn) btn.disabled = true;
+
+            const lifePath = calcLifePath(birthDate);
+            const exprNum = calcNameNumerology(fullName);
+            const soulNum = calcSoulUrge(fullName);
+            const persNum = calcPersonalityNum(fullName);
+
+            box.innerHTML = `
+                <div class="num-stat-grid">
+                    <div class="num-stat-box"><div class="num-stat-val">${lifePath}</div><div class="num-stat-lbl">Yaşam Yolu Sayısı</div></div>
+                    <div class="num-stat-box"><div class="num-stat-val">${exprNum}</div><div class="num-stat-lbl">İfade (Kader) Sayısı</div></div>
+                    <div class="num-stat-box"><div class="num-stat-val">${soulNum}</div><div class="num-stat-lbl">Ruh Arzusu Sayısı</div></div>
+                    <div class="num-stat-box"><div class="num-stat-val">${persNum}</div><div class="num-stat-lbl">Kişilik Sayısı</div></div>
+                </div>
+                <div class="coffee-loader-box">
+                    <div class="coffee-orbit-ring"><span class="coffee-orbit-cup">✦</span></div>
+                    <div class="coffee-loader-title">NUMEROLOJİ HARİTANIZ HESAPLANIYOR...</div>
+                    <div class="coffee-loader-sub">Sayıların titreşimi ve yaşam döngünüz yorumlanıyor...</div>
+                </div>
+            `;
+
+            try {
+                const sysPrompt =
+                    'Sen uzman bir numerologsun. Danışanın Yaşam Yolu, İfade (Kader), Ruh Arzusu ve Kişilik sayılarını dikkate alarak ' +
+                    'kişilik yapısı, aşk/ilişkiler, kariyer/para, güçlü yönler ve dikkat edilmesi gereken konular hakkında akıcı, samimi ve uzun paragraflar halinde Türkçe yorum yaz. Yıldız (**) veya madde işareti kullanma.';
+                const usrPrompt =
+                    `Danışan: ${fullName}, Doğum Tarihi: ${birthDate}. Odak: "${focus || 'Genel yaşam analizi'}". ` +
+                    `Sayılar -> Yaşam Yolu: ${lifePath}, İfade (Kader): ${exprNum}, Ruh Arzusu: ${soulNum}, Kişilik: ${persNum}. ` +
+                    `Bu sayılara göre 4 uzun paragraflık derinlemesine bir numeroloji yorumu yaz.`;
+                const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.85 });
+                const paras = normalizeReadingParagraphs(aiText);
+
+                box.innerHTML = 'Numeroloji analiziniz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.';
+                openReadingBook({
+                    title: `NUMEROLOJİ ANALİZİ • ${fullName.toUpperCase()}`,
+                    paragraphs: paras,
+                    sourceTab: 'numerology',
+                    themeLabels: ['Yaşam Yolu', 'İfade & Yetenekler', 'Ruh Arzusu & İlişkiler', 'Kariyer & Öneri']
+                });
+            } catch (err) {
+                box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
+            } finally {
+                isNumerologyRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        /* === KATİNA FALI === */
+        const KATINA_CARDS = [
+            { name: 'Yılan', glyph: '🐍', mean: 'Kıskançlık, gizli oyun veya dönüşüm.' },
+            { name: 'Mektup', glyph: '✉', mean: 'Beklenen haber, mesaj veya itiraf.' },
+            { name: 'Kalp', glyph: '♥', mean: 'Aşk, bağlılık ve duygusal açıklık.' },
+            { name: 'Yüzük', glyph: '💍', mean: 'Söz, anlaşma veya ciddi adım.' },
+            { name: 'Ay', glyph: '☽', mean: 'Sezgi, gizli duygular ve belirsizlik.' },
+            { name: 'Güneş', glyph: '☼', mean: 'Aydınlık, netlik ve mutlu gelişme.' },
+            { name: 'Anahtar', glyph: '🗝', mean: 'Çözüm, açılan kapı ve yeni fırsat.' },
+            { name: 'Gemi', glyph: '⛵', mean: 'Yolculuk, uzaklık veya mesafe.' },
+            { name: 'Çapa', glyph: '⚓', mean: 'Güven, sabitlenme ve kararlılık.' },
+            { name: 'Kule', glyph: '🏰', mean: 'Mesafe, yalnızlık veya güçlü sınırlar.' },
+            { name: 'Bahçe', glyph: '🌿', mean: 'Sosyal çevre, buluşma ve paylaşım.' },
+            { name: 'Yıldızlar', glyph: '★', mean: 'Umut, dilek ve şanslı akış.' },
+            { name: 'Kitap', glyph: '📖', mean: 'Sır, öğrenilecek gerçek veya gizli bilgi.' },
+            { name: 'Yol', glyph: '🛤', mean: 'Karar anı, iki seçenek ve yön değişimi.' },
+            { name: 'Çiçek', glyph: '✿', mean: 'Güzellik, hediye ve tatlı sürpriz.' },
+            { name: 'Ev', glyph: '⌂', mean: 'Aile, huzur ve yuva enerjisi.' },
+            { name: 'Kuşlar', glyph: '🕊', mean: 'Konuşmalar, haberleşme ve heyecan.' },
+            { name: 'Ağaç', glyph: '🌳', mean: 'Köklü bağ, sabır ve zamanla büyüme.' },
+            { name: 'Kılıç', glyph: '⚔', mean: 'Keskin karar, yüzleşme veya kırgınlık.' },
+            { name: 'Zaman', glyph: '⏳', mean: 'Bekleyiş, sabır ve doğru anın gelişi.' },
+            { name: 'Ayna', glyph: '◈', mean: 'Gerçeği görme, empati ve içsel yansıma.' }
+        ];
+        let activeKatinaDeck = [...KATINA_CARDS];
+        let selectedKatinaCards = [];
+        let isKatinaRunning = false;
+
+        function buildKatinaDeck() {
+            const grid = document.getElementById('katinaDeckGrid');
+            if (!grid) return;
+            grid.innerHTML = '';
+            const maxPick = parseInt(document.getElementById('katinaSpreadCount')?.value || '3', 10);
+            activeKatinaDeck.forEach((card, idx) => {
+                const btn = document.createElement('button');
+                btn.type = 'button';
+                btn.className = 'katina-card';
+                btn.id = `katina-card-${idx}`;
+                btn.innerHTML = '<span>✦</span>';
+                btn.onclick = () => pickKatinaCard(idx, maxPick);
+                grid.appendChild(btn);
+            });
+        }
+
+        function pickKatinaCard(idx, maxPick) {
+            if (!requireMember() || isKatinaRunning) return;
+            if (selectedKatinaCards.length >= maxPick) return;
+            if (selectedKatinaCards.some(c => c.idx === idx)) return;
+            const card = activeKatinaDeck[idx];
+            selectedKatinaCards.push({ idx, card });
+            const el = document.getElementById(`katina-card-${idx}`);
+            if (el) {
+                el.classList.add('picked');
+                el.innerHTML = `<span>${card.glyph}</span><span class="katina-card-name">${escapeHtml(card.name)}</span>`;
+            }
+            const counter = document.getElementById('katinaCounterText');
+            if (counter) counter.textContent = `Seçilen Kart: ${selectedKatinaCards.length} / ${maxPick}`;
+            if (selectedKatinaCards.length >= maxPick) {
+                const wrap = document.getElementById('katinaInterpretBtnWrap');
+                if (wrap) wrap.style.display = 'block';
+            }
+        }
+
+        function resetKatinaDeck() {
+            selectedKatinaCards = [];
+            activeKatinaDeck = [...KATINA_CARDS].sort(() => Math.random() - 0.5);
+            const maxPick = parseInt(document.getElementById('katinaSpreadCount')?.value || '3', 10);
+            const counter = document.getElementById('katinaCounterText');
+            if (counter) counter.textContent = `Seçilen Kart: 0 / ${maxPick}`;
+            const wrap = document.getElementById('katinaInterpretBtnWrap');
+            if (wrap) wrap.style.display = 'none';
+            const res = document.getElementById('katinaResult');
+            if (res) res.innerHTML = 'Niyetinize odaklanıp desteden kartlarınızı seçerek Katina falı yorumunuzu alabilirsiniz.';
+            buildKatinaDeck();
+        }
+
+        async function interpretKatinaCards() {
+            if (!requireMember() || isKatinaRunning || !selectedKatinaCards.length) return;
+            if (!consumeServiceAccess('katina')) return;
+
+            isKatinaRunning = true;
+            const btn = document.getElementById('btnInterpretKatina');
+            const box = document.getElementById('katinaResult');
+            if (btn) btn.disabled = true;
+
+            const member = getMember();
+            const memberName = member && member.fullName ? member.fullName : 'Üye';
+            const q = (document.getElementById('katinaQuestion')?.value || '').trim();
+            const summary = selectedKatinaCards.map((it, i) => `${i + 1}. Kart: ${it.card.name} (${it.card.mean})`).join(' | ');
+
+            box.innerHTML = `
+                <div class="coffee-loader-box">
+                    <div class="coffee-orbit-ring"><span class="coffee-orbit-cup">☽</span></div>
+                    <div class="coffee-loader-title">KATİNA KARTLARINIZ YORUMLANIYOR...</div>
+                    <div class="coffee-loader-sub">Kartların aşk ve kader dili okunuyor...</div>
+                </div>
+            `;
+
+            try {
+                const sysPrompt =
+                    'Sen usta bir Katina Falı yorumcususun. Açılan kartları özellikle aşk, ilişkiler, karşı tarafın duyguları, iletişim ve yakın gelecek odağında akıcı, samimi ve uzun paragraflar halinde Türkçe yorumla. Yıldız (**) veya madde işareti kullanma.';
+                const usrPrompt =
+                    `Danışan: ${memberName}. Niyet / Soru: "${q || 'Aşk ve genel kader akışı'}". Seçilen Katina kartları: ${summary}. Kartları birbirine bağlayarak 3-4 uzun paragraflık derin bir yorum yaz.`;
+                const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.92 });
+                const paras = normalizeReadingParagraphs(aiText);
+
+                box.innerHTML = 'Katina falı yorumunuz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.';
+                openReadingBook({
+                    title: 'KATİNA FALI YORUMUNUZ',
+                    paragraphs: paras,
+                    sourceTab: 'katina',
+                    themeLabels: ['Kalbin & İlk İşaret', 'Karşı Taraf & Enerji', 'Yakın Gelişmeler', 'Katina’nın Mesajı']
+                });
+            } catch (err) {
+                box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
+            } finally {
+                isKatinaRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            buildKatinaDeck();
+        });
+
     </script>
 
     <!-- KİLİT UYARI PENCERESİ -->
