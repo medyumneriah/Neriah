@@ -3174,9 +3174,9 @@
         /* Katina Falı kart ızgarası */
         .katina-deck-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-            gap: 6px;
-            padding: 8px;
+            grid-template-columns: repeat(auto-fill, minmax(60px, 1fr));
+            gap: 5px;
+            padding: 6px;
             width: 100%;
             background: rgba(13, 7, 31, 0.92);
             border: 1px solid rgba(229, 193, 88, 0.34);
@@ -3265,7 +3265,7 @@
     <div class="app-shell">
         <div id="pwaInstallBanner" class="pwa-install-banner" style="display:none !important;">
             <div style="display:flex; align-items:center; gap:10px; min-width:0;">
-                <img src="./icon-192.png" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1d7a'/%3E%3Cstop offset='100%25' stop-color='%2312082b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill='%23f3dc8a'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23fff6c9'/%3E%3C/svg%3E';" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
+                <img src="./icon-192.png" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1d7a'/%3E%3Cstop offset='100%25' stop-color='%2312082b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill='%23f3dc8a'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23fff6c9'/%3E%3C/svg%3E';" alt="NERİAH uygulama simgesi" style="width:38px; height:38px; object-fit:contain; background:transparent; border:none; border-radius:0; mix-blend-mode:screen; flex-shrink:0;">
                 <div style="min-width:0;">
                     <strong style="display:block; color:#f3dc8a; font-size:0.86rem;">NERİAH Mobil Uygulama</strong>
                     <span style="font-size:0.74rem; color:#d8d0ec;">Ana ekranına yükleyip tam ekran kullan.</span>
@@ -3338,13 +3338,13 @@
 
                                 <div class="membership-hero-logo-wrap">
                     <div class="membership-hero-logo-ring">
-                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo" onerror="this.onerror=null;this.src='data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1d7a'/%3E%3Cstop offset='100%25' stop-color='%2312082b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill='%23f3dc8a'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23fff6c9'/%3E%3C/svg%3E';">
+                        <img src="./icon-192.png" alt="NERİAH Logo" class="membership-hero-logo" data-logo-fixed="1" onerror="this.onerror=null;this.src='data:image/svg+xml;charset=utf-8,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27' viewBox='0 0 128 128'%3E%3Cdefs%3E%3CradialGradient id='g' cx='50%25' cy='45%25' r='55%25'%3E%3Cstop offset='0%25' stop-color='%233b1d7a'/%3E%3Cstop offset='100%25' stop-color='%2312082b'/%3E%3C/radialGradient%3E%3C/defs%3E%3Ccircle cx='64' cy='64' r='60' fill='url(%23g)' stroke='%23e5c158' stroke-width='4'/%3E%3Cpath d='M64 22 L72 50 L100 58 L72 66 L64 94 L56 66 L28 58 L56 50 Z' fill='%23f3dc8a'/%3E%3Ccircle cx='64' cy='58' r='10' fill='%23fff6c9'/%3E%3C/svg%3E';">
                     </div>
                 </div>
                 <div class="animated-membership-title centered" id="memberTitle">ÜYE OL</div>
                 <div class="card-sub membership-sub-centered" id="memberMeta">Yeni üyelerimize kahve falı ve sihirli değnek sekmesi ücretsizdir.</div>
 
-                <form id="memberFormBox" novalidate onsubmit="return false;">
+                <form id="memberFormBox" novalidate onsubmit="event.preventDefault(); registerMember(event);">
                     <div class="field">
                         <label for="regFullName">Ad Soyad *</label>
                         <div class="input-icon-wrap">
@@ -3404,7 +3404,7 @@
                     </div>
                 </form>
 
-                <form id="memberLoginBox" style="display:none;" novalidate onsubmit="return false;">
+                <form id="memberLoginBox" style="display:none;" novalidate onsubmit="event.preventDefault(); loginMember(event);">
                     <div class="field">
                         <label for="loginEmail">E-posta Adresi *</label>
                         <div class="input-icon-wrap">
@@ -8040,7 +8040,7 @@ async function neriahGokyuzuGetir() {
                 .replace(/\n\n/g, '</p><p>')
                 .replace(/\n/g, '<br>');
             win.document.write(`<!DOCTYPE html>
-
+<html lang="tr">
 <head>
 <meta charset="UTF-8">
 <title>NERİAH - ${escapeHtml(item.serviceName)}</title>
@@ -8060,6 +8060,75 @@ async function neriahGokyuzuGetir() {
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
+
+
+<script id="neriah-runtime-safety-patch">
+(function(){
+  if (typeof window.openReadingBook !== 'function') {
+    window.openReadingBook = function(cfg) {
+      try {
+        const panel = document.getElementById('view-reading-book');
+        const titleEl = document.getElementById('readingBookTitle');
+        const vp = document.getElementById('readingBookViewport');
+        if (titleEl && cfg && cfg.title) titleEl.textContent = cfg.title;
+        if (vp) {
+          const paras = Array.isArray(cfg && cfg.paragraphs) ? cfg.paragraphs : [];
+          const adv = Array.isArray(cfg && cfg.adviceParagraphs) ? cfg.adviceParagraphs : [];
+          const htmlParas = paras.map(p => String(p).startsWith('[[HEADING]]')
+            ? '<div class="reading-section-heading">' + String(p).replace('[[HEADING]]','') + '</div>'
+            : '<p class="reading-paragraph">' + p + '</p>').join('');
+          const htmlAdv = adv.length ? '<div class="advice-callout-box"><div class="advice-callout-title">' + (cfg.adviceTitle || 'TAVSİYELER :') + '</div>' + adv.map(p => '<p class="reading-paragraph">' + p + '</p>').join('') + '</div>' : '';
+          vp.innerHTML = '<div class="reading-book-page active">' + htmlParas + htmlAdv + '</div>';
+        }
+        document.querySelectorAll('.view-panel').forEach(p => p.classList.remove('active'));
+        if (panel) panel.classList.add('active');
+      } catch(e) {}
+    };
+  }
+  if (typeof window.closeReadingBook !== 'function') {
+    window.closeReadingBook = function() {
+      if (typeof openTab === 'function') openTab('coffee');
+    };
+  }
+  if (typeof window.toggleReadingShowAll !== 'function') {
+    window.toggleReadingShowAll = function() {
+      const card = document.getElementById('readingBookCard');
+      if (card) card.classList.toggle('show-all');
+    };
+  }
+  if (typeof window.copyReadingBookText !== 'function') {
+    window.copyReadingBookText = function() {
+      const vp = document.getElementById('readingBookViewport');
+      if (vp && navigator.clipboard) navigator.clipboard.writeText(vp.innerText || '').catch(()=>{});
+    };
+  }
+  if (typeof window.changeReadingPage !== 'function') {
+    window.changeReadingPage = function() {};
+  }
+  if (typeof window.getArchiveItems !== 'function') {
+    window.getArchiveItems = function() {
+      try { return JSON.parse(localStorage.getItem('neriah_archive_v1') || '[]'); } catch(e) { return []; }
+    };
+  }
+  if (typeof window.saveArchiveItems !== 'function') {
+    window.saveArchiveItems = function(arr) {
+      try { localStorage.setItem('neriah_archive_v1', JSON.stringify(arr || [])); } catch(e) {}
+    };
+  }
+  if (typeof window.renderArchiveList !== 'function') {
+    window.renderArchiveList = function() {
+      const c = document.getElementById('archiveListContainer');
+      if (!c) return;
+      const items = window.getArchiveItems();
+      if (!items.length) {
+        c.innerHTML = '<div class="archive-empty">Henüz arşivlenmiş bakım bulunmuyor.</div>';
+        return;
+      }
+      c.innerHTML = items.map(it => '<div class="archive-card"><div class="archive-service-name">' + (it.title || 'Bakım') + '</div><div class="reading-paragraph">' + (it.rawText || '').slice(0, 400) + '</div></div>').join('');
+    };
+  }
+})();
+</script>
 
 </body>
 </html>`);
