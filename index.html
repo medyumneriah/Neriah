@@ -3624,6 +3624,75 @@
             text-decoration: none;
         }
 
+    
+        /* === MÜHÜR KIR BUTONU STİLLERİ === */
+        .seal-break-wrap {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 22px;
+        }
+        .btn-seal-break {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 13px 26px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #2a124d 0%, #581c87 42%, #854d0e 100%);
+            border: 1.5px solid #fde047;
+            color: #fff6c9;
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            cursor: pointer;
+            box-shadow: 0 0 22px rgba(253, 224, 71, 0.35), 0 0 38px rgba(168, 125, 255, 0.28), inset 0 0 14px rgba(255, 246, 201, 0.22);
+            transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+            overflow: hidden;
+        }
+        .btn-seal-break::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,248,196,0.38) 50%, rgba(255,255,255,0) 100%);
+            transform: skewX(-20deg);
+            animation: sealShimmer 3.2s ease-in-out infinite;
+        }
+        @keyframes sealShimmer {
+            0% { left: -100%; }
+            55%, 100% { left: 150%; }
+        }
+        .btn-seal-break:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 30px rgba(253, 224, 71, 0.6), 0 0 48px rgba(192, 132, 252, 0.45), inset 0 0 18px rgba(255, 246, 201, 0.35);
+            filter: brightness(1.08);
+        }
+        .btn-seal-break:active {
+            transform: scale(0.96);
+        }
+        .btn-seal-break.breaking {
+            animation: sealBreakPulse 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes sealBreakPulse {
+            0% { transform: scale(1); filter: brightness(1); }
+            35% { transform: scale(1.12); filter: brightness(1.7); box-shadow: 0 0 45px #fde047, 0 0 70px #c084fc; }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+        .seal-break-hint {
+            font-size: 0.74rem;
+            color: var(--gold-soft);
+            opacity: 0.85;
+            letter-spacing: 0.4px;
+            text-align: center;
+        }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -4292,6 +4361,15 @@
                             </svg>
                         </button>
                         <span class="ig-side-line right" aria-hidden="true"></span>
+                    </div>
+
+                    <div class="seal-break-wrap">
+                        <button type="button" id="btnMuhurKir" class="btn-seal-break" onclick="triggerMuhurKir(this)" aria-label="Mühür Kır" title="Mühürü kır ve sihirli değneği harekete geçir">
+                            <span>✦</span>
+                            <span>MÜHÜR KIR</span>
+                            <span>✦</span>
+                        </button>
+                        <div class="seal-break-hint">Sorunu yazıp mührü kırdığında NERİAH Peri yanıtını açar.</div>
                     </div>
 
                     <div id="neriahWandReplyingBanner" class="neriah-wand-status-banner" aria-live="polite">
@@ -9498,6 +9576,24 @@ neriahGokyuzuGetir();
         document.addEventListener('DOMContentLoaded', function() {
             buildKatinaDeck();
         });
+
+    
+        function triggerMuhurKir(btnEl) {
+            if (btnEl) {
+                btnEl.classList.remove('breaking');
+                void btnEl.offsetWidth;
+                btnEl.classList.add('breaking');
+                setTimeout(() => btnEl.classList.remove('breaking'), 600);
+            }
+            if (typeof triggerWandBlastAndShake === 'function') {
+                triggerWandBlastAndShake();
+            }
+            if (typeof playWandImpactShimmerSound === 'function') {
+                playWandImpactShimmerSound();
+            }
+            openTab('wand');
+            castMagicWand();
+        }
 
     </script>
 
