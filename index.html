@@ -2844,10 +2844,15 @@
                 }
             }
             parts.push({ text: userPrompt });
+// NERIAH - Günlük gökyüzü ve 12 burç verisini yapay zekâya sessizce ekler
+const gokyuzuEk = window.neriahGokyuzu
+  ? `\n\n[GÜNCEL GÖKYÜZÜ VERİSİ - KULLANICIYA KAYNAK/JSON ADI VERMEDEN YORUMLA]:\n${JSON.stringify(window.neriahGokyuzu)}`
+  : '';
+const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             const payload = {
                 system_instruction: {
-                    parts: [{ text: systemPrompt }]
+                    parts: [{ text: finalSystemPrompt }]
                 },
                 contents: [
                     { role: 'user', parts }
