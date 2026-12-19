@@ -2431,11 +2431,12 @@
         </header>
 
         <nav class="tabs-row" id="mainTabsRow" aria-label="Ana Bölümler">
+            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">★ Yıldızname</button>
             <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')">Kahve Falı</button>
             <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')">El Falı</button>
             <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')">Tarot Destesi</button>
             <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')">Doğum Haritası</button>
-            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')">Yıldızname</button>
+            
             <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')">Sihirli Değnek</button>
             <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')">Rüya Tabiri</button>
             <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(229,193,88,0.38); color:#f3dc8a; font-weight:600;">Krediler</button>
@@ -2575,25 +2576,55 @@
             <!-- 3. TAROT DESTESİ -->
             <section id="view-tarot" class="view-panel">
                 <div class="main-card">
-                    <div class="card-title">27 Kartlık Tarot Açılımı (8 Kart Seçimi)</div>
+                    <div class="card-title">78 Kartlık Tam Tarot Açılımı</div>
+                    <div class="card-sub">Büyük Arkana (22 kart) ve Küçük Arkana (56 kart: Asalar, Kupalar, Kılıçlar, Tılsımlar) ile düz ve ters kart destekli gerçek tarot deneyimi.</div>
+
+                    <div class="grid-3" style="margin-bottom:12px;">
+                        <div class="field" style="margin-bottom:8px;">
+                            <label for="tarotDeckMode">Deste Seçimi</label>
+                            <select id="tarotDeckMode" onchange="resetTarotDeck()">
+                                <option value="full">78 Kart (Tam Deste)</option>
+                                <option value="major">Büyük Arkana (22 Kart)</option>
+                                <option value="minor">Küçük Arkana (56 Kart)</option>
+                            </select>
+                        </div>
+                        <div class="field" style="margin-bottom:8px;">
+                            <label for="tarotSpreadCount">Açılım Tipi</label>
+                            <select id="tarotSpreadCount" onchange="resetTarotDeck()">
+                                <option value="3">3 Kartlık Açılım</option>
+                                <option value="5">5 Kartlık Açılım</option>
+                                <option value="10">10 Kartlık Kelt Haçı</option>
+                            </select>
+                        </div>
+                        <div class="field" style="margin-bottom:8px;">
+                            <label for="tarotTopic">Odak Konusu</label>
+                            <select id="tarotTopic" onchange="resetTarotDeck()">
+                                <option value="genel">Genel Yaşam</option>
+                                <option value="ask">Aşk &amp; İlişkiler</option>
+                                <option value="kariyer">Kariyer &amp; İş</option>
+                                <option value="para">Para &amp; Bereket</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field" style="margin-bottom:12px;">
+                        <label for="tarotQuestionInput">Niyetiniz veya Sorunuz (İsteğe bağlı)</label>
+                        <input type="text" id="tarotQuestionInput" placeholder="Örn: Önümüzdeki 3 ayda ilişkim / kariyerim nasıl şekillenecek?">
+                    </div>
+
+                    <div style="display:flex; align-items:center; gap:10px; margin-bottom:12px; font-size:0.84rem; color:var(--gold-soft);">
+                        <input type="checkbox" id="tarotAllowReversed" checked style="width:18px; height:18px; accent-color:#e5c158;">
+                        <label for="tarotAllowReversed" style="cursor:pointer;">Ters kartları (Reversed) dahil et</label>
+                    </div>
 
                     <div class="deck-status-bar">
-                        <span id="deckCounterText">Seçilen Kart: 0 / 8</span>
-                        <button type="button" class="btn-mini-gold" onclick="resetTarotDeck()">Desteyi Yenile</button>
+                        <span id="deckCounterText">Seçilen Kart: 0 / 3</span>
+                        <button type="button" class="btn-mini-gold" onclick="resetTarotDeck()">Desteyi Karıştır &amp; Yenile</button>
                     </div>
 
-                    <div class="tarot-deck-27" id="tarotDeckGrid"></div>
+                    <div id="tarotDeckGrid" style="display:grid; grid-template-columns:repeat(auto-fill, minmax(36px, 1fr)); gap:5px; padding:10px; background:rgba(13,7,31,0.92); border:1px solid rgba(168,125,255,0.36); border-radius:16px; margin-bottom:14px; max-height:290px; overflow-y:auto;"></div>
 
-                    <div class="selected-summary-eight" id="selectedSummaryEight">
-                        <div class="selected-mini-box" id="spot-0"><span style="color:var(--text-muted); font-size:0.64rem;">1. Kart<br>Kök Enerji</span></div>
-                        <div class="selected-mini-box" id="spot-1"><span style="color:var(--text-muted); font-size:0.64rem;">2. Kart<br>Mevcut Hal</span></div>
-                        <div class="selected-mini-box" id="spot-2"><span style="color:var(--text-muted); font-size:0.64rem;">3. Kart<br>Gizli Etken</span></div>
-                        <div class="selected-mini-box" id="spot-3"><span style="color:var(--text-muted); font-size:0.64rem;">4. Kart<br>İçsel Denge</span></div>
-                        <div class="selected-mini-box" id="spot-4"><span style="color:var(--text-muted); font-size:0.64rem;">5. Kart<br>Dış Çevre</span></div>
-                        <div class="selected-mini-box" id="spot-5"><span style="color:var(--text-muted); font-size:0.64rem;">6. Kart<br>Beklenen Adım</span></div>
-                        <div class="selected-mini-box" id="spot-6"><span style="color:var(--text-muted); font-size:0.64rem;">7. Kart<br>Dönüşüm</span></div>
-                        <div class="selected-mini-box" id="spot-7"><span style="color:var(--text-muted); font-size:0.64rem;">8. Kart<br>Nihai Sonuç</span></div>
-                    </div>
+                    <div class="selected-summary-eight" id="selectedSummarySpots" style="grid-template-columns:repeat(auto-fill, minmax(96px, 1fr));"></div>
 
                     <div id="tarotInterpretBtnWrap" style="display:none;">
                         <button type="button" id="btnInterpretTarot" class="btn-interpret-tarot" onclick="interpretOpenedTarotCards()">
@@ -2648,7 +2679,8 @@
             <!-- 4B. YILDIZNAME -->
             <section id="view-yildizname" class="view-panel">
                 <div class="main-card">
-                    <div class="card-title">Yıldızname Analizi (Klasik İlm-i Nücum, Ebced &amp; Mizaç)</div>
+                    <div style="display:inline-block; background:linear-gradient(90deg, rgba(229,193,88,0.24), rgba(168,125,255,0.24)); border:1px solid rgba(253,224,71,0.65); color:#fde047; border-radius:999px; padding:4px 12px; font-size:0.72rem; font-weight:800; letter-spacing:1px; margin-bottom:8px;">★ NERİAH AMİRAL GEMİSİ HİZMETİ</div>
+                    <div class="card-title">Yıldızname Analizi (Klasik İlm-i Nücum, Büyük Ebced &amp; Mizaç)</div>
                     <div class="card-sub">Bilgilerinizi eksiksiz girerek size özel hazırlanan kapsamlı ve detaylı Yıldızname yorumunuzu alabilirsiniz.</div>
 
                     <div id="yzSavedBanner" class="yz-saved-banner">
@@ -5572,7 +5604,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     ? 'Sesli rüya tabiriniz hazırlandı! Mistik anlatımı dinleyebilirsiniz.'
                     : 'Rüya tabiriniz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.';
                 openReadingBook({
-                    title: 'RÜYA TABİRİNİZ',
+                    title: 'NERİAH PERİ RÜYANIZI YORUMLADI...',
                     paragraphs: paras,
                     sourceTab: 'dream',
                     themeLabels: ['Rüyanın Eşiği', 'Kadim İşaretler', 'Ruhun & Bilinçaltının Dili', 'Saklı Mesaj']
