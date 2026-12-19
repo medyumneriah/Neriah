@@ -3624,6 +3624,257 @@
             text-decoration: none;
         }
 
+    
+        /* === NERİAH 10 ÖZGÜN ÖZELLİK, GÜVEN & OPERASYON KATMANI === */
+        .nfx-card {
+            background: linear-gradient(165deg, rgba(28, 17, 62, 0.94) 0%, rgba(15, 8, 37, 0.97) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.42);
+            border-radius: 18px;
+            padding: 18px 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 0 22px rgba(168, 125, 255, 0.08);
+        }
+        .nfx-title {
+            font-family: 'Cinzel', serif;
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #fde047;
+            letter-spacing: 0.7px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .nfx-sub {
+            font-size: 0.83rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 14px;
+        }
+        .nfx-daily-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: radial-gradient(circle at 15% 50%, rgba(253, 224, 71, 0.16) 0%, rgba(88, 28, 135, 0.28) 55%, rgba(16, 9, 38, 0.95) 100%);
+            border: 1px solid rgba(243, 220, 138, 0.48);
+            border-radius: 16px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+        }
+        .nfx-moon-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #fff6c2;
+        }
+        .nfx-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: rgba(229, 193, 88, 0.14);
+            border: 1px solid rgba(229, 193, 88, 0.42);
+            color: #f3dc8a;
+        }
+        .nfx-pill.ok {
+            background: rgba(52, 211, 153, 0.14);
+            border-color: rgba(52, 211, 153, 0.45);
+            color: #9df7cb;
+        }
+        .nfx-pill.warn {
+            background: rgba(245, 158, 11, 0.14);
+            border-color: rgba(245, 158, 11, 0.45);
+            color: #fde68a;
+        }
+        .nfx-resonance-grid {
+            display: grid;
+            grid-template-columns: 220px 1fr;
+            gap: 16px;
+            align-items: center;
+        }
+        @media (max-width: 680px) {
+            .nfx-resonance-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .nfx-svg-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 12px;
+            border-radius: 14px;
+            background: rgba(11, 6, 29, 0.88);
+            border: 1px solid rgba(229, 193, 88, 0.28);
+        }
+        .nfx-elem-bars {
+            display: flex;
+            flex-direction: column;
+            gap: 9px;
+        }
+        .nfx-elem-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            font-size: 0.8rem;
+        }
+        .nfx-elem-track {
+            height: 8px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+        .nfx-elem-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.45s ease;
+        }
+        .nfx-do-dont {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 12px;
+        }
+        @media (max-width: 560px) {
+            .nfx-do-dont { grid-template-columns: 1fr; }
+        }
+        .nfx-dd-box {
+            background: rgba(11, 6, 29, 0.82);
+            border: 1px solid rgba(229, 193, 88, 0.24);
+            border-radius: 12px;
+            padding: 11px 12px;
+            font-size: 0.81rem;
+            line-height: 1.5;
+        }
+        .nfx-dd-box strong {
+            display: block;
+            margin-bottom: 4px;
+            font-size: 0.78rem;
+            letter-spacing: 0.4px;
+        }
+        .nfx-peri-note-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap;
+            background: radial-gradient(circle at 8% 50%, rgba(192, 132, 252, 0.22) 0%, rgba(20, 12, 51, 0.96) 72%);
+            border: 1px solid rgba(243, 220, 138, 0.45);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 14px;
+        }
+        .nfx-peri-avatar {
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 1.5px solid rgba(243, 220, 138, 0.7);
+            box-shadow: 0 0 14px rgba(192, 132, 252, 0.45);
+            flex-shrink: 0;
+        }
+        .nfx-capsule-item {
+            background: rgba(11, 6, 29, 0.86);
+            border: 1px solid rgba(229, 193, 88, 0.26);
+            border-left: 3.5px solid #c084fc;
+            border-radius: 13px;
+            padding: 12px 13px;
+            margin-bottom: 10px;
+        }
+        .nfx-cert-card {
+            background: radial-gradient(circle at 50% 0%, rgba(253, 224, 71, 0.14) 0%, rgba(16, 9, 38, 0.98) 68%);
+            border: 1.5px dashed rgba(243, 220, 138, 0.65);
+            border-radius: 14px;
+            padding: 14px;
+            margin-top: 12px;
+            text-align: center;
+        }
+        .nfx-cert-code {
+            font-family: monospace;
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: #fde047;
+            letter-spacing: 1.2px;
+        }
+        .nfx-status-select {
+            height: 36px;
+            background: rgba(17, 10, 42, 0.96);
+            border: 1px solid rgba(229, 193, 88, 0.4);
+            color: #f3dc8a;
+            border-radius: 9px;
+            padding: 0 10px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .nfx-bridge-box {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: linear-gradient(135deg, rgba(52, 211, 153, 0.12) 0%, rgba(20, 12, 51, 0.95) 100%);
+            border: 1px solid rgba(52, 211, 153, 0.45);
+            border-radius: 14px;
+            padding: 12px 14px;
+            margin-top: 12px;
+        }
+        .nfx-silent-modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 6, 20, 0.88);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 10150;
+            backdrop-filter: blur(6px);
+        }
+        .nfx-silent-modal-bg.active { display: flex; }
+        .nfx-silent-modal {
+            background: linear-gradient(165deg, #211442 0%, #12092b 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.55);
+            border-radius: 20px;
+            padding: 20px 18px;
+            max-width: 390px;
+            width: 100%;
+            text-align: center;
+            color: #f5f3ff;
+            box-shadow: 0 22px 54px rgba(0, 0, 0, 0.8);
+        }
+        #nfxSilentCanvas {
+            width: 100%;
+            max-width: 260px;
+            height: auto;
+            border-radius: 14px;
+            border: 1px solid rgba(243, 220, 138, 0.5);
+            margin: 10px auto 12px;
+            display: block;
+            background: #140c33;
+        }
+        .nfx-textarea {
+            width: 100%;
+            min-height: 70px;
+            resize: vertical;
+            background: rgba(17, 10, 42, 0.96);
+            border: 1px solid rgba(155, 130, 235, 0.36);
+            border-radius: 12px;
+            padding: 10px 12px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.86rem;
+            outline: none;
+            margin-bottom: 10px;
+        }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -3694,6 +3945,9 @@
             <button type="button" class="pill-tab" data-tab="archive" id="tabArchiveBtn" onclick="tryOpenTab('archive'); renderArchiveList();" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Bakım Arşivim</button>
             <button type="button" class="pill-tab gold-sparkle" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')">KREDİLER</button>
             <button type="button" class="pill-tab gold-sparkle" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()">ÖZEL BAKIM</button>
+            <button type="button" class="pill-tab" data-tab="resonance" onclick="tryOpenTab('resonance'); renderResonanceReport();" style="border-color:rgba(243,220,138,0.45); background:linear-gradient(135deg, rgba(229,193,88,0.14), rgba(109,40,217,0.30)); color:#fff6c2; font-weight:600;">Gökyüzü &amp; Ebced</button>
+            <button type="button" class="pill-tab" data-tab="synastry" onclick="tryOpenTab('synastry')" style="border-color:rgba(243,220,138,0.45); background:linear-gradient(135deg, rgba(229,193,88,0.14), rgba(109,40,217,0.30)); color:#fff6c2; font-weight:600;">İlişki Sinastrisi</button>
+            <button type="button" class="pill-tab" data-tab="methodology" onclick="tryOpenTab('methodology')" style="border-color:rgba(192,132,252,0.45); background:linear-gradient(135deg, rgba(168,125,255,0.12), rgba(24,15,54,0.65)); color:#e9d5ff; font-weight:600;">Metodoloji &amp; Güven</button>
         </nav>
 
         <!-- ÜYELİK VE PROFİL KISMI -->
@@ -3861,6 +4115,25 @@
         <div class="locked-content">
             <!-- 0. ANASAYFA -->
             <section id="view-home" class="view-panel">
+                
+                <!-- GÜNLÜK GÖKYÜZÜ VERİSİ (gunluk-veri.json + GitHub Actions Otomasyonu) -->
+                <div class="nfx-daily-banner" id="nfxDailyBanner">
+                    <div>
+                        <div class="nfx-moon-badge">
+                            <span id="nfxMoonGlyph">🌔</span>
+                            <span id="nfxMoonPhase">Büyüyen Ay • Günlük Enerji</span>
+                        </div>
+                        <div id="nfxDailyNote" style="font-size:0.82rem; color:#e2daf5; margin-top:4px; line-height:1.45;">
+                            Günlük gökyüzü notları önbellekten yükleniyor...
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                        <span class="nfx-pill" id="nfxDailyDateBadge">Bugün</span>
+                        <span class="nfx-pill ok" id="nfxDailySourceBadge">PWA Önbellek</span>
+                        <button type="button" class="btn-mini-gold" onclick="tryOpenTab('resonance'); renderResonanceReport();">Raporu Aç</button>
+                    </div>
+                </div>
+
                 <div class="home-hero-card">
                     <h1 class="home-hero-title" id="homeWelcomeTitle">Hoş Geldin</h1>
                     <p class="home-hero-sub">
@@ -4415,6 +4688,52 @@
                     </div>
                     <div class="card-sub">Daha önce yaptırdığınız tüm bakımlara buradan ulaşabilir, tekrar okuyabilir, PDF olarak indirebilir, paylaşabilir veya arşivden silebilirsiniz.</div>
                     <div id="archiveListContainer" class="archive-list"></div>
+                    <!-- KİŞİSEL SEMBOL & KART GÜNLÜĞÜ (ZAMAN KAPSÜLÜ) -->
+                    <div class="nfx-card" style="margin-top:16px; border-color:rgba(192,132,252,0.45);">
+                        <div class="nfx-title">⏳ Kişisel Sembol &amp; Kart Günlüğü (Zaman Kapsülü)</div>
+                        <div class="nfx-sub">Bugün çektiğiniz kartı, rüyanızı veya niyetinizi not edin; 14 veya 30 gün sonra geri dönüp “o gün ne çekmiştim, bugün ne oldu?” karşılaştırmasını yapın.</div>
+                        <div class="grid-2" style="margin-bottom:8px;">
+                            <div class="field" style="margin-bottom:6px;">
+                                <label for="nfxCapsuleSymbol">Sembol / Kart / Başlık</label>
+                                <input type="text" id="nfxCapsuleSymbol" placeholder="Örn: Kupa Ası, Su rüyası, Yükselen">
+                            </div>
+                            <div class="field" style="margin-bottom:6px;">
+                                <label for="nfxCapsuleDays">Karşılaştırma Süresi</label>
+                                <select id="nfxCapsuleDays">
+                                    <option value="14">14 Gün Sonra Hatırlat</option>
+                                    <option value="30">30 Gün Sonra Hatırlat</option>
+                                </select>
+                            </div>
+                        </div>
+                        <textarea id="nfxCapsuleNote" class="nfx-textarea" placeholder="Bugünkü hissiniz, sorunuz ve beklentiniz..."></textarea>
+                        <button type="button" class="btn-gold" style="margin-bottom:10px;" onclick="saveTimeCapsuleEntry()">Zaman Kapsülüne Kaydet</button>
+                        <div id="nfxCapsuleList"></div>
+                    </div>
+
+                    <!-- DOĞRULANABİLİR BAKIM SERTİFİKASI & DURUM TAKİBİ (panel.html / admin.html uyumlu) -->
+                    <div class="nfx-card" style="margin-top:12px;">
+                        <div class="nfx-title">📜 Doğrulanabilir Bakım Sertifikası &amp; Durum Takibi</div>
+                        <div class="nfx-sub">Son bakımınıza ait benzersiz referans kodu ile doğrulama kartı oluşturabilir, durumunu (beklemede / hazırlandı / arşivlendi) güncelleyebilirsiniz.</div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; justify-content:space-between;">
+                            <button type="button" class="btn-mini-gold" onclick="generateCertificatePreview()">Sertifika Oluştur</button>
+                            <button type="button" class="archive-btn share" onclick="openSilentShareCardModal()">Sessiz Paylaşım Kartı</button>
+                        </div>
+                        <div id="nfxCertPreviewBox" style="margin-top:10px;"></div>
+                    </div>
+
+                    <!-- GİZLİLİK & VERİ TEMİZLİĞİ KONTROLÜ -->
+                    <div class="nfx-card" style="margin-top:12px; border-color:rgba(52,211,153,0.45);">
+                        <div class="nfx-title" style="color:#9df7cb;">🔒 Gizlilik &amp; Veri Temizliği Kontrolü</div>
+                        <div class="nfx-sub" style="margin-bottom:10px;">
+                            Bakım arşiviniz, zaman kapsülü notlarınız ve kişisel ayarlarınız yalnızca <strong>kendi cihazınızın tarayıcı belleğinde (localStorage)</strong> tutulur; üçüncü taraflarla paylaşılmaz. İstediğiniz an tek tıkla tüm yerel verilerinizi sıfırlayabilirsiniz.
+                        </div>
+                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                            <button type="button" class="archive-btn" onclick="exportLocalPrivacyData()">Verilerimi JSON İndir</button>
+                            <button type="button" class="archive-btn danger" onclick="resetAllLocalNeriahData()">Yerel Veriyi Sıfırla</button>
+                        </div>
+                        <div id="nfxPrivacyFeedback" style="font-size:0.8rem; color:#9df7cb; margin-top:8px;"></div>
+                    </div>
+
                 </div>
             </section>
 
@@ -4488,6 +4807,110 @@
             </section>
 
             <!-- 8. OTOMATİK 3-4 SAYFALIK SONUÇ OKUMA EKRANI -->
+            
+            <!-- GÖKYÜZÜ & EBCED REZONANSI RAPORU -->
+            <section id="view-resonance" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">İnteraktif Gökyüzü &amp; Ebced Rezonansı</div>
+                    <div class="card-sub">Doğum saatiniz, seçtiğiniz niyet ve isminizin ebced değeri birleştiğinde o günün element dengesini (Ateş / Toprak / Hava / Su) ve günlük rehber özetini tek ekranda görün.</div>
+                    <div class="grid-3">
+                        <div class="field">
+                            <label for="nfxResName">Ad Soyad</label>
+                            <input type="text" id="nfxResName" placeholder="Adınız Soyadınız">
+                        </div>
+                        <div class="field">
+                            <label for="nfxResTime">Doğum Saati</label>
+                            <input type="time" id="nfxResTime" value="05:00">
+                        </div>
+                        <div class="field">
+                            <label for="nfxResIntent">Günün Niyeti</label>
+                            <select id="nfxResIntent">
+                                <option value="iliski">İlişki &amp; Kalp Bağı</option>
+                                <option value="karar">Karar &amp; Kariyer</option>
+                                <option value="arinma">Arınma &amp; Huzur</option>
+                                <option value="bereket">Bereket &amp; Para</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-gold" onclick="renderResonanceReport()">Rezonans Haritamı Hesapla</button>
+                    <div id="nfxResonanceOutput"></div>
+                </div>
+            </section>
+
+            <!-- ÇİFT KİŞİLİK / İLİŞKİ SİNASTRİSİ MİNİ MODÜLÜ -->
+            <section id="view-synastry" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">İlişki Sinastrisi (Mini Uyum Modülü)</div>
+                    <div class="card-sub">İki doğum tarihi veya iki niyet kartı arasında çakışan temaları sade, abartısız ve paylaşılabilir bir “uyum özeti” olarak görün.</div>
+                    <div class="grid-2">
+                        <div class="nfx-card" style="margin-bottom:0;">
+                            <div class="nfx-title" style="font-size:0.94rem;">1. Kişi</div>
+                            <div class="field">
+                                <label for="synName1">İsim</label>
+                                <input type="text" id="synName1" placeholder="Örn: Serhan">
+                            </div>
+                            <div class="field" style="margin-bottom:8px;">
+                                <label for="synDate1">Doğum Tarihi</label>
+                                <input type="date" id="synDate1">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label for="synIntent1">Niyet Kartı</label>
+                                <select id="synIntent1">
+                                    <option value="Güneş">Güneş (Açıklık &amp; Neşe)</option>
+                                    <option value="Ay">Ay (Sezgi &amp; Duygu)</option>
+                                    <option value="Yıldız">Yıldız (Umut &amp; Şifa)</option>
+                                    <option value="Adalet">Adalet (Denge &amp; Netlik)</option>
+                                    <option value="Aşıklar">Aşıklar (Kalp Seçimi)</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="nfx-card" style="margin-bottom:0;">
+                            <div class="nfx-title" style="font-size:0.94rem;">2. Kişi</div>
+                            <div class="field">
+                                <label for="synName2">İsim</label>
+                                <input type="text" id="synName2" placeholder="Örn: Deniz">
+                            </div>
+                            <div class="field" style="margin-bottom:8px;">
+                                <label for="synDate2">Doğum Tarihi</label>
+                                <input type="date" id="synDate2">
+                            </div>
+                            <div class="field" style="margin-bottom:0;">
+                                <label for="synIntent2">Niyet Kartı</label>
+                                <select id="synIntent2">
+                                    <option value="Ay">Ay (Sezgi &amp; Duygu)</option>
+                                    <option value="Güneş">Güneş (Açıklık &amp; Neşe)</option>
+                                    <option value="Yıldız">Yıldız (Umut &amp; Şifa)</option>
+                                    <option value="Adalet">Adalet (Denge &amp; Netlik)</option>
+                                    <option value="Aşıklar">Aşıklar (Kalp Seçimi)</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <button type="button" class="btn-gold" style="margin-top:14px;" onclick="calculateMiniSynastry()">Uyum Özetini Oluştur</button>
+                    <div id="nfxSynastryOutput"></div>
+                </div>
+            </section>
+
+            <!-- ŞEFFAF METODOLOJİ & SINIRLAR KUTUSU -->
+            <section id="view-methodology" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Şeffaf Metodoloji &amp; Sınırlar</div>
+                    <div class="card-sub">NERİAH'ta hangi geleneğin nasıl kullanıldığını, neyin rehberlik ve neyin kesin hüküm olmadığını açıkça paylaşıyoruz.</div>
+                    <div class="nfx-card">
+                        <div class="nfx-title">۞ Yıldızname &amp; Ebced Geleneği</div>
+                        <p style="font-size:0.86rem; color:#e2daf5; line-height:1.68;">Klasik ilm-i nücum, büyük ebced (abjad-ı kebir) ve dört unsur (Ateş, Toprak, Hava, Su) mizaç teorisinin tarihsel ve sembolik bir yorumudur. Sayısal değerler geleneksel harf tablolarına göre deterministik olarak hesaplanır.</p>
+                    </div>
+                    <div class="nfx-card">
+                        <div class="nfx-title">🃏 Tarot &amp; Sembolik Rehberlik</div>
+                        <p style="font-size:0.86rem; color:#e2daf5; line-height:1.68;">Tarot ve Katina açılımları geleceği kesin olarak sabitleyen kehanetler değil; mevcut eğilimleri, duygusal kör noktaları ve alternatif yolları düşünmenize yardımcı olan sembolik farkındalık araçlarıdır.</p>
+                    </div>
+                    <div class="nfx-card" style="border-color:rgba(245,158,11,0.5);">
+                        <div class="nfx-title" style="color:#fde68a;">⚠ Sınırlarımız (Ne Yapmayız?)</div>
+                        <p style="font-size:0.86rem; color:#e2daf5; line-height:1.68;">Tıbbi veya psikolojik teşhis koymayız, hukuki/finansal kesin yatırım tavsiyesi vermeyiz, korkutucu kehanetler veya kesin tarih vaatleri üretmeyiz. Karar ve özgür irade her zaman size aittir.</p>
+                    </div>
+                </div>
+            </section>
+
             <section id="view-reading-book" class="view-panel">
                 <div class="reading-book-card" id="readingBookCard">
                     <div class="reading-book-topbar">
@@ -4532,6 +4955,39 @@
                         <button type="button" class="reading-nav-btn primary" id="btnBookNext" onclick="changeReadingPage(1)">Sonraki ›</button>
                     </div>
                     <div class="reading-page-counter" id="readingBookCounter">Sayfa 1 / 4</div>
+
+                    <!-- PERİ'NİN BAĞLAMSAL SESLİ NOTLARI (fairy.mp4 / fairy.webp) -->
+                    <div class="nfx-peri-note-bar" id="nfxPeriNoteBar">
+                        <div style="display:flex; align-items:center; gap:10px; min-width:210px; flex:1;">
+                            <img src="./fairy.webp" alt="NERİAH Peri" class="nfx-peri-avatar" onerror="setNeriahFallbackLogo(this)">
+                            <div>
+                                <div style="font-family:'Cinzel',serif; font-size:0.84rem; color:#fde047; font-weight:700;">Peri'nin Sesli Kapanış Notu</div>
+                                <div id="nfxPeriNoteDesc" style="font-size:0.76rem; color:#d8d0ec;">Temanıza göre tonu ve hızı ayarlanır.</div>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                            <select id="nfxPeriTheme" class="nfx-status-select" aria-label="Kapanış Teması">
+                                <option value="iliski">İlişki</option>
+                                <option value="karar">Karar</option>
+                                <option value="arinma">Arınma</option>
+                            </select>
+                            <button type="button" class="btn-mini-gold" onclick="playContextualPeriNote()">▶ Dinle</button>
+                            <button type="button" class="archive-btn" onclick="scheduleSevenDayReminder()">7 Gün Sonra Hatırlat</button>
+                        </div>
+                    </div>
+
+                    <!-- TEK DOKUNUŞLA RANDEVU / DANIŞMANLIK KÖPRÜSÜ -->
+                    <div class="nfx-bridge-box">
+                        <div style="font-size:0.8rem; color:#e2daf5; line-height:1.45; flex:1; min-width:200px;">
+                            <strong style="color:#9df7cb;">Aklınızda bir soru mu kaldı?</strong><br>
+                            Bu okumanın özeti önceden doldurulmuş şekilde birebir danışmanlığa geçebilirsiniz.
+                        </div>
+                        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                            <button type="button" class="archive-btn share" onclick="openSilentShareCardModal()">Sessiz Kart</button>
+                            <button type="button" class="btn-mini-gold" onclick="openOneTapConsultationBridge()">Birebir Danışmanlık</button>
+                        </div>
+                    </div>
+
                 </div>
             </section>
         </div>
@@ -5339,7 +5795,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     `;
                 }
                 const savedTab = safeStorageGet(ACTIVE_TAB_KEY);
-                const validTabs = ['home', 'coffee', 'palm', 'tarot', 'natal', 'yildizname', 'numerology', 'katina', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
+                const validTabs = ['home', 'coffee', 'palm', 'tarot', 'natal', 'yildizname', 'numerology', 'katina', 'wand', 'dream', 'archive', 'resonance', 'synastry', 'methodology', 'credits', 'private_care', 'membership'];
                 const targetTab = (savedTab && validTabs.includes(savedTab)) ? savedTab : 'home';
                 const homeWelcome = document.getElementById('homeWelcomeTitle');
                 if (homeWelcome && m.fullName) homeWelcome.textContent = `Hoş Geldin, ${m.fullName}`;
@@ -8635,6 +9091,413 @@ async function neriahGokyuzuGetir() {
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
+
+
+    <!-- PAYLAŞILABİLİR "SESSİZ KART" MODALI -->
+    <div id="nfxSilentShareModal" class="nfx-silent-modal-bg" role="dialog" aria-modal="true" aria-label="Sessiz Paylaşım Kartı">
+        <div class="nfx-silent-modal">
+            <h3 style="font-family:'Cinzel',serif; color:#fde047; margin-bottom:4px;">Sessiz Paylaşım Kartı</h3>
+            <p style="font-size:0.79rem; color:#d8d0ec; margin-bottom:8px;">Özel bilgileriniz gizlenir; yalnızca markamızın kimliğini ve günün özet mesajını taşır.</p>
+            <canvas id="nfxSilentCanvas" width="540" height="960"></canvas>
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:10px;">
+                <button type="button" class="btn-mini-gold" onclick="downloadSilentShareCard()">Görseli İndir</button>
+                <button type="button" class="archive-btn" onclick="closeSilentShareCardModal()">Kapat</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        /* === NERİAH 10 YENİ ÖZELLİK MOTORU === */
+        const NFX_CAPSULE_KEY = 'neriah_time_capsule_v1';
+        const NFX_DAILY_CACHE_KEY = 'neriah_daily_data_cache_v1';
+        const NFX_REMINDERS_KEY = 'neriah_reminders_v1';
+
+        function nfxComputeMoonPhase() {
+            const now = new Date();
+            const knownNewMoon = Date.UTC(2025, 0, 29, 12, 36, 0);
+            const synodic = 29.53058867 * 86400000;
+            const phase = (((now.getTime() - knownNewMoon) % synodic) + synodic) % synodic / synodic;
+            if (phase < 0.06 || phase > 0.94) return { glyph: '🌑', name: 'Yeni Ay', note: 'Niyet ekme ve sade başlangıçlar için uygun bir gün.' };
+            if (phase < 0.25) return { glyph: '🌒', name: 'Hilal', note: 'Küçük ama kararlı adımlar büyümeye açık.' };
+            if (phase < 0.31) return { glyph: '🌓', name: 'İlk Dördün', note: 'Karar verme ve ertelediğiniz konuşmalar için dengeli akış.' };
+            if (phase < 0.50) return { glyph: '🌔', name: 'Büyüyen Ay', note: 'Hazırlıkları tamamlama ve odaklanma zamanı.' };
+            if (phase < 0.56) return { glyph: '🌕', name: 'Dolunay', note: 'Farkındalık yüksek; duygusal tepkilerde ölçülü kalın.' };
+            if (phase < 0.75) return { glyph: '🌖', name: 'Küçülen Ay', note: 'Fazlalıklardan arınma ve sadeleşme enerjisi.' };
+            if (phase < 0.81) return { glyph: '🌗', name: 'Son Dördün', note: 'Kapanışlar ve içsel muhasebe için verimli bir gün.' };
+            return { glyph: ' Balsamik', name: 'Balsamik Ay', note: 'Dinlenme, rüya takibi ve zihni boşaltma günü.' };
+        }
+
+        async function loadDailyDataWithCache() {
+            const moon = nfxComputeMoonPhase();
+            const glyphEl = document.getElementById('nfxMoonGlyph');
+            const phaseEl = document.getElementById('nfxMoonPhase');
+            const noteEl = document.getElementById('nfxDailyNote');
+            const dateBadge = document.getElementById('nfxDailyDateBadge');
+            const srcBadge = document.getElementById('nfxDailySourceBadge');
+            if (dateBadge) dateBadge.textContent = new Date().toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' });
+
+            // 1) Önbellekten anında göster (PWA uyumlu)
+            let cached = null;
+            try { cached = JSON.parse(localStorage.getItem(NFX_DAILY_CACHE_KEY) || 'null'); } catch (e) {}
+            if (cached) {
+                if (glyphEl) glyphEl.textContent = cached.glyph || moon.glyph;
+                if (phaseEl) phaseEl.textContent = cached.phase || moon.name;
+                if (noteEl) noteEl.textContent = cached.note || moon.note;
+            } else {
+                if (glyphEl) glyphEl.textContent = moon.glyph === ' Balsamik' ? '🌘' : moon.glyph;
+                if (phaseEl) phaseEl.textContent = moon.name + ' • Günlük Enerji';
+                if (noteEl) noteEl.textContent = moon.note;
+            }
+
+            // 2) gunluk-veri.json varsa sessizce güncelle
+            try {
+                const res = await fetch('./gunluk-veri.json?t=' + Date.now(), { cache: 'no-store' });
+                if (res.ok) {
+                    const data = await res.json();
+                    const payload = {
+                        glyph: data.ay_sembol || moon.glyph,
+                        phase: data.ay_fazi || moon.name,
+                        note: data.gunun_notu || data.mesaj || moon.note,
+                        updatedAt: Date.now()
+                    };
+                    localStorage.setItem(NFX_DAILY_CACHE_KEY, JSON.stringify(payload));
+                    if (glyphEl) glyphEl.textContent = payload.glyph;
+                    if (phaseEl) phaseEl.textContent = payload.phase;
+                    if (noteEl) noteEl.textContent = payload.note;
+                    if (srcBadge) srcBadge.textContent = 'gunluk-veri.json';
+                }
+            } catch (e) {
+                if (srcBadge) srcBadge.textContent = 'Yerel Önbellek';
+            }
+        }
+
+        /* 1. İnteraktif Gökyüzü & Ebced Rezonansı Raporu */
+        function renderResonanceReport() {
+            const out = document.getElementById('nfxResonanceOutput');
+            if (!out) return;
+            const member = (typeof getMember === 'function' ? getMember() : null) || {};
+            const nameInput = document.getElementById('nfxResName');
+            const name = (nameInput && nameInput.value.trim()) || member.fullName || 'Danışan';
+            if (nameInput && !nameInput.value.trim() && member.fullName) nameInput.value = member.fullName;
+            const timeVal = (document.getElementById('nfxResTime')?.value || '05:00');
+            const intent = (document.getElementById('nfxResIntent')?.value || 'karar');
+            const ebced = typeof calcEbcedValue === 'function' ? calcEbcedValue(name + intent) : { total: 142, reduced: 7 };
+            const [hh] = timeVal.split(':').map(Number);
+            const fire = 20 + ((ebced.total + hh * 3) % 45);
+            const earth = 15 + ((ebced.reduced * 11 + 12) % 40);
+            const air = 18 + ((ebced.total * 2 + hh) % 38);
+            const water = Math.max(10, 100 - Math.round((fire + earth + air) / 3));
+            const total = fire + earth + air + water;
+            const pF = Math.round((fire / total) * 100);
+            const pE = Math.round((earth / total) * 100);
+            const pA = Math.round((air / total) * 100);
+            const pW = Math.max(5, 100 - pF - pE - pA);
+
+            const guidance = {
+                iliski: { doIt: 'Duygularınızı açık ama sakin bir dille ifade edin; dinlemeye alan açın.', defer: 'Geçmiş kırgınlıkları gece saatlerinde tartışmaya açmayı erteleyin.' },
+                karar: { doIt: 'Somut verileri listeleyip tek bir önceliğe odaklanın.', defer: 'Acele söz vermeyi veya belirsiz teklifleri hemen onaylamayı erteleyin.' },
+                arinma: { doIt: 'Kısa bir yürüyüş, nefes egzersizi ve sadeleşme için zaman ayırın.', defer: 'Sizi yoran ortamlarda gereksiz açıklama yapmayı erteleyin.' },
+                bereket: { doIt: 'Gider kalemlerinizi gözden geçirip küçük bir birikim planı oluşturun.', defer: 'Anlık hevesle yapılan yüksek harcamaları erteleyin.' }
+            }[intent] || { doIt: 'Sade ve ölçülü adımlar atın.', defer: 'Acele kararları erteleyin.' };
+
+            out.innerHTML = `
+                <div class="nfx-card" style="margin-top:8px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+                        <div class="nfx-title" style="margin-bottom:0;">✦ ${escapeHtml(name)} • Rezonans Özeti</div>
+                        <span class="nfx-pill">Ebced: ${ebced.total} (Öz: ${ebced.reduced})</span>
+                    </div>
+                    <div class="nfx-resonance-grid">
+                        <div class="nfx-svg-box">
+                            <svg viewBox="0 0 180 180" width="170" height="170" aria-label="Element Dengesi Grafiği">
+                                <circle cx="90" cy="90" r="76" fill="none" stroke="rgba(229,193,88,0.22)" stroke-width="1.5"/>
+                                <circle cx="90" cy="90" r="50" fill="none" stroke="rgba(192,132,252,0.2)" stroke-width="1"/>
+                                <line x1="90" y1="14" x2="90" y2="166" stroke="rgba(255,255,255,0.12)"/>
+                                <line x1="14" y1="90" x2="166" y2="90" stroke="rgba(255,255,255,0.12)"/>
+                                <polygon points="90,${(90 - pF * 1.4).toFixed(1)} ${(90 + pE * 1.4).toFixed(1)},90 90,${(90 + pW * 1.4).toFixed(1)} ${(90 - pA * 1.4).toFixed(1)},90"
+                                    fill="rgba(253,224,71,0.28)" stroke="#fde047" stroke-width="2"/>
+                                <text x="90" y="12" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="bold">ATEŞ</text>
+                                <text x="172" y="94" text-anchor="end" fill="#86efac" font-size="10" font-weight="bold">TOPRAK</text>
+                                <text x="90" y="176" text-anchor="middle" fill="#93c5fd" font-size="10" font-weight="bold">SU</text>
+                                <text x="8" y="94" text-anchor="start" fill="#fde68a" font-size="10" font-weight="bold">HAVA</text>
+                            </svg>
+                            <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">Saat: ${escapeHtml(timeVal)}</div>
+                        </div>
+                        <div class="nfx-elem-bars">
+                            <div class="nfx-elem-row">
+                                <div style="display:flex; justify-content:space-between;"><span>🔥 Ateş</span><strong>%${pF}</strong></div>
+                                <div class="nfx-elem-track"><div class="nfx-elem-fill" style="width:${pF}%; background:#f87171;"></div></div>
+                            </div>
+                            <div class="nfx-elem-row">
+                                <div style="display:flex; justify-content:space-between;"><span>🌿 Toprak</span><strong>%${pE}</strong></div>
+                                <div class="nfx-elem-track"><div class="nfx-elem-fill" style="width:${pE}%; background:#4ade80;"></div></div>
+                            </div>
+                            <div class="nfx-elem-row">
+                                <div style="display:flex; justify-content:space-between;"><span>🌬 Hava</span><strong>%${pA}</strong></div>
+                                <div class="nfx-elem-track"><div class="nfx-elem-fill" style="width:${pA}%; background:#fde047;"></div></div>
+                            </div>
+                            <div class="nfx-elem-row">
+                                <div style="display:flex; justify-content:space-between;"><span>💧 Su</span><strong>%${pW}</strong></div>
+                                <div class="nfx-elem-track"><div class="nfx-elem-fill" style="width:${pW}%; background:#60a5fa;"></div></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nfx-do-dont">
+                        <div class="nfx-dd-box" style="border-left:3px solid #34d399;">
+                            <strong style="color:#9df7cb;">✓ BUGÜN NEYE ADIM ATMALI?</strong>
+                            ${escapeHtml(guidance.doIt)}
+                        </div>
+                        <div class="nfx-dd-box" style="border-left:3px solid #f59e0b;">
+                            <strong style="color:#fde68a;">⏸ BUGÜN NEYİ ERTELEMELİ?</strong>
+                            ${escapeHtml(guidance.defer)}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        /* 2. Peri'nin Bağlamsal Sesli Notları & 7 Gün Hatırlatıcısı */
+        function playContextualPeriNote() {
+            const theme = document.getElementById('nfxPeriTheme')?.value || 'iliski';
+            const scripts = {
+                iliski: { rate: 0.92, pitch: 1.05, text: 'Kalbinizin sesini sakinlikle dinleyin. Karşınızdakini anlamak kadar kendi sınırlarınızı korumak da bağınızı güçlendirecektir.' },
+                karar: { rate: 1.04, pitch: 1.0, text: 'Acele etmeden önce iki seçeneği de sade bir kâğıda dökün. Netlik, sessizce düşündüğünüz anlarda belirginleşir.' },
+                arinma: { rate: 0.86, pitch: 1.08, text: 'Derin bir nefes alın ve omuzlarınızdaki yükü bırakın. Bugün taşımanız gerekmeyen düşünceleri nazikçe geride bırakabilirsiniz.' }
+            };
+            const chosen = scripts[theme] || scripts.iliski;
+            const desc = document.getElementById('nfxPeriNoteDesc');
+            if (!('speechSynthesis' in window)) {
+                if (desc) desc.textContent = chosen.text;
+                return;
+            }
+            window.speechSynthesis.cancel();
+            const utt = new SpeechSynthesisUtterance(chosen.text);
+            utt.lang = 'tr-TR';
+            utt.rate = chosen.rate;
+            utt.pitch = chosen.pitch;
+            if (desc) desc.textContent = 'Seslendiriliyor (' + theme + ' tonu, ' + chosen.rate + 'x)...';
+            utt.onend = () => { if (desc) desc.textContent = 'Kapanış notu tamamlandı.'; };
+            window.speechSynthesis.speak(utt);
+        }
+
+        function scheduleSevenDayReminder() {
+            const reminders = JSON.parse(localStorage.getItem(NFX_REMINDERS_KEY) || '[]');
+            const targetDate = new Date(Date.now() + 7 * 86400000);
+            reminders.unshift({
+                id: 'REM-' + Date.now(),
+                title: document.getElementById('readingBookTitle')?.textContent || 'Bakım Takibi',
+                dueAt: targetDate.toISOString(),
+                dueText: targetDate.toLocaleDateString('tr-TR')
+            });
+            localStorage.setItem(NFX_REMINDERS_KEY, JSON.stringify(reminders.slice(0, 20)));
+            const desc = document.getElementById('nfxPeriNoteDesc');
+            if (desc) desc.textContent = '✓ ' + targetDate.toLocaleDateString('tr-TR') + ' için 7 günlük takip hatırlatıcısı kaydedildi.';
+        }
+
+        /* 3. Kişisel Sembol & Kart Günlüğü (Zaman Kapsülü) */
+        function saveTimeCapsuleEntry() {
+            const sym = (document.getElementById('nfxCapsuleSymbol')?.value || '').trim();
+            const days = Number(document.getElementById('nfxCapsuleDays')?.value || 14);
+            const note = (document.getElementById('nfxCapsuleNote')?.value || '').trim();
+            if (!sym && !note) return;
+            const list = JSON.parse(localStorage.getItem(NFX_CAPSULE_KEY) || '[]');
+            const now = new Date();
+            const check = new Date(now.getTime() + days * 86400000);
+            list.unshift({
+                id: 'CAP-' + Date.now(),
+                symbol: sym || 'Günlük Niyet',
+                note: note || 'Not girilmedi.',
+                createdAt: now.toLocaleDateString('tr-TR'),
+                checkAt: check.toLocaleDateString('tr-TR'),
+                days
+            });
+            localStorage.setItem(NFX_CAPSULE_KEY, JSON.stringify(list));
+            document.getElementById('nfxCapsuleSymbol').value = '';
+            document.getElementById('nfxCapsuleNote').value = '';
+            renderTimeCapsuleList();
+        }
+
+        function renderTimeCapsuleList() {
+            const host = document.getElementById('nfxCapsuleList');
+            if (!host) return;
+            const list = JSON.parse(localStorage.getItem(NFX_CAPSULE_KEY) || '[]');
+            if (!list.length) {
+                host.innerHTML = '<div style="font-size:0.8rem; color:var(--text-muted); text-align:center; padding:8px;">Henüz zaman kapsülü notu eklenmedi.</div>';
+                return;
+            }
+            host.innerHTML = list.map(item => `
+                <div class="nfx-capsule-item">
+                    <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+                        <strong style="color:#fde047; font-size:0.86rem;">${escapeHtml(item.symbol)}</strong>
+                        <span class="nfx-pill">${item.days} Gün • ${escapeHtml(item.createdAt)} → ${escapeHtml(item.checkAt)}</span>
+                    </div>
+                    <div style="font-size:0.82rem; color:#e2daf5; line-height:1.45;">${escapeHtml(item.note)}</div>
+                </div>
+            `).join('');
+        }
+
+        /* 4. Çift Kişilik / İlişki Sinastrisi Mini Modülü */
+        function calculateMiniSynastry() {
+            const n1 = (document.getElementById('synName1')?.value || '1. Kişi').trim();
+            const n2 = (document.getElementById('synName2')?.value || '2. Kişi').trim();
+            const d1 = document.getElementById('synDate1')?.value || '1996-06-17';
+            const d2 = document.getElementById('synDate2')?.value || '1998-04-12';
+            const c1 = document.getElementById('synIntent1')?.value || 'Güneş';
+            const c2 = document.getElementById('synIntent2')?.value || 'Ay';
+            const lp1 = typeof calcLifePath === 'function' ? calcLifePath(d1) : 7;
+            const lp2 = typeof calcLifePath === 'function' ? calcLifePath(d2) : 5;
+            const score = 62 + ((lp1 * 7 + lp2 * 11 + c1.length + c2.length) % 33);
+            const sharedTheme = c1 === c2
+                ? `İkinizin de seçtiği ${c1} teması aynı frekansta buluştuğunuzu gösteriyor.`
+                : `${c1} ve ${c2} kartları birbirini dengeleyen farklı bakış açıları sunuyor.`;
+
+            const out = document.getElementById('nfxSynastryOutput');
+            if (!out) return;
+            out.innerHTML = `
+                <div class="nfx-card" style="margin-top:12px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px; margin-bottom:8px;">
+                        <div class="nfx-title" style="margin-bottom:0;">💞 ${escapeHtml(n1)} &amp; ${escapeHtml(n2)}</div>
+                        <span class="nfx-pill ok">Uyum Dengesi: %${score}</span>
+                    </div>
+                    <p style="font-size:0.86rem; color:#e2daf5; line-height:1.6; margin-bottom:8px;">${escapeHtml(sharedTheme)}</p>
+                    <div style="font-size:0.79rem; color:#f3dc8a; margin-bottom:10px;">Yaşam Yolu Sayıları: <strong>${lp1}</strong> &amp; <strong>${lp2}</strong></div>
+                    <button type="button" class="archive-btn share" onclick="openSilentShareCardModal('${escapeHtml(n1)} & ${escapeHtml(n2)} • %${score} Uyum')">Sessiz Uyum Kartı Oluştur</button>
+                </div>
+            `;
+        }
+
+        /* 5. Doğrulanabilir Bakım Sertifikası */
+        function generateCertificatePreview() {
+            const box = document.getElementById('nfxCertPreviewBox');
+            if (!box) return;
+            const refCode = 'NRH-' + new Date().getFullYear() + '-' + Math.random().toString(36).substring(2, 8).toUpperCase();
+            const dateStr = new Date().toLocaleDateString('tr-TR');
+            box.innerHTML = `
+                <div class="nfx-cert-card">
+                    <div style="font-family:'Cinzel',serif; font-size:0.86rem; color:#f3dc8a; letter-spacing:1.2px; margin-bottom:4px;">KİŞİYE ÖZEL HAZIRLANMIŞTIR</div>
+                    <div class="nfx-cert-code">${refCode}</div>
+                    <div style="font-size:0.78rem; color:#d8d0ec; margin:6px 0 10px;">Tarih: ${dateStr} • Doğrulanabilir NERİAH Bakım Özeti</div>
+                    <select class="nfx-status-select" aria-label="Bakım Durumu">
+                        <option value="hazirlandi" selected>Durum: Hazırlandı</option>
+                        <option value="beklemede">Durum: Beklemede</option>
+                        <option value="arsivlendi">Durum: Arşivlendi</option>
+                    </select>
+                </div>
+            `;
+        }
+
+        /* 6. Gizlilik & Veri Temizliği Kontrolü */
+        function exportLocalPrivacyData() {
+            const dump = {};
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith('neriah_')) dump[k] = localStorage.getItem(k);
+            }
+            const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'neriah-verilerim.json';
+            a.click();
+            URL.revokeObjectURL(url);
+            const fb = document.getElementById('nfxPrivacyFeedback');
+            if (fb) fb.textContent = '✓ Yerel verileriniz JSON olarak indirildi.';
+        }
+
+        function resetAllLocalNeriahData() {
+            if (!confirm('Bu cihazdaki tüm NERİAH arşiv, not ve önbellek verileriniz sıfırlanacak. Onaylıyor musunuz?')) return;
+            const keys = [];
+            for (let i = 0; i < localStorage.length; i++) {
+                const k = localStorage.key(i);
+                if (k && k.startsWith('neriah_')) keys.push(k);
+            }
+            keys.forEach(k => localStorage.removeItem(k));
+            renderTimeCapsuleList();
+            const fb = document.getElementById('nfxPrivacyFeedback');
+            if (fb) fb.textContent = '✓ Tüm yerel veriler cihazınızdan temizlendi.';
+        }
+
+        /* 7. Paylaşılabilir "Sessiz Kart" Çıktısı (Canvas) */
+        function openSilentShareCardModal(customSubtitle) {
+            const modal = document.getElementById('nfxSilentShareModal');
+            if (!modal) return;
+            modal.classList.add('active');
+            const canvas = document.getElementById('nfxSilentCanvas');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            const grad = ctx.createLinearGradient(0, 0, 540, 960);
+            grad.addColorStop(0, '#140c33');
+            grad.addColorStop(0.55, '#25144d');
+            grad.addColorStop(1, '#0b061d');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 540, 960);
+
+            ctx.strokeStyle = 'rgba(243,220,138,0.55)';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(28, 28, 484, 904);
+
+            ctx.fillStyle = '#fde047';
+            ctx.font = 'bold 42px Georgia, serif';
+            ctx.textAlign = 'center';
+            ctx.fillText('NERİAH', 270, 210);
+
+            ctx.fillStyle = '#e9d5ff';
+            ctx.font = '20px sans-serif';
+            ctx.fillText('Günün Sessiz Rehberlik Kartı', 270, 255);
+
+            const moon = nfxComputeMoonPhase();
+            ctx.fillStyle = '#fff6c2';
+            ctx.font = 'bold 28px Georgia, serif';
+            ctx.fillText(moon.name, 270, 410);
+
+            ctx.fillStyle = '#f5f3ff';
+            ctx.font = '22px sans-serif';
+            const lineText = customSubtitle || moon.note;
+            const words = String(lineText).split(' ');
+            let line = '', y = 475;
+            for (let i = 0; i < words.length; i++) {
+                const test = line + words[i] + ' ';
+                if (test.length > 30) {
+                    ctx.fillText(line.trim(), 270, y);
+                    line = words[i] + ' ';
+                    y += 34;
+                } else line = test;
+            }
+            if (line) ctx.fillText(line.trim(), 270, y);
+
+            ctx.fillStyle = 'rgba(243,220,138,0.75)';
+            ctx.font = '17px sans-serif';
+            ctx.fillText(new Date().toLocaleDateString('tr-TR') + ' • @medyumneriah', 270, 865);
+        }
+
+        function closeSilentShareCardModal() {
+            const modal = document.getElementById('nfxSilentShareModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function downloadSilentShareCard() {
+            const canvas = document.getElementById('nfxSilentCanvas');
+            if (!canvas) return;
+            const a = document.createElement('a');
+            a.download = 'neriah-sessiz-kart.png';
+            a.href = canvas.toDataURL('image/png');
+            a.click();
+        }
+
+        /* 8. Tek Dokunuşla Randevu / Danışmanlık Köprüsü */
+        function openOneTapConsultationBridge() {
+            const title = document.getElementById('readingBookTitle')?.textContent || 'Bakım Özeti';
+            const m = (typeof getMember === 'function' ? getMember() : null) || {};
+            const name = m.fullName || 'Üye';
+            const msg = `Merhaba NERİAH, ben ${name}. "${title}" sonucumda aklıma takılan bir nokta için birebir danışmanlık almak istiyorum.`;
+            const waUrl = `https://wa.me/905335091145?text=${encodeURIComponent(msg)}`;
+            window.open(waUrl, '_blank', 'noopener,noreferrer');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDailyDataWithCache();
+            renderTimeCapsuleList();
+        });
+    </script>
 
 </body>
 </html>`);
