@@ -5338,10 +5338,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 `Rüya sahibi: ${memberName}.
 ` +
                 (dreamText ? `Rüya metni: "${dreamText}"
-` : 'Rüya metni yazılmadı; ekli ses kaydındaki rüyayı dinleyip çözümle.
-') +
-                (dreamAudioBase64 ? 'Ekli ses kaydındaki anlatımı, ses tonundaki duyguları ve ayrıntıları da dikkate alarak yorumla.
-' : '') +
+` : 'Rüya metni yazılmadı; ekli ses kaydındaki rüyayı dinleyip çözümle.\n') +
+                (dreamAudioBase64 ? 'Ekli ses kaydındaki anlatımı, ses tonundaki duyguları ve ayrıntıları da dikkate alarak yorumla.\n' : '') +
                 `Yukarıdaki tüm yaklaşımları doğal, edebî ve büyüleyici bir akış içinde birleştirerek uzun, derin ve etkileyici bir rüya tabiri yaz.`;
 
             try {
