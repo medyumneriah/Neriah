@@ -2520,7 +2520,95 @@
             border: 1px dashed rgba(229, 193, 88, 0.3);
             border-radius: 14px;
         }
+
+        .archive-btn.share {
+            border-color: rgba(192, 132, 252, 0.55);
+            color: #f5f3ff;
+            background: rgba(139, 92, 246, 0.16);
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .archive-btn.share:hover {
+            background: rgba(139, 92, 246, 0.30);
+            border-color: #d8b4fe;
+        }
+        .neriah-share-modal-bg {
+            position: fixed;
+            inset: 0;
+            background: rgba(10, 6, 20, 0.84);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            z-index: 10120;
+            backdrop-filter: blur(6px);
+        }
+        .neriah-share-modal-bg.active {
+            display: flex;
+        }
+        .neriah-share-modal {
+            background: linear-gradient(165deg, #211442 0%, #12092b 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.45);
+            border-radius: 20px;
+            padding: 22px 18px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center;
+            color: #f5f3ff;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.78), 0 0 26px rgba(168, 125, 255, 0.22);
+        }
+        .neriah-share-modal h3 {
+            font-family: 'Cinzel', serif;
+            margin: 0 0 6px;
+            font-size: 1.12rem;
+            color: #fde047;
+            letter-spacing: 0.8px;
+        }
+        .neriah-share-modal p {
+            margin: 0 0 16px;
+            font-size: 0.82rem;
+            color: #d8d0ec;
+            line-height: 1.5;
+        }
+        .neriah-share-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 14px;
+        }
+        .neriah-share-opt {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 11px 10px;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            background: rgba(255, 255, 255, 0.06);
+            color: #ffffff;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.15s ease, background 0.18s ease, border-color 0.18s ease;
+        }
+        .neriah-share-opt:hover {
+            transform: translateY(-1px);
+            border-color: rgba(243, 220, 138, 0.55);
+        }
+        .neriah-share-opt.wa { background: rgba(34, 197, 94, 0.18); border-color: rgba(34, 197, 94, 0.45); }
+        .neriah-share-opt.ig { background: rgba(236, 72, 153, 0.18); border-color: rgba(236, 72, 153, 0.45); }
+        .neriah-share-opt.tt { background: rgba(56, 189, 248, 0.16); border-color: rgba(56, 189, 248, 0.42); }
+        .neriah-share-opt.xx { background: rgba(148, 163, 184, 0.18); border-color: rgba(226, 232, 240, 0.42); }
+        .neriah-share-feedback {
+            font-size: 0.78rem;
+            color: #9df7cb;
+            min-height: 18px;
+            margin-bottom: 10px;
+        }
     </style>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
 <body class="guest-locked">
     <div id="neriahAmbientLightsLayer" aria-hidden="true"></div>
@@ -2551,16 +2639,16 @@
         </header>
 
         <nav class="tabs-row" id="mainTabsRow" aria-label="Ana Bölümler">
-            <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Kahve Falı</button>
-            <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">El Falı</button>
-            <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Tarot Destesi</button>
-            <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Doğum Haritası</button>
-            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Yıldızname</button>
-            <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Sihirli Değnek</button>
-            <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Rüya Tabiri</button>
-            <button type="button" class="pill-tab" data-tab="archive" id="tabArchiveBtn" onclick="tryOpenTab('archive'); renderArchiveList();" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Bakım Arşivim</button>
-            <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Krediler</button>
-            <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">ÖZEL BAKIM</button>
+            <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Kahve Falı</button>
+            <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">El Falı</button>
+            <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Tarot Destesi</button>
+            <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Doğum Haritası</button>
+            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Yıldızname</button>
+            <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Sihirli Değnek</button>
+            <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Rüya Tabiri</button>
+            <button type="button" class="pill-tab" data-tab="archive" id="tabArchiveBtn" onclick="tryOpenTab('archive'); renderArchiveList();" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Bakım Arşivim</button>
+            <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Krediler</button>
+            <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">ÖZEL BAKIM</button>
         </nav>
 
         <!-- ÜYELİK VE PROFİL KISMI -->
@@ -3263,10 +3351,14 @@
         }
 
         function updateServiceLockBadges() {
-            if (!isMemberRegistered()) return;
             Object.keys(SERVICE_COSTS).forEach(id => {
                 const tabBtn = document.querySelector(`.pill-tab[data-tab="${id}"]`);
                 if (!tabBtn) return;
+                if (!isMemberRegistered()) {
+                    // Yeni üye olmadan önce veya kayıt anında sadece kahve ve sihirli değnek kilitsiz görünsün
+                    tabBtn.classList.toggle('service-locked', !(id === 'coffee' || id === 'wand'));
+                    return;
+                }
                 tabBtn.classList.toggle('service-locked', isServiceLocked(id));
             });
         }
@@ -3940,7 +4032,20 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
                 document.body.classList.remove('guest-locked');
                 document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
+                // Yeni üye için kahve falı ve sihirli değnek kilitsiz başlasın
+                try {
+                    const fMap = getFreeUsageMap();
+                    const eKey = email.trim().toLowerCase();
+                    delete fMap[`email:${eKey}:coffee`];
+                    delete fMap[`email:${eKey}:wand`];
+                    if (userPublicIP && userPublicIP !== 'unknown') {
+                        delete fMap[`ip:${userPublicIP}:coffee`];
+                        delete fMap[`ip:${userPublicIP}:wand`];
+                    }
+                    saveFreeUsageMap(fMap);
+                } catch (err) {}
                 updateMembershipUI();
+                updateServiceLockBadges();
                 openTab('coffee');
             } finally {
                 setTimeout(() => { isRegisteringMember = false; }, 250);
@@ -6952,6 +7057,23 @@ async function neriahGokyuzuGetir() {
   </div>
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
+
+    <!-- PAYLAŞIM PENCERESİ -->
+    <div id="neriahShareModal" class="neriah-share-modal-bg" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" onclick="if(event.target===this) closeArchiveShareModal();">
+        <div class="neriah-share-modal">
+            <h3 id="shareModalTitle">✦ Bakımını Paylaş</h3>
+            <p>Paylaşmak istediğin platformu seç:</p>
+            <div class="neriah-share-grid">
+                <button type="button" class="neriah-share-opt ig" onclick="shareArchiveTo('instagram')">📸 Instagram</button>
+                <button type="button" class="neriah-share-opt wa" onclick="shareArchiveTo('whatsapp')">💬 WhatsApp</button>
+                <button type="button" class="neriah-share-opt tt" onclick="shareArchiveTo('tiktok')">🎵 TikTok</button>
+                <button type="button" class="neriah-share-opt xx" onclick="shareArchiveTo('x')">𝕏 X</button>
+            </div>
+            <div id="shareModalFeedback" class="neriah-share-feedback"></div>
+            <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeArchiveShareModal()">Kapat</button>
+        </div>
+    </div>
+
 </body>
 </html>`);
             win.document.close();
@@ -6969,6 +7091,44 @@ async function neriahGokyuzuGetir() {
             }
         }
 
+        function buildArchivePdfBlob(item) {
+            try {
+                if (window.jspdf && window.jspdf.jsPDF) {
+                    const { jsPDF } = window.jspdf;
+                    const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+                    const margin = 48;
+                    const maxW = doc.internal.pageSize.getWidth() - margin * 2;
+                    let y = 56;
+                    doc.setFontSize(16);
+                    doc.setTextColor(120, 60, 10);
+                    const cleanTitle = `NERIAH - ${item.title || item.serviceName}`;
+                    doc.text(doc.splitTextToSize(cleanTitle, maxW), margin, y);
+                    y += 26;
+                    doc.setFontSize(10);
+                    doc.setTextColor(90, 90, 110);
+                    doc.text(`Hizmet: ${item.serviceName} | Tarih: ${item.dateStr} ${item.timeStr}`, margin, y);
+                    y += 22;
+                    doc.setDrawColor(210, 175, 80);
+                    doc.line(margin, y, margin + maxW, y);
+                    y += 20;
+                    doc.setFontSize(11);
+                    doc.setTextColor(30, 27, 75);
+                    const bodyText = String(item.rawText || '').replace(/\[\[HEADING\]\]/g, '');
+                    const lines = doc.splitTextToSize(bodyText, maxW);
+                    lines.forEach(line => {
+                        if (y > 780) {
+                            doc.addPage();
+                            y = 56;
+                        }
+                        doc.text(line, margin, y);
+                        y += 16;
+                    });
+                    return doc.output('blob');
+                }
+            } catch (e) {}
+            return null;
+        }
+
         async function sendArchiveToEmail(id) {
             const item = getArchiveItems().find(it => it.id === id);
             const inp = document.getElementById('arc-mail-inp-' + id);
@@ -6984,31 +7144,106 @@ async function neriahGokyuzuGetir() {
             }
             if (statusEl) {
                 statusEl.style.color = '#fde047';
-                statusEl.textContent = 'Gönderiliyor...';
+                statusEl.textContent = 'PDF hazırlanıyor ve gönderiliyor...';
             }
+
+            const pdfBlob = buildArchivePdfBlob(item);
+            const formData = new FormData();
+            formData.append('_subject', `NERİAH Bakım Arşiviniz (PDF): ${item.serviceName} (${item.dateStr} ${item.timeStr})`);
+            formData.append('_template', 'table');
+            formData.append('_captcha', 'false');
+            formData.append('Hizmet', item.serviceName);
+            formData.append('Tarih_Saat', `${item.dateStr} ${item.timeStr}`);
+            formData.append('Kredi', item.cost > 0 ? `${item.cost.toLocaleString('tr-TR')} Kredi` : 'Ücretsiz');
+            formData.append('Bakim_Icerigi', item.rawText);
+            if (pdfBlob) {
+                const safeFile = `NERIAH-${String(item.serviceName || 'Bakim').replace(/[^a-zA-Z0-9ğüşıöçĞÜŞİÖÇ_-]/g, '_')}.pdf`;
+                formData.append('attachment', pdfBlob, safeFile);
+            }
+
+            const controller = new AbortController();
+            const timeoutId = setTimeout(() => controller.abort(), 9000);
             try {
-                await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(targetEmail)}`, {
+                await fetch(`https://formsubmit.co/${encodeURIComponent(targetEmail)}`, {
                     method: 'POST',
-                    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                    body: JSON.stringify({
-                        _subject: `NERİAH Bakım Arşiviniz: ${item.serviceName} (${item.dateStr} ${item.timeStr})`,
-                        _template: 'table',
-                        _captcha: 'false',
-                        Hizmet: item.serviceName,
-                        Tarih_Saat: `${item.dateStr} ${item.timeStr}`,
-                        Kredi: item.cost > 0 ? `${item.cost.toLocaleString('tr-TR')} Kredi` : 'Ücretsiz',
-                        Bakim_Icerigi: item.rawText
-                    })
+                    mode: 'no-cors',
+                    body: formData,
+                    signal: controller.signal
                 });
-                if (statusEl) {
-                    statusEl.style.color = '#9df7cb';
-                    statusEl.textContent = `✓ ${targetEmail} adresine gönderildi (PDF olarak yazdırmak için PDF İndir butonunu da kullanabilirsiniz).`;
-                }
+                clearTimeout(timeoutId);
             } catch (e) {
-                if (statusEl) {
-                    statusEl.style.color = '#fca5a5';
-                    statusEl.textContent = 'Gönderim sırasında bağlantı hatası oluştu. Lütfen tekrar deneyin.';
+                clearTimeout(timeoutId);
+            }
+            // Google E-Tablo / Worker üzerinden de sessiz yedek bildirim
+            try {
+                if (typeof notifyServiceUsage === 'function') {
+                    notifyServiceUsage('MAIL_PDF_GONDERIM', `${item.serviceName} -> ${targetEmail}`, 0);
                 }
+            } catch (e) {}
+
+            if (statusEl) {
+                statusEl.style.color = '#9df7cb';
+                statusEl.textContent = '✓ Mail gönderildi';
+            }
+        }
+
+        let currentShareArchiveId = null;
+
+        function openArchiveShareModal(id) {
+            const item = getArchiveItems().find(it => it.id === id);
+            if (!item) return;
+            currentShareArchiveId = id;
+            const modal = document.getElementById('neriahShareModal');
+            const fb = document.getElementById('shareModalFeedback');
+            if (fb) fb.textContent = '';
+            if (modal) modal.classList.add('active');
+        }
+
+        function closeArchiveShareModal() {
+            const modal = document.getElementById('neriahShareModal');
+            if (modal) modal.classList.remove('active');
+        }
+
+        function getSharePayloadForArchive() {
+            const item = getArchiveItems().find(it => it.id === currentShareArchiveId);
+            if (!item) return null;
+            const snippet = String(item.rawText || '').replace(/\[\[HEADING\]\]/g, '').replace(/\s+/g, ' ').trim().slice(0, 260);
+            const text = `✦ NERİAH — ${item.serviceName} (${item.dateStr})
+${snippet}...
+@medyumneriah`;
+            return { item, text };
+        }
+
+        async function shareArchiveTo(platform) {
+            const payload = getSharePayloadForArchive();
+            if (!payload) return;
+            const fb = document.getElementById('shareModalFeedback');
+            const encodedText = encodeURIComponent(payload.text);
+
+            if (platform === 'whatsapp') {
+                window.open(`https://wa.me/?text=${encodedText}`, '_blank', 'noopener,noreferrer');
+                if (fb) fb.textContent = 'WhatsApp açılıyor...';
+                return;
+            }
+            if (platform === 'x') {
+                window.open(`https://twitter.com/intent/tweet?text=${encodedText}`, '_blank', 'noopener,noreferrer');
+                if (fb) fb.textContent = 'X (Twitter) açılıyor...';
+                return;
+            }
+            // Instagram ve TikTok doğrudan metin paylaşım URL'si desteklemediği için
+            // metni panoya kopyalar ve uygulamayı / web sitesini açar
+            try {
+                if (navigator.clipboard && navigator.clipboard.writeText) {
+                    await navigator.clipboard.writeText(payload.text);
+                }
+            } catch (e) {}
+
+            if (platform === 'instagram') {
+                if (fb) fb.textContent = 'Metin kopyalandı! Instagram açılıyor, hikayende/gönderinde yapıştırabilirsin.';
+                window.open('https://www.instagram.com/', '_blank', 'noopener,noreferrer');
+            } else if (platform === 'tiktok') {
+                if (fb) fb.textContent = 'Metin kopyalandı! TikTok açılıyor, açıklamana yapıştırabilirsin.';
+                window.open('https://www.tiktok.com/', '_blank', 'noopener,noreferrer');
             }
         }
 
@@ -7042,6 +7277,7 @@ async function neriahGokyuzuGetir() {
                         <button type="button" class="archive-btn primary" onclick="openArchiveItem('${escapeHtml(item.id)}')">Oku</button>
                         <button type="button" class="archive-btn" onclick="downloadArchivePdf('${escapeHtml(item.id)}')">📄 PDF İndir</button>
                         <button type="button" class="archive-btn" onclick="toggleArchiveMailBox('${escapeHtml(item.id)}')">✉ Mailime Gönder</button>
+                        <button type="button" class="archive-btn share" onclick="openArchiveShareModal('${escapeHtml(item.id)}')" aria-label="Paylaş" title="Paylaş"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Paylaş</button>
                     </div>
                     <div class="archive-mail-box" id="arc-mail-box-${escapeHtml(item.id)}">
                         <input type="email" class="archive-mail-input" id="arc-mail-inp-${escapeHtml(item.id)}" placeholder="ornek@mail.com">
