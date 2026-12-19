@@ -2522,16 +2522,16 @@
         }
 
         .archive-btn.share {
-            border-color: rgba(192, 132, 252, 0.55);
-            color: #f5f3ff;
-            background: rgba(139, 92, 246, 0.16);
+            border-color: rgba(229, 193, 88, 0.42);
+            color: #f3dc8a;
+            background: rgba(255, 255, 255, 0.05);
             display: inline-flex;
             align-items: center;
             gap: 5px;
         }
         .archive-btn.share:hover {
-            background: rgba(139, 92, 246, 0.30);
-            border-color: #d8b4fe;
+            background: rgba(229, 193, 88, 0.18);
+            border-color: #fde047;
         }
         .neriah-share-modal-bg {
             position: fixed;
@@ -4034,8 +4034,14 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
                 document.body.classList.remove('guest-locked');
                 document.querySelectorAll('#mainTabsRow .pill-tab').forEach(btn => btn.classList.remove('locked'));
-                // Yeni üye için kahve falı ve sihirli değnek kilitsiz başlasın
+                // Yeni üye için el falı dahil diğer tüm sekmeler kilitli, sadece kahve falı ve sihirli değnek kilitsiz başlasın
                 try {
+                    setServiceUnlockedOnce('coffee', false);
+                    setServiceUnlockedOnce('palm', false);
+                    setServiceUnlockedOnce('tarot', false);
+                    setServiceUnlockedOnce('natal', false);
+                    setServiceUnlockedOnce('yildizname', false);
+                    setServiceUnlockedOnce('wand', false);
                     const fMap = getFreeUsageMap();
                     const eKey = email.trim().toLowerCase();
                     delete fMap[`email:${eKey}:coffee`];
@@ -7061,22 +7067,6 @@ async function neriahGokyuzuGetir() {
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
 
-    <!-- PAYLAŞIM PENCERESİ -->
-    <div id="neriahShareModal" class="neriah-share-modal-bg" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" onclick="if(event.target===this) closeArchiveShareModal();">
-        <div class="neriah-share-modal">
-            <h3 id="shareModalTitle">✦ Bakımını Paylaş</h3>
-            <p>Paylaşmak istediğin platformu seç:</p>
-            <div class="neriah-share-grid">
-                <button type="button" class="neriah-share-opt ig" onclick="shareArchiveTo('instagram')">📸 Instagram</button>
-                <button type="button" class="neriah-share-opt wa" onclick="shareArchiveTo('whatsapp')">💬 WhatsApp</button>
-                <button type="button" class="neriah-share-opt tt" onclick="shareArchiveTo('tiktok')">🎵 TikTok</button>
-                <button type="button" class="neriah-share-opt xx" onclick="shareArchiveTo('x')">𝕏 X</button>
-            </div>
-            <div id="shareModalFeedback" class="neriah-share-feedback"></div>
-            <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeArchiveShareModal()">Kapat</button>
-        </div>
-    </div>
-
 </body>
 </html>`);
             win.document.close();
@@ -7300,7 +7290,7 @@ ${snippet}...
                     <div class="archive-actions">
                         <button type="button" class="archive-btn primary" onclick="openArchiveItem('${escapeHtml(item.id)}')">Oku</button>
                         <button type="button" class="archive-btn" onclick="downloadArchivePdf('${escapeHtml(item.id)}')">📄 PDF İndir</button>
-                        <button type="button" class="archive-btn" onclick="toggleArchiveMailBox('${escapeHtml(item.id)}')">✉ Mailime Gönder</button>
+                        <button type="button" class="archive-btn" onclick="toggleArchiveMailBox('${escapeHtml(item.id)}')">✉️ Mailime Gönder</button>
                         <button type="button" class="archive-btn share" onclick="openArchiveShareModal('${escapeHtml(item.id)}')" aria-label="Paylaş" title="Paylaş"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg> Paylaş</button>
                     </div>
                     <div class="archive-mail-box" id="arc-mail-box-${escapeHtml(item.id)}">
@@ -7327,6 +7317,23 @@ neriahGokyuzuGetir();
                 <button type="button" class="btn-gold" style="margin-bottom:0;" onclick="goToCreditsFromLock()">Kredi Satın Al</button>
                 <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeLockModal()">Kapat</button>
             </div>
+        </div>
+    </div>
+
+
+    <!-- PAYLAŞIM PENCERESİ -->
+    <div id="neriahShareModal" class="neriah-share-modal-bg" role="dialog" aria-modal="true" aria-labelledby="shareModalTitle" onclick="if(event.target===this) closeArchiveShareModal();">
+        <div class="neriah-share-modal">
+            <h3 id="shareModalTitle">✦ Bakımını Paylaş</h3>
+            <p>Paylaşmak istediğin platformu seç:</p>
+            <div class="neriah-share-grid">
+                <button type="button" class="neriah-share-opt ig" onclick="shareArchiveTo('instagram')">📸 Instagram</button>
+                <button type="button" class="neriah-share-opt wa" onclick="shareArchiveTo('whatsapp')">💬 WhatsApp</button>
+                <button type="button" class="neriah-share-opt tt" onclick="shareArchiveTo('tiktok')">🎵 TikTok</button>
+                <button type="button" class="neriah-share-opt xx" onclick="shareArchiveTo('x')">𝕏 X</button>
+            </div>
+            <div id="shareModalFeedback" class="neriah-share-feedback"></div>
+            <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeArchiveShareModal()">Kapat</button>
         </div>
     </div>
 
