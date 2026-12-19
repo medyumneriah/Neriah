@@ -4989,12 +4989,14 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
         function formatBirthDateTR(dateStr) {
             const b = String(dateStr || '').trim();
-            if (!b) return 'Belirtilmedi';
-            if (/^\d{4}-\d{2}-\d{2}$/.test(b)) {
-                return b.split('-').reverse().join('.');
+            if (!b) return '';
+            const isoMatch = b.match(/^(\d{4})-(\d{2})-(\d{2})/);
+            if (isoMatch) {
+                return `${isoMatch[3]}.${isoMatch[2]}.${isoMatch[1]}`;
             }
-            if (b.includes('T') && /^\d{4}-\d{2}-\d{2}/.test(b)) {
-                return b.slice(0, 10).split('-').reverse().join('.');
+            const dotMatch = b.match(/^(\d{1,2})[./-](\d{1,2})[./-](\d{4})$/);
+            if (dotMatch) {
+                return `${dotMatch[1].padStart(2,'0')}.${dotMatch[2].padStart(2,'0')}.${dotMatch[3]}`;
             }
             return b;
         }
@@ -5429,7 +5431,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                         <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(190px, 1fr)); gap:10px;">
                             <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Ad Soyad</span><strong style="color:#f3dc8a;">${escapeHtml(m.fullName)}</strong></div>
                             <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">E-posta</span><strong style="color:#f3dc8a;">${escapeHtml(m.email)}</strong></div>
-                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong style="color:#f3dc8a;">${escapeHtml(formatBirthDateTR(resolvedBirthDate))}</strong></div>
+                            <div><span style="display:block; font-size:0.74rem; color:var(--text-muted); font-weight:600;">Doğum Tarihi</span><strong id="memberSummaryBirthDate" style="color:#f3dc8a;">${escapeHtml(formatBirthDateTR(resolvedBirthDate))}</strong></div>
                         </div>
                     `;
                 }
