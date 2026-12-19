@@ -2824,30 +2824,159 @@
             100% { box-shadow: 0 0 20px rgba(253, 224, 71, 0.72), 0 0 34px rgba(229, 193, 88, 0.45), inset 0 0 14px rgba(255, 248, 196, 0.35); }
         }
 
+        .top-bar {
+            flex-wrap: nowrap !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            position: relative;
+            z-index: 120;
+        }
+        .brand-logo-wrap {
+            flex-shrink: 0;
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+        }
         .brand-logo {
-            padding-top: 14px;
-            line-height: 1.05;
+            display: inline-flex !important;
+            align-items: baseline !important;
+            white-space: nowrap !important;
+            flex-wrap: nowrap !important;
+            padding-top: 0.92em;
+            line-height: 1;
         }
         .neriah-i-wrap {
             position: relative;
             display: inline-block;
             letter-spacing: 0;
+            line-height: 1;
             margin-right: 6px;
+            vertical-align: baseline;
         }
         .neriah-i-dot-logo {
             position: absolute;
-            top: -0.44em;
+            top: -0.88em;
             left: 50%;
             transform: translateX(-50%);
-            width: 0.62em;
-            height: 0.62em;
+            width: 0.56em;
+            height: 0.56em;
             border-radius: 50%;
             object-fit: cover;
             object-position: center;
-            border: 1.5px solid rgba(243, 220, 138, 0.85);
-            box-shadow: 0 0 10px rgba(253, 224, 71, 0.7), 0 0 16px rgba(147, 197, 253, 0.45);
+            border: 1.5px solid rgba(243, 220, 138, 0.9);
+            box-shadow: 0 0 10px rgba(253, 224, 71, 0.72), 0 0 16px rgba(147, 197, 253, 0.45);
             pointer-events: none;
             -webkit-text-fill-color: initial;
+        }
+        .header-menu-wrap {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            justify-content: flex-end;
+            flex-shrink: 0;
+        }
+        .header-hamburger-btn {
+            display: inline-flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(229, 193, 88, 0.45);
+            cursor: pointer;
+            padding: 8px;
+            transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+        }
+        .header-hamburger-btn:hover {
+            background: rgba(229, 193, 88, 0.14);
+            border-color: #fde047;
+        }
+        .header-hamburger-btn span {
+            display: block;
+            width: 22px;
+            height: 2.5px;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #e5c158, #fff3b0);
+            box-shadow: 0 0 6px rgba(253, 224, 71, 0.45);
+        }
+        .header-profile-dropdown {
+            display: none;
+            position: absolute;
+            top: calc(100% + 10px);
+            right: 0;
+            min-width: 240px;
+            background: linear-gradient(165deg, rgba(30, 17, 68, 0.98) 0%, rgba(15, 8, 37, 0.99) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.5);
+            border-radius: 16px;
+            padding: 14px;
+            box-shadow: 0 18px 42px rgba(0, 0, 0, 0.72), 0 0 24px rgba(229, 193, 88, 0.18);
+            z-index: 9999;
+        }
+        .header-profile-dropdown.open {
+            display: block;
+        }
+        .hpd-info {
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid rgba(229, 193, 88, 0.24);
+        }
+        .hpd-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 2px;
+        }
+        .hpd-name {
+            font-family: 'Cinzel', serif;
+            font-size: 0.96rem;
+            font-weight: 700;
+            color: #fde047;
+            display: block;
+            word-break: break-word;
+        }
+        .hpd-credit {
+            margin-top: 8px;
+            background: rgba(229, 193, 88, 0.12);
+            border: 1px solid rgba(229, 193, 88, 0.4);
+            border-radius: 10px;
+            padding: 8px 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.82rem;
+            color: #f3dc8a;
+            font-weight: 700;
+        }
+        .hpd-btn {
+            width: 100%;
+            text-align: left;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(229, 193, 88, 0.25);
+            color: #f5f3ff;
+            border-radius: 10px;
+            padding: 10px 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 7px;
+            transition: background 0.18s ease, border-color 0.18s ease;
+        }
+        .hpd-btn:hover {
+            background: rgba(229, 193, 88, 0.14);
+            border-color: rgba(229, 193, 88, 0.55);
+        }
+        .hpd-btn.logout {
+            margin-bottom: 0;
+            color: #fca5a5;
+            border-color: rgba(248, 113, 113, 0.42);
+            background: rgba(248, 113, 113, 0.08);
+        }
+        .hpd-btn.logout:hover {
+            background: rgba(248, 113, 113, 0.2);
+            border-color: rgba(248, 113, 113, 0.7);
         }
 
         .membership-top-row {
@@ -2863,7 +2992,7 @@
         .membership-top-row .brand-logo {
             font-size: 1.52rem;
             letter-spacing: 5px;
-            padding-top: 12px;
+            padding-top: 0.9em;
         }
         .membership-top-row .neriah-i-wrap {
             margin-right: 5px;
@@ -2931,11 +3060,29 @@
 
         <header class="top-bar">
             <div class="brand-logo-wrap" onclick="handleLogoClick()">
-                <div class="brand-logo">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERİAH Logo" class="neriah-i-dot-logo"></span>AH</div>
+                <div class="brand-logo">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERIAH Logo" class="neriah-i-dot-logo"></span>AH</div>
             </div>
-            <div style="display:flex; align-items:center; gap:7px; flex-wrap:wrap; justify-content:flex-end;">
+            <div class="header-menu-wrap" id="headerMenuWrap">
                 <button type="button" class="user-pill register-cta" id="headerUserPill" onclick="openTab('membership')">ÜYE OL</button>
-                <button type="button" class="user-pill" id="headerCreditPill" onclick="tryOpenTab('private_care')" style="display:none; border-color:rgba(229,193,88,0.55); color:#f3dc8a; font-weight:600; padding:4px 9px; font-size:0.7rem; line-height:1.15;">Bakiye: 0 Kredi</button>
+                <button type="button" class="header-hamburger-btn" id="headerMenuBtn" onclick="toggleHeaderProfileMenu(event)" aria-label="Menü" title="Profil ve Bakiye" style="display:none;">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <div class="header-profile-dropdown" id="headerProfileDropdown" aria-label="Profil Menüsü">
+                    <div class="hpd-info">
+                        <span class="hpd-label">Üye Bilgileri</span>
+                        <span class="hpd-name" id="dropdownMemberName">Üye</span>
+                        <span class="hpd-label" id="dropdownMemberEmail" style="margin-top:3px; word-break:break-all;"></span>
+                        <div class="hpd-credit">
+                            <span>Kredi Bakiyesi</span>
+                            <span id="dropdownMemberCredits">0 Kredi</span>
+                        </div>
+                    </div>
+                    <button type="button" class="hpd-btn" onclick="openTab('membership'); closeHeaderProfileMenu();">👤 Profilim</button>
+                    <button type="button" class="hpd-btn" onclick="tryOpenTab('credits'); closeHeaderProfileMenu();">✦ Kredi Yükle</button>
+                    <button type="button" class="hpd-btn logout" onclick="closeHeaderProfileMenu(); logoutMember();">Çıkış Yap</button>
+                </div>
             </div>
         </header>
 
@@ -2957,7 +3104,7 @@
             <div class="welcome-member-card">
                 <div class="member-card-sparkles" id="memberCardSparkles" aria-hidden="true"></div>
                 <div class="membership-top-row">
-                    <div class="brand-logo" onclick="handleLogoClick()">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERİAH Logo" class="neriah-i-dot-logo"></span>AH</div>
+                    <div class="brand-logo" onclick="handleLogoClick()">NER<span class="neriah-i-wrap">I<img src="logo.jpg" alt="NERIAH Logo" class="neriah-i-dot-logo"></span>AH</div>
                     <div class="membership-top-right">
                         <span class="membership-top-signup">Üye Ol</span>
                         <span class="membership-hamburger-lines" aria-hidden="true">
@@ -4042,10 +4189,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
         function updateCreditUI() {
             const bal = getCreditBalance();
             const formatted = bal.toLocaleString('tr-TR');
-            const headerPill = document.getElementById('headerCreditPill');
-            if (headerPill) {
-                headerPill.textContent = `Bakiye: ${formatted} Kredi`;
-                headerPill.style.display = isMemberRegistered() ? 'inline-flex' : 'none';
+            const ddCredits = document.getElementById('dropdownMemberCredits');
+            if (ddCredits) {
+                ddCredits.textContent = `${formatted} Kredi`;
             }
             const memberPageCreditText = document.getElementById('memberPageCreditText');
             if (memberPageCreditText) memberPageCreditText.textContent = `${formatted} Kredi`;
@@ -4303,15 +4449,15 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             if (isMemberRegistered() && m) {
                 const bal = getCreditBalance().toLocaleString('tr-TR');
-                const hPill = document.getElementById('headerCreditPill');
-                if (hPill) {
-                    hPill.textContent = `Bakiye: ${bal} Kredi`;
-                    hPill.style.display = 'inline-flex';
-                }
-                if (pill) {
-                    pill.textContent = m.fullName;
-                    pill.classList.remove('register-cta');
-                }
+                const menuBtn = document.getElementById('headerMenuBtn');
+                if (menuBtn) menuBtn.style.display = 'inline-flex';
+                if (pill) pill.style.display = 'none';
+                const ddName = document.getElementById('dropdownMemberName');
+                const ddEmail = document.getElementById('dropdownMemberEmail');
+                const ddCredits = document.getElementById('dropdownMemberCredits');
+                if (ddName) ddName.textContent = m.fullName;
+                if (ddEmail) ddEmail.textContent = m.email || '';
+                if (ddCredits) ddCredits.textContent = `${bal} Kredi`;
                 if (badge) badge.style.display = 'inline-block';
                 if (title) title.textContent = `Hoş Geldin, ${m.fullName}`;
                 if (meta) {
@@ -4331,13 +4477,15 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 }
                 openTab('coffee');
             } else {
-                const hPill = document.getElementById('headerCreditPill');
-                if (hPill) hPill.style.display = 'none';
+                const menuBtn = document.getElementById('headerMenuBtn');
+                if (menuBtn) menuBtn.style.display = 'none';
+                if (typeof closeHeaderProfileMenu === 'function') closeHeaderProfileMenu();
                 if (meta) {
                     meta.style.display = 'block';
                     meta.textContent = 'Yeni üyelerimize kahve falı ve sihirli değnek sekmesi ücretsizdir.';
                 }
                 if (pill) {
+                    pill.style.display = 'inline-flex';
                     pill.textContent = 'ÜYE OL';
                     pill.classList.add('register-cta');
                 }
@@ -7848,6 +7996,23 @@ async function neriahGokyuzuGetir() {
 // Sayfa açıldığında arka planda sessizce hazırla
 neriahGokyuzuGetir();
 
+    
+        function toggleHeaderProfileMenu(event) {
+            if (event) event.stopPropagation();
+            const dd = document.getElementById('headerProfileDropdown');
+            if (!dd) return;
+            dd.classList.toggle('open');
+        }
+        function closeHeaderProfileMenu() {
+            const dd = document.getElementById('headerProfileDropdown');
+            if (dd) dd.classList.remove('open');
+        }
+        document.addEventListener('click', function(e) {
+            const wrap = document.getElementById('headerMenuWrap');
+            if (wrap && !wrap.contains(e.target)) {
+                closeHeaderProfileMenu();
+            }
+        });
     </script>
 
     <!-- KİLİT UYARI PENCERESİ -->
