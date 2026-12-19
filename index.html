@@ -2431,7 +2431,7 @@
         </header>
 
         <nav class="tabs-row" id="mainTabsRow" aria-label="Ana Bölümler">
-            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">★ Yıldızname</button>
+            <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(253,224,71,0.78); background:linear-gradient(135deg, rgba(229,193,88,0.22), rgba(109,40,217,0.34)); color:#fde047; font-weight:700; box-shadow:0 0 12px rgba(253,224,71,0.22);">Yıldızname</button>
             <button type="button" class="pill-tab" data-tab="coffee" onclick="tryOpenTab('coffee')">Kahve Falı</button>
             <button type="button" class="pill-tab" data-tab="palm" onclick="tryOpenTab('palm')">El Falı</button>
             <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')">Tarot Destesi</button>
@@ -2679,7 +2679,6 @@
             <!-- 4B. YILDIZNAME -->
             <section id="view-yildizname" class="view-panel">
                 <div class="main-card">
-                    <div style="display:inline-block; background:linear-gradient(90deg, rgba(229,193,88,0.24), rgba(168,125,255,0.24)); border:1px solid rgba(253,224,71,0.65); color:#fde047; border-radius:999px; padding:4px 12px; font-size:0.72rem; font-weight:800; letter-spacing:1px; margin-bottom:8px;">★ NERİAH AMİRAL GEMİSİ HİZMETİ</div>
                     <div class="card-title">Yıldızname Analizi (Klasik İlm-i Nücum, Büyük Ebced &amp; Mizaç)</div>
                     <div class="card-sub">Bilgilerinizi eksiksiz girerek size özel hazırlanan kapsamlı ve detaylı Yıldızname yorumunuzu alabilirsiniz.</div>
 
@@ -2920,7 +2919,7 @@
                         <div class="dream-audio-player-top">
                             <div class="dream-audio-title">
                                 <span class="dream-audio-orb" aria-hidden="true"></span>
-                                <span>✦ MİSTİK SESLİ RÜYA ANLATIMI</span>
+                                <span>✦ NERİAH PERİ RÜYANIZI YORUMLUYOR..</span>
                             </div>
                             <div class="dream-audio-controls">
                                 <button type="button" class="dream-audio-btn primary" id="btnDreamVoicePlay" onclick="toggleDreamVoicePlayPause()">▶ Dinle</button>
@@ -3625,6 +3624,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
         function openTab(tabName) {
             if (tabName !== 'membership' && !isMemberRegistered()) return;
+            if (typeof stopDreamVoiceNarration === 'function') stopDreamVoiceNarration();
+            const dvBarTab = document.getElementById('dreamVoicePlayerBar');
+            if (dvBarTab) dvBarTab.classList.remove('active');
             document.querySelectorAll('.pill-tab').forEach(btn => btn.classList.remove('active'));
             document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
 
@@ -5169,7 +5171,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     '14. Kişisel Yetenekler',
                     '15. Güçlü ve Zorlayıcı Göstergeler',
                     '16. Hayat Tavsiyeleri',
-                    '17. Genel Yıldızname Sonucu'
+                    '17. Genel Yıldızname Sonucu',
+                    '18. DİKKAT ETMENİZ GEREKEN HUSUSLAR :'
                 ];
 
                 const sysPrompt =
@@ -5177,7 +5180,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     'Sana verilen DETERMINİSTİK HESAPLAMA VERİLERİNİ ASLA değiştirme. ' +
                     'Ölüm tarihi tahmini yapma, hastalık teşhisi koyma, büyü yapıldığını kesin söyleme, sadakatsizlik iddiasında bulunma, kesin evlilik veya zenginlik tarihi vaat etme. ' +
                     'ÜSLUP VE TÜRKÇE KURALI: TDK yazım kurallarına, imlaya, noktalama işaretlerine ve dil bilgisine azami özen göster. Akıcı, saygılı, edebi ve kusursuz bir Türkçe kullan. Kelimeleri satır ortasında bölme. ' +
-                    'Yanıtını SADECE aşağıdaki 17 başlığı birebir kullanarak (Yıldızname Kimliği bölümü YAZMA), her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Paragraf gövdelerinde kesinlikle "#", "###", "####" veya "*" işaretleri kullanma:\n' +
+                    'Yorumlarında danışanın güncel yaşantısına, günümüzdeki iş/kariyer, finans, ilişkiler, iletişim ve kişisel karar süreçlerine de somut şekilde değin. ' +
+                    'Yanıtını SADECE aşağıdaki 18 başlığı birebir kullanarak (Yıldızname Kimliği bölümü YAZMA), her başlığı "### <Başlık>" formatında başlatıp altında 1-2 doyurucu paragraf yazarak ver. Özellikle 18. bölüm olan "DİKKAT ETMENİZ GEREKEN HUSUSLAR :" kısmında danışanın bilgilerine ve yorumuna göre güncel hayatında nelerde temkinli olması gerektiğini tam ve gerçekçi biçimde anlat. Paragraf gövdelerinde kesinlikle "#", "###", "####" veya "*" işaretleri kullanma:\n' +
                     sectionTitles.join('\n');
 
                 const planetSummary = chart.planets
@@ -5227,22 +5231,34 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
                 // 18 bölümü ### işaretlerini tamamen temizleyerek büyük sarı başlıklarla sayfa sayfa sun
                 const parsedParagraphs = [];
+                let cautionParagraphs = [];
                 sectionTitles.forEach((t, i) => {
                     const num = i + 1;
                     const regex = new RegExp(`#{1,6}\\s*${num}\\.\\s*[^\\n]*\\n([\\s\\S]*?)(?=#{1,6}\\s*\\d+\\.|$)`, 'i');
                     const m = rawAi.match(regex);
-                    const rawBody = m ? m[1].replace(/^#{1,6}\s*/gm, '').replace(/#+/g, '').trim() : '';
-                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\s*/g, '').replace(/\b(###|####)\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\s+Kimli[ğg]i/i.test(p));
+                    const rawBody = m ? m[1].replace(/^#{1,6}\\s*/gm, '').replace(/#+/g, '').trim() : '';
+                    const paras = normalizeReadingParagraphs(rawBody).map(p => p.replace(/^#{1,6}\\s*/g, '').replace(/\\b(###|####)\\b/g, '').trim()).filter(p => p && !/^Y[ıi]ld[ıi]zname\\s+Kimli[ğg]i/i.test(p));
                     if (paras.length) {
-                        const cleanHeading = t.replace(/^\d+\.\s*/, '').toLocaleUpperCase('tr-TR');
-                        parsedParagraphs.push(`[[HEADING]]${cleanHeading}`);
-                        paras.forEach(p => parsedParagraphs.push(p));
+                        if (num === 18) {
+                            cautionParagraphs = paras;
+                        } else {
+                            const cleanHeading = t.replace(/^\d+\.\s*/, '').toLocaleUpperCase('tr-TR');
+                            parsedParagraphs.push(`[[HEADING]]${cleanHeading}`);
+                            paras.forEach(p => parsedParagraphs.push(p));
+                        }
                     }
                 });
 
                 const finalParas = parsedParagraphs.length
                     ? parsedParagraphs
                     : normalizeReadingParagraphs(String(rawAi || '').replace(/^#{1,6}\s*/gm, '').replace(/#{2,}/g, ''));
+
+                if (!cautionParagraphs.length) {
+                    cautionParagraphs = [
+                        `${fullName}, güncel yaşantınızda özellikle acele kararlar almaktan, duygusal tepkilerle önemli konuşmaları yürütmekten ve maddi planlamada belirsiz adımlar atmaktan kaçınmanız faydalı olacaktır.`,
+                        `Haritanızdaki ve ebced analizinizdeki dengeler doğrultusunda; enerjinizi yıpratan kişilerle sınırlarınızı net tutmanız, iletişimde açık ve ölçülü davranmanız ve önemli kararlarınızı somut verilere dayandırmanız size daha güvenli bir ilerleyiş sağlayacaktır.`
+                    ];
+                }
 
                 box.innerHTML = `<div class="info-callout">Yıldızname yorumunuz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.</div>`;
                 window.__NERIAH_LAST_YZ_CTX__ = {
@@ -5252,8 +5268,10 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 openReadingBook({
                     title: 'YILDIZNAME YORUMUNUZ',
                     paragraphs: finalParas,
+                    adviceTitle: 'DİKKAT ETMENİZ GEREKEN HUSUSLAR :',
+                    adviceParagraphs: cautionParagraphs,
                     sourceTab: 'yildizname',
-                    themeLabels: ['Ebced & Kişilik', 'Duygular & İlişkiler', 'Kariyer & Yaşam Akışı', 'Dönüm Noktaları & Sonuç'],
+                    themeLabels: ['Ebced & Kişilik', 'Duygular & İlişkiler', 'Kariyer & Yaşam Akışı', 'Dikkat Edilmesi Gerekenler'],
                     extraYildiznameQuestionsPage: true
                 });
             } catch (err) {
@@ -6243,6 +6261,12 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
             const titleEl = document.getElementById('readingBookTitle');
             if (titleEl) titleEl.textContent = title;
+
+            if (sourceTab !== 'dream') {
+                if (typeof stopDreamVoiceNarration === 'function') stopDreamVoiceNarration();
+                const dvBar = document.getElementById('dreamVoicePlayerBar');
+                if (dvBar) dvBar.classList.remove('active');
+            }
 
             const viewport = document.getElementById('readingBookViewport');
             if (viewport) {
