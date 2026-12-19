@@ -3624,7 +3624,145 @@
             text-decoration: none;
         }
 
-    </style>
+    
+        /* === MÜHÜR KIR BUTONU & SİNEMATİK ANİMASYON === */
+        .btn-seal-break {
+            position: relative;
+            width: auto;
+            margin-bottom: 0;
+            padding: 12px 22px;
+            border-radius: 13px;
+            border: 1.5px solid #fde047;
+            background: linear-gradient(135deg, #2b1055 0%, #581c87 45%, #1a0b2e 100%);
+            color: #fff6c2;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 0 18px rgba(253, 224, 71, 0.35), inset 0 0 12px rgba(253, 224, 71, 0.2);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-seal-break:hover {
+            transform: translateY(-2px) scale(1.03);
+            box-shadow: 0 0 28px rgba(253, 224, 71, 0.65), inset 0 0 16px rgba(255, 255, 255, 0.3);
+        }
+        #sealBreakOverlay {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 99999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #000000;
+            overflow: hidden;
+        }
+        #sealBreakOverlay.active {
+            display: flex;
+        }
+        .seal-crack-svg {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        .seal-crack-line {
+            fill: none;
+            stroke: #f8f5ff;
+            stroke-width: 2.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            filter: drop-shadow(0 0 8px #ffffff) drop-shadow(0 0 16px #fde047);
+            stroke-dasharray: 1200;
+            stroke-dashoffset: 1200;
+            transition: stroke-dashoffset 2.6s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.8s ease;
+        }
+        .seal-crack-svg.cracking .seal-crack-line {
+            stroke-dashoffset: 0;
+        }
+        .seal-crack-svg.fade-out .seal-crack-line {
+            opacity: 0;
+        }
+        .seal-light-orb {
+            position: relative;
+            z-index: 3;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: radial-gradient(circle, #ffffff 0%, #fff8c4 45%, rgba(253, 224, 71, 0.45) 75%, rgba(0, 0, 0, 0) 100%);
+            box-shadow: 0 0 22px #ffffff, 0 0 52px #fde047, 0 0 90px rgba(253, 224, 71, 0.8);
+            opacity: 0;
+            transform: scale(0.4);
+            transition: opacity 0.9s ease, transform 3.4s cubic-bezier(0.22, 0.61, 0.36, 1), box-shadow 3.4s ease;
+        }
+        .seal-light-orb.visible {
+            opacity: 1;
+        }
+        .seal-light-orb.approaching {
+            transform: scale(18);
+            box-shadow: 0 0 60px #ffffff, 0 0 140px #ffffff, 0 0 240px #fff8c4;
+        }
+        .seal-whiteout-flash {
+            position: absolute;
+            inset: 0;
+            background: #ffffff;
+            opacity: 0;
+            z-index: 4;
+            pointer-events: none;
+            transition: opacity 1.1s ease-in-out;
+        }
+        .seal-whiteout-flash.full-bright {
+            opacity: 1;
+        }
+        .seal-message-box {
+            position: relative;
+            z-index: 5;
+            text-align: center;
+            padding: 28px 24px;
+            max-width: 90vw;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 1.1s ease, transform 1.1s cubic-bezier(0.16, 1, 0.3, 1);
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .seal-message-box.show {
+            display: flex;
+            opacity: 1;
+            transform: scale(1);
+        }
+        .seal-message-text {
+            font-family: 'Cinzel', serif;
+            font-size: clamp(1.45rem, 4.8vw, 2.75rem);
+            font-weight: 900;
+            letter-spacing: 3px;
+            line-height: 1.4;
+            color: #140c33;
+            text-shadow: 0 0 24px rgba(253, 224, 71, 0.75), 0 2px 10px rgba(0, 0, 0, 0.15);
+        }
+        .seal-close-btn {
+            padding: 12px 28px;
+            border-radius: 999px;
+            border: 1.5px solid #140c33;
+            background: linear-gradient(135deg, #f3dc8a 0%, #c8a037 100%);
+            color: #140c33;
+            font-family: 'Cinzel', serif;
+            font-size: 0.92rem;
+            font-weight: 800;
+            letter-spacing: 1.2px;
+            cursor: pointer;
+            box-shadow: 0 8px 24px rgba(20, 12, 51, 0.25);
+        }
+        .seal-close-btn:hover {
+            transform: scale(1.04);
+        }
+</style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
@@ -3872,6 +4010,7 @@
                     <div class="home-hero-actions">
                         <button type="button" class="btn-gold" style="width:auto; margin-bottom:0; padding:12px 22px;" onclick="document.getElementById('homeServicesSection').scrollIntoView({behavior:'smooth'});">Hizmetlerimizi İncele</button>
                         <button type="button" class="btn-dark-gold" style="width:auto; margin-bottom:0; padding:12px 20px;" onclick="handlePrivateCareTabClick()">Özel Bakım Al</button>
+                        <button type="button" class="btn-seal-break" id="btnMuhurKir" onclick="triggerSealBreakRitual()">Mühür Kır</button>
                     </div>
                 </div>
 
@@ -9568,5 +9707,90 @@ neriahGokyuzuGetir();
         </div>
     </div>
 
+
+    <!-- MÜHÜR KIR SİNEMATİK KATMANI -->
+    <div id="sealBreakOverlay" role="dialog" aria-modal="true" aria-label="Mühür Kırıldı">
+        <svg id="sealCrackSvg" class="seal-crack-svg" viewBox="0 0 1000 1000" preserveAspectRatio="none">
+            <path class="seal-crack-line" d="M500,500 L485,430 L515,350 L470,260 L505,160 L480,60 L495,0"/>
+            <path class="seal-crack-line" d="M500,500 L520,580 L485,660 L530,760 L495,860 L515,940 L500,1000"/>
+            <path class="seal-crack-line" d="M500,500 L430,480 L350,515 L250,475 L160,520 L70,485 L0,505"/>
+            <path class="seal-crack-line" d="M500,500 L575,515 L660,475 L760,525 L850,485 L930,520 L1000,495"/>
+            <path class="seal-crack-line" d="M500,500 L440,420 L370,360 L290,260 L210,180 L110,90 L0,0"/>
+            <path class="seal-crack-line" d="M500,500 L565,435 L645,355 L740,275 L840,170 L925,85 L1000,0"/>
+            <path class="seal-crack-line" d="M500,500 L445,575 L360,655 L265,745 L175,835 L90,915 L0,1000"/>
+            <path class="seal-crack-line" d="M500,500 L560,585 L655,660 L750,745 L845,840 L920,925 L1000,1000"/>
+        </svg>
+        <div id="sealLightOrb" class="seal-light-orb"></div>
+        <div id="sealWhiteoutFlash" class="seal-whiteout-flash"></div>
+        <div id="sealMessageBox" class="seal-message-box">
+            <div class="seal-message-text">MÜHÜR KIRILDI<br>ARTIK ŞANS SENİNLE</div>
+            <button type="button" class="seal-close-btn" onclick="closeSealBreakRitual()">DEVAM ET</button>
+        </div>
+    </div>
+
+    <script>
+        let isSealBreaking = false;
+        function triggerSealBreakRitual() {
+            if (isSealBreaking) return;
+            isSealBreaking = true;
+
+            const overlay = document.getElementById('sealBreakOverlay');
+            const crackSvg = document.getElementById('sealCrackSvg');
+            const orb = document.getElementById('sealLightOrb');
+            const flash = document.getElementById('sealWhiteoutFlash');
+            const msgBox = document.getElementById('sealMessageBox');
+
+            if (!overlay || !crackSvg || !orb || !flash || !msgBox) {
+                isSealBreaking = false;
+                return;
+            }
+
+            // Reset states
+            crackSvg.classList.remove('cracking', 'fade-out');
+            orb.classList.remove('visible', 'approaching');
+            flash.classList.remove('full-bright');
+            msgBox.classList.remove('show');
+            msgBox.style.display = 'none';
+
+            // 1. Simsiyah ekran açılır
+            overlay.classList.add('active');
+            document.body.style.overflow = 'hidden';
+
+            // 2. Ekran orta kısmından yavaş yavaş çatlamaya başlar
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    crackSvg.classList.add('cracking');
+                    orb.classList.add('visible');
+                }, 120);
+            });
+
+            // 3. Işık tanesi yavaş bir şekilde büyüyerek ekrana yaklaşır
+            setTimeout(() => {
+                orb.classList.add('approaching');
+                crackSvg.classList.add('fade-out');
+            }, 2400);
+
+            // 4. Tam yaklaştığında ekranda parlaklık 100/100 olur
+            setTimeout(() => {
+                flash.classList.add('full-bright');
+            }, 5200);
+
+            // 5. Ardından "MÜHÜR KIRILDI ARTIK ŞANS SENİNLE" yazısı belirir
+            setTimeout(() => {
+                msgBox.style.display = 'flex';
+                requestAnimationFrame(() => {
+                    msgBox.classList.add('show');
+                });
+                isSealBreaking = false;
+            }, 6200);
+        }
+
+        function closeSealBreakRitual() {
+            const overlay = document.getElementById('sealBreakOverlay');
+            if (overlay) overlay.classList.remove('active');
+            document.body.style.overflow = '';
+            isSealBreaking = false;
+        }
+    </script>
 </body>
 </html>
