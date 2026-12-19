@@ -2898,10 +2898,10 @@
                         <div class="dream-speed-row">
                             <span class="dream-speed-label">Anlatım Hızı:</span>
                             <div class="dream-speed-group" role="group" aria-label="Ses hızı">
-                                <button type="button" class="dream-speed-btn" data-speed="0.5" onclick="setDreamVoiceSpeed(0.5)">0.5x</button>
-                                <button type="button" class="dream-speed-btn active" data-speed="1.0" onclick="setDreamVoiceSpeed(1.0)">1.0x</button>
-                                <button type="button" class="dream-speed-btn" data-speed="1.2" onclick="setDreamVoiceSpeed(1.2)">1.2x</button>
+                                <button type="button" class="dream-speed-btn active" data-speed="1.25" onclick="setDreamVoiceSpeed(1.25)">1.25x</button>
                                 <button type="button" class="dream-speed-btn" data-speed="1.5" onclick="setDreamVoiceSpeed(1.5)">1.5x</button>
+                                <button type="button" class="dream-speed-btn" data-speed="1.75" onclick="setDreamVoiceSpeed(1.75)">1.75x</button>
+                                <button type="button" class="dream-speed-btn" data-speed="2.0" onclick="setDreamVoiceSpeed(2.0)">2.0x</button>
                             </div>
                             <span id="dreamVoicePlayerStatus" class="dream-audio-status">Hazır</span>
                         </div>
@@ -5539,7 +5539,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 "Eserleri gerçekten erişebildiğin ölçüde kullan; kaynakta bulunmayan ifadeleri alıntı gibi gösterme, kaynaklar arasındaki farklılıkları gizleme, İbn Sîrîn'e atfedilen eserlerin tarihî aidiyetinin tartışmalı olduğunu yeri gelirse zarifçe belirt. " +
                 "Hiçbir sembole değişmez ve evrensel bir anlam yükleme (yılan her zaman düşman değildir, ölüm her zaman kötü değildir, su her zaman bereket değildir, bebek her zaman müjde değildir, diş dökülmesi ölüm haberi değildir, siyah her zaman uğursuzluk değildir, kan her zaman felaket değildir). Sembolün hareketi, rengi, miktarı, konumu, rüya sahibinin hisleri ve diğer sembollerle ilişkisini esas al. " +
                 "Psikolojik analizde rüyanın bastırılmış duygular, korkular, özlemler, geçmiş deneyimler, çözülmemiş meseleler ve içsel çatışmalarla ilişkisini değerlendir. " +
-                "ANLATIM TARZI: Üyeye kadim bir rüya tabiri kitabının sayfalarını okuyormuş hissi verecek, giriş bölümü çok güçlü, derin, etkileyici, edebî, akıcı, gizemli fakat anlaşılır, şiirsel, korkutmayan fakat düşündüren ve tüyleri diken diken eden bir üslup kullan. " +
+                "ANLATIM TARZI: Üyeye kadim bir rüya tabiri kitabının sayfalarını okuyormuş hissi verecek, giriş bölümü çok güçlü, derin, etkileyici, edebî, akıcı, gizemli fakat anlaşılır, şiirsel, korkutmayan ve dinlerken huzur veren masalsı bir hikaye üslubu kullan. " +
+                "Sesli okunduğunda kulak yormaması için diksiyonu düzgün, ritmik, nefes aldıran, yumuşak geçişli ve noktalama işaretleri özenle yerleştirilmiş cümleler kur. " +
                 "Her üyeye aynı kalıp cümleleri tekrarlama. Yıldız (**), markdown veya madde işareti kullanma; 4-5 uzun, doyurucu ve etkileyici paragraf halinde yaz.";
 
             const userPrompt =
@@ -6340,7 +6341,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
         const dreamVoiceState = {
             sentences: [],
             index: 0,
-            speed: 1.0,
+            speed: 1.25,
             isPlaying: false,
             isPaused: false,
             sessionId: 0
@@ -6354,7 +6355,11 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             const trVoices = voices.filter(v => String(v.lang || '').toLowerCase().startsWith('tr'));
             if (!trVoices.length) return null;
 
-            const preferredNames = ['emel', 'yelda', 'filiz', 'seda', 'zeynep', 'ayşe', 'ayse', 'google türkçe', 'google turkish', 'female', 'kadın', 'kadin'];
+            // Daha tok, sıcak, doğal ve masalsı diksiyon için öncelikli Türkçe sesler (Neural/Natural öncelikli)
+            const preferredNames = [
+                'ahmet', 'emel', 'tolga', 'yelda', 'filiz', 'seda', 'zeynep',
+                'google türkçe', 'google turkish', 'natural', 'neural', 'online'
+            ];
             for (const p of preferredNames) {
                 const found = trVoices.find(v => String(v.name || '').toLowerCase().includes(p));
                 if (found) return found;
@@ -6394,13 +6399,13 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 if (!('speechSynthesis' in window)) {
                     statusEl.textContent = 'Tarayıcı sesli okumayı desteklemiyor';
                 } else if (dreamVoiceState.isPlaying && !dreamVoiceState.isPaused) {
-                    statusEl.textContent = `Okunuyor • ${dreamVoiceState.index + 1}/${dreamVoiceState.sentences.length} (${dreamVoiceState.speed.toFixed(1)}x)`;
+                    statusEl.textContent = `Okunuyor • ${dreamVoiceState.index + 1}/${dreamVoiceState.sentences.length} (${dreamVoiceState.speed}x)`;
                 } else if (dreamVoiceState.isPaused) {
-                    statusEl.textContent = `Duraklatıldı (${dreamVoiceState.speed.toFixed(1)}x)`;
+                    statusEl.textContent = `Duraklatıldı (${dreamVoiceState.speed}x)`;
                 } else if (dreamVoiceState.sentences.length > 0 && dreamVoiceState.index >= dreamVoiceState.sentences.length) {
                     statusEl.textContent = 'Anlatım tamamlandı';
                 } else {
-                    statusEl.textContent = `Hazır (${dreamVoiceState.speed.toFixed(1)}x)`;
+                    statusEl.textContent = `Hazır (${dreamVoiceState.speed}x)`;
                 }
             }
 
@@ -6444,16 +6449,18 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             const voice = pickMysticTurkishFemaleVoice();
             if (voice) utter.voice = voice;
 
-            // Masalsı, mistik, sakin ve düzgün diksiyon için dengeli perde ve hız ayarı
-            utter.pitch = 0.94;
-            utter.rate = Math.max(0.45, Math.min(1.9, 0.92 * dreamVoiceState.speed));
-            utter.volume = 1.0;
+            // Daha tok, masalsı, kulak yormayan ve huzur veren hikaye anlatımı için dengeli perde/hız ayarı
+            utter.pitch = 0.84;
+            utter.rate = Math.max(0.55, Math.min(2.0, 0.88 * dreamVoiceState.speed));
+            utter.volume = 0.96;
 
             utter.onend = () => {
                 if (sessionId !== dreamVoiceState.sessionId) return;
                 if (!dreamVoiceState.isPlaying || dreamVoiceState.isPaused) return;
                 dreamVoiceState.index += 1;
-                setTimeout(() => speakNextDreamSentence(sessionId), 140);
+                // Cümle sonlarında dinlendirici ve doğal diksiyon nefesi
+                const pauseMs = /[!?…]$/.test(sentence) ? 380 : 280;
+                setTimeout(() => speakNextDreamSentence(sessionId), pauseMs);
             };
 
             utter.onerror = () => {
