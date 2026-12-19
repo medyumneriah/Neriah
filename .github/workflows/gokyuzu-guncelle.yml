@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Gercek gokyuzu verisini hesapla ve kaydet
+      - name: Kapsamli gokyuzu ve 12 burc verisini hesapla
         run: |
           python3 - << 'EOF'
           import json, math
@@ -22,7 +22,7 @@ jobs:
           now = datetime.now(timezone.utc)
           tarih = now.strftime("%Y-%m-%d")
 
-          # Jülyen Günü (Astronomik temel hesap)
+          # Jülyen Günü
           y, m, d = now.year, now.month, now.day
           if m <= 2:
               y -= 1
@@ -33,50 +33,167 @@ jobs:
           days = jd - 2451545.0
 
           burclar = ["Koç", "Boğa", "İkizler", "Yengeç", "Aslan", "Başak", "Terazi", "Akrep", "Yay", "Oğlak", "Kova", "Balık"]
+          elementler = {
+              "Koç": "Ateş", "Aslan": "Ateş", "Yay": "Ateş",
+              "Boğa": "Toprak", "Başak": "Toprak", "Oğlak": "Toprak",
+              "İkizler": "Hava", "Terazi": "Hava", "Kova": "Hava",
+              "Yengeç": "Su", "Akrep": "Su", "Balık": "Su"
+          }
+          nitelikler = {
+              "Koç": "Öncü", "Yengeç": "Öncü", "Terazi": "Öncü", "Oğlak": "Öncü",
+              "Boğa": "Sabit", "Aslan": "Sabit", "Akrep": "Sabit", "Kova": "Sabit",
+              "İkizler": "Değişken", "Başak": "Değişken", "Yay": "Değişken", "Balık": "Değişken"
+          }
 
-          # Güneş burcu hesabı
+          # Güneş ve Ay Derece + Burç
           sun_mean = (280.460 + 0.9856474 * days) % 360
           sun_anom = math.radians((357.528 + 0.9856003 * days) % 360)
           sun_lon = (sun_mean + 1.915 * math.sin(sun_anom) + 0.020 * math.sin(2 * sun_anom)) % 360
-          gunes_burcu = burclar[int(sun_lon // 30)]
+          gunes_idx = int(sun_lon // 30)
+          gunes_burcu = burclar[gunes_idx]
+          gunes_derece = round(sun_lon % 30, 1)
 
-          # Ay burcu ve fazı hesabı
           moon_mean = (218.316 + 13.176396 * days) % 360
           moon_anom = math.radians((134.963 + 13.064993 * days) % 360)
           moon_lon = (moon_mean + 6.289 * math.sin(moon_anom)) % 360
-          ay_burcu = burclar[int(moon_lon // 30)]
+          ay_idx = int(moon_lon // 30)
+          ay_burcu = burclar[ay_idx]
+          ay_derece = round(moon_lon % 30, 1)
 
+          # Ay Fazı ve Güneş-Ay Açısı
           elong = (moon_lon - sun_lon) % 360
           aydinlanma = round((1 - math.cos(math.radians(elong))) / 2 * 100)
 
           if elong < 22.5 or elong >= 337.5:
-              faz = "Yeni Ay"
+              faz, aci_yorum = "Yeni Ay", "Kavuşum – Yeni başlangıçlar, niyet ekme ve içsel sıfırlanma zamanı."
           elif elong < 67.5:
-              faz = "Büyüyen Hilal"
+              faz, aci_yorum = "Büyüyen Hilal", "Atılan tohumların canlanması, ilk küçük adımlar ve umut enerjisi."
           elif elong < 112.5:
-              faz = "İlk Dördün"
+              faz, aci_yorum = "İlk Dördün", "Kare Açı – Harekete geçme, engelleri aşma ve net karar alma eşiği."
           elif elong < 157.5:
-              faz = "Büyüyen Ay"
+              faz, aci_yorum = "Büyüyen Ay", "Üçgen Açı – Akış, uyum, gelişim ve görünür olma enerjisi yüksek."
           elif elong < 202.5:
-              faz = "Dolunay"
+              faz, aci_yorum = "Dolunay", "Karşıt Açı – Tamamlanma, duygusal yüzleşme, aydınlanma ve yüksek sezgi."
           elif elong < 247.5:
-              faz = "Küçülen Ay"
+              faz, aci_yorum = "Küçülen Ay", "Çözülme – Yükleri bırakma, değerlendirme ve şükür zamanı."
           elif elong < 292.5:
-              faz = "Son Dördün"
+              faz, aci_yorum = "Son Dördün", "Kare Açı – İçsel muhasebe, fazlalıkları temizleme ve sadeleşme."
           else:
-              faz = "Küçülen Hilal"
+              faz, aci_yorum = "Küçülen Hilal", "Dinlenme – Sezgisel arınma, rüyaların güçlenmesi ve yeni döngüye hazırlık."
+
+          # Günün Gezegeni, Rengi, Taşı, Esma/Frekans
+          gun_map = {
+              0: {"gun": "Pazartesi", "gezegen": "Ay", "renk": "Gümüş / Beyaz", "tas": "Ay Taşı", "esma": "Ya Latif / Ya Selam", "odak": "Duygusal denge, aile ve sezgi"},
+              1: {"gun": "Salı", "gezegen": "Mars", "renk": "Kırmızı / Bordo", "tas": "Akik", "esma": "Ya Kaviyy / Ya Aziz", "odak": "Cesaret, eylem ve irade"},
+              2: {"gun": "Çarşamba", "gezegen": "Merkür", "renk": "Turkuaz / Sarı", "tas": "Akuamarin", "esma": "Ya Alim / Ya Hakim", "odak": "İletişim, zihin açıklığı ve ticaret"},
+              3: {"gun": "Perşembe", "gezegen": "Jüpiter", "renk": "Mor / Lacivert", "tas": "Ametist", "esma": "Ya Rezzak / Ya Fettah", "odak": "Bolluk, fırsatlar ve manevi genişleme"},
+              4: {"gun": "Cuma", "gezegen": "Venüs", "renk": "Pembe / Yeşil", "tas": "Pembe Kuvars", "esma": "Ya Vedud / Ya Cemil", "odak": "Aşk, uyum, güzellik ve kalp şifası"},
+              5: {"gun": "Cumartesi", "gezegen": "Satürn", "renk": "Siyah / Koyu Mavi", "tas": "Obsidyen", "esma": "Ya Sabur / Ya Metin", "odak": "Sabır, disiplin ve karmik sorumluluk"},
+              6: {"gun": "Pazar", "gezegen": "Güneş", "renk": "Altın / Turuncu", "tas": "Sitrin", "esma": "Ya Nur / Ya Hayy", "odak": "Yaşam enerjisi, özgüven ve parlama"}
+          }
+          g_info = gun_map[now.weekday()]
 
           # Günün Numeroloji Sayısı
           toplam = sum(int(ch) for ch in f"{now.year}{now.month}{now.day}")
           while toplam > 9 and toplam not in (11, 22, 33):
               toplam = sum(int(ch) for ch in str(toplam))
 
+          num_tema = {
+              1: "Liderlik, ilk adım, cesaret ve bağımsızlık",
+              2: "Uyum, ilişkiler, empati ve yüksek sezgisellik",
+              3: "İletişim, ifade gücü, sosyalleşme ve yaratıcılık",
+              4: "Düzen, sabır, planlama ve sağlam temeller",
+              5: "Değişim, özgürlük, haberler ve sürpriz gelişmeler",
+              6: "Aile, sevgi, denge, şifa ve sorumluluk",
+              7: "İçe dönüş, maneviyat, derin analiz ve gizli ilimler",
+              8: "Bolluk, güç, kariyer, hak ediş ve karma dengesi",
+              9: "Tamamlanma, affetme, arınma ve evrensel şifa",
+              11: "Üstat Sayı: Yüksek sezgi, rüya mesajları ve ilham kanalı",
+              22: "Üstat Sayı: Büyük vizyon, güçlü tezahür ve somutlaştırma",
+              33: "Üstat Sayı: Koşulsuz sevgi, ruhsal rehberlik ve şifa"
+          }
+
+          # 12 Burç İçin Ay ve Güneş Transit Açısına Göre Dinamik Yorum
+          ev_temalari = {
+              0: ("Benlik ve Başlangıçlar", "Kendini ön plana koyma, imaj ve kişisel kararlar"),
+              1: ("Para ve Özdeğer", "Maddi konular, kazançlar ve kendine verdiğin değer"),
+              2: ("İletişim ve Yakın Çevre", "Haberler, kısa yolculuklar, kardeşler ve anlaşmalar"),
+              3: ("Ev ve Aile", "Hane içi konular, duygusal güven ve geçmişe dair meseleler"),
+              4: ("Aşk ve Yaratıcılık", "Romantik gelişmeler, keyif, hobiler ve kalpten gelen arzular"),
+              5: ("İş, Düzen ve Sağlık", "Günlük rutinler, çalışma ortamı ve bedensel denge"),
+              6: ("İlişkiler ve Ortaklıklar", "İkili ilişkiler, evlilik, anlaşmalar ve denge arayışı"),
+              7: ("Dönüşüm ve Sezgi", "Ortak paralar, derin duygular, kriz yönetimi ve içsel güç"),
+              8: ("Ufuklar ve İnançlar", "Uzak yolculuklar, eğitim, hukuk ve hayat felsefesi"),
+              9: ("Kariyer ve Toplum Önü", "Hedefler, iş hayatı, otorite figürleri ve görünürlük"),
+              10: ("Sosyal Çevre ve Hayaller", "Arkadaşlar, gelecek planları, gruplar ve dilekler"),
+              11: ("Bilinçaltı ve Arınma", "Rüyalar, gizli kalan konular, dinlenme ve ruhsal şifa")
+          }
+
+          burc_yorumlari = {}
+          for i, b_adi in enumerate(burclar):
+              fark = (ay_idx - i) % 12
+              baslik, odak_alan = ev_temalari[fark]
+
+              if fark in (0, 4, 8):
+                  enerji = "Yüksek / Destekleyici"
+                  genel_yorum = f"Bugün Ay'ın {ay_burcu} burcundaki seyri senin {baslik} alanını doğrudan besliyor. {odak_alan} konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir."
+                  tavsiye = "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin."
+              elif fark in (2, 10):
+                  enerji = "Fırsat ve İletişim"
+                  genel_yorum = f"Ay'ın {ay_burcu} enerjisi bugün senin {baslik} alanında hoş fırsatlar yaratıyor. {odak_alan} başlıklarında sürpriz bir haber veya destek alabilirsin."
+                  tavsiye = "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir."
+              elif fark in (3, 6, 9):
+                  enerji = "Dikkat ve Denge"
+                  genel_yorum = f"Gökyüzü bugün {baslik} alanında biraz hassasiyet ve farkındalık istiyor. {odak_alan} konusunda acele tepki vermek yerine sakin kalmak kazandırır."
+                  tavsiye = "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru."
+              else:
+                  enerji = "Derinleşme ve Farkındalık"
+                  genel_yorum = f"Bugün {baslik} alanında perde arkasındaki detayları fark etme günü. {odak_alan} konularında iç sesin sana doğru yönü net şekilde fısıldayacak."
+                  tavsiye = "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji."
+
+              burc_yorumlari[b_adi] = {
+                  "element": elementler[b_adi],
+                  "nitelik": nitelikler[b_adi],
+                  "gununOdakEvi": baslik,
+                  "enerjiDurumu": enerji,
+                  "yorum": genel_yorum,
+                  "tavsiye": tavsiye,
+                  "sansliSayi": ((toplam + i) % 9) + 1
+              }
+
           veri = {
               "tarih": tarih,
-              "gunesBurcu": gunes_burcu,
-              "ayBurcu": ay_burcu,
-              "ayFazi": f"{faz} (%{aydinlanma})",
-              "gununNumerolojiSayisi": toplam,
+              "gun": g_info["gun"],
+              "gununGezegeni": g_info["gezegen"],
+              "gununOdagi": g_info["odak"],
+              "gunes": {
+                  "burc": gunes_burcu,
+                  "derece": gunes_derece,
+                  "element": elementler[gunes_burcu],
+                  "nitelik": nitelikler[gunes_burcu]
+              },
+              "ay": {
+                  "burc": ay_burcu,
+                  "derece": ay_derece,
+                  "element": elementler[ay_burcu],
+                  "nitelik": nitelikler[ay_burcu],
+                  "faz": faz,
+                  "aydinlanmaYuzdesi": aydinlanma
+              },
+              "gunesAyAcisi": {
+                  "aciDerecesi": round(elong, 1),
+                  "yorum": aci_yorum
+              },
+              "numeroloji": {
+                  "evrenselGunSayisi": toplam,
+                  "tema": num_tema.get(toplam, "Denge ve farkındalık")
+              },
+              "uyumOnerileri": {
+                  "renk": g_info["renk"],
+                  "tas": g_info["tas"],
+                  "esma": g_info["esma"]
+              },
+              "burclar": burc_yorumlari,
               "guncelleme": "Otomatik 06:00"
           }
 
@@ -88,4 +205,4 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add gunluk-veri.json
-          git diff --quiet && git diff --staged --quiet || (git commit -m "Gercek gokyuzu verisi guncellendi" && git push)
+          git diff --quiet && git diff --staged --quiet || (git commit -m "Kapsamli gokyuzu ve 12 burc verisi guncellendi" && git push)
