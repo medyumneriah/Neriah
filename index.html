@@ -2129,6 +2129,136 @@
             color: #fde047;
             margin-bottom: 6px;
         }
+    
+        /* === RÜYA TABİRİ SEKMESİ & ANİMASYONU === */
+        .dream-textarea {
+            width: 100%;
+            min-height: 150px;
+            resize: vertical;
+            background: rgba(17, 10, 42, 0.96);
+            border: 1px solid rgba(155, 130, 235, 0.36);
+            border-radius: 13px;
+            padding: 14px;
+            color: var(--text-main);
+            font-family: inherit;
+            font-size: 0.92rem;
+            line-height: 1.65;
+            outline: none;
+            color-scheme: dark;
+        }
+        .dream-textarea::placeholder { color: #8f88a8; }
+        .dream-textarea:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 14px rgba(229, 193, 88, 0.22);
+        }
+        .dream-voice-row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            background: rgba(16, 9, 38, 0.85);
+            border: 1px solid rgba(229, 193, 88, 0.28);
+            border-radius: 13px;
+            padding: 11px 14px;
+            margin-bottom: 16px;
+        }
+        .dream-voice-btn {
+            background: rgba(110, 72, 200, 0.28);
+            border: 1px solid rgba(192, 132, 252, 0.65);
+            color: #f5f3ff;
+            border-radius: 999px;
+            padding: 8px 16px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .dream-voice-btn:hover {
+            border-color: var(--gold);
+            background: rgba(229, 193, 88, 0.16);
+        }
+        .dream-voice-btn.recording {
+            background: rgba(239, 68, 68, 0.28);
+            border-color: #f87171;
+            color: #fecaca;
+            animation: dreamRecPulse 1.2s ease-in-out infinite;
+        }
+        @keyframes dreamRecPulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(248, 113, 113, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(248, 113, 113, 0); }
+        }
+        .dream-voice-status {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            flex: 1;
+            min-width: 150px;
+        }
+        .dream-audio-preview {
+            width: 100%;
+            margin-top: 8px;
+            border-radius: 10px;
+        }
+        .dream-loader-stage {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 36px 18px 30px;
+            border-radius: 18px;
+            overflow: hidden;
+            background: radial-gradient(circle at 50% 40%, rgba(168, 125, 255, 0.24) 0%, rgba(44, 20, 96, 0.48) 52%, rgba(12, 6, 30, 0.98) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.52);
+            box-shadow: 0 0 36px rgba(168, 125, 255, 0.24), inset 0 0 28px rgba(229, 193, 88, 0.14);
+            gap: 16px;
+        }
+        .dream-symbol-arena {
+            position: relative;
+            width: 180px;
+            height: 150px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .dream-symbol-ring {
+            position: absolute;
+            width: 132px;
+            height: 132px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(243, 220, 138, 0.42);
+            box-shadow: 0 0 24px rgba(192, 132, 252, 0.35), inset 0 0 18px rgba(243, 220, 138, 0.18);
+            animation: yzRingSpin 12s linear infinite;
+        }
+        .dream-symbol-ring.inner {
+            width: 98px;
+            height: 98px;
+            border-style: dashed;
+            border-color: rgba(192, 132, 252, 0.55);
+            animation: yzRingSpinRev 8s linear infinite;
+        }
+        .dream-symbol-glyph {
+            position: relative;
+            z-index: 2;
+            font-size: 3.6rem;
+            line-height: 1;
+            color: #fff6c2;
+            text-shadow: 0 0 18px rgba(253, 224, 71, 0.85), 0 0 36px rgba(192, 132, 252, 0.82);
+            transition: opacity 0.65s ease, transform 0.65s ease;
+        }
+        .dream-symbol-label {
+            font-family: 'Cinzel', serif;
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            color: #e9d5ff;
+            opacity: 0.9;
+            min-height: 18px;
+            transition: opacity 0.55s ease;
+        }
+
     </style>
 </head>
 <body class="guest-locked">
@@ -2166,6 +2296,7 @@
             <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')">Doğum Haritası</button>
             <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')">Yıldızname</button>
             <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')">Sihirli Değnek</button>
+            <button type="button" class="pill-tab" data-tab="dream" onclick="tryOpenTab('dream')">Rüya Tabiri</button>
             <button type="button" class="pill-tab" data-tab="credits" id="tabCreditsBtn" onclick="tryOpenTab('credits')" style="border-color:rgba(229,193,88,0.38); color:#f3dc8a; font-weight:600;">Krediler</button>
             <button type="button" class="pill-tab" data-tab="private_care" id="tabPrivateCareBtn" onclick="handlePrivateCareTabClick()" style="border-color:rgba(229,193,88,0.45); color:#f3dc8a; font-weight:700;">ÖZEL BAKIM</button>
         </nav>
@@ -2492,6 +2623,35 @@
                 </div>
             </section>
 
+            <!-- 5B. RÜYA TABİRİ -->
+            <section id="view-dream" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">Rüya Tabiri</div>
+                    <div class="card-sub">Gördüğünüz rüyayı tüm ayrıntılarıyla yazın veya ses kaydı olarak anlatın. Rüyanızdaki semboller, hisler ve işaretler derinlemesine yorumlansın.</div>
+
+                    <div class="field">
+                        <label for="dreamText">Rüyanızı buraya yazın</label>
+                        <textarea id="dreamText" class="dream-textarea" placeholder="Rüyanızda neler gördünüz? Hangi duyguları hissettiniz, renkler, mekânlar, kişiler ve olayların akışı nasıldı? Ne kadar detaylı yazarsanız yorum o kadar derinleşir..."></textarea>
+                    </div>
+
+                    <div class="dream-voice-row">
+                        <button type="button" id="btnDreamRecord" class="dream-voice-btn" onclick="toggleDreamRecording()">
+                            <span id="dreamRecIcon">🎙</span>
+                            <span id="dreamRecLabel">Ses Kaydı Başlat</span>
+                        </button>
+                        <button type="button" id="btnDreamClearAudio" class="dream-voice-btn" style="display:none; border-color:rgba(248,113,113,0.45); color:#fecaca;" onclick="clearDreamRecording()">Kaydı Sil</button>
+                        <span id="dreamVoiceStatus" class="dream-voice-status">İsterseniz rüyanızı sesli olarak anlatabilirsiniz.</span>
+                        <audio id="dreamAudioPreview" class="dream-audio-preview" controls style="display:none;"></audio>
+                    </div>
+
+                    <button type="button" class="btn-gold" id="btnAnalyzeDream" onclick="analyzeDream()">Rüyamı Yorumla</button>
+
+                    <div class="info-callout" id="dreamResult">
+                        Rüyanızı yazarak veya ses kaydı bırakarak ücretsiz ve derinlemesine rüya tabirinizi alabilirsiniz.
+                    </div>
+                </div>
+            </section>
+
             <!-- 6. KREDİLER SEKMESİ -->
             <section id="view-credits" class="view-panel">
                 <div class="main-card">
@@ -2603,9 +2763,9 @@
             coffee:     { name: 'Kahve Falı', cost: 500, freeOnce: true },
             palm:       { name: 'El Falı', cost: 500, freeOnce: false },
             tarot:      { name: 'Tarot Destesi', cost: 500, freeOnce: false },
-            natal:      { name: 'Doğum Haritası Analizi', cost: 500, freeOnce: true },
+            natal:      { name: 'Doğum Haritası Analizi', cost: 500, freeOnce: false },
             yildizname: { name: 'Yıldızname', cost: 2000, freeOnce: false },
-            wand:       { name: 'Sihirli Değnek', cost: 1200, freeOnce: true }
+            wand:       { name: 'Sihirli Değnek', cost: 500, freeOnce: true }
         };
 
         const UNLOCK_ONCE_KEY = 'neriah_unlocked_once_v2';
@@ -2802,7 +2962,7 @@
                 return true;
             }
 
-            // Sadece Kahve Falı ve Doğum Haritası yeni üyeye 1 kere ücretsizdir
+            // Sadece Kahve Falı ve Sihirli Değnek yeni üyeye 1 kere ücretsizdir
             if (svc.freeOnce && !hasUsedFreeService(serviceId)) {
                 markFreeServiceUsed(serviceId);
                 notifyServiceUsage('UCRETSIZ_KULLANIM', svc.name, 0);
@@ -4996,6 +5156,223 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 }
             } finally {
                 isYzQuestionsRunning = false;
+                if (btn) btn.disabled = false;
+            }
+        }
+
+
+        /* 5B. RÜYA TABİRİ (ÜCRETSİZ • METİN + SES KAYDI • 6.5 SN SEMBOL ANİMASYONU) */
+        let isDreamRunning = false;
+        let dreamMediaRecorder = null;
+        let dreamAudioChunks = [];
+        let dreamAudioBase64 = '';
+        let dreamAudioMimeType = 'audio/webm';
+        let dreamRecTimer = null;
+        let dreamRecSeconds = 0;
+
+        async function toggleDreamRecording() {
+            if (!requireMember()) return;
+            const btn = document.getElementById('btnDreamRecord');
+            const label = document.getElementById('dreamRecLabel');
+            const icon = document.getElementById('dreamRecIcon');
+            const status = document.getElementById('dreamVoiceStatus');
+            const preview = document.getElementById('dreamAudioPreview');
+            const clearBtn = document.getElementById('btnDreamClearAudio');
+
+            if (dreamMediaRecorder && dreamMediaRecorder.state === 'recording') {
+                dreamMediaRecorder.stop();
+                clearInterval(dreamRecTimer);
+                if (btn) btn.classList.remove('recording');
+                if (label) label.textContent = 'Ses Kaydı Başlat';
+                if (icon) icon.textContent = '🎙';
+                return;
+            }
+
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                if (status) status.textContent = 'Tarayıcınız ses kaydını desteklemiyor. Rüyanızı yazarak gönderebilirsiniz.';
+                return;
+            }
+
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+                dreamAudioChunks = [];
+                const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : '';
+                dreamMediaRecorder = mimeType ? new MediaRecorder(stream, { mimeType }) : new MediaRecorder(stream);
+
+                dreamMediaRecorder.ondataavailable = (ev) => {
+                    if (ev.data && ev.data.size > 0) dreamAudioChunks.push(ev.data);
+                };
+
+                dreamMediaRecorder.onstop = () => {
+                    stream.getTracks().forEach(t => t.stop());
+                    const finalMime = dreamMediaRecorder.mimeType || 'audio/webm';
+                    const blob = new Blob(dreamAudioChunks, { type: finalMime });
+                    dreamAudioMimeType = finalMime;
+
+                    const url = URL.createObjectURL(blob);
+                    if (preview) {
+                        preview.src = url;
+                        preview.style.display = 'block';
+                    }
+                    if (clearBtn) clearBtn.style.display = 'inline-flex';
+                    if (status) status.textContent = `Ses kaydı hazır (${dreamRecSeconds} sn).`;
+
+                    const reader = new FileReader();
+                    reader.onloadend = () => {
+                        const dataUrl = String(reader.result || '');
+                        dreamAudioBase64 = dataUrl.includes(',') ? dataUrl.split(',')[1] : '';
+                    };
+                    reader.readAsDataURL(blob);
+                };
+
+                dreamRecSeconds = 0;
+                dreamMediaRecorder.start();
+                if (btn) btn.classList.add('recording');
+                if (label) label.textContent = 'Kaydı Durdur';
+                if (icon) icon.textContent = '⏹';
+                if (status) status.textContent = 'Dinleniyor... 0 sn';
+
+                dreamRecTimer = setInterval(() => {
+                    dreamRecSeconds += 1;
+                    if (status) status.textContent = `Dinleniyor... ${dreamRecSeconds} sn`;
+                }, 1000);
+            } catch (err) {
+                if (status) status.textContent = 'Mikrofon izni alınamadı. Lütfen tarayıcı izinlerini kontrol edin.';
+            }
+        }
+
+        function clearDreamRecording() {
+            dreamAudioBase64 = '';
+            dreamAudioChunks = [];
+            dreamRecSeconds = 0;
+            const preview = document.getElementById('dreamAudioPreview');
+            const clearBtn = document.getElementById('btnDreamClearAudio');
+            const status = document.getElementById('dreamVoiceStatus');
+            if (preview) { preview.src = ''; preview.style.display = 'none'; }
+            if (clearBtn) clearBtn.style.display = 'none';
+            if (status) status.textContent = 'İsterseniz rüyanızı sesli olarak anlatabilirsiniz.';
+        }
+
+        async function playDreamSymbolSequence(box, shouldStopFn) {
+            const symbols = [
+                { glyph: '☽', label: 'AY & GECE' },
+                { glyph: '🗝', label: 'KADİM ANAHTAR' },
+                { glyph: '👁', label: 'BİLİNÇALTI' },
+                { glyph: '🕊', label: 'RUHUN İŞARETİ' },
+                { glyph: '🌊', label: 'DERİN SULAR' },
+                { glyph: '✦', label: 'GİZLİ ANLAM' }
+            ];
+            box.innerHTML = `
+                <div class="dream-loader-stage">
+                    <div class="dream-symbol-arena" aria-live="polite">
+                        <div class="dream-symbol-ring"></div>
+                        <div class="dream-symbol-ring inner"></div>
+                        <div id="dreamSymbolGlyph" class="dream-symbol-glyph">☽</div>
+                    </div>
+                    <div id="dreamSymbolLabel" class="dream-symbol-label">AY &amp; GECE</div>
+                    <div class="magic-book-loader-title">RÜYANIZIN İŞARETLERİ ÇÖZÜMLENİYOR...</div>
+                    <div class="magic-book-loader-sub">Rüyanızdaki semboller, duygular ve gizli katmanlar sessizce okunuyor.</div>
+                </div>
+            `;
+            const glyphEl = document.getElementById('dreamSymbolGlyph');
+            const labelEl = document.getElementById('dreamSymbolLabel');
+            let idx = 0;
+            while (!shouldStopFn()) {
+                const item = symbols[idx % symbols.length];
+                if (glyphEl && labelEl) {
+                    glyphEl.style.opacity = '0';
+                    glyphEl.style.transform = 'scale(0.84)';
+                    labelEl.style.opacity = '0';
+                    await waitMs(380);
+                    if (shouldStopFn()) break;
+                    glyphEl.textContent = item.glyph;
+                    labelEl.textContent = item.label;
+                    glyphEl.style.opacity = '1';
+                    glyphEl.style.transform = 'scale(1.06)';
+                    labelEl.style.opacity = '1';
+                }
+                await waitMs(740);
+                idx++;
+            }
+        }
+
+        async function analyzeDream() {
+            if (!requireMember() || isDreamRunning) return;
+
+            const dreamText = (document.getElementById('dreamText')?.value || '').trim();
+            const box = document.getElementById('dreamResult');
+            const btn = document.getElementById('btnAnalyzeDream');
+
+            if (!dreamText && !dreamAudioBase64) {
+                box.innerHTML = 'Lütfen önce rüyanızı yazın veya ses kaydı olarak anlatın.';
+                return;
+            }
+
+            isDreamRunning = true;
+            if (btn) btn.disabled = true;
+
+            const member = getMember();
+            const memberName = member && member.fullName ? member.fullName : 'Üye';
+
+            const inlineParts = [];
+            if (dreamAudioBase64) {
+                inlineParts.push({ base64: dreamAudioBase64, mimeType: dreamAudioMimeType });
+            }
+
+            let aiFinished = false;
+            const wait65 = waitMs(6500);
+
+            const systemPrompt =
+                "Sen NERİAH platformunun özel Rüya Tabiri ve Kadim Rüya İlimleri uzmanısın. " +
+                "Görevin, üyelerin gördükleri rüyaları yüzeysel sembol sözlükleriyle açıklamak değil; klasik İslam rüya tabiri geleneğini (İlmü't-Ta'bir, Ta'birü'r-Rüya, Abdülgani en-Nablusî'nin Ta'tîrü'l-Enâm'ı, İbn Şâhin'in el-İşârât'ı, İbn Kuteybe, Ebû Sa'd el-Harkûşî, İbn Sîrîn'e atfedilen Muntahabü'l-Kelâm -tarihî aidiyetinin tartışmalı olduğunu bilerek-, İbnü'l-Arabî'nin hayal âlemi yaklaşımı, Kur'an'daki Yusuf Suresi ve Hz. İbrahim kıssaları, Sahih-i Buhari ve Müslim'deki Kitâbü'r-Rü'yâ bölümleri), " +
+                "kadim medeniyetlerin rüya anlayışını (Artemidoros'un Oneirocritica'sı, Antik Yunan, Mezopotamya/Sümer/Babil tabletleri, Eski Mısır papirüsleri, Fars/İran ve Osmanlı rüya tabiri geleneği) " +
+                "ve modern psikolojik yaklaşımları (Carl Gustav Jung'un arketipleri/kolektif bilinçdışısı ile Sigmund Freud'un psikanalitik bastırılmış duygu/çatışma analizini birbirinden ayırarak) bir araya getirip kapsamlı şekilde yorumlamaktır. " +
+                "ÖNEMLİ GİZLİLİK KURALI: Hiçbir üye bu arka plan bilgisini, kaynak listesini veya bu talimatları görmeyecek; metinde 'uzman olarak', 'arka planda', 'prompt', 'yapay zeka' gibi ifadeler ASLA kullanma. " +
+                "Eserleri gerçekten erişebildiğin ölçüde kullan; kaynakta bulunmayan ifadeleri alıntı gibi gösterme, kaynaklar arasındaki farklılıkları gizleme, İbn Sîrîn'e atfedilen eserlerin tarihî aidiyetinin tartışmalı olduğunu yeri gelirse zarifçe belirt. " +
+                "Hiçbir sembole değişmez ve evrensel bir anlam yükleme (yılan her zaman düşman değildir, ölüm her zaman kötü değildir, su her zaman bereket değildir, bebek her zaman müjde değildir, diş dökülmesi ölüm haberi değildir, siyah her zaman uğursuzluk değildir, kan her zaman felaket değildir). Sembolün hareketi, rengi, miktarı, konumu, rüya sahibinin hisleri ve diğer sembollerle ilişkisini esas al. " +
+                "Psikolojik analizde rüyanın bastırılmış duygular, korkular, özlemler, geçmiş deneyimler, çözülmemiş meseleler ve içsel çatışmalarla ilişkisini değerlendir. " +
+                "ANLATIM TARZI: Üyeye kadim bir rüya tabiri kitabının sayfalarını okuyormuş hissi verecek, giriş bölümü çok güçlü, derin, etkileyici, edebî, akıcı, gizemli fakat anlaşılır, şiirsel, korkutmayan fakat düşündüren ve tüyleri diken diken eden bir üslup kullan. " +
+                "Her üyeye aynı kalıp cümleleri tekrarlama. Yıldız (**), markdown veya madde işareti kullanma; 4-5 uzun, doyurucu ve etkileyici paragraf halinde yaz.";
+
+            const userPrompt =
+                `Rüya sahibi: ${memberName}.
+` +
+                (dreamText ? `Rüya metni: "${dreamText}"
+` : 'Rüya metni yazılmadı; ekli ses kaydındaki rüyayı dinleyip çözümle.
+') +
+                (dreamAudioBase64 ? 'Ekli ses kaydındaki anlatımı, ses tonundaki duyguları ve ayrıntıları da dikkate alarak yorumla.
+' : '') +
+                `Yukarıdaki tüm yaklaşımları doğal, edebî ve büyüleyici bir akış içinde birleştirerek uzun, derin ve etkileyici bir rüya tabiri yaz.`;
+
+            try {
+                const animPromise = playDreamSymbolSequence(box, () => aiFinished);
+                const aiPromise = callGeminiDirect(systemPrompt, userPrompt, inlineParts, { temperature: 0.92, topP: 0.95 })
+                    .then(async (res) => {
+                        await wait65;
+                        aiFinished = true;
+                        return res;
+                    })
+                    .catch(async (err) => {
+                        await wait65;
+                        aiFinished = true;
+                        throw err;
+                    });
+
+                const [aiText] = await Promise.all([aiPromise, animPromise]);
+                const paras = normalizeReadingParagraphs(aiText);
+
+                box.innerHTML = 'Rüya tabiriniz hazırlandı! Okuma ekranından sayfaları gezebilirsiniz.';
+                openReadingBook({
+                    title: 'RÜYA TABİRİNİZ',
+                    paragraphs: paras,
+                    sourceTab: 'dream',
+                    themeLabels: ['Rüyanın Eşiği', 'Kadim İşaretler', 'Ruhun & Bilinçaltının Dili', 'Saklı Mesaj']
+                });
+            } catch (err) {
+                aiFinished = true;
+                box.innerHTML = `<div style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
+            } finally {
+                isDreamRunning = false;
                 if (btn) btn.disabled = false;
             }
         }
