@@ -1106,6 +1106,113 @@
   new MutationObserver(forceMount).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script>
+(function () {
+  const CHAR_TRUTH = {
+    loki: "Masken düştüğünde kimseyi kırmayan biri değil; herkesin oyununu önceden çözüp tek başına masadan kalkan o soğuk zihin görünür.",
+    zeus: "Gürültü dindiğinde geriye hükmeden bir kral değil; onaylanmadığında içeride tek başına kalan o kırılgan gurur kalır.",
+    odin: "Bilgelik perdesi kalktığında her şeyi gören biri değil; yakınlaşmaktan korktuğu için mesafeyi kutsayan o yalnız göz görünür.",
+    hera: "Sözler sustuğunda yalnızca vakur bir duruş değil; ihanet ihtimalini daha yaşanmadan koklayan o tetikte bekleyiş çıkar.",
+    hermes: "Hız kesildiğinde neşeli bir yolcu değil; bağlanmanın ağırlığında kök salamadığı için kapıyı aralık bırakan o gölge kalır.",
+    medusa: "Taş kesen bakışın ardında canavar değil; dokunulduğunda paramparça olmamak için kendini zırha ören o yaralı benlik vardır.",
+    horus: "Adalet terazisi indiği an sert bir yargıç değil; hakkını teslim edemediği için öfkesini asalete gizleyen o iç ses duyulur.",
+    isis: "Şifa dağıtan eller çekildiğinde fedakâr bir kurtarıcı değil; kendi yarasını kimseye açamayan o yorgun ağırlık kalır.",
+    osiris: "Kapanış tamamlandığında kutsal bir diriliş değil; bitmiş olanı bırakamadığı için anıların içinde nöbet tutan o gölge kalır.",
+    pandora: "Kutu kapandığında meraklı bir çocuk değil; yasak olanın ardındaki gerçeği görmeden rahat edemeyen o açlık kalır.",
+    hephaestus: "Ateş söndüğünde sessiz bir usta değil; takdir edilmediğinde dünyaya sırtını dönüp kendi ocağına kapanan o gurur görünür.",
+    hestia: "Ocak soğuduğunda sakin bir ev sahibi değil; kendi isteğini hep sonraya atıp içeride biriken o sessiz kırgınlık kalır.",
+    herakles: "Zırh düştüğünde yenilmez bir kahraman değil; zayıf görünmeyi ölüm saydığı için nefesini tutan o omuzlar görünür.",
+    nyx: "Gece çöktüğünde gizemli bir örtü değil; kimsenin tam okuyamadığı yerde güvende hisseden o karanlık sığınak kalır.",
+    orpheus: "Şarkı bittiğinde aşık bir ozan değil; kaybetme korkusu yüzünden geriye bakmadan duramayan o tereddüt kalır."
+  };
+
+  const ELEMENT_TONE = {
+    ateş: "Öfken çabuk parlar ama asıl gerçeğin, yenilgiyi kabullenemediğin o ilk saniyede saklıdır.",
+    toprak: "Dışarıdan sarsılmaz görünürsün; ama düzenin bozulduğunda kimseye belli etmeden içten içe kilitlenirsin.",
+    hava: "Her durumu kelimelerle çözersin; oysa en çıplak yüzün, konuşmayı bıraktığın o soğuk mesafede ortaya çıkar.",
+    su: "Herkesin duygusunu taşırsın; ama kırıldığın anı yuttuğunda içeride kimsenin dindiremediği bir gelgit başlar."
+  };
+
+  function getZodiacAndElement(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const [, mStr, dStr] = dateStr.split("-");
+    const m = Number(mStr);
+    const d = Number(dStr);
+
+    let sign = "";
+    if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) sign = "Koç";
+    else if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) sign = "Boğa";
+    else if ((m === 5 && d >= 21) || (m === 6 && d <= 21)) sign = "İkizler";
+    else if ((m === 6 && d >= 22) || (m === 7 && d <= 22)) sign = "Yengeç";
+    else if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) sign = "Aslan";
+    else if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) sign = "Başak";
+    else if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) sign = "Terazi";
+    else if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) sign = "Akrep";
+    else if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) sign = "Yay";
+    else if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) sign = "Oğlak";
+    else if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) sign = "Kova";
+    else sign = "Balık";
+
+    const element =
+      ["Koç", "Aslan", "Yay"].includes(sign) ? "ateş" :
+      ["Boğa", "Başak", "Oğlak"].includes(sign) ? "toprak" :
+      ["İkizler", "Terazi", "Kova"].includes(sign) ? "hava" : "su";
+
+    return { sign, element };
+  }
+
+  function detectCharKey() {
+    const text = (document.body.innerText || "").toLowerCase();
+    for (const k of Object.keys(CHAR_TRUTH)) {
+      if (new RegExp("\\b" + k + "\\b", "i").test(text)) return k;
+    }
+    return null;
+  }
+
+  function syncShadowFace() {
+    const key = detectCharKey();
+    if (!key) return;
+
+    const dateInput = document.querySelector('input[type="date"]');
+    const birth = getZodiacAndElement(dateInput ? dateInput.value : "");
+    const baseTruth = CHAR_TRUTH[key];
+    const birthLine = birth
+      ? ` (${birth.sign} • ${ELEMENT_TONE[birth.element]})`
+      : "";
+    const finalText = baseTruth + birthLine;
+
+    let box = document.getElementById("neriah-shadow-seal");
+    if (!box) {
+      const host = document.querySelector('[class*="card-back"], [class*="back"]') || document.querySelector("main");
+      if (!host) return;
+      box = document.createElement("div");
+      box.id = "neriah-shadow-seal";
+      box.style.cssText = [
+        "margin:14px auto 6px",
+        "padding:12px 14px",
+        "border-radius:12px",
+        "border:1px solid rgba(212,175,55,0.35)",
+        "background:rgba(24,16,48,0.55)",
+        "color:#f6f1e7",
+        "font-size:12.5px",
+        "line-height:1.55",
+        "text-align:left",
+        "box-sizing:border-box"
+      ].join(";");
+      host.appendChild(box);
+    }
+
+    box.innerHTML =
+      '<div style="color:#e7c976;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Gölge Yüzü</div>' +
+      '<div class="neriah-shadow-text" style="opacity:.95;">' + finalText + '</div>';
+  }
+
+  syncShadowFace();
+  new MutationObserver(syncShadowFace).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("load", syncShadowFace);
+  setTimeout(syncShadowFace, 500);
+})();
+</script>
 
 </body>
 </html>
