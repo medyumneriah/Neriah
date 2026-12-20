@@ -729,6 +729,65 @@
     border-radius: 10px !important;
   }
 </style>
+<script>
+(function () {
+  const style = document.createElement("style");
+  style.id = "neriah-hard-override";
+  style.textContent = `
+    html, body, #app, .app, .container, .wrapper, .main, main, section {
+      background-color: transparent !important;
+      overflow-x: hidden !important;
+    }
+
+    /* Ad Soyad kutusu: odaklaninca ve yazinca beyaz olmasin */
+    input, input[type="text"], input[type="search"], input[type="date"], textarea, select,
+    input:focus, input[type="text"]:focus,
+    input:-webkit-autofill, input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus, input:-webkit-autofill:active {
+      background: rgba(25, 16, 52, 0.72) !important;
+      background-color: rgba(25, 16, 52, 0.72) !important;
+      color: #f6f1e7 !important;
+      -webkit-text-fill-color: #f6f1e7 !important;
+      -webkit-box-shadow: 0 0 0 9999px rgba(25, 16, 52, 0.72) inset !important;
+      box-shadow: 0 0 0 9999px rgba(25, 16, 52, 0.72) inset !important;
+      border: 1px solid rgba(212, 175, 55, 0.45) !important;
+    }
+
+    /* Tarih araligini siklastir */
+    input[type="date"], input[type="date"] * {
+      letter-spacing: -0.06em !important;
+      word-spacing: -0.2em !important;
+      font-variant-numeric: tabular-nums !important;
+    }
+
+    /* Kart arkasindaki ust marka yazisini gizle ve saga kaymayi kes */
+    .card-back, [class*="back"] {
+      max-width: 100% !important;
+      box-sizing: border-box !important;
+      overflow-x: hidden !important;
+    }
+    .neriah-hide-back-brand {
+      display: none !important;
+      visibility: hidden !important;
+    }
+  `;
+  document.head.appendChild(style);
+
+  function cleanBackHeader() {
+    const nodes = document.querySelectorAll("div, p, span, header, small");
+    nodes.forEach((el) => {
+      if (el.children.length > 0) return;
+      const txt = (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
+      if (txt.includes("NERİAH") && txt.includes("MİTOLOJİK")) {
+        el.classList.add("neriah-hide-back-brand");
+      }
+    });
+  }
+
+  cleanBackHeader();
+  new MutationObserver(cleanBackHeader).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
 </body>
 </html>
