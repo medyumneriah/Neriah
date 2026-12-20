@@ -1089,6 +1089,23 @@
   setTimeout(mountRitual, 600);
 })();
 </script>
+<script>
+(function () {
+  function forceMount() {
+    const seal = document.getElementById("neriah-shadow-seal");
+    const ritual = document.getElementById("neriah-ritual-box");
+    if (!seal || !ritual) return;
+    if (ritual.previousElementSibling !== seal) {
+      seal.insertAdjacentElement("afterend", ritual);
+    }
+    ritual.style.setProperty("display", "block", "important");
+    ritual.style.setProperty("visibility", "visible", "important");
+    ritual.style.setProperty("opacity", "1", "important");
+  }
+  forceMount();
+  new MutationObserver(forceMount).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
 </body>
 </html>
