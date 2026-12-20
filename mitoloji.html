@@ -17,14 +17,12 @@
       --text-muted: #b7aed1;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
       min-height: 100vh;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-main);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.25), transparent 40%),
-        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.16), transparent 45%),
-        var(--bg-deep);
+      background: transparent !important;
+      overflow-x: hidden !important;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -40,10 +38,11 @@
     }
     .brand {
       font-family: 'Cinzel', serif;
-      letter-spacing: 0.28em;
-      font-size: 0.85rem;
+      letter-spacing: 0.16em;
+      font-size: clamp(11px, 3.1vw, 14px);
       color: var(--gold);
       text-transform: uppercase;
+      white-space: nowrap;
     }
     h1 {
       font-family: 'Cinzel', serif;
@@ -56,53 +55,44 @@
     }
     .form-box {
       width: 100%;
-      background: rgba(20, 15, 36, 0.85);
-      border: 1px solid rgba(212, 175, 55, 0.32);
+      background: rgba(20, 15, 36, 0.72);
+      border: 1px solid rgba(212, 175, 55, 0.34);
       border-radius: 20px;
       padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
     }
     .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
     .field label { font-size: 0.9rem; font-weight: 600; color: var(--gold-soft); }
-    .field input {
+    .field input,
+    .field input:-webkit-autofill,
+    .field input:-webkit-autofill:hover,
+    .field input:-webkit-autofill:focus {
       width: 100%;
       padding: 13px 15px;
       border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(9, 6, 18, 0.88);
-      color: #fff;
+      border: 1px solid rgba(212, 175, 55, 0.38);
+      background: rgba(18, 12, 38, 0.85) !important;
+      color: #f6f1e7 !important;
+      -webkit-text-fill-color: #f6f1e7 !important;
+      -webkit-box-shadow: 0 0 0 9999px rgba(18, 12, 38, 0.88) inset !important;
       font-size: 1rem;
       outline: none;
+      letter-spacing: -0.02em;
     }
     .btn-gold {
       flex: 1;
-      padding: 13px 16px;
+      min-width: 120px;
+      padding: 12px 18px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, #d4af37 0%, #f3d673 50%, #b8860b 100%);
       color: #161006;
       font-weight: 800;
-      font-size: 0.96rem;
+      font-size: 0.92rem;
       cursor: pointer;
       box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
     }
-    .loader {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 36px 20px;
-      text-align: center;
-    }
-    .spinner {
-      width: 50px;
-      height: 50px;
-      border-radius: 50%;
-      border: 3px solid rgba(212, 175, 55, 0.2);
-      border-top-color: var(--gold);
-      animation: spin 1s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
+    .loader { display: none; }
 
     .result-wrap {
       display: none;
@@ -124,11 +114,8 @@
       aspect-ratio: 2 / 3;
       transform-style: preserve-3d;
       transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
-      cursor: pointer;
     }
-    .myth-card-flip.is-flipped {
-      transform: rotateY(180deg);
-    }
+    .myth-card-flip.is-flipped { transform: rotateY(180deg); }
     .card-face {
       position: absolute;
       inset: 0;
@@ -156,17 +143,14 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center;
       display: block;
     }
-    .card-back {
-      transform: rotateY(180deg);
-    }
+    .card-back { transform: rotateY(180deg); }
     .card-back-inner {
       width: 100%;
       height: 100%;
       border-radius: 14px;
-      padding: 16px 16px 18px;
+      padding: 16px;
       background:
         radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.18), transparent 45%),
@@ -174,7 +158,6 @@
       border: 2px solid rgba(212, 175, 55, 0.6);
       display: flex;
       flex-direction: column;
-      justify-content: flex-start;
       gap: 12px;
       overflow-y: auto;
     }
@@ -183,13 +166,6 @@
       border-bottom: 1px solid rgba(212, 175, 55, 0.28);
       padding-bottom: 10px;
       flex-shrink: 0;
-    }
-    .back-brand {
-      font-family: 'Cinzel', serif;
-      font-size: 0.68rem;
-      letter-spacing: 0.16em;
-      color: var(--gold);
-      margin-bottom: 4px;
     }
     .back-name {
       font-family: 'Cinzel', serif;
@@ -207,8 +183,26 @@
       line-height: 1.62;
       color: #f3effc;
       text-align: left;
-      flex: 1;
-      white-space: normal;
+    }
+    .shadow-box {
+      padding: 13px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.42);
+      background: rgba(12, 7, 24, 0.88);
+      text-align: left;
+    }
+    .shadow-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+    .shadow-text {
+      font-size: 0.82rem;
+      line-height: 1.68;
+      color: #f5ecff;
     }
     .actions {
       display: flex;
@@ -222,7 +216,7 @@
       padding: 10px 14px;
       border-radius: 12px;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      background: transparent;
+      background: rgba(20, 15, 36, 0.55);
       color: var(--text-muted);
       font-weight: 600;
       font-size: 0.85rem;
@@ -234,12 +228,111 @@
       color: rgba(183, 174, 209, 0.6);
       text-align: center;
     }
+
+    /* 4.6 sn Sinematik Karakter Akışı */
+    #neriahMythReel {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 18px;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 38%, rgba(56, 34, 108, 0.94), rgba(9, 6, 18, 0.98));
+      backdrop-filter: blur(8px);
+      opacity: 0;
+      transition: opacity 0.45s ease;
+    }
+    #neriahMythReel.is-active { display: flex; opacity: 1; }
+    #neriahMythReel.is-leaving { opacity: 0; }
+    .reel-ring {
+      width: 220px;
+      height: 290px;
+      border-radius: 22px;
+      padding: 2px;
+      background: linear-gradient(145deg, #f7e3a1, rgba(212, 175, 55, 0.16), #d4af37);
+      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.7), 0 0 36px rgba(212, 175, 55, 0.22);
+      animation: reelFloat 1.5s ease-in-out infinite alternate;
+    }
+    .reel-card {
+      width: 100%;
+      height: 100%;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(28, 17, 58, 0.98), rgba(11, 7, 24, 0.99));
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      position: relative;
+    }
+    .reel-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(212, 175, 55, 0.26);
+      pointer-events: none;
+    }
+    .reel-sigil {
+      font-family: 'Cinzel', serif;
+      font-size: 10px;
+      letter-spacing: 0.28em;
+      color: rgba(243, 229, 171, 0.75);
+      margin-bottom: 14px;
+    }
+    .reel-name {
+      font-family: 'Cinzel', serif;
+      font-size: 25px;
+      letter-spacing: 0.16em;
+      color: #f7e3a1;
+      font-weight: 700;
+      animation: reelSlide 0.25s ease;
+    }
+    .reel-sub {
+      margin-top: 10px;
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      color: rgba(248, 245, 255, 0.8);
+      animation: reelSlide 0.25s ease;
+    }
+    .reel-bar {
+      width: 220px;
+      height: 2px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.2);
+      overflow: hidden;
+    }
+    .reel-bar > i {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, #b88b2a, #f7e3a1, #d4af37);
+      transform: translateX(-100%);
+    }
+    #neriahMythReel.is-active .reel-bar > i {
+      animation: reelProgress 4600ms linear forwards;
+    }
+    @keyframes reelFloat {
+      from { transform: translateY(0) scale(0.985); }
+      to { transform: translateY(-6px) scale(1.01); }
+    }
+    @keyframes reelSlide {
+      from { opacity: 0; transform: translateY(10px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes reelProgress {
+      to { transform: translateX(0%); }
+    }
   </style>
 </head>
 <body>
   <div class="container">
     <div id="introHeader" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-      <div class="brand">NERİAH • Spiritüel Rehberlik</div>
+      <div class="brand">NERİAH - Spiritüel Rehberlik Platformu</div>
       <h1>BURCUNA GÖRE HANGİ MİTOLOJİK KARAKTERSİN ?</h1>
     </div>
 
@@ -252,13 +345,10 @@
         <label for="birthDate">Doğum tarihin :</label>
         <input id="birthDate" type="date" required />
       </div>
-      <button type="submit" class="btn-gold">Kartımı Ortaya Çıkar</button>
+      <button type="submit" class="btn-gold">GÖNDER</button>
     </form>
 
-    <div class="loader" id="loader">
-      <div class="spinner"></div>
-      <div style="color: var(--gold-soft); font-weight: 600;">Doğum haritan okunuyor...</div>
-    </div>
+    <div class="loader" id="loader"></div>
 
     <div class="result-wrap" id="resultWrap">
       <div class="card-stage">
@@ -272,11 +362,14 @@
           <div class="card-face card-back">
             <div class="card-back-inner">
               <div class="back-header">
-                <div class="back-brand">NERİAH • HANGİ MİTOLOJİK KARAKTERSİN ?</div>
                 <div class="back-name" id="cName">—</div>
                 <div class="back-zodiac" id="cZodiac">—</div>
               </div>
               <p class="back-story-text" id="cStory">—</p>
+              <div class="shadow-box">
+                <div class="shadow-title">Gölge Yüzü</div>
+                <p class="shadow-text" id="cShadow">—</p>
+              </div>
             </div>
           </div>
         </div>
@@ -292,233 +385,103 @@
     <footer>© 2026 NERİAH • Tüm hakları saklıdır.</footer>
   </div>
 
+  <div id="neriahMythReel" aria-hidden="true">
+    <div class="reel-ring">
+      <div class="reel-card">
+        <div class="reel-sigil">NERİAH • ARŞİV</div>
+        <div class="reel-name" id="reelName">ZEUS</div>
+        <div class="reel-sub" id="reelSub">Gök ve Yıldırım</div>
+      </div>
+    </div>
+    <div class="reel-bar"><i></i></div>
+  </div>
+
   <script>
     const CHARACTERS = [
-      {
-            "name": "Zeus",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./zeus.jpg",
-            "story": "Zeus, Yunan mitolojisinde göklerin mutlak hakimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken Olimpos düzenini kurarken, buna karşılık eski düzenin aşırılıklarıyla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile liderlik ve kararlılık çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Ares",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./ares.jpg",
-            "story": "Ares, Yunan mitolojisinde savaş alanının gözü pek gücü olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken tutkuyu ve cesareti buluştururken, buna karşılık tereddüt ve geri çekilmeyle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile atılganlık ve irade çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Apollon",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./apollo.jpg",
-            "story": "Apollon, Yunan mitolojisinde güneşin, kehanetin ve uyumun tanrısı olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken sanat ve berraklık ararken, buna karşılık ölçüsüzlük ve karanlıkla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile karizma ve netlik çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Artemis",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./artemis.jpg",
-            "story": "Artemis, Yunan mitolojisinde ay ışığının bağımsız okçusu olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken doğanın sınırlarını korurken, buna karşılık esaret ve müdahalelerle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile özgürlük ve odak çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Thor",
-            "origin": "İskandinav",
-            "element": "Ateş",
-            "image": "./thor.jpg",
-            "story": "Thor, İskandinav mitolojisinde gök gürültüsünün koruyucu muhafızı olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken sözünü ve yoldaşlarını savunurken, buna karşılık ihanet ve sinsilikle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile mertlik ve güven çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Demeter",
-            "origin": "Yunan",
-            "element": "Toprak",
-            "image": "./demeter.jpg",
-            "story": "Demeter, Yunan mitolojisinde bereketin ve sabrın kraliçesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken emeği ve hasadı büyütürken, buna karşılık vefasızlık ve acelecilikle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile kalıcılık ve emek çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Athena",
-            "origin": "Yunan",
-            "element": "Toprak",
-            "image": "./athena.jpg",
-            "story": "Athena, Yunan mitolojisinde stratejik aklın ve bilgeliğin simgesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken oyunu kılıç çekmeden çözerken, buna karşılık kontrolsüz öfkeyle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile soğukkanlılık ve analiz çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Persephone",
-            "origin": "Yunan",
-            "element": "Toprak",
-            "image": "./persephone.jpg",
-            "story": "Persephone, Yunan mitolojisinde bahar ile derinliğin dönüşüm kraliçesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken iki dünyanın dengesini kurarken, buna karşılık yüzeysel yargılarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile derinlik ve dönüşüm çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Freyja",
-            "origin": "İskandinav",
-            "element": "Toprak",
-            "image": "./freya.jpg",
-            "story": "Freyja, İskandinav mitolojisinde gururun ve asaletin kraliçesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken kendi değerini korurken, buna karşılık saygısızlık ve pazarlıkla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile seçicilik ve onur çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Hermes",
-            "origin": "Yunan",
-            "element": "Hava",
-            "image": "./hermes.jpg",
-            "story": "Hermes, Yunan mitolojisinde hızın, sözün ve kıvrak zekânın ustası olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken kapıları tek cümleyle açarken, buna karşılık durağanlık ve engellerle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile iletişim ve kıvraklık çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Afrodit",
-            "origin": "Yunan",
-            "element": "Hava",
-            "image": "./aphrodite.jpg",
-            "story": "Afrodit, Yunan mitolojisinde zahmetsiz çekimin ve estetiğin gücü olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken güzelliği ve duyguyu buluştururken, buna karşılık ruhsuz soğuklukla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile manyetizma ve zarafet çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Odin",
-            "origin": "İskandinav",
-            "element": "Hava",
-            "image": "./odin.jpg",
-            "story": "Odin, İskandinav mitolojisinde kadim öngörünün ve bilginin gezgini olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken geleceği satranç gibi okurken, buna karşılık kaotik kırılmalarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile strateji ve sezgi çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Poseidon",
-            "origin": "Yunan",
-            "element": "Su",
-            "image": "./poseidon.jpg",
-            "story": "Poseidon, Yunan mitolojisinde okyanusların derin ve sarsılmaz gücü olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken dalgaların dengesini korurken, buna karşılık sınır ihlalleriyle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile yoğunluk ve kararlılık çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Hades",
-            "origin": "Yunan",
-            "element": "Su",
-            "image": "./hades.jpg",
-            "story": "Hades, Yunan mitolojisinde derinliklerin ağırbaşlı hakimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken sessiz bir adalet kurarken, buna karşılık sahte vaatlerle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile sadakat ve asalet çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Nyx",
-            "origin": "Yunan",
-            "element": "Su",
-            "image": "./nyx.jpg",
-            "story": "Nyx, Yunan mitolojisinde gecenin kadim ve sükûnetli dengesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken sessizlikle ağırlık koyarken, buna karşılık gürültülü kibirle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile içsel güç ve sükûnet çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Anubis",
-            "origin": "Mısır",
-            "element": "Su",
-            "image": "./anubis.jpg",
-            "story": "Anubis, Mısır mitolojisinde hakikatin ve geçişlerin muhafızı olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken kalplerin ağırlığını ölçerken, buna karşılık maskeler ve yalanlarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile hakkaniyet ve sezgi çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "İsis",
-            "origin": "Mısır",
-            "element": "Su",
-            "image": "./isis.jpg",
-            "story": "İsis, Mısır mitolojisinde şifanın ve sarsılmaz bağlılığın kraliçesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken dağılanı yeniden birleştirirken, buna karşılık bölünme ve kırgınlıkla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile koruyuculuk ve bilgelik çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Osiris",
-            "origin": "Mısır",
-            "element": "Toprak",
-            "image": "./osiris.jpg",
-            "story": "Osiris, Mısır mitolojisinde yeniden doğuşun ve düzenin simgesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken karanlıktan aydınlığa çıkarken, buna karşılık çöküş ve unutulmayla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile direnç ve olgunluk çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Hera",
-            "origin": "Yunan",
-            "element": "Hava",
-            "image": "./hera.jpg",
-            "story": "Hera, Yunan mitolojisinde göklerin vakur ve tavizsiz kraliçesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken standartları ayakta tutarken, buna karşılık saygısızlık ve ciddiyetsizlikle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile onur ve sınır çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Hephaestus",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./hephaestus.jpg",
-            "story": "Hephaestus, Yunan mitolojisinde ateşin ve ustalığın mimarı olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken ham maddeyi sanata çevirirken, buna karşılık özensizlik ve aceleyle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile ustalık ve sabır çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Hestia",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./hestia.jpg",
-            "story": "Hestia, Yunan mitolojisinde ocağın ve içsel huzurun bekçisi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken merkezdeki sıcaklığı korurken, buna karşılık dağınıklık ve gürültüyle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile sükûnet ve aidiyet çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Horus",
-            "origin": "Mısır",
-            "element": "Ateş",
-            "image": "./horus.jpg",
-            "story": "Horus, Mısır mitolojisinde göklerin keskin görüşlü şahini olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken haklı mücadeleyi sürdürürken, buna karşılık adaletsizlik ve gölgelerle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile netlik ve hakkaniyet çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Bastet",
-            "origin": "Mısır",
-            "element": "Toprak",
-            "image": "./bastet.jpg",
-            "story": "Bastet, Mısır mitolojisinde zarafetin ve çevik korumanın ruhu olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken ev ve ruh dengesini gözetirken, buna karşılık tehdit ve kaba kuvvetle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile sezgi ve çeviklik çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Loki",
-            "origin": "İskandinav",
-            "element": "Hava",
-            "image": "./loki.jpg",
-            "story": "Loki, İskandinav mitolojisinde dönüşümün ve beklenmedik hamlenin ustası olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken oyunun kurallarını değiştirirken, buna karşılık katı kalıplarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile uyum ve zekâ çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Medusa",
-            "origin": "Yunan",
-            "element": "Su",
-            "image": "./medusa.jpg",
-            "story": "Medusa, Yunan mitolojisinde unutulmaz bakışın ve savunmanın simgesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken kendi alanını mühürlerken, buna karşılık hafife alan bakışlarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile karizma ve koruma çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Achilles",
-            "origin": "Yunan",
-            "element": "Ateş",
-            "image": "./achilles.jpg",
-            "story": "Achilles, Yunan mitolojisinde destanların sönmeyen mücadele ruhu olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken hedefine tavizsiz yürürken, buna karşılık yarım kalan sözlerle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile cesaret ve tutku çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Herakles",
-            "origin": "Yunan",
-            "element": "Toprak",
-            "image": "./herakles.jpg",
-            "story": "Herakles, Yunan mitolojisinde imkânsız sınavların dayanıklı kahramanı olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken ağır yükleri omuzlarken, buna karşılık umutsuzluk ve pes etmeyle amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile dayanıklılık ve azim çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Orpheus",
-            "origin": "Yunan",
-            "element": "Su",
-            "image": "./orpheus.jpg",
-            "story": "Orpheus, Yunan mitolojisinde sanatın ve derin duyguların sesi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken kalplere incelikle dokunurken, buna karşılık duygusuzluk ve kopuşla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile empati ve estetik çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Pandora",
-            "origin": "Yunan",
-            "element": "Hava",
-            "image": "./pandora.jpg",
-            "story": "Pandora, Yunan mitolojisinde merakın ve dönüşümün eşiğindeki ruh olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken yeni çağları başlatırken, buna karşılık kapanmış kapılarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile umut ve keşif çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      },
-      {
-            "name": "Dionysus",
-            "origin": "Yunan",
-            "element": "Su",
-            "image": "./dionysus.jpg",
-            "story": "Dionysus, Yunan mitolojisinde coşkunun ve maskesiz hakikatin tanrısı olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken hayatı en yoğun haliyle yaşarken, buna karşılık yapmacık kurallarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile özgürlük ve yoğunluk çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin."
-      }
-];
+      { name: "Zeus", origin: "Yunan", element: "Ateş", image: "./zeus.jpg", story: "Zeus, Yunan mitolojisinde göklerin mutlak hakimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken Olimpos düzenini kurarken, buna karşılık eski düzenin aşırılıklarıyla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile liderlik ve kararlılık çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor. Aceleci yargılar ya da geçici gürültüler seni yolundan alıkoyamaz; doğru an geldiğinde kendi alanını koruyarak en net kararı veren, sabrı ve gücü aynı çizgide buluşturabilen özel bir duruşa sahipsin." },
+      { name: "Ares", origin: "Yunan", element: "Ateş", image: "./ares.jpg", story: "Ares, Yunan mitolojisinde savaş alanının gözü pek gücü olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Apollon", origin: "Yunan", element: "Ateş", image: "./apollo.jpg", story: "Apollon, Yunan mitolojisinde güneşin, kehanetin ve uyumun tanrısı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Artemis", origin: "Yunan", element: "Ateş", image: "./artemis.jpg", story: "Artemis, Yunan mitolojisinde ay ışığının bağımsız okçusu olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Thor", origin: "İskandinav", element: "Ateş", image: "./thor.jpg", story: "Thor, İskandinav mitolojisinde gök gürültüsünün koruyucu muhafızı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Demeter", origin: "Yunan", element: "Toprak", image: "./demeter.jpg", story: "Demeter, Yunan mitolojisinde bereketin ve sabrın kraliçesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Athena", origin: "Yunan", element: "Toprak", image: "./athena.jpg", story: "Athena, Yunan mitolojisinde stratejik aklın ve bilgeliğin simgesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Persephone", origin: "Yunan", element: "Toprak", image: "./persephone.jpg", story: "Persephone, Yunan mitolojisinde bahar ile derinliğin dönüşüm kraliçesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Freyja", origin: "İskandinav", element: "Toprak", image: "./freya.jpg", story: "Freyja, İskandinav mitolojisinde gururun ve asaletin kraliçesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Hermes", origin: "Yunan", element: "Hava", image: "./hermes.jpg", story: "Hermes, Yunan mitolojisinde hızın, sözün ve kıvrak zekânın ustası olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Afrodit", origin: "Yunan", element: "Hava", image: "./aphrodite.jpg", story: "Afrodit, Yunan mitolojisinde zahmetsiz çekimin ve estetiğin gücü olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Odin", origin: "İskandinav", element: "Hava", image: "./odin.jpg", story: "Odin, İskandinav mitolojisinde kadim öngörünün ve bilginin gezgini olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Poseidon", origin: "Yunan", element: "Su", image: "./poseidon.jpg", story: "Poseidon, Yunan mitolojisinde okyanusların derin ve sarsılmaz gücü olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Hades", origin: "Yunan", element: "Su", image: "./hades.jpg", story: "Hades, Yunan mitolojisinde derinliklerin ağırbaşlı hakimi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Nyx", origin: "Yunan", element: "Su", image: "./nyx.jpg", story: "Nyx, Yunan mitolojisinde gecenin kadim ve sükûnetli dengesi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Anubis", origin: "Mısır", element: "Su", image: "./anubis.jpg", story: "Anubis, Mısır mitolojisinde hakikatin ve geçişlerin muhafızı olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "İsis", origin: "Mısır", element: "Su", image: "./isis.jpg", story: "İsis, Mısır mitolojisinde şifanın ve sarsılmaz bağlılığın kraliçesi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Osiris", origin: "Mısır", element: "Toprak", image: "./osiris.jpg", story: "Osiris, Mısır mitolojisinde yeniden doğuşun ve düzenin simgesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Hera", origin: "Yunan", element: "Hava", image: "./hera.jpg", story: "Hera, Yunan mitolojisinde göklerin vakur ve tavizsiz kraliçesi olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Hephaestus", origin: "Yunan", element: "Ateş", image: "./hephaestus.jpg", story: "Hephaestus, Yunan mitolojisinde ateşin ve ustalığın mimarı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Hestia", origin: "Yunan", element: "Ateş", image: "./hestia.jpg", story: "Hestia, Yunan mitolojisinde ocağın ve içsel huzurun bekçisi olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Horus", origin: "Mısır", element: "Ateş", image: "./horus.jpg", story: "Horus, Mısır mitolojisinde göklerin keskin görüşlü şahini olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Bastet", origin: "Mısır", element: "Toprak", image: "./bastet.jpg", story: "Bastet, Mısır mitolojisinde zarafetin ve çevik korumanın ruhu olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Loki", origin: "İskandinav", element: "Hava", image: "./loki.jpg", story: "Loki, İskandinav mitolojisinde dönüşümün ve beklenmedik hamlenin ustası olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Medusa", origin: "Yunan", element: "Su", image: "./medusa.jpg", story: "Medusa, Yunan mitolojisinde unutulmaz bakışın ve savunmanın simgesi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Achilles", origin: "Yunan", element: "Ateş", image: "./achilles.jpg", story: "Achilles, Yunan mitolojisinde destanların sönmeyen mücadele ruhu olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Herakles", origin: "Yunan", element: "Toprak", image: "./herakles.jpg", story: "Herakles, Yunan mitolojisinde imkânsız sınavların dayanıklı kahramanı olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Orpheus", origin: "Yunan", element: "Su", image: "./orpheus.jpg", story: "Orpheus, Yunan mitolojisinde sanatın ve derin duyguların sesi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Pandora", origin: "Yunan", element: "Hava", image: "./pandora.jpg", story: "Pandora, Yunan mitolojisinde merakın ve dönüşümün eşiğindeki ruh olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Dionysus", origin: "Yunan", element: "Su", image: "./dionysus.jpg", story: "Dionysus, Yunan mitolojisinde coşkunun ve maskesiz hakikatin tanrısı olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." }
+    ];
+
+    const REEL_ITEMS = [
+      { name: "ZEUS", sub: "Gök ve Yıldırım" },
+      { name: "LOKİ", sub: "Dönüşüm ve Gölge" },
+      { name: "ODİN", sub: "Bilgelik ve Kuzgun" },
+      { name: "HERA", sub: "Taht ve Yemin" },
+      { name: "HERMES", sub: "Eşik ve Sınır" },
+      { name: "MEDUSA", sub: "Taşlaşan Bakış" },
+      { name: "HORUS", sub: "Güneş ve Adalet" },
+      { name: "İSİS", sub: "Gizli Mühür" },
+      { name: "OSİRİS", sub: "Yeniden Doğuş" },
+      { name: "PANDORA", sub: "Açılan Sandık" },
+      { name: "HEPHAESTUS", sub: "Kor ve Örs" },
+      { name: "HESTİA", sub: "Sönmeyen Ocak" },
+      { name: "HERAKLES", sub: "Ağır Sınav" },
+      { name: "NYX", sub: "Gece Örtüsü" },
+      { name: "ORPHEUS", sub: "Geriye Bakış" }
+    ];
+
+    const SHADOW_CORES = {
+      Loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi.",
+      Zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun. Yüzleşmekten kaçtığın gerçek şu: Çevrendekileri koruduğunu sanırken aslında kendi kontrol alanını kaybetmekten çekiniyorsun.",
+      Odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu. Asıl korkun karanlıkta kalmak değil; ne yaparsan yap kontrol edemeyeceğin bir duygunun seni savunmasız bırakması.",
+      Medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman. En çok korktuğun şey yeniden güvenip aynı yerden kırılmak.",
+      Nyx: "Gece çöktüğünde kimsenin tam okuyamadığı yerde güvende hisseden o karanlık sığınak senin gerçek refleksin. Sessizliğini bir kalkan gibi kullanıyor, ama içten içe gerçekten tanınmamaktan korkuyorsun."
+    };
+
+    const ELEMENT_SHADOW = {
+      Ateş: "Öfken yükseldiğinde karşındakini değil, aslında kendi içinde bastırdığın hayal kırıklığını yakıyorsun; yenilgiyi kabullenemediğin ilk saniye gerçek yüzünü ele veriyor.",
+      Toprak: "Dışarıdan ne kadar sakin görünürsen görün, düzenin sarsıldığında kimseye belli etmeden kilitleniyor ve bırakman gereken yükleri elinde tutarak kendini tüketiyorsun.",
+      Hava: "Her şeyi mantığa oturtarak duygusal yaralardan kaçıyorsun; oysa en ürpertici yanın, konuşmayı kestiğin ve birini zihninden tamamen sildiğin o buz gibi sessizlik.",
+      Su: "Başkalarının duygularını taşırken kendi kırgınlığını içine gömüyorsun; taştığında kimsenin beklemediği kadar keskin ve geri dönüşsüz bir mesafe koyuyorsun."
+    };
+
+    const MODALITY_SHADOW = {
+      Öncü: "Her şeyi başlatma ve yön verme arzun yüksek; ama kontrolün elinden çıktığı anlarda içten içe büyük bir huzursuzluk duyuyorsun.",
+      Sabit: "Alıştığın düzeni ve inandığın insanları korumakta çok dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni yıpratıyor.",
+      Değişken: "Her duruma uyum sağlayabilmen büyük bir güç olsa da, net bir sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
+    };
 
     const ZODIACS = [
-      { name: "Oğlak", element: "Toprak", start: [12,22], end: [1,19] },
-      { name: "Kova", element: "Hava", start: [1,20], end: [2,18] },
-      { name: "Balık", element: "Su", start: [2,19], end: [3,20] },
-      { name: "Koç", element: "Ateş", start: [3,21], end: [4,19] },
-      { name: "Boğa", element: "Toprak", start: [4,20], end: [5,20] },
-      { name: "İkizler", element: "Hava", start: [5,21], end: [6,20] },
-      { name: "Yengeç", element: "Su", start: [6,21], end: [7,22] },
-      { name: "Aslan", element: "Ateş", start: [7,23], end: [8,22] },
-      { name: "Başak", element: "Toprak", start: [8,23], end: [9,22] },
-      { name: "Terazi", element: "Hava", start: [9,23], end: [10,22] },
-      { name: "Akrep", element: "Su", start: [10,23], end: [11,21] },
-      { name: "Yay", element: "Ateş", start: [11,22], end: [12,21] }
+      { name: "Oğlak", element: "Toprak", modality: "Sabit", start: [12,22], end: [1,19] },
+      { name: "Kova", element: "Hava", modality: "Sabit", start: [1,20], end: [2,18] },
+      { name: "Balık", element: "Su", modality: "Değişken", start: [2,19], end: [3,20] },
+      { name: "Koç", element: "Ateş", modality: "Öncü", start: [3,21], end: [4,19] },
+      { name: "Boğa", element: "Toprak", modality: "Sabit", start: [4,20], end: [5,20] },
+      { name: "İkizler", element: "Hava", modality: "Değişken", start: [5,21], end: [6,20] },
+      { name: "Yengeç", element: "Su", modality: "Öncü", start: [6,21], end: [7,22] },
+      { name: "Aslan", element: "Ateş", modality: "Sabit", start: [7,23], end: [8,22] },
+      { name: "Başak", element: "Toprak", modality: "Değişken", start: [8,23], end: [9,22] },
+      { name: "Terazi", element: "Hava", modality: "Öncü", start: [9,23], end: [10,22] },
+      { name: "Akrep", element: "Su", modality: "Sabit", start: [10,23], end: [11,21] },
+      { name: "Yay", element: "Ateş", modality: "Değişken", start: [11,22], end: [12,21] }
     ];
 
     function getZodiac(month, day) {
@@ -534,12 +497,8 @@
     }
 
     function formatTitleCaseTR(name) {
-      return name
-        .toLocaleLowerCase("tr-TR")
-        .split(/\s+/)
-        .filter(Boolean)
-        .map(part => part.charAt(0).toLocaleUpperCase("tr-TR") + part.slice(1))
-        .join(" ");
+      return name.toLocaleLowerCase("tr-TR").split(/\s+/).filter(Boolean)
+        .map(p => p.charAt(0).toLocaleUpperCase("tr-TR") + p.slice(1)).join(" ");
     }
 
     function hashString(str) {
@@ -551,26 +510,80 @@
       return Math.abs(h);
     }
 
-    let currentCharacterName = "";
-    const introHeader = document.getElementById("introHeader");
-    const form = document.getElementById("mythForm");
-    const loader = document.getElementById("loader");
-    const resultWrap = document.getElementById("resultWrap");
-    const mythCard = document.getElementById("mythCard");
-    const flipBtn = document.getElementById("flipBtn");
+    function buildShadowAnalysis(fullName, birthDate, zodiac, char) {
+      const year = Number((birthDate || "").split("-")[0]) || 1996;
+      const saturnCycle = year % 29;
+      const core = SHADOW_CORES[char.name] ||
+        `Masken düştüğünde ${char.name} arketipinin ardında sakladığın o çıplak refleks ortaya çıkıyor: ${char.origin} mitinin ağırlığı altında kimseye göstermediğin bir kırılganlık ve onaylanma açlığı taşıyorsun.`;
+      const cycleNote = saturnCycle < 10
+        ? "Doğum yılının taşıdığı erken eşik gerilimi, seni başkalarının beklentilerini kendi sınırlarının önüne koymaya itiyor."
+        : "Doğum yılının taşıdığı geç olgunlaşan gerilim, kırıldığın anlarda bile dışarıya tek parça görünme zorunluluğunu besliyor.";
 
-    function toggleFlip() {
-      const flipped = mythCard.classList.toggle("is-flipped");
-      flipBtn.textContent = flipped ? "Kartın Önüne Dön" : "Kartın Arkasına Bak";
-      if (currentCharacterName) {
-        document.getElementById("cName").textContent = currentCharacterName;
+      return `${fullName}, aynaya baktığında gördüğün suret değil asıl mesele; yüzleşmekten en çok kaçtığın an, kimsenin seni kurtarmaya gelmeyeceğini fark ettiğin o ilk saniye. ${core} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]} ${cycleNote}`;
+    }
+
+    async function resolveShadowText(payload, fallbackText) {
+      const endpoint = window.NERIAH_SHADOW_AI_ENDPOINT;
+      if (!endpoint) return fallbackText;
+      try {
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+        if (!res.ok) return fallbackText;
+        const data = await res.json();
+        return (data && data.shadowText) ? String(data.shadowText) : fallbackText;
+      } catch {
+        return fallbackText;
       }
     }
 
-    flipBtn.addEventListener("click", toggleFlip);
-    mythCard.addEventListener("click", toggleFlip);
+    const introHeader = document.getElementById("introHeader");
+    const form = document.getElementById("mythForm");
+    const resultWrap = document.getElementById("resultWrap");
+    const mythCard = document.getElementById("mythCard");
+    const flipBtn = document.getElementById("flipBtn");
+    const reel = document.getElementById("neriahMythReel");
+    const reelName = document.getElementById("reelName");
+    const reelSub = document.getElementById("reelSub");
+    let currentCharacterName = "";
 
-    form.addEventListener("submit", (e) => {
+    flipBtn.addEventListener("click", () => {
+      const flipped = mythCard.classList.toggle("is-flipped");
+      flipBtn.textContent = flipped ? "Kartın Önüne Dön" : "Kartın Arkasına Bak";
+    });
+
+    function playMythReel(onDone) {
+      let idx = 0;
+      reelName.textContent = REEL_ITEMS[0].name;
+      reelSub.textContent = REEL_ITEMS[0].sub;
+      reel.classList.remove("is-leaving");
+      reel.classList.add("is-active");
+
+      const interval = setInterval(() => {
+        idx = (idx + 1) % REEL_ITEMS.length;
+        const item = REEL_ITEMS[idx];
+        reelName.style.animation = "none";
+        reelSub.style.animation = "none";
+        void reelName.offsetWidth;
+        reelName.textContent = item.name;
+        reelSub.textContent = item.sub;
+        reelName.style.animation = "reelSlide 0.24s ease";
+        reelSub.style.animation = "reelSlide 0.24s ease";
+      }, 295);
+
+      setTimeout(() => {
+        clearInterval(interval);
+        reel.classList.add("is-leaving");
+        setTimeout(() => {
+          reel.classList.remove("is-active", "is-leaving");
+          onDone();
+        }, 450);
+      }, 4600);
+    }
+
+    form.addEventListener("submit", async (e) => {
       e.preventDefault();
       const rawName = document.getElementById("fullName").value.trim();
       const fullName = formatTitleCaseTR(rawName);
@@ -579,22 +592,31 @@
 
       const [, m, d] = birthVal.split("-").map(Number);
       const zodiac = getZodiac(m, d);
+      const pool = CHARACTERS.filter(c => c.element === zodiac.element);
+      const seed = hashString(`${rawName.toLocaleLowerCase("tr-TR")}|${birthVal}`);
+      const char = pool[seed % pool.length];
+
+      const fallbackShadow = buildShadowAnalysis(fullName, birthVal, zodiac, char);
+      const shadowPromise = resolveShadowText({
+        fullName,
+        birthDate: birthVal,
+        zodiac: zodiac.name,
+        element: zodiac.element,
+        modality: zodiac.modality,
+        character: char.name
+      }, fallbackShadow);
 
       form.style.display = "none";
-      loader.style.display = "flex";
       resultWrap.style.display = "none";
       mythCard.classList.remove("is-flipped");
       flipBtn.textContent = "Kartın Arkasına Bak";
 
-      setTimeout(() => {
-        const pool = CHARACTERS.filter(c => c.element === zodiac.element);
-        const seed = hashString(`${rawName.toLocaleLowerCase("tr-TR")}|${birthVal}`);
-        const char = pool[seed % pool.length];
-
+      playMythReel(async () => {
         currentCharacterName = char.name;
         document.getElementById("cName").textContent = char.name;
         document.getElementById("cZodiac").textContent = `${zodiac.name} • ${char.element} Elementi`;
         document.getElementById("cStory").textContent = char.story.replaceAll("{name_user}", fullName);
+        document.getElementById("cShadow").textContent = await shadowPromise;
 
         const imgEl = document.getElementById("cImg");
         const baseName = char.image.replace("./", "");
@@ -609,9 +631,8 @@
         imgEl.src = char.image;
 
         introHeader.style.display = "none";
-        loader.style.display = "none";
         resultWrap.style.display = "flex";
-      }, 900);
+      });
     });
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
@@ -646,941 +667,5 @@
       form.style.display = "block";
     });
   </script>
-  <style>
-  html, body {
-    background: transparent !important;
-    background-color: transparent !important;
-  }
-  .card, .box, .panel, .container, .wrapper, .myth-card, .myth-box,
-  form, section, main, [class*="card"], [class*="box"], [class*="panel"] {
-    background: rgba(24, 16, 48, 0.42) !important;
-    border-color: rgba(212, 175, 55, 0.28) !important;
-    box-shadow: none !important;
-  }
-  .brand, .brand-sub, .subtitle, .header-sub, .logo-sub,
-  [class*="brand"], [class*="subtitle"] {
-    white-space: nowrap !important;
-    font-size: clamp(11px, 3.1vw, 15px) !important;
-  }
-  input, input[type="text"], input[type="date"], textarea, select {
-    background: rgba(255, 255, 255, 0.07) !important;
-    color: #f6f1e7 !important;
-    border: 1px solid rgba(212, 175, 55, 0.35) !important;
-  }
-  button[type="submit"], .btn, .submit-btn, [class*="btn"] {
-    width: auto !important;
-    min-width: 118px !important;
-    padding: 9px 20px !important;
-    font-size: 13px !important;
-    border-radius: 10px !important;
-  }
-</style>
-<script>
-  (function () {
-    const brandEl = Array.from(document.querySelectorAll("p, span, div, h1, h2, h3, small, a")).find((el) => {
-      if (el.children.length > 0) return false;
-      const t = (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
-      return t.includes("NERİAH") && (t.includes("REHBERLİK") || t.includes("SPİRİTÜEL"));
-    });
-    if (brandEl) {
-      brandEl.textContent = "NERİAH - Spiritüel Rehberlik Platformu";
-      brandEl.style.whiteSpace = "nowrap";
-    }
-    const btn = Array.from(document.querySelectorAll("button, input[type='submit'], a[role='button']")).find((b) =>
-      /kartımı\s*ortaya\s*çıkar/i.test((b.textContent || b.value || "").trim())
-    );
-    if (btn) {
-      if (btn.tagName === "INPUT") btn.value = "GÖNDER";
-      else btn.textContent = "GÖNDER";
-    }
-  })();
-</script>
-<style id="neriah-fix">
-  html, body {
-    background: transparent !important;
-    overflow-x: hidden !important;
-  }
-  input, input[type="text"], input[type="date"], textarea, select,
-  input:-webkit-autofill, input:-webkit-autofill:focus {
-    background: rgba(255, 255, 255, 0.07) !important;
-    color: #f6f1e7 !important;
-    -webkit-text-fill-color: #f6f1e7 !important;
-    -webkit-box-shadow: 0 0 0 1000px rgba(24, 16, 48, 0.85) inset !important;
-    box-shadow: 0 0 0 1000px rgba(24, 16, 48, 0.85) inset !important;
-    border: 1px solid rgba(212, 175, 55, 0.35) !important;
-  }
-  input[type="date"] {
-    letter-spacing: -0.05em !important;
-  }
-  [class*="back"] [class*="brand"],
-  [class*="card-back"] p:first-child {
-    display: none !important;
-  }
-  .card, .box, .panel, .container, .wrapper, [class*="card"] {
-    max-width: 100% !important;
-    margin-inline: auto !important;
-    box-sizing: border-box !important;
-  }
-  button[type="submit"], .btn, [class*="btn"] {
-    width: auto !important;
-    min-width: 118px !important;
-    padding: 9px 20px !important;
-    font-size: 13px !important;
-    border-radius: 10px !important;
-  }
-</style>
-<script>
-(function () {
-  const style = document.createElement("style");
-  style.id = "neriah-hard-override";
-  style.textContent = `
-    html, body, #app, .app, .container, .wrapper, .main, main, section {
-      background-color: transparent !important;
-      overflow-x: hidden !important;
-    }
-
-    /* Ad Soyad kutusu: odaklaninca ve yazinca beyaz olmasin */
-    input, input[type="text"], input[type="search"], input[type="date"], textarea, select,
-    input:focus, input[type="text"]:focus,
-    input:-webkit-autofill, input:-webkit-autofill:hover,
-    input:-webkit-autofill:focus, input:-webkit-autofill:active {
-      background: rgba(25, 16, 52, 0.72) !important;
-      background-color: rgba(25, 16, 52, 0.72) !important;
-      color: #f6f1e7 !important;
-      -webkit-text-fill-color: #f6f1e7 !important;
-      -webkit-box-shadow: 0 0 0 9999px rgba(25, 16, 52, 0.72) inset !important;
-      box-shadow: 0 0 0 9999px rgba(25, 16, 52, 0.72) inset !important;
-      border: 1px solid rgba(212, 175, 55, 0.45) !important;
-    }
-
-    /* Tarih araligini siklastir */
-    input[type="date"], input[type="date"] * {
-      letter-spacing: -0.06em !important;
-      word-spacing: -0.2em !important;
-      font-variant-numeric: tabular-nums !important;
-    }
-
-    /* Kart arkasindaki ust marka yazisini gizle ve saga kaymayi kes */
-    .card-back, [class*="back"] {
-      max-width: 100% !important;
-      box-sizing: border-box !important;
-      overflow-x: hidden !important;
-    }
-    .neriah-hide-back-brand {
-      display: none !important;
-      visibility: hidden !important;
-    }
-  `;
-  document.head.appendChild(style);
-
-  function cleanBackHeader() {
-    const nodes = document.querySelectorAll("div, p, span, header, small");
-    nodes.forEach((el) => {
-      if (el.children.length > 0) return;
-      const txt = (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
-      if (txt.includes("NERİAH") && txt.includes("MİTOLOJİK")) {
-        el.classList.add("neriah-hide-back-brand");
-      }
-    });
-  }
-
-  cleanBackHeader();
-  new MutationObserver(cleanBackHeader).observe(document.body, { childList: true, subtree: true });
-})();
-</script>
-<script>
-(function () {
-  const SHADOW_MAP = {
-    loki: "Kontrolü kaybetmekten çekindiğinde oyun kurucu değil, her şeyi yakan bir kıvılcıma dönüşürsün.",
-    zeus: "Gücün sorgulandığında koruyucu olmak yerine duvar ören ve mesafe koyan bir otoriteye çekilirsin.",
-    odin: "Her şeyi bilme ve öngörme isteğin büyüdüğünde, hissetmekten ve ana teslim olmaktan uzaklaşırsın.",
-    hera: "Sadakat beklentin kırıldığında şefkatin sertleşir;affetmek yerine sessiz bir mesafe kurarsın.",
-    hermes: "Aynı yerde kalma korkusu arttığında, derinleşmek yerine yön değiştirip kaçmayı seçersin.",
-    medusa: "İncinmekten yorulduğunda kalbini kapatır, yaklaşan herkese önce soğuk bir duvar gösterirsin.",
-    horus: "Haklı olduğunu bildiğinde sabrını kaybeder, zamanı beklemek yerine hemen hüküm vermek istersin.",
-    isis: "Başkalarını iyileştirmeye odaklandığında kendi eksiklerini görmezden gelip içten içe yorulursun.",
-    osiris: "Bitişleri kabullenmekte zorlandığında eski olanı bırakmak yerine kendi içinde yeniden yaşatırsın.",
-    pandora: "Merakın sınır tanımadığında, cevabını bilmek istemediğin kapıları bile aralamaktan geri durmazsın.",
-    hephaestus: "Anlaşılmadığını hissettiğinde içine kapanır, sessizce uzaklaşarak kendi dünyana çekilirsin.",
-    hestia: "Huzurunu korumak uğruna söylemen gereken gerçekleri erteler, yükü tek başına taşırsın.",
-    herakles: "Güçlü görünme zorunluluğu ağırlaştığında, yardım istemeyi yenilgi sanıp kendini tüketirsin.",
-    nyx: "Duygularını derinlerde sakladığında kimse seni tam göremez; bu gizem bazen yalnızlığa dönüşür.",
-    orpheus: "Geçmişe dönüp bakma isteğin ağır bastığında, önünde duran yeni ihtimalleri elinden kaçırırsın."
-  };
-
-  function hashSeed(str) {
-    let h = 0;
-    for (let i = 0; i < str.length; i++) {
-      h = (h * 31 + str.charCodeAt(i)) % 100000;
-    }
-    return h;
-  }
-
-  function getCardCharacterKey() {
-    const text = (document.body.innerText || "").toLowerCase();
-    for (const key of Object.keys(SHADOW_MAP)) {
-      if (new RegExp("\\b" + key + "\\b", "i").test(text)) return key;
-    }
-    return null;
-  }
-
-  function getInputValues() {
-    const nameInput = document.querySelector('input[type="text"], input[name*="name" i], input[placeholder*="ad" i]');
-    const dateInput = document.querySelector('input[type="date"]');
-    return {
-      name: (nameInput && nameInput.value ? nameInput.value.trim() : "Neriah"),
-      date: (dateInput && dateInput.value ? dateInput.value.trim() : "0000-00-00")
-    };
-  }
-
-  function getElementsPair(seed) {
-    const pairs = [
-      ["Hava", "Ateş"],
-      ["Su", "Toprak"],
-      ["Ateş", "Hava"],
-      ["Toprak", "Su"],
-      ["Hava", "Su"],
-      ["Ateş", "Toprak"]
-    ];
-    const pair = pairs[seed % pairs.length];
-    const first = 58 + (seed % 21); // %58 - %78
-    return { a: pair[0], av: first, b: pair[1], bv: 100 - first };
-  }
-
-  function renderExtraBox() {
-    const key = getCardCharacterKey();
-    if (!key) return;
-
-    const back =
-      document.querySelector('[class*="card-back"], [class*="back"] .content, [class*="back"]') ||
-      document.querySelector("main");
-    if (!back) return;
-    if (document.getElementById("neriah-shadow-seal")) return;
-
-    const { name, date } = getInputValues();
-    const seed = hashSeed((name + "|" + date + "|" + key).toLowerCase());
-    const sealCode = "NR-" + String(100 + (seed % 900));
-    const el = getElementsPair(seed);
-    const shadowText = SHADOW_MAP[key];
-
-    const box = document.createElement("div");
-    box.id = "neriah-shadow-seal";
-    box.style.cssText = [
-      "margin:14px auto 6px",
-      "padding:12px 14px",
-      "border-radius:12px",
-      "border:1px solid rgba(212,175,55,0.35)",
-      "background:rgba(24,16,48,0.55)",
-      "color:#f6f1e7",
-      "font-size:12.5px",
-      "line-height:1.5",
-      "text-align:left",
-      "max-width:100%",
-      "box-sizing:border-box"
-    ].join(";");
-
-    box.innerHTML =
-      '<div style="color:#e7c976;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Gölge Yüzü</div>' +
-      '<div style="margin-bottom:10px;opacity:.92;">' + shadowText + '</div>' +
-      '<div style="display:flex;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(212,175,55,0.22);font-size:11.5px;color:#e7c976;">' +
-      '<span>Mühür: <strong>' + sealCode + '</strong></span>' +
-      '<span>' + el.a + ' %' + el.av + ' • ' + el.b + ' %' + el.bv + '</span>' +
-      '</div>';
-
-    back.appendChild(box);
-  }
-
-  new MutationObserver(renderExtraBox).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("load", renderExtraBox);
-  setTimeout(renderExtraBox, 500);
-})();
-</script>
-<script>
-(function () {
-  function removeSealFooter() {
-    const box = document.getElementById("neriah-shadow-seal");
-    if (!box) return;
-    const rows = box.querySelectorAll("div");
-    rows.forEach((row) => {
-      const t = (row.textContent || "").trim();
-      if (t.includes("Mühür:") || /%\d+/.test(t)) {
-        row.remove();
-      }
-    });
-  }
-  removeSealFooter();
-  new MutationObserver(removeSealFooter).observe(document.body, { childList: true, subtree: true });
-})();
-</script>
-<script>
-(function () {
-  function cleanShadowSeal() {
-    const box = document.getElementById("neriah-shadow-seal");
-    if (!box) return;
-    box.querySelectorAll("div, span").forEach((el) => {
-      const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
-      if (txt.includes("Mühür:") || txt.includes("Ateş %") || txt.includes("Hava %") || txt.includes("Su %") || txt.includes("Toprak %")) {
-        el.style.setProperty("display", "none", "important");
-        el.style.setProperty("border", "none", "important");
-        el.style.setProperty("padding", "0", "important");
-        el.style.setProperty("margin", "0", "important");
-      }
-    });
-  }
-  cleanShadowSeal();
-  new MutationObserver(cleanShadowSeal).observe(document.body, { childList: true, subtree: true });
-})();
-</script>
-<script>
-(function () {
-  const DATA = {
-    loki: {
-      rival: "Hestia",
-      dilemma: "Sır mı saklarsın, yalanı mı ortaya çıkarırsın?",
-      optA: "Sırrı tutarsın; bedelini tek başına ödesen bile oyunun hakimiyeti sende kalır.",
-      optB: "Perdeyi yırtarsın; herkes dağılır ama sen ilk kez nefes alırsın.",
-      note: "Herkesin senden beklediği kişi olmak, senin hikayen değil."
-    },
-    zeus: {
-      rival: "Prometheus",
-      dilemma: "Tahtı mı korursun, ateşi mi paylaşırsın?",
-      optA: "Sınırları sertleştirirsin; düzen kalır ama etrafın sessizleşir.",
-      optB: "Gücün bir kısmını devredersin; sarsılırsın ama efsaneye dönüşürsün.",
-      note: "Yüksekte durmak kolaydır; asıl sınav aşağıdakini duymaktır."
-    },
-    odin: {
-      rival: "Dionysos",
-      dilemma: "Cevabı mı ararsın, sarhoşluğu mu seçersin?",
-      optA: "Hesabı büyütürsün; her şeyi bilirsin ama hiçbir şeye dokunamazsın.",
-      optB: "Planı bırakırsın; ilk kez kontrolsüz bir gerçeğe çarparsın.",
-      note: "Her ihtimali ölçmek, yaşamayı ertelemenin en şık yoludur."
-    },
-    hera: {
-      rival: "Artemis",
-      dilemma: "Bağı mı savunursun, kendi alanını mı?",
-      optA: "Sözü tutarsın; ama içeride kırılan şeyi kimseye göstermezsin.",
-      optB: "Kapıyı açarsın; yara görünür ama yükün yarısı iner.",
-      note: "Sadakat, kendini unutup başkasına kefil olmak değildir."
-    },
-    hermes: {
-      rival: "Kronos",
-      dilemma: "Yeni yola mı çıkarsın, eski izi mi tamamlarsın?",
-      optA: "Yön değiştirirsin; kaçtığın şeyin gölgesi bir sonraki durakta bekler.",
-      optB: "Durup yüzleşirsin; hızın azalır ama yönün netleşir.",
-      note: "Her kapıdan geçebilmek, içeride kalmayı bildiğin anlamına gelmez."
-    }
-  };
-
-  const FALLBACK = {
-    rival: "Satürn / Gölge",
-    dilemma: "Kontrolü mü tutarsın, akışı mı bırakırsın?",
-    optA: "Duvarı kalınlaştırırsın; güvende kalırsın ama kimse yaklaşamaz.",
-    optB: "Çatlağı kabul edersin; ilk an ürkütür ama ışık içeri girer.",
-    note: "Kırıldığın yerden değil, yeniden kurduğun yerden tanınırsın."
-  };
-
-  function detectChar() {
-    const t = (document.body.innerText || "").toLowerCase();
-    for (const k of Object.keys(DATA)) {
-      if (new RegExp("\\b" + k + "\\b", "i").test(t)) return k;
-    }
-    return null;
-  }
-
-  function mountRitual() {
-    const key = detectChar();
-    if (!key && !document.getElementById("neriah-shadow-seal")) return;
-    if (document.getElementById("neriah-ritual-box")) return;
-
-    const host =
-      document.getElementById("neriah-shadow-seal")?.parentElement ||
-      document.querySelector('[class*="card-back"], [class*="back"]');
-    if (!host) return;
-
-    const charKey = key || "default";
-    const info = DATA[key] || FALLBACK;
-    const storageKey = "neriah_letter_" + charKey;
-    const savedLetter = localStorage.getItem(storageKey) || "";
-
-    const box = document.createElement("div");
-    box.id = "neriah-ritual-box";
-    box.style.cssText = [
-      "margin:12px auto 8px",
-      "padding:14px",
-      "border-radius:12px",
-      "border:1px solid rgba(212,175,55,0.35)",
-      "background:rgba(18,12,38,0.68)",
-      "color:#f6f1e7",
-      "font-size:12.5px",
-      "line-height:1.5",
-      "text-align:left",
-      "box-sizing:border-box"
-    ].join(";");
-
-    box.innerHTML =
-      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#e7c976;font-size:11.5px;">' +
-      '<span>ÇARPIŞMA ARKETİPİ</span>' +
-      '<strong>' + info.rival + '</strong>' +
-      '</div>' +
-
-      '<div style="padding-top:10px;border-top:1px solid rgba(212,175,55,0.2);">' +
-      '<div style="color:#e7c976;font-size:11px;letter-spacing:.06em;margin-bottom:6px;">KIRILMA ANI</div>' +
-      '<div style="margin-bottom:8px;">' + info.dilemma + '</div>' +
-      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
-      '<button type="button" data-pick="A" style="flex:1;min-width:110px;padding:7px 10px;border-radius:8px;border:1px solid rgba(212,175,55,0.45);background:rgba(212,175,55,0.12);color:#f6e7b2;font-size:12px;cursor:pointer;">1. Seçenek</button>' +
-      '<button type="button" data-pick="B" style="flex:1;min-width:110px;padding:7px 10px;border-radius:8px;border:1px solid rgba(212,175,55,0.45);background:rgba(212,175,55,0.12);color:#f6e7b2;font-size:12px;cursor:pointer;">2. Seçenek</button>' +
-      '</div>' +
-      '<div id="neriah-dilemma-out" style="font-size:12px;color:#e8dfd0;min-height:18px;"></div>' +
-      '</div>' +
-
-      '<div style="padding-top:10px;margin-top:10px;border-top:1px solid rgba(212,175,55,0.2);">' +
-      '<button type="button" id="neriah-secret-btn" style="background:none;border:none;padding:0;color:#e7c976;font-size:11.5px;text-decoration:underline;cursor:pointer;">Gizli Dipnotu Aç</button>' +
-      '<div id="neriah-secret-txt" style="display:none;margin-top:6px;font-style:italic;color:#f6e7b2;">' + info.note + '</div>' +
-      '</div>' +
-
-      '<div style="padding-top:10px;margin-top:10px;border-top:1px solid rgba(212,175,55,0.2);">' +
-      '<div style="color:#e7c976;font-size:11px;letter-spacing:.06em;margin-bottom:6px;">KADER MEKTUBU (BU CİHAZDA SAKLANIR)</div>' +
-      '<textarea id="neriah-letter-input" rows="2" placeholder="Kendine tek cümlelik bir not bırak..." style="width:100%;box-sizing:border-box;border-radius:8px;padding:8px;font-size:12px;resize:vertical;">' + savedLetter + '</textarea>' +
-      '<div style="display:flex;gap:8px;margin-top:8px;">' +
-      '<button type="button" id="neriah-save-letter" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(212,175,55,0.5);background:rgba(212,175,55,0.16);color:#f6e7b2;font-size:11.5px;cursor:pointer;">Kaydet</button>' +
-      '<button type="button" id="neriah-copy-letter" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(212,175,55,0.3);background:transparent;color:#e8dfd0;font-size:11.5px;cursor:pointer;">Kopyala</button>' +
-      '</div>' +
-      '</div>';
-
-    host.appendChild(box);
-
-    const out = box.querySelector("#neriah-dilemma-out");
-    box.querySelectorAll("[data-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        out.textContent = btn.dataset.pick === "A" ? info.optA : info.optB;
-      });
-    });
-
-    const secretBtn = box.querySelector("#neriah-secret-btn");
-    const secretTxt = box.querySelector("#neriah-secret-txt");
-    secretBtn.addEventListener("click", () => {
-      const open = secretTxt.style.display === "block";
-      secretTxt.style.display = open ? "none" : "block";
-      secretBtn.textContent = open ? "Gizli Dipnotu Aç" : "Gizli Dipnotu Gizle";
-    });
-
-    const ta = box.querySelector("#neriah-letter-input");
-    const saveBtn = box.querySelector("#neriah-save-letter");
-    const copyBtn = box.querySelector("#neriah-copy-letter");
-
-    saveBtn.addEventListener("click", () => {
-      localStorage.setItem(storageKey, ta.value.trim());
-      saveBtn.textContent = "Kaydedildi";
-      setTimeout(() => { saveBtn.textContent = "Kaydet"; }, 1200);
-    });
-
-    copyBtn.addEventListener("click", () => {
-      const payload = (ta.value.trim() || info.note) + " — " + info.note;
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(payload).catch(() => {});
-      }
-      copyBtn.textContent = "Kopyalandı";
-      setTimeout(() => { copyBtn.textContent = "Kopyala"; }, 1200);
-    });
-  }
-
-  new MutationObserver(mountRitual).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("load", mountRitual);
-  setTimeout(mountRitual, 600);
-})();
-</script>
-<script>
-(function () {
-  function forceMount() {
-    const seal = document.getElementById("neriah-shadow-seal");
-    const ritual = document.getElementById("neriah-ritual-box");
-    if (!seal || !ritual) return;
-    if (ritual.previousElementSibling !== seal) {
-      seal.insertAdjacentElement("afterend", ritual);
-    }
-    ritual.style.setProperty("display", "block", "important");
-    ritual.style.setProperty("visibility", "visible", "important");
-    ritual.style.setProperty("opacity", "1", "important");
-  }
-  forceMount();
-  new MutationObserver(forceMount).observe(document.body, { childList: true, subtree: true });
-})();
-</script>
-<script>
-(function () {
-  const CHAR_TRUTH = {
-    loki: "Masken düştüğünde kimseyi kırmayan biri değil; herkesin oyununu önceden çözüp tek başına masadan kalkan o soğuk zihin görünür.",
-    zeus: "Gürültü dindiğinde geriye hükmeden bir kral değil; onaylanmadığında içeride tek başına kalan o kırılgan gurur kalır.",
-    odin: "Bilgelik perdesi kalktığında her şeyi gören biri değil; yakınlaşmaktan korktuğu için mesafeyi kutsayan o yalnız göz görünür.",
-    hera: "Sözler sustuğunda yalnızca vakur bir duruş değil; ihanet ihtimalini daha yaşanmadan koklayan o tetikte bekleyiş çıkar.",
-    hermes: "Hız kesildiğinde neşeli bir yolcu değil; bağlanmanın ağırlığında kök salamadığı için kapıyı aralık bırakan o gölge kalır.",
-    medusa: "Taş kesen bakışın ardında canavar değil; dokunulduğunda paramparça olmamak için kendini zırha ören o yaralı benlik vardır.",
-    horus: "Adalet terazisi indiği an sert bir yargıç değil; hakkını teslim edemediği için öfkesini asalete gizleyen o iç ses duyulur.",
-    isis: "Şifa dağıtan eller çekildiğinde fedakâr bir kurtarıcı değil; kendi yarasını kimseye açamayan o yorgun ağırlık kalır.",
-    osiris: "Kapanış tamamlandığında kutsal bir diriliş değil; bitmiş olanı bırakamadığı için anıların içinde nöbet tutan o gölge kalır.",
-    pandora: "Kutu kapandığında meraklı bir çocuk değil; yasak olanın ardındaki gerçeği görmeden rahat edemeyen o açlık kalır.",
-    hephaestus: "Ateş söndüğünde sessiz bir usta değil; takdir edilmediğinde dünyaya sırtını dönüp kendi ocağına kapanan o gurur görünür.",
-    hestia: "Ocak soğuduğunda sakin bir ev sahibi değil; kendi isteğini hep sonraya atıp içeride biriken o sessiz kırgınlık kalır.",
-    herakles: "Zırh düştüğünde yenilmez bir kahraman değil; zayıf görünmeyi ölüm saydığı için nefesini tutan o omuzlar görünür.",
-    nyx: "Gece çöktüğünde gizemli bir örtü değil; kimsenin tam okuyamadığı yerde güvende hisseden o karanlık sığınak kalır.",
-    orpheus: "Şarkı bittiğinde aşık bir ozan değil; kaybetme korkusu yüzünden geriye bakmadan duramayan o tereddüt kalır."
-  };
-
-  const ELEMENT_TONE = {
-    ateş: "Öfken çabuk parlar ama asıl gerçeğin, yenilgiyi kabullenemediğin o ilk saniyede saklıdır.",
-    toprak: "Dışarıdan sarsılmaz görünürsün; ama düzenin bozulduğunda kimseye belli etmeden içten içe kilitlenirsin.",
-    hava: "Her durumu kelimelerle çözersin; oysa en çıplak yüzün, konuşmayı bıraktığın o soğuk mesafede ortaya çıkar.",
-    su: "Herkesin duygusunu taşırsın; ama kırıldığın anı yuttuğunda içeride kimsenin dindiremediği bir gelgit başlar."
-  };
-
-  function getZodiacAndElement(dateStr) {
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
-    const [, mStr, dStr] = dateStr.split("-");
-    const m = Number(mStr);
-    const d = Number(dStr);
-
-    let sign = "";
-    if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) sign = "Koç";
-    else if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) sign = "Boğa";
-    else if ((m === 5 && d >= 21) || (m === 6 && d <= 21)) sign = "İkizler";
-    else if ((m === 6 && d >= 22) || (m === 7 && d <= 22)) sign = "Yengeç";
-    else if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) sign = "Aslan";
-    else if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) sign = "Başak";
-    else if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) sign = "Terazi";
-    else if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) sign = "Akrep";
-    else if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) sign = "Yay";
-    else if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) sign = "Oğlak";
-    else if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) sign = "Kova";
-    else sign = "Balık";
-
-    const element =
-      ["Koç", "Aslan", "Yay"].includes(sign) ? "ateş" :
-      ["Boğa", "Başak", "Oğlak"].includes(sign) ? "toprak" :
-      ["İkizler", "Terazi", "Kova"].includes(sign) ? "hava" : "su";
-
-    return { sign, element };
-  }
-
-  function detectCharKey() {
-    const text = (document.body.innerText || "").toLowerCase();
-    for (const k of Object.keys(CHAR_TRUTH)) {
-      if (new RegExp("\\b" + k + "\\b", "i").test(text)) return k;
-    }
-    return null;
-  }
-
-  function syncShadowFace() {
-    const key = detectCharKey();
-    if (!key) return;
-
-    const dateInput = document.querySelector('input[type="date"]');
-    const birth = getZodiacAndElement(dateInput ? dateInput.value : "");
-    const baseTruth = CHAR_TRUTH[key];
-    const birthLine = birth
-      ? ` (${birth.sign} • ${ELEMENT_TONE[birth.element]})`
-      : "";
-    const finalText = baseTruth + birthLine;
-
-    let box = document.getElementById("neriah-shadow-seal");
-    if (!box) {
-      const host = document.querySelector('[class*="card-back"], [class*="back"]') || document.querySelector("main");
-      if (!host) return;
-      box = document.createElement("div");
-      box.id = "neriah-shadow-seal";
-      box.style.cssText = [
-        "margin:14px auto 6px",
-        "padding:12px 14px",
-        "border-radius:12px",
-        "border:1px solid rgba(212,175,55,0.35)",
-        "background:rgba(24,16,48,0.55)",
-        "color:#f6f1e7",
-        "font-size:12.5px",
-        "line-height:1.55",
-        "text-align:left",
-        "box-sizing:border-box"
-      ].join(";");
-      host.appendChild(box);
-    }
-
-    box.innerHTML =
-      '<div style="color:#e7c976;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Gölge Yüzü</div>' +
-      '<div class="neriah-shadow-text" style="opacity:.95;">' + finalText + '</div>';
-  }
-
-  syncShadowFace();
-  new MutationObserver(syncShadowFace).observe(document.body, { childList: true, subtree: true });
-  window.addEventListener("load", syncShadowFace);
-  setTimeout(syncShadowFace, 500);
-})();
-</script>
-<script>
-(function () {
-  /* 1. Kart arkasindaki bos alana veya kutu disina tiklaninca donmeyi engelle */
-  function lockCardFlip(e) {
-    const back = e.target.closest('[class*="card-back"], [class*="back"]');
-    if (!back) return;
-
-    const btn = e.target.closest("button, a, input, textarea, select");
-    if (btn) {
-      const label = (btn.textContent || btn.value || "").toLowerCase();
-      // Sadece gercek dondurme butonlarina izin ver
-      if (label.includes("önüne dön") || label.includes("yeniden bak") || label.includes("paylaş")) {
-        return;
-      }
-      e.stopPropagation();
-      return;
-    }
-    // Kartin arkasindaki yazi, kutu veya bos alana dokununca ust katmana tiklama gitmesin
-    e.stopPropagation();
-  }
-  document.addEventListener("click", lockCardFlip, true);
-
-  /* 2. Kader Mektubu bolumunu tamamen kaldir */
-  function removeFateLetter() {
-    const ritual = document.getElementById("neriah-ritual-box");
-    if (!ritual) return;
-    const sections = ritual.querySelectorAll("div");
-    sections.forEach((sec) => {
-      if (sec.textContent && sec.textContent.toUpperCase().includes("KADER MEKTUBU")) {
-        sec.remove();
-      }
-    });
-  }
-
-  /* 3. Daha uzun, kisisel, yuzlesme odakli ve burc/element/yil analizli Golge Yuzu */
-  const SHADOW_DEEP = {
-    loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi. Güldüğün anlarda bile içten içe çıkış kapısını kolluyorsun, çünkü güvenmek sana her zaman savunmasız kalmak gibi geldi.",
-    zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun. Yüzleşmekten kaçtığın gerçek şu: Çevrendekileri koruduğunu sanırken aslında kendi kontrol alanını kaybetmekten çekiniyorsun. Sessizlik çöktüğünde ve kimse sana ihtiyaç duymadığında, o büyük otoritenin altında kalan kırılgan benlikle baş başa kalmak seni içten içe ürkütüyor.",
-    odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu. Asıl korkun karanlıkta kalmak değil; ne yaparsan yap kontrol edemeyeceğin bir duygunun seni savunmasız bırakması. İnsanlara ne kadar yaklaşırsan o kadar çok şey kaybedeceğine inandığın için mesafeyi kutsallaştırıyor, sonra da kimse seni gerçekten anlamıyor diye sessizce içine kapanıyorsun.",
-    hera: "Sözlerine ve sadakatine değer veren biri gibi görünürken, en derinde terk edilme ya da ikinci planda bırakılma ihtimalini daha yaşanmadan kafanda büyütüyorsun. Yüzleşmek istemediğin yanın şu: Bağları koruma arzunun altında derin bir sahiplenme ve kırgınlık birikiyor. Affettiğini söylediğin anlarda bile zihninin bir köşesi o hesabı kapatmıyor ve sessiz bir mesafe kurarak kendini korumaya alıyorsun.",
-    hermes: "Hızlı düşünen, her ortama uyan ve hiçbir yere takılı kalmayan bir enerji taşıyorsun; ama bu hareketliliğin arkasında kök salmaktan ve bir yerde sıkışıp kalmaktan duyduğun derin bir korku var. Gerçek yüzün hız kesildiğinde ortaya çıkıyor: Bir ilişki, bir şehir ya da bir duygu ağırlaştığında kaçmayı özgürlük sanıyorsun. Asıl kaçtığın şey ise durduğunda karşına çıkacak olan kendi iç boşluğun.",
-    medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman. En çok korktuğun şey yeniden güvenip aynı yerden kırılmak. Bu yüzden kimse sana tam yaklaşamadan önce soğuk bir duvar örüyor, sonra da o duvarın arkasında neden yalnız kaldığını kendine sormaktan kaçıyorsun.",
-    horus: "Adalet, doğruluk ve netlik arayışının arkasında, haksızlığa uğramanın yarattığı o eski öfkeyi hâlâ bırakamamış olman yatıyor. Her şeyi siyah-beyaz görmek seni güvende hissettiriyor; ama gri alanlarda beklemek ve belirsizliğe katlanmak seni içten içe tüketiyor. Yüzleşmekten kaçtığın taraf, bazen haklı olmaya duyduğun ihtiyacın huzurundan daha ağır basması.",
-    isis: "Başkalarını iyileştirmeye, toparlamaya ve yüklerini taşımaya o kadar alışmışsın ki kendi yaralarını görmezden gelmeyi erdem sanıyorsun. Asıl korkun ise hiçbir şeye yaramamak ve sevilmek için birilerini kurtarmak zorunda olmamak. Herkese yetişmeye çalışırken kendi içinde biriken yorgunluğu saklıyor, yardım istemeyi hâlâ bir zayıflık gibi görüyorsun."
-  };
-
-  const ELEMENT_SHADOW = {
-    ateş: "Öfken yükseldiğinde karşındakini değil, aslında kendi içinde bastırdığın hayal kırıklığını yakıyorsun. Yenilgiyi ya da ikinci sırada kalmayı kabullenemediğin o ilk an, gerçek refleksinin en çıplak hâlidir.",
-    toprak: "Dışarıdan ne kadar sakin ve mantıklı görünürsen görün, düzenin sarsıldığında kimseye belli etmeden içten içe kilitleniyorsun. Bırakman gereken şeyleri elinde tutmaya devam etmek seni yavaşça tüketiyor.",
-    hava: "Her şeyi mantığa oturtarak ve kelimelerle açıklayarak duygusal yaralardan kaçıyorsun. Oysa en ürpertici yanın, konuşmayı kestiğin ve birini zihninden tamamen sildiğin o buz gibi sessizliktir.",
-    su: "Başkalarının duygularını sünger gibi çekerken kendi öfkeni ve kırgınlığını içine gömüyorsun. Taştığında kimsenin beklemediği kadar keskin ve geri dönüşsüz bir mesafe koyabiliyorsun."
-  };
-
-  const MODALITY_SHADOW = {
-    Öncü: "Her şeyi başlatma ve yön verme arzun yüksek; ama kontrolün elinden çıktığı anlarda içten içe büyük bir huzursuzluk duyuyorsun.",
-    Sabit: "Alıştığın düzeni ve inandığın insanları korumakta çok dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni gereğinden fazla yıpratıyor.",
-    Değişken: "Her duruma uyum sağlayabilmen büyük bir güç olsa da, net bir sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
-  };
-
-  function analyzeBirthChart(dateStr) {
-    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
-    const [yStr, mStr, dStr] = dateStr.split("-");
-    const m = Number(mStr), d = Number(dStr), y = Number(yStr);
-
-    let sign = "Balık";
-    if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) sign = "Koç";
-    else if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) sign = "Boğa";
-    else if ((m === 5 && d >= 21) || (m === 6 && d <= 21)) sign = "İkizler";
-    else if ((m === 6 && d >= 22) || (m === 7 && d <= 22)) sign = "Yengeç";
-    else if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) sign = "Aslan";
-    else if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) sign = "Başak";
-    else if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) sign = "Terazi";
-    else if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) sign = "Akrep";
-    else if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) sign = "Yay";
-    else if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) sign = "Oğlak";
-    else if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) sign = "Kova";
-
-    const element =
-      ["Koç", "Aslan", "Yay"].includes(sign) ? "ateş" :
-      ["Boğa", "Başak", "Oğlak"].includes(sign) ? "toprak" :
-      ["İkizler", "Terazi", "Kova"].includes(sign) ? "hava" : "su";
-
-    const modality =
-      ["Koç", "Yengeç", "Terazi", "Oğlak"].includes(sign) ? "Öncü" :
-      ["Boğa", "Aslan", "Akrep", "Kova"].includes(sign) ? "Sabit" : "Değişken";
-
-    return { sign, element, modality, year: y };
-  }
-
-  function updateShadowBox() {
-    const box = document.getElementById("neriah-shadow-seal");
-    if (!box) return;
-
-    const text = (document.body.innerText || "").toLowerCase();
-    let charKey = "loki";
-    for (const k of Object.keys(SHADOW_DEEP)) {
-      if (new RegExp("\\b" + k + "\\b", "i").test(text)) {
-        charKey = k;
-        break;
-      }
-    }
-
-    const nameInput = document.querySelector('input[type="text"], input[name*="name" i], input[placeholder*="ad" i]');
-    const dateInput = document.querySelector('input[type="date"]');
-    const userName = nameInput && nameInput.value ? nameInput.value.trim() : "";
-    const birth = analyzeBirthChart(dateInput ? dateInput.value : "");
-
-    const intro = userName ? `${userName}, maske düştüğünde ortaya çıkan yüzün kolay kolay kimseye gösterilmez. ` : "";
-    const core = SHADOW_DEEP[charKey] || SHADOW_DEEP.loki;
-    const birthPart = birth
-      ? ` Doğum haritandaki ${birth.sign} vurgusu (${birth.modality} • ${birth.element.toUpperCase()} elementi) bunu daha da keskinleştiriyor: ${ELEMENT_SHADOW[birth.element]} ${MODALITY_SHADOW[birth.modality]}`
-      : "";
-
-    box.innerHTML =
-      '<div style="color:#e7c976;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">GÖLGE YÜZÜ</div>' +
-      '<div style="opacity:.95;line-height:1.65;">' + intro + core + birthPart + '</div>';
-  }
-
-  function runAll() {
-    removeFateLetter();
-    updateShadowBox();
-  }
-
-  runAll();
-  new MutationObserver(runAll).observe(document.body, { childList: true, subtree: true });
-})();
-</script>
-<script>
-(function () {
-  const CHARS = [
-    { name: "ZEUS", sub: "Gök ve Yıldırım" },
-    { name: "LOKİ", sub: "Dönüşüm ve Gölge" },
-    { name: "ODİN", sub: "Bilgelik ve Kuzgun" },
-    { name: "HERA", sub: "Taht ve Yemin" },
-    { name: "HERMES", sub: "Eşik ve Sınır" },
-    { name: "MEDUSA", sub: "Taşlaşan Bakış" },
-    { name: "HORUS", sub: "Güneş ve Adalet" },
-    { name: "İSİS", sub: "Gizli Mühür" },
-    { name: "OSİRİS", sub: "Yeniden Doğuş" },
-    { name: "PANDORA", sub: "Açılan Sandık" },
-    { name: "HEPHAESTUS", sub: "Kor ve Örs" },
-    { name: "HESTİA", sub: "Sönmeyen Ocak" },
-    { name: "HERAKLES", sub: "Ağır Sınav" },
-    { name: "NYX", sub: "Gece Örtüsü" },
-    { name: "ORPHEUS", sub: "Geriye Bakış" }
-  ];
-
-  const DURATION_MS = 4600;
-  let activeOverlay = null;
-  let cycleTimer = null;
-  let endTimer = null;
-  let isAnimating = false;
-
-  const style = document.createElement("style");
-  style.id = "neriah-myth-reel-style";
-  style.textContent = `
-    .neriah-hide-loading-txt {
-      color: transparent !important;
-      font-size: 0 !important;
-      line-height: 0 !important;
-      user-select: none !important;
-    }
-    #neriah-myth-reel {
-      position: fixed;
-      inset: 0;
-      z-index: 99999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 18px;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 38%, rgba(56, 34, 108, 0.92), rgba(11, 7, 24, 0.97));
-      backdrop-filter: blur(8px);
-      pointer-events: all;
-      opacity: 1;
-      transition: opacity 0.45s ease;
-    }
-    #neriah-myth-reel.is-leaving {
-      opacity: 0;
-      pointer-events: none;
-    }
-    .neriah-reel-ring {
-      position: relative;
-      width: 210px;
-      height: 270px;
-      border-radius: 20px;
-      padding: 2px;
-      background: linear-gradient(145deg, rgba(235, 200, 105, 0.85), rgba(212, 175, 55, 0.12), rgba(235, 200, 105, 0.65));
-      box-shadow: 0 22px 60px rgba(0, 0, 0, 0.65), 0 0 32px rgba(212, 175, 55, 0.18);
-      animation: neriahFloat 1.5s ease-in-out infinite alternate;
-    }
-    .neriah-reel-card {
-      width: 100%;
-      height: 100%;
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(27, 16, 56, 0.98), rgba(12, 8, 26, 0.99));
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      box-sizing: border-box;
-      position: relative;
-      overflow: hidden;
-    }
-    .neriah-reel-card::before {
-      content: "";
-      position: absolute;
-      inset: 10px;
-      border-radius: 13px;
-      border: 1px solid rgba(212, 175, 55, 0.25);
-      pointer-events: none;
-    }
-    .neriah-reel-sigil {
-      font-size: 10px;
-      letter-spacing: 0.26em;
-      color: rgba(231, 201, 118, 0.72);
-      margin-bottom: 14px;
-    }
-    .neriah-reel-name {
-      font-size: 26px;
-      letter-spacing: 0.18em;
-      color: #f5df9c;
-      font-weight: 600;
-      animation: neriahSlideIn 0.26s ease;
-    }
-    .neriah-reel-sub {
-      margin-top: 10px;
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      color: rgba(246, 241, 231, 0.78);
-      animation: neriahSlideIn 0.26s ease;
-    }
-    .neriah-reel-bar {
-      width: 210px;
-      height: 2px;
-      border-radius: 999px;
-      background: rgba(212, 175, 55, 0.2);
-      overflow: hidden;
-    }
-    .neriah-reel-bar > i {
-      display: block;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, #b88b2a, #f7e3a1, #d4af37);
-      transform: translateX(-100%);
-      animation: neriahBar ${DURATION_MS}ms linear forwards;
-    }
-    @keyframes neriahFloat {
-      from { transform: translateY(0px) scale(0.985); }
-      to { transform: translateY(-6px) scale(1.01); }
-    }
-    @keyframes neriahSlideIn {
-      from { opacity: 0; transform: translateY(10px) scale(0.95); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes neriahBar {
-      to { transform: translateX(0%); }
-    }
-  `;
-  document.head.appendChild(style);
-
-  function hideBirthChartText() {
-    document.querySelectorAll("p, span, div, h1, h2, h3, h4, small, label").forEach((el) => {
-      if (el.closest("#neriah-myth-reel")) return;
-      if (el.children.length > 0) return;
-      const t = (el.textContent || "").replace(/\s+/g, " ").trim().toLowerCase();
-      if (t.includes("doğum haritan") || t.includes("doğum haritası")) {
-        el.classList.add("neriah-hide-loading-txt");
-      }
-    });
-  }
-
-  function hasLoadingState() {
-    const t = (document.body.innerText || "").toLowerCase();
-    if (t.includes("doğum haritan") || t.includes("doğum haritası")) return true;
-    const spinner = document.querySelector('[class*="spinner"], [class*="loader"], [class*="loading"]');
-    if (!spinner || spinner.closest("#neriah-myth-reel")) return false;
-    const rect = spinner.getBoundingClientRect();
-    return rect.width > 12 && rect.height > 12 && rect.top < window.innerHeight;
-  }
-
-  function hasCardResult() {
-    const back = document.querySelector('[class*="card-back"], .card-back, [class*="result-card"]');
-    if (!back) return false;
-    const rect = back.getBoundingClientRect();
-    return rect.width > 120 && rect.height > 160;
-  }
-
-  function startReel() {
-    if (isAnimating || activeOverlay) return;
-    isAnimating = true;
-
-    const overlay = document.createElement("div");
-    overlay.id = "neriah-myth-reel";
-    overlay.innerHTML = `
-      <div class="neriah-reel-ring">
-        <div class="neriah-reel-card">
-          <div class="neriah-reel-sigil">NERİAH • ARŞİV</div>
-          <div class="neriah-reel-name" id="neriah-reel-name">ZEUS</div>
-          <div class="neriah-reel-sub" id="neriah-reel-sub">Gök ve Yıldırım</div>
-        </div>
-      </div>
-      <div class="neriah-reel-bar"><i></i></div>
-    `;
-    document.body.appendChild(overlay);
-    activeOverlay = overlay;
-
-    let idx = 0;
-    const nameEl = overlay.querySelector("#neriah-reel-name");
-    const subEl = overlay.querySelector("#neriah-reel-sub");
-
-    cycleTimer = setInterval(() => {
-      idx = (idx + 1) % CHARS.length;
-      const item = CHARS[idx];
-      nameEl.style.animation = "none";
-      subEl.style.animation = "none";
-      void nameEl.offsetWidth;
-      nameEl.textContent = item.name;
-      subEl.textContent = item.sub;
-      nameEl.style.animation = "neriahSlideIn 0.24s ease";
-      subEl.style.animation = "neriahSlideIn 0.24s ease";
-    }, 290);
-
-    endTimer = setTimeout(() => {
-      finishReel();
-    }, DURATION_MS);
-  }
-
-  function finishReel() {
-    clearInterval(cycleTimer);
-    clearTimeout(endTimer);
-    if (!activeOverlay) {
-      isAnimating = false;
-      return;
-    }
-    const el = activeOverlay;
-    activeOverlay = null;
-    el.classList.add("is-leaving");
-    setTimeout(() => {
-      el.remove();
-      isAnimating = false;
-    }, 480);
-  }
-
-  function tick() {
-    hideBirthChartText();
-    if (hasLoadingState() && !hasCardResult()) {
-      startReel();
-    } else if (hasCardResult() && activeOverlay && !isAnimating) {
-      finishReel();
-    }
-  }
-
-  tick();
-  new MutationObserver(tick).observe(document.body, { childList: true, subtree: true, characterData: true });
-  document.addEventListener("click", (e) => {
-    const btn = e.target.closest("button, input[type='submit']");
-    if (!btn) return;
-    const label = (btn.textContent || btn.value || "").toLowerCase();
-    if (label.includes("gönder") || label.includes("ortaya") || label.includes("yeniden")) {
-      setTimeout(tick, 120);
-    }
-  }, true);
-})();
-</script>
-
 </body>
 </html>
