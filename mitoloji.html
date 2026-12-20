@@ -1213,6 +1213,133 @@
   setTimeout(syncShadowFace, 500);
 })();
 </script>
+<script>
+(function () {
+  /* 1. Kart arkasindaki bos alana veya kutu disina tiklaninca donmeyi engelle */
+  function lockCardFlip(e) {
+    const back = e.target.closest('[class*="card-back"], [class*="back"]');
+    if (!back) return;
+
+    const btn = e.target.closest("button, a, input, textarea, select");
+    if (btn) {
+      const label = (btn.textContent || btn.value || "").toLowerCase();
+      // Sadece gercek dondurme butonlarina izin ver
+      if (label.includes("önüne dön") || label.includes("yeniden bak") || label.includes("paylaş")) {
+        return;
+      }
+      e.stopPropagation();
+      return;
+    }
+    // Kartin arkasindaki yazi, kutu veya bos alana dokununca ust katmana tiklama gitmesin
+    e.stopPropagation();
+  }
+  document.addEventListener("click", lockCardFlip, true);
+
+  /* 2. Kader Mektubu bolumunu tamamen kaldir */
+  function removeFateLetter() {
+    const ritual = document.getElementById("neriah-ritual-box");
+    if (!ritual) return;
+    const sections = ritual.querySelectorAll("div");
+    sections.forEach((sec) => {
+      if (sec.textContent && sec.textContent.toUpperCase().includes("KADER MEKTUBU")) {
+        sec.remove();
+      }
+    });
+  }
+
+  /* 3. Daha uzun, kisisel, yuzlesme odakli ve burc/element/yil analizli Golge Yuzu */
+  const SHADOW_DEEP = {
+    loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi. Güldüğün anlarda bile içten içe çıkış kapısını kolluyorsun, çünkü güvenmek sana her zaman savunmasız kalmak gibi geldi.",
+    zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun. Yüzleşmekten kaçtığın gerçek şu: Çevrendekileri koruduğunu sanırken aslında kendi kontrol alanını kaybetmekten çekiniyorsun. Sessizlik çöktüğünde ve kimse sana ihtiyaç duymadığında, o büyük otoritenin altında kalan kırılgan benlikle baş başa kalmak seni içten içe ürkütüyor.",
+    odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu. Asıl korkun karanlıkta kalmak değil; ne yaparsan yap kontrol edemeyeceğin bir duygunun seni savunmasız bırakması. İnsanlara ne kadar yaklaşırsan o kadar çok şey kaybedeceğine inandığın için mesafeyi kutsallaştırıyor, sonra da kimse seni gerçekten anlamıyor diye sessizce içine kapanıyorsun.",
+    hera: "Sözlerine ve sadakatine değer veren biri gibi görünürken, en derinde terk edilme ya da ikinci planda bırakılma ihtimalini daha yaşanmadan kafanda büyütüyorsun. Yüzleşmek istemediğin yanın şu: Bağları koruma arzunun altında derin bir sahiplenme ve kırgınlık birikiyor. Affettiğini söylediğin anlarda bile zihninin bir köşesi o hesabı kapatmıyor ve sessiz bir mesafe kurarak kendini korumaya alıyorsun.",
+    hermes: "Hızlı düşünen, her ortama uyan ve hiçbir yere takılı kalmayan bir enerji taşıyorsun; ama bu hareketliliğin arkasında kök salmaktan ve bir yerde sıkışıp kalmaktan duyduğun derin bir korku var. Gerçek yüzün hız kesildiğinde ortaya çıkıyor: Bir ilişki, bir şehir ya da bir duygu ağırlaştığında kaçmayı özgürlük sanıyorsun. Asıl kaçtığın şey ise durduğunda karşına çıkacak olan kendi iç boşluğun.",
+    medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman. En çok korktuğun şey yeniden güvenip aynı yerden kırılmak. Bu yüzden kimse sana tam yaklaşamadan önce soğuk bir duvar örüyor, sonra da o duvarın arkasında neden yalnız kaldığını kendine sormaktan kaçıyorsun.",
+    horus: "Adalet, doğruluk ve netlik arayışının arkasında, haksızlığa uğramanın yarattığı o eski öfkeyi hâlâ bırakamamış olman yatıyor. Her şeyi siyah-beyaz görmek seni güvende hissettiriyor; ama gri alanlarda beklemek ve belirsizliğe katlanmak seni içten içe tüketiyor. Yüzleşmekten kaçtığın taraf, bazen haklı olmaya duyduğun ihtiyacın huzurundan daha ağır basması.",
+    isis: "Başkalarını iyileştirmeye, toparlamaya ve yüklerini taşımaya o kadar alışmışsın ki kendi yaralarını görmezden gelmeyi erdem sanıyorsun. Asıl korkun ise hiçbir şeye yaramamak ve sevilmek için birilerini kurtarmak zorunda olmamak. Herkese yetişmeye çalışırken kendi içinde biriken yorgunluğu saklıyor, yardım istemeyi hâlâ bir zayıflık gibi görüyorsun."
+  };
+
+  const ELEMENT_SHADOW = {
+    ateş: "Öfken yükseldiğinde karşındakini değil, aslında kendi içinde bastırdığın hayal kırıklığını yakıyorsun. Yenilgiyi ya da ikinci sırada kalmayı kabullenemediğin o ilk an, gerçek refleksinin en çıplak hâlidir.",
+    toprak: "Dışarıdan ne kadar sakin ve mantıklı görünürsen görün, düzenin sarsıldığında kimseye belli etmeden içten içe kilitleniyorsun. Bırakman gereken şeyleri elinde tutmaya devam etmek seni yavaşça tüketiyor.",
+    hava: "Her şeyi mantığa oturtarak ve kelimelerle açıklayarak duygusal yaralardan kaçıyorsun. Oysa en ürpertici yanın, konuşmayı kestiğin ve birini zihninden tamamen sildiğin o buz gibi sessizliktir.",
+    su: "Başkalarının duygularını sünger gibi çekerken kendi öfkeni ve kırgınlığını içine gömüyorsun. Taştığında kimsenin beklemediği kadar keskin ve geri dönüşsüz bir mesafe koyabiliyorsun."
+  };
+
+  const MODALITY_SHADOW = {
+    Öncü: "Her şeyi başlatma ve yön verme arzun yüksek; ama kontrolün elinden çıktığı anlarda içten içe büyük bir huzursuzluk duyuyorsun.",
+    Sabit: "Alıştığın düzeni ve inandığın insanları korumakta çok dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni gereğinden fazla yıpratıyor.",
+    Değişken: "Her duruma uyum sağlayabilmen büyük bir güç olsa da, net bir sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
+  };
+
+  function analyzeBirthChart(dateStr) {
+    if (!dateStr || !/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return null;
+    const [yStr, mStr, dStr] = dateStr.split("-");
+    const m = Number(mStr), d = Number(dStr), y = Number(yStr);
+
+    let sign = "Balık";
+    if ((m === 3 && d >= 21) || (m === 4 && d <= 19)) sign = "Koç";
+    else if ((m === 4 && d >= 20) || (m === 5 && d <= 20)) sign = "Boğa";
+    else if ((m === 5 && d >= 21) || (m === 6 && d <= 21)) sign = "İkizler";
+    else if ((m === 6 && d >= 22) || (m === 7 && d <= 22)) sign = "Yengeç";
+    else if ((m === 7 && d >= 23) || (m === 8 && d <= 22)) sign = "Aslan";
+    else if ((m === 8 && d >= 23) || (m === 9 && d <= 22)) sign = "Başak";
+    else if ((m === 9 && d >= 23) || (m === 10 && d <= 22)) sign = "Terazi";
+    else if ((m === 10 && d >= 23) || (m === 11 && d <= 21)) sign = "Akrep";
+    else if ((m === 11 && d >= 22) || (m === 12 && d <= 21)) sign = "Yay";
+    else if ((m === 12 && d >= 22) || (m === 1 && d <= 19)) sign = "Oğlak";
+    else if ((m === 1 && d >= 20) || (m === 2 && d <= 18)) sign = "Kova";
+
+    const element =
+      ["Koç", "Aslan", "Yay"].includes(sign) ? "ateş" :
+      ["Boğa", "Başak", "Oğlak"].includes(sign) ? "toprak" :
+      ["İkizler", "Terazi", "Kova"].includes(sign) ? "hava" : "su";
+
+    const modality =
+      ["Koç", "Yengeç", "Terazi", "Oğlak"].includes(sign) ? "Öncü" :
+      ["Boğa", "Aslan", "Akrep", "Kova"].includes(sign) ? "Sabit" : "Değişken";
+
+    return { sign, element, modality, year: y };
+  }
+
+  function updateShadowBox() {
+    const box = document.getElementById("neriah-shadow-seal");
+    if (!box) return;
+
+    const text = (document.body.innerText || "").toLowerCase();
+    let charKey = "loki";
+    for (const k of Object.keys(SHADOW_DEEP)) {
+      if (new RegExp("\\b" + k + "\\b", "i").test(text)) {
+        charKey = k;
+        break;
+      }
+    }
+
+    const nameInput = document.querySelector('input[type="text"], input[name*="name" i], input[placeholder*="ad" i]');
+    const dateInput = document.querySelector('input[type="date"]');
+    const userName = nameInput && nameInput.value ? nameInput.value.trim() : "";
+    const birth = analyzeBirthChart(dateInput ? dateInput.value : "");
+
+    const intro = userName ? `${userName}, maske düştüğünde ortaya çıkan yüzün kolay kolay kimseye gösterilmez. ` : "";
+    const core = SHADOW_DEEP[charKey] || SHADOW_DEEP.loki;
+    const birthPart = birth
+      ? ` Doğum haritandaki ${birth.sign} vurgusu (${birth.modality} • ${birth.element.toUpperCase()} elementi) bunu daha da keskinleştiriyor: ${ELEMENT_SHADOW[birth.element]} ${MODALITY_SHADOW[birth.modality]}`
+      : "";
+
+    box.innerHTML =
+      '<div style="color:#e7c976;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:6px;">GÖLGE YÜZÜ</div>' +
+      '<div style="opacity:.95;line-height:1.65;">' + intro + core + birthPart + '</div>';
+  }
+
+  function runAll() {
+    removeFateLetter();
+    updateShadowBox();
+  }
+
+  runAll();
+  new MutationObserver(runAll).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
 </body>
 </html>
