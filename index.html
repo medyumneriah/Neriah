@@ -3663,8 +3663,8 @@
             width: 100%;
         }
         .syn-person-card.partner .syn-person-badge {
-            color: #fde047;
-            border-bottom-color: rgba(229, 193, 88, 0.22);
+            color: #e9d5ff;
+            border-bottom-color: rgba(192, 132, 252, 0.26);
         }
         .syn-score-board {
             background: radial-gradient(circle at 50% 25%, rgba(229, 193, 88, 0.16) 0%, rgba(76, 29, 149, 0.24) 55%, rgba(12, 6, 30, 0.96) 100%);
@@ -3815,43 +3815,7 @@
             100% { transform: translateX(-26px) scale(1.06); }
         }
 
-    
-/* === ÜYELİK BUTON TIKLAMA VE KATMAN DÜZELTMESİ === */
-#view-membership .welcome-member-card {
-    position: relative !important;
-    z-index: 50 !important;
-}
-#view-membership .member-card-sparkles,
-#view-membership .member-card-sparkles * {
-    pointer-events: none !important;
-    z-index: 1 !important;
-}
-#view-membership form,
-#view-membership #memberFormBox,
-#view-membership #memberLoginBox,
-#view-membership #btnRegisterMember,
-#view-membership #btnLoginMember,
-#view-membership .auth-switch-btn,
-#view-membership .pwd-eye-btn,
-#view-membership input,
-#view-membership button {
-    position: relative !important;
-    z-index: 20 !important;
-    pointer-events: auto !important;
-    cursor: pointer;
-}
-#view-membership input {
-    cursor: text;
-}
-#neriahAmbientLightsLayer,
-#fullScreenShimmer,
-#wandLightBlastOverlay,
-#neriahFullscreenMagicLayer,
-#neriahSideMagicGlows {
-    pointer-events: none !important;
-}
-
-</style>
+    </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
@@ -4002,7 +3966,7 @@
                         </div>
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnRegisterMember" type="submit" onclick="return registerMember(event);" class="btn-gold btn-gold-with-icon" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">
+                    <button type="button" id="btnRegisterMember" onclick="registerMember(event)" class="btn-gold btn-gold-with-icon" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="8.5" cy="7" r="4"></circle>
@@ -4524,7 +4488,7 @@
 
                         <!-- 2. KİŞİ -->
                         <div class="syn-person-card partner">
-                            <div class="syn-person-badge">☉ 2. Kişi (Partner / Aday)</div>
+                            <div class="syn-person-badge">☽ 2. Kişi (Partner / Aday)</div>
                             <div class="field">
                                 <label for="synName2">Ad Soyad *</label>
                                 <input type="text" id="synName2" placeholder="Örn: Mehmet Kaya">
@@ -4560,6 +4524,11 @@
                             <label for="synQuestion">Özel Niyet veya Soru (Opsiyonel)</label>
                             <input type="text" id="synQuestion" placeholder="Örn: İlişkimizin geleceği ve iletişimimiz nasıl olacak?">
                         </div>
+                    </div>
+
+                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#c084fc; background:rgba(46, 23, 98, 0.35);">
+                        <strong style="color:#e9d5ff;">✦ Nasıl Hesaplanır?</strong>
+                        Her iki kişinin klasik 7 gezegen (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn) konumları, karşılıklı sinastri açıları, element dengesi, mizaç uyumu, büyük ebced ve yaşam yolu sayıları deterministik olarak hesaplanıp yorumlanır. Doğum saati bilinmiyorsa boş bırakabilirsiniz.
                     </div>
 
                     <button type="button" class="btn-gold" id="btnAnalyzeSynastry" onclick="analyzeSynastry()">İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR</button>
@@ -7994,7 +7963,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 const topAspectsHtml = metrics.aspects.slice(0, 10).map(a =>
                     `<span class="syn-aspect-chip ${a.type}">${escapeHtml(a.p1)} ${escapeHtml(a.aspect)} ${escapeHtml(a.p2)} (${a.orb}°)</span>`
                 ).join('');
-                const synScoreBoardHtml = `
+                const synastryScoreBoardHtml = `
                         <div class="syn-score-board">
                             <div class="syn-overall-ring">
                                 <span class="syn-overall-val">%${metrics.overall}</span>
@@ -8024,7 +7993,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                         </div>
                     `;
                 if (scoreArea) {
-                    scoreArea.innerHTML = synScoreBoardHtml;
+                    scoreArea.innerHTML = synastryScoreBoardHtml;
                 }
 
                 const planets1Str = chart1.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
@@ -8065,9 +8034,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     title: `SİNASTRİ ANALİZİ • ${name1.toUpperCase()} & ${name2.toUpperCase()}`,
                     paragraphs: paras,
                     sourceTab: 'synastry',
-                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri'],
-                    firstPageHtml: synScoreBoardHtml,
-                    firstPageLabel: 'GENEL UYUM'
+                    firstPageHtml: synastryScoreBoardHtml,
+                    firstPageLabel: 'GENEL UYUM',
+                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri']
                 });
             } catch (err) {
                 box.innerHTML = `<span style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</span>`;
@@ -8647,29 +8616,17 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             return pages;
         }
 
-        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHtml = '', firstPageLabel = 'GENEL UYUM' }) {
+        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHtml = '', firstPageLabel = 'GENEL UYUM', firstPageHeaderHtml = '' }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
             const mainTargetPages = hasAdvice ? 3 : 4;
             const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
 
-            const pages = [];
-            if (firstPageHtml) {
-                pages.push({
-                    label: firstPageLabel || 'GENEL UYUM',
-                    paras: [],
-                    isAdvice: false,
-                    adviceTitle: '',
-                    customHtml: firstPageHtml
-                });
-            }
-            mainChunks.forEach((paras, idx) => {
-                pages.push({
-                    label: themeLabels[idx] || `${idx + 1}. Bölüm`,
-                    paras,
-                    isAdvice: false,
-                    adviceTitle: ''
-                });
-            });
+            const pages = mainChunks.map((paras, idx) => ({
+                label: themeLabels[idx] || `${idx + 1}. Bölüm`,
+                paras,
+                isAdvice: false,
+                adviceTitle: ''
+            }));
 
             if (hasAdvice) {
                 pages.push({
@@ -8687,6 +8644,16 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     isAdvice: false,
                     adviceTitle: '',
                     isYildiznameQuestions: true
+                });
+            }
+
+            if (firstPageHtml) {
+                pages.unshift({
+                    label: firstPageLabel || 'GENEL UYUM',
+                    paras: [],
+                    isAdvice: false,
+                    adviceTitle: '',
+                    customHtml: firstPageHtml
                 });
             }
 
@@ -8735,7 +8702,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 viewport.innerHTML = pages.map((page, idx) => `
                     <div class="reading-book-page ${idx === 0 ? 'active' : ''}" data-page-idx="${idx}">
                         <span class="reading-book-page-badge">✦ ${escapeHtml(page.label)}</span>
-                        ${page.customHtml ? page.customHtml : (page.isYildiznameQuestions ? `
+                        ${idx === 0 && firstPageHeaderHtml ? firstPageHeaderHtml : ''}
+                        ${page.customHtml ? page.customHtml : page.isYildiznameQuestions ? `
                             <div class="yz-q-page-wrap" id="yzQuestionsBoxWrap">
                                 <div class="yz-q-header">
                                     <div class="yz-q-title-top">YILDIZNAME YORUMUNUZ YAPILDI.</div>
@@ -8783,7 +8751,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                                     return `<p class="reading-paragraph">${escapeHtml(cleanStr)}</p>`;
                                 }).join('')}
                             </div>
-                        `} )}
+                        `}
                     </div>
                 `).join('');
             }
@@ -9283,50 +9251,6 @@ async function neriahGokyuzuGetir() {
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
-
-
-<script>
-(function() {
-    function bindMembershipButtons() {
-        var regBtn = document.getElementById('btnRegisterMember');
-        var regForm = document.getElementById('memberFormBox');
-        var loginBtn = document.getElementById('btnLoginMember');
-        var loginForm = document.getElementById('memberLoginBox');
-
-        if (regForm && !regForm.dataset.bound) {
-            regForm.dataset.bound = '1';
-            regForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                if (typeof window.registerMember === 'function') window.registerMember(e);
-            });
-        }
-        if (regBtn && !regBtn.dataset.bound) {
-            regBtn.dataset.bound = '1';
-            regBtn.addEventListener('click', function(e) {
-                if (typeof window.registerMember === 'function') window.registerMember(e);
-            });
-        }
-        if (loginForm && !loginForm.dataset.bound) {
-            loginForm.dataset.bound = '1';
-            loginForm.addEventListener('submit', function(e) {
-                e.preventDefault();
-                if (typeof window.loginMember === 'function') window.loginMember(e);
-            });
-        }
-        if (loginBtn && !loginBtn.dataset.bound) {
-            loginBtn.dataset.bound = '1';
-            loginBtn.addEventListener('click', function(e) {
-                if (typeof window.loginMember === 'function') window.loginMember(e);
-            });
-        }
-    }
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', bindMembershipButtons);
-    } else {
-        bindMembershipButtons();
-    }
-})();
-</script>
 
 </body>
 </html>`);
