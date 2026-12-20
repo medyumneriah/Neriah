@@ -3764,7 +3764,11 @@
             background: rgba(248, 113, 113, 0.12);
             color: #fecaca;
         }
-        .box.innerHTML = `
+    </style>
+
+    <script>
+const box = document.getElementById('synastryResultBox') || document.querySelector('.synastry-result-box');
+            if (box) { box.innerHTML = `
                 <div class="syn-loader-stage">
                     <div class="syn-orbit-pair" aria-hidden="true">
                         <div class="syn-orb a">☉</div>
@@ -3962,5 +3966,30 @@
             try { syncCreditsFromSheet(); } catch (e) {}
         });
     </script>
+
+        function escapeHtml(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+        function waitMs(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+        function normalizeReadingParagraphs(txt) {
+            return String(txt || '')
+                .split(/\n\s*\n/)
+                .map(p => p.trim())
+                .filter(Boolean);
+        }
+        window.addEventListener('error', function(ev) {
+            console.warn('[NERİAH Error Guard]:', ev && ev.message ? ev.message : ev);
+        });
+        window.addEventListener('unhandledrejection', function(ev) {
+            console.warn('[NERİAH Promise Guard]:', ev && ev.reason ? ev.reason : ev);
+        });
+
 </body>
 </html>
