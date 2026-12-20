@@ -3663,8 +3663,8 @@
             width: 100%;
         }
         .syn-person-card.partner .syn-person-badge {
-            color: #e9d5ff;
-            border-bottom-color: rgba(192, 132, 252, 0.26);
+            color: #fde047;
+            border-bottom-color: rgba(229, 193, 88, 0.22);
         }
         .syn-score-board {
             background: radial-gradient(circle at 50% 25%, rgba(229, 193, 88, 0.16) 0%, rgba(76, 29, 149, 0.24) 55%, rgba(12, 6, 30, 0.96) 100%);
@@ -4488,7 +4488,7 @@
 
                         <!-- 2. KİŞİ -->
                         <div class="syn-person-card partner">
-                            <div class="syn-person-badge">☽ 2. Kişi (Partner / Aday)</div>
+                            <div class="syn-person-badge">☉ 2. Kişi (Partner / Aday)</div>
                             <div class="field">
                                 <label for="synName2">Ad Soyad *</label>
                                 <input type="text" id="synName2" placeholder="Örn: Mehmet Kaya">
@@ -4524,11 +4524,6 @@
                             <label for="synQuestion">Özel Niyet veya Soru (Opsiyonel)</label>
                             <input type="text" id="synQuestion" placeholder="Örn: İlişkimizin geleceği ve iletişimimiz nasıl olacak?">
                         </div>
-                    </div>
-
-                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#c084fc; background:rgba(46, 23, 98, 0.35);">
-                        <strong style="color:#e9d5ff;">✦ Nasıl Hesaplanır?</strong>
-                        Her iki kişinin klasik 7 gezegen (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn) konumları, karşılıklı sinastri açıları, element dengesi, mizaç uyumu, büyük ebced ve yaşam yolu sayıları deterministik olarak hesaplanıp yorumlanır. Doğum saati bilinmiyorsa boş bırakabilirsiniz.
                     </div>
 
                     <button type="button" class="btn-gold" id="btnAnalyzeSynastry" onclick="analyzeSynastry()">İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR</button>
@@ -7963,7 +7958,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 const topAspectsHtml = metrics.aspects.slice(0, 10).map(a =>
                     `<span class="syn-aspect-chip ${a.type}">${escapeHtml(a.p1)} ${escapeHtml(a.aspect)} ${escapeHtml(a.p2)} (${a.orb}°)</span>`
                 ).join('');
-                const synastryScoreBoardHtml = `
+                const synScoreBoardHtml = `
                         <div class="syn-score-board">
                             <div class="syn-overall-ring">
                                 <span class="syn-overall-val">%${metrics.overall}</span>
@@ -7993,7 +7988,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                         </div>
                     `;
                 if (scoreArea) {
-                    scoreArea.innerHTML = synastryScoreBoardHtml;
+                    scoreArea.innerHTML = synScoreBoardHtml;
                 }
 
                 const planets1Str = chart1.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
@@ -8034,9 +8029,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     title: `SİNASTRİ ANALİZİ • ${name1.toUpperCase()} & ${name2.toUpperCase()}`,
                     paragraphs: paras,
                     sourceTab: 'synastry',
-                    firstPageHtml: synastryScoreBoardHtml,
-                    firstPageLabel: 'GENEL UYUM',
-                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri']
+                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri'],
+                    firstPageHtml: synScoreBoardHtml,
+                    firstPageLabel: 'GENEL UYUM'
                 });
             } catch (err) {
                 box.innerHTML = `<span style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</span>`;
@@ -8616,17 +8611,29 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             return pages;
         }
 
-        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHtml = '', firstPageLabel = 'GENEL UYUM', firstPageHeaderHtml = '' }) {
+        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHtml = '', firstPageLabel = 'GENEL UYUM' }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
             const mainTargetPages = hasAdvice ? 3 : 4;
             const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
 
-            const pages = mainChunks.map((paras, idx) => ({
-                label: themeLabels[idx] || `${idx + 1}. Bölüm`,
-                paras,
-                isAdvice: false,
-                adviceTitle: ''
-            }));
+            const pages = [];
+            if (firstPageHtml) {
+                pages.push({
+                    label: firstPageLabel || 'GENEL UYUM',
+                    paras: [],
+                    isAdvice: false,
+                    adviceTitle: '',
+                    customHtml: firstPageHtml
+                });
+            }
+            mainChunks.forEach((paras, idx) => {
+                pages.push({
+                    label: themeLabels[idx] || `${idx + 1}. Bölüm`,
+                    paras,
+                    isAdvice: false,
+                    adviceTitle: ''
+                });
+            });
 
             if (hasAdvice) {
                 pages.push({
@@ -8644,16 +8651,6 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     isAdvice: false,
                     adviceTitle: '',
                     isYildiznameQuestions: true
-                });
-            }
-
-            if (firstPageHtml) {
-                pages.unshift({
-                    label: firstPageLabel || 'GENEL UYUM',
-                    paras: [],
-                    isAdvice: false,
-                    adviceTitle: '',
-                    customHtml: firstPageHtml
                 });
             }
 
@@ -8702,8 +8699,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 viewport.innerHTML = pages.map((page, idx) => `
                     <div class="reading-book-page ${idx === 0 ? 'active' : ''}" data-page-idx="${idx}">
                         <span class="reading-book-page-badge">✦ ${escapeHtml(page.label)}</span>
-                        ${idx === 0 && firstPageHeaderHtml ? firstPageHeaderHtml : ''}
-                        ${page.customHtml ? page.customHtml : page.isYildiznameQuestions ? `
+                        ${page.customHtml ? page.customHtml : (page.isYildiznameQuestions ? `
                             <div class="yz-q-page-wrap" id="yzQuestionsBoxWrap">
                                 <div class="yz-q-header">
                                     <div class="yz-q-title-top">YILDIZNAME YORUMUNUZ YAPILDI.</div>
@@ -8751,7 +8747,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                                     return `<p class="reading-paragraph">${escapeHtml(cleanStr)}</p>`;
                                 }).join('')}
                             </div>
-                        `}
+                        `} )}
                     </div>
                 `).join('');
             }
