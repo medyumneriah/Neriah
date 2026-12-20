@@ -340,6 +340,46 @@
     @keyframes reelProgress {
       to { transform: translateX(0%); }
     }
+    /* Dengeli kart boyutu */
+.myth-card-flip {
+  width: min(86vw, 355px) !important;
+  max-width: 355px !important;
+  min-height: 500px !important;
+  aspect-ratio: 2 / 3 !important;
+}
+.actions, .btn-ghost {
+  max-width: 355px !important;
+}
+
+/* Yazı alanını sayfa sonuna kadar doldur */
+.card-back-inner {
+  padding: 18px 16px 12px !important;
+  justify-content: space-between !important;
+}
+.back-pages {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.back-page.is-active {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: space-between !important;
+}
+.back-story-text, .shadow-text {
+  font-size: 0.89rem !important;
+  line-height: 1.76 !important;
+  margin: 0 !important;
+}
+
+/* Animasyon arka planını tamamen şeffaf yap (ışıltılar görünsün) */
+#neriahMythReel {
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
   </style>
 </head>
 <body>
