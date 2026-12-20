@@ -8689,6 +8689,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 viewport.innerHTML = pages.map((page, idx) => `
                     <div class="reading-book-page ${idx === 0 ? 'active' : ''}" data-page-idx="${idx}">
                         <span class="reading-book-page-badge">✦ ${escapeHtml(page.label)}</span>
+                        ${idx === 0 && firstPageHeaderHtml ? firstPageHeaderHtml : ''}
                         ${page.isYildiznameQuestions ? `
                             <div class="yz-q-page-wrap" id="yzQuestionsBoxWrap">
                                 <div class="yz-q-header">
