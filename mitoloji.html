@@ -18,88 +18,304 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      min-height: 100vh; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-main);
-      background: radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.25), transparent 40%),
-                  radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.16), transparent 45%), var(--bg-deep);
-      display: flex; flex-direction: column; align-items: center; padding: 32px 16px 48px;
+      min-height: 100vh;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      color: var(--text-main);
+      background:
+        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.25), transparent 40%),
+        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.16), transparent 45%),
+        var(--bg-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 32px 16px 48px;
     }
-    .container { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
-    .brand { font-family: 'Cinzel', serif; letter-spacing: 0.28em; font-size: 0.85rem; color: var(--gold); text-transform: uppercase; }
+    .container {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 22px;
+    }
+    .brand {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.28em;
+      font-size: 0.85rem;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
     h1 {
-      font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 4.5vw, 2.05rem); text-align: center; line-height: 1.25;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
+      text-align: center;
+      line-height: 1.25;
       background: linear-gradient(135deg, #fff6d1 0%, #d4af37 55%, #b8860b 100%);
-      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
-    .subtitle { text-align: center; color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; max-width: 440px; }
+    .subtitle {
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      line-height: 1.5;
+      max-width: 440px;
+    }
     .form-box {
-      width: 100%; background: rgba(20, 15, 36, 0.85); border: 1px solid rgba(212, 175, 55, 0.32);
-      border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      width: 100%;
+      background: rgba(20, 15, 36, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 20px;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
     .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
     .field label { font-size: 0.9rem; font-weight: 600; color: var(--gold-soft); }
     .field input {
-      width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(9, 6, 18, 0.88); color: #fff; font-size: 1rem; outline: none;
+      width: 100%;
+      padding: 13px 15px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 6, 18, 0.88);
+      color: #fff;
+      font-size: 1rem;
+      outline: none;
     }
     .btn-primary {
-      width: 100%; padding: 14px 18px; border: none; border-radius: 12px;
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 12px;
       background: linear-gradient(135deg, #d4af37 0%, #f3d673 50%, #b8860b 100%);
-      color: #161006; font-weight: 800; font-size: 1rem; cursor: pointer;
+      color: #161006;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
     }
-    .loader { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 36px 20px; text-align: center; }
-    .spinner { width: 50px; height: 50px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.2); border-top-color: var(--gold); animation: spin 1s linear infinite; }
+    .loader {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 36px 20px;
+      text-align: center;
+    }
+    .spinner {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      border: 3px solid rgba(212, 175, 55, 0.2);
+      border-top-color: var(--gold);
+      animation: spin 1s linear infinite;
+    }
     @keyframes spin { to { transform: rotate(360deg); } }
-    .result-wrap { display: none; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
-    .card-stage { perspective: 1100px; width: 100%; display: flex; justify-content: center; }
-    .myth-card {
-      width: 100%; max-width: 390px; border-radius: 22px; padding: 14px;
+
+    .result-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      width: 100%;
+    }
+    .card-stage {
+      perspective: 1200px;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+    }
+
+    /* Nizami, düz duran 3D çevrilebilir kart */
+    .myth-card-flip {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 2 / 3;
+      transform-style: preserve-3d;
+      transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+      cursor: pointer;
+    }
+    .myth-card-flip.is-flipped {
+      transform: rotateY(180deg);
+    }
+
+    .card-face {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 22px;
+      padding: 12px;
       background: linear-gradient(145deg, #f3e5ab 0%, #d4af37 32%, #7a5c12 68%, #f3e5ab 100%);
-      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(212, 175, 55, 0.25);
-      transition: transform 0.15s ease-out; transform-style: preserve-3d;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 175, 55, 0.22);
     }
-    .myth-card-inner {
-      border-radius: 15px; padding: 14px;
-      background: linear-gradient(180deg, #1b1230 0%, #100a1e 55%, #190f2b 100%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
+
+    /* ÖN YÜZ: Sadece görsel */
+    .card-front-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0e081a;
+      border: 2px solid rgba(212, 175, 55, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
-    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
-    .char-name { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 800; color: #fff6d1; }
-    .card-power {
-      display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 0.9rem;
-      color: #ffd966; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 4px 9px; border-radius: 999px;
+    .card-front-inner img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
     }
-    .art-frame {
-      position: relative; width: 100%; border-radius: 12px;
-      overflow: hidden; border: 4px solid #d4af37;
-      box-shadow: 0 0 15px rgba(212, 175, 55, 0.3);
-      margin-bottom: 12px; background: #0e081a;
-      display: flex; align-items: center; justify-content: center;
+
+    /* ARKA YÜZ: NERİAH arka planı + özellikler ve benzerlik */
+    .card-back {
+      transform: rotateY(180deg);
     }
-    .art-frame img {
-      width: 100%; height: auto; max-height: 460px; object-fit: contain; display: block;
+    .card-back-inner {
+      width: 100%;
+      height: 100%;
+      border-radius: 14px;
+      padding: 20px 18px;
+      background:
+        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.18), transparent 45%),
+        var(--bg-deep);
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow-y: auto;
     }
-    .card-meta {
-      display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem;
-      color: var(--text-muted); padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); margin-bottom: 10px;
+    .back-header {
+      text-align: center;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      padding-bottom: 12px;
     }
-    .rarity-tag { color: #ffd966; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
-    .card-owner { font-size: 0.82rem; color: var(--gold-soft); margin-bottom: 8px; font-weight: 600; }
-    .card-desc { font-size: 0.88rem; line-height: 1.58; color: #ede8f7; margin-bottom: 12px; }
-    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
-    .stat-pill { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 10px; padding: 7px 6px; text-align: center; }
+    .back-brand {
+      font-family: 'Cinzel', serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .back-name {
+      font-family: 'Cinzel', serif;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #fff6d1;
+    }
+    .back-zodiac {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .back-section {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 12px;
+      padding: 12px;
+      margin-top: 12px;
+    }
+    .back-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 6px;
+    }
+    .back-text {
+      font-size: 0.86rem;
+      line-height: 1.55;
+      color: #ede8f7;
+    }
+    .similarity-box {
+      margin-top: 12px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .sim-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+    .sim-percent {
+      font-family: 'Cinzel', serif;
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #ffd966;
+    }
+    .sim-bar {
+      width: 100%;
+      height: 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+    .sim-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #d4af37, #f3e5ab);
+      border-radius: 999px;
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.2);
+      border-radius: 10px;
+      padding: 7px 6px;
+      text-align: center;
+    }
     .stat-pill .label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; }
     .stat-pill .val { font-size: 0.92rem; font-weight: 800; color: #fff6d1; margin-top: 2px; }
-    .card-footer {
-      display: flex; justify-content: space-between; font-size: 0.7rem;
-      color: rgba(212, 175, 55, 0.8); border-top: 1px solid rgba(212, 175, 55, 0.2); padding-top: 8px;
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 390px;
     }
-    .actions { display: flex; gap: 10px; width: 100%; max-width: 390px; }
     .btn-secondary {
-      flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(20, 15, 36, 0.9); color: var(--gold-soft); font-weight: 700; font-size: 0.92rem; cursor: pointer;
+      flex: 1.1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(20, 15, 36, 0.9);
+      color: var(--gold-soft);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
     }
-    footer { margin-top: 28px; font-size: 0.78rem; color: rgba(183, 174, 209, 0.6); text-align: center; }
+    .btn-ghost {
+      width: 100%;
+      max-width: 390px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    footer {
+      margin-top: 28px;
+      font-size: 0.78rem;
+      color: rgba(183, 174, 209, 0.6);
+      text-align: center;
+    }
   </style>
 </head>
 <body>
@@ -128,38 +344,54 @@
 
     <div class="result-wrap" id="resultWrap">
       <div class="card-stage">
-        <div class="myth-card" id="mythCard">
-          <div class="myth-card-inner">
-            <div class="card-top">
-              <div class="char-name" id="cName">—</div>
-              <div class="card-power"><span id="cIcon">⚡</span> <span id="cPower">90</span></div>
-            </div>
-            <div class="art-frame">
+        <div class="myth-card-flip" id="mythCard">
+          <!-- ÖN YÜZ: Yalnızca görsel -->
+          <div class="card-face card-front">
+            <div class="card-front-inner">
               <img id="cImg" alt="Mitolojik Karakter Kartı" crossorigin="anonymous" />
             </div>
-            <div class="card-meta">
-              <span id="cZodiac">İkizler • Hava</span>
-              <span class="rarity-tag" id="cRarity">Efsanevi</span>
-            </div>
-            <div class="card-owner" id="cOwner">—</div>
-            <p class="card-desc" id="cDesc">—</p>
-            <div class="stats-row">
-              <div class="stat-pill"><div class="label">Sezgi</div><div class="val" id="sInt">92</div></div>
-              <div class="stat-pill"><div class="label">Karizma</div><div class="val" id="sCha">88</div></div>
-              <div class="stat-pill"><div class="label">Kader</div><div class="val" id="sFate">95</div></div>
-            </div>
-            <div class="card-footer">
-              <span id="cNo">#001 / 030</span>
-              <span>neriah.tr</span>
+          </div>
+
+          <!-- ARKA YÜZ: Özellikler ve benzerlik -->
+          <div class="card-face card-back">
+            <div class="card-back-inner">
+              <div>
+                <div class="back-header">
+                  <div class="back-brand">NERİAH • KARAKTER ANALİZİ</div>
+                  <div class="back-name" id="cName">—</div>
+                  <div class="back-zodiac" id="cZodiac">—</div>
+                </div>
+
+                <div class="back-section">
+                  <div class="back-label">Karakterin Özellikleri</div>
+                  <p class="back-text" id="cDesc">—</p>
+                </div>
+
+                <div class="similarity-box">
+                  <div class="sim-top">
+                    <div class="back-label" style="margin:0;">Sana Benzerlik Oranı</div>
+                    <div class="sim-percent" id="cSim">%92</div>
+                  </div>
+                  <div class="sim-bar"><div class="sim-fill" id="cSimFill" style="width:92%;"></div></div>
+                  <p class="back-text" id="cSimText">—</p>
+                </div>
+              </div>
+
+              <div class="stats-row">
+                <div class="stat-pill"><div class="label">Sezgi</div><div class="val" id="sInt">92</div></div>
+                <div class="stat-pill"><div class="label">Karizma</div><div class="val" id="sCha">88</div></div>
+                <div class="stat-pill"><div class="label">Kader</div><div class="val" id="sFate">95</div></div>
+              </div>
             </div>
           </div>
         </div>
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-primary" id="shareBtn" style="flex:1.3;">Kartımı Paylaş</button>
-        <button type="button" class="btn-secondary" id="resetBtn">Yeniden Bak</button>
+        <button type="button" class="btn-primary" id="shareBtn" style="flex:1;">Kartımı Paylaş</button>
+        <button type="button" class="btn-secondary" id="flipBtn">Kartın Arkasına Bak</button>
       </div>
+      <button type="button" class="btn-ghost" id="resetBtn">Farklı İsimle Yeniden Bak</button>
     </div>
 
     <footer>© 2026 NERİAH • Tüm hakları saklıdır.</footer>
@@ -213,7 +445,6 @@
       { name: "Akrep", element: "Su", start: [10,23], end: [11,21] },
       { name: "Yay", element: "Ateş", start: [11,22], end: [12,21] }
     ];
-    const RARITIES = ["Nadir", "Kadim", "Efsanevi", "İlahi"];
 
     function getZodiac(month, day) {
       for (const z of ZODIACS) {
@@ -236,13 +467,12 @@
       return Math.abs(h);
     }
 
-    function buildArtSvg(icon, accent, bgDark, noStr) {
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+    function buildArtSvg(icon, accent, bgDark) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 900">
         <defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="${accent}" stop-opacity="0.55"/><stop offset="65%" stop-color="${bgDark}" stop-opacity="0.95"/><stop offset="100%" stop-color="#05030b"/></radialGradient></defs>
-        <rect width="600" height="600" fill="url(#g)"/>
-        <circle cx="300" cy="285" r="145" fill="none" stroke="#f3e5ab" stroke-opacity="0.45" stroke-width="2"/>
-        <text x="300" y="325" text-anchor="middle" font-size="125">${icon}</text>
-        <text x="560" y="45" text-anchor="end" fill="#f3e5ab" font-family="monospace" font-size="18" opacity="0.75">${noStr}</text>
+        <rect width="600" height="900" fill="url(#g)"/>
+        <circle cx="300" cy="430" r="155" fill="none" stroke="#f3e5ab" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="300" y="475" text-anchor="middle" font-size="140">${icon}</text>
       </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
@@ -251,6 +481,15 @@
     const loader = document.getElementById("loader");
     const resultWrap = document.getElementById("resultWrap");
     const mythCard = document.getElementById("mythCard");
+    const flipBtn = document.getElementById("flipBtn");
+
+    function toggleFlip() {
+      const flipped = mythCard.classList.toggle("is-flipped");
+      flipBtn.textContent = flipped ? "Kartın Önüne Dön" : "Kartın Arkasına Bak";
+    }
+
+    flipBtn.addEventListener("click", toggleFlip);
+    mythCard.addEventListener("click", toggleFlip);
 
     form.addEventListener("submit", (e) => {
       e.preventDefault();
@@ -264,6 +503,8 @@
       form.style.display = "none";
       loader.style.display = "flex";
       resultWrap.style.display = "none";
+      mythCard.classList.remove("is-flipped");
+      flipBtn.textContent = "Kartın Arkasına Bak";
 
       setTimeout(() => {
         const pool = CHARACTERS.map((c, idx) => ({ data: c, index: idx + 1 })).filter(item => item.data[2] === zodiac.element);
@@ -271,21 +512,22 @@
         const picked = pool[seed % pool.length];
         const [name, origin, element, icon, accent, bgDark, desc] = picked.data;
         const idNum = picked.index;
+        const simRate = 82 + (seed % 17);
 
         document.getElementById("cName").textContent = name;
-        document.getElementById("cIcon").textContent = icon;
-        document.getElementById("cPower").textContent = 80 + (seed % 20);
-        document.getElementById("cZodiac").textContent = `${zodiac.name} • ${element}`;
-        document.getElementById("cRarity").textContent = RARITIES[seed % RARITIES.length];
-        document.getElementById("cOwner").textContent = `${fullName} • ${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y}`;
+        document.getElementById("cZodiac").textContent = `${zodiac.name} • ${element} Elementi`;
         document.getElementById("cDesc").textContent = desc;
+        document.getElementById("cSim").textContent = `%${simRate}`;
+        document.getElementById("cSimFill").style.width = `${simRate}%`;
+        document.getElementById("cSimText").textContent =
+          `${fullName}, doğum enerjin ${name} arketipiyle %${simRate} oranında örtüşüyor. ${zodiac.name} burcunun ${element.toLowerCase()} enerjisi, bu karakterin sezgisel ve güçlü yönlerini sende doğrudan uyandırıyor.`;
+
         document.getElementById("sInt").textContent = 76 + ((seed >> 2) % 24);
         document.getElementById("sCha").textContent = 78 + ((seed >> 4) % 22);
         document.getElementById("sFate").textContent = 75 + ((seed >> 6) % 25);
-        document.getElementById("cNo").textContent = `#${String(idNum).padStart(3,"0")} / 030`;
 
         const imgEl = document.getElementById("cImg");
-        const fallback = buildArtSvg(icon, accent, bgDark, `#${String(idNum).padStart(3,"0")}`);
+        const fallback = buildArtSvg(icon, accent, bgDark);
         imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
         imgEl.src = `./${idNum}.jpg`;
 
@@ -294,21 +536,14 @@
       }, 900);
     });
 
-    mythCard.addEventListener("mousemove", (e) => {
-      const rect = mythCard.getBoundingClientRect();
-      const x = (e.clientX - rect.left) / rect.width - 0.5;
-      const y = (e.clientY - rect.top) / rect.height - 0.5;
-      mythCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
-    });
-    mythCard.addEventListener("mouseleave", () => { mythCard.style.transform = "rotateY(0deg) rotateX(0deg)"; });
-
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareBtn");
       const oldText = btn.textContent;
       btn.textContent = "Hazırlanıyor...";
-      mythCard.style.transform = "none";
+      const isFlipped = mythCard.classList.contains("is-flipped");
+      const targetFace = mythCard.querySelector(isFlipped ? ".card-back" : ".card-front");
       try {
-        const canvas = await html2canvas(mythCard, { backgroundColor: null, scale: 2, useCORS: true });
+        const canvas = await html2canvas(targetFace, { backgroundColor: null, scale: 2, useCORS: true });
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
         const charName = document.getElementById("cName").textContent;
         const file = new File([blob], `neriah-${charName.toLowerCase()}.png`, { type: "image/png" });
