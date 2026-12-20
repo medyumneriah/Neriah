@@ -3815,7 +3815,43 @@
             100% { transform: translateX(-26px) scale(1.06); }
         }
 
-    </style>
+    
+/* === ÜYELİK BUTON TIKLAMA VE KATMAN DÜZELTMESİ === */
+#view-membership .welcome-member-card {
+    position: relative !important;
+    z-index: 50 !important;
+}
+#view-membership .member-card-sparkles,
+#view-membership .member-card-sparkles * {
+    pointer-events: none !important;
+    z-index: 1 !important;
+}
+#view-membership form,
+#view-membership #memberFormBox,
+#view-membership #memberLoginBox,
+#view-membership #btnRegisterMember,
+#view-membership #btnLoginMember,
+#view-membership .auth-switch-btn,
+#view-membership .pwd-eye-btn,
+#view-membership input,
+#view-membership button {
+    position: relative !important;
+    z-index: 20 !important;
+    pointer-events: auto !important;
+    cursor: pointer;
+}
+#view-membership input {
+    cursor: text;
+}
+#neriahAmbientLightsLayer,
+#fullScreenShimmer,
+#wandLightBlastOverlay,
+#neriahFullscreenMagicLayer,
+#neriahSideMagicGlows {
+    pointer-events: none !important;
+}
+
+</style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
 </head>
@@ -3966,7 +4002,7 @@
                         </div>
                     </div>
                     <div id="regFeedbackMsg" style="display:none; margin-bottom:10px; padding:10px 12px; border-radius:10px; font-size:0.84rem; font-weight:600; background:rgba(248,113,113,0.16); border:1px solid rgba(248,113,113,0.45); color:#fecaca;"></div>
-                    <button type="button" id="btnRegisterMember" onclick="registerMember(event)" class="btn-gold btn-gold-with-icon" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">
+                    <button type="button" id="btnRegisterMember" type="submit" onclick="return registerMember(event);" class="btn-gold btn-gold-with-icon" style="margin-bottom:4px; font-size:0.98rem; box-shadow:0 8px 22px rgba(229,193,88,0.32);">
                         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                             <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                             <circle cx="8.5" cy="7" r="4"></circle>
@@ -9247,6 +9283,50 @@ async function neriahGokyuzuGetir() {
   <p>${safeContent}</p>
   <script>window.onload = function(){ setTimeout(function(){ window.print(); }, 250); };<\/script>
 
+
+
+<script>
+(function() {
+    function bindMembershipButtons() {
+        var regBtn = document.getElementById('btnRegisterMember');
+        var regForm = document.getElementById('memberFormBox');
+        var loginBtn = document.getElementById('btnLoginMember');
+        var loginForm = document.getElementById('memberLoginBox');
+
+        if (regForm && !regForm.dataset.bound) {
+            regForm.dataset.bound = '1';
+            regForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (typeof window.registerMember === 'function') window.registerMember(e);
+            });
+        }
+        if (regBtn && !regBtn.dataset.bound) {
+            regBtn.dataset.bound = '1';
+            regBtn.addEventListener('click', function(e) {
+                if (typeof window.registerMember === 'function') window.registerMember(e);
+            });
+        }
+        if (loginForm && !loginForm.dataset.bound) {
+            loginForm.dataset.bound = '1';
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                if (typeof window.loginMember === 'function') window.loginMember(e);
+            });
+        }
+        if (loginBtn && !loginBtn.dataset.bound) {
+            loginBtn.dataset.bound = '1';
+            loginBtn.addEventListener('click', function(e) {
+                if (typeof window.loginMember === 'function') window.loginMember(e);
+            });
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', bindMembershipButtons);
+    } else {
+        bindMembershipButtons();
+    }
+})();
+</script>
 
 </body>
 </html>`);
