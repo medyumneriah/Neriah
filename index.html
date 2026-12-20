@@ -3624,6 +3624,197 @@
             text-decoration: none;
         }
 
+
+        /* === İLİŞKİ / SİNASTRİ ANALİZİ STİLLERİ === */
+        .syn-partner-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            margin-bottom: 16px;
+        }
+        @media (max-width: 720px) {
+            .syn-partner-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        .syn-person-card {
+            background: rgba(16, 9, 38, 0.86);
+            border: 1px solid rgba(229, 193, 88, 0.34);
+            border-radius: 16px;
+            padding: 16px 14px 4px;
+            position: relative;
+        }
+        .syn-person-card.partner {
+            border-color: rgba(192, 132, 252, 0.45);
+            background: rgba(24, 10, 48, 0.86);
+        }
+        .syn-person-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-family: 'Cinzel', serif;
+            font-size: 0.86rem;
+            font-weight: 800;
+            color: #fde047;
+            letter-spacing: 0.8px;
+            margin-bottom: 12px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid rgba(229, 193, 88, 0.22);
+            width: 100%;
+        }
+        .syn-person-card.partner .syn-person-badge {
+            color: #e9d5ff;
+            border-bottom-color: rgba(192, 132, 252, 0.26);
+        }
+        .syn-score-board {
+            background: radial-gradient(circle at 50% 25%, rgba(229, 193, 88, 0.16) 0%, rgba(76, 29, 149, 0.24) 55%, rgba(12, 6, 30, 0.96) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.48);
+            border-radius: 18px;
+            padding: 18px 16px;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        .syn-overall-ring {
+            width: 112px;
+            height: 112px;
+            margin: 0 auto 10px;
+            border-radius: 50%;
+            border: 3px solid #fde047;
+            background: radial-gradient(circle, rgba(253, 224, 71, 0.18) 0%, rgba(20, 12, 51, 0.96) 72%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 26px rgba(253, 224, 71, 0.3), inset 0 0 18px rgba(192, 132, 252, 0.25);
+        }
+        .syn-overall-val {
+            font-family: 'Cinzel', serif;
+            font-size: 1.85rem;
+            font-weight: 900;
+            color: #fde047;
+            line-height: 1;
+        }
+        .syn-overall-lbl {
+            font-size: 0.66rem;
+            color: #e9d5ff;
+            letter-spacing: 0.8px;
+            margin-top: 3px;
+            text-transform: uppercase;
+        }
+        .syn-bars-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+            margin-top: 12px;
+            text-align: left;
+        }
+        @media (max-width: 520px) {
+            .syn-bars-grid { grid-template-columns: 1fr; }
+        }
+        .syn-bar-item {
+            background: rgba(11, 6, 29, 0.82);
+            border: 1px solid rgba(229, 193, 88, 0.2);
+            border-radius: 11px;
+            padding: 9px 11px;
+        }
+        .syn-bar-head {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #f3dc8a;
+            margin-bottom: 5px;
+        }
+        .syn-bar-track {
+            width: 100%;
+            height: 7px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
+        }
+        .syn-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #c084fc 0%, #e5c158 100%);
+            transition: width 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .syn-aspect-chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            justify-content: center;
+            margin-top: 12px;
+        }
+        .syn-aspect-chip {
+            font-size: 0.74rem;
+            font-weight: 600;
+            padding: 5px 10px;
+            border-radius: 999px;
+            background: rgba(229, 193, 88, 0.1);
+            border: 1px solid rgba(229, 193, 88, 0.35);
+            color: #f5f3ff;
+        }
+        .syn-aspect-chip.harmonic {
+            border-color: rgba(52, 211, 153, 0.5);
+            background: rgba(52, 211, 153, 0.12);
+            color: #a7f3d0;
+        }
+        .syn-aspect-chip.tense {
+            border-color: rgba(248, 113, 113, 0.5);
+            background: rgba(248, 113, 113, 0.12);
+            color: #fecaca;
+        }
+        .syn-loader-stage {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px 18px;
+            border-radius: 18px;
+            background: radial-gradient(circle at 50% 40%, rgba(192, 132, 252, 0.24) 0%, rgba(229, 193, 88, 0.14) 48%, rgba(12, 6, 30, 0.98) 100%);
+            border: 1.5px solid rgba(243, 220, 138, 0.52);
+            gap: 14px;
+        }
+        .syn-orbit-pair {
+            position: relative;
+            width: 140px;
+            height: 84px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .syn-orb {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            position: absolute;
+        }
+        .syn-orb.a {
+            left: 16px;
+            background: radial-gradient(circle, #fde047 0%, #b45309 100%);
+            box-shadow: 0 0 22px rgba(253, 224, 71, 0.7);
+            animation: synOrbA 2s ease-in-out infinite alternate;
+        }
+        .syn-orb.b {
+            right: 16px;
+            background: radial-gradient(circle, #e9d5ff 0%, #6d28d9 100%);
+            box-shadow: 0 0 22px rgba(192, 132, 252, 0.7);
+            animation: synOrbB 2s ease-in-out infinite alternate;
+        }
+        @keyframes synOrbA {
+            0% { transform: translateX(0) scale(0.95); }
+            100% { transform: translateX(26px) scale(1.06); }
+        }
+        @keyframes synOrbB {
+            0% { transform: translateX(0) scale(0.95); }
+            100% { transform: translateX(-26px) scale(1.06); }
+        }
+
     </style>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
@@ -3687,6 +3878,7 @@
             <button type="button" class="pill-tab" data-tab="tarot" onclick="tryOpenTab('tarot')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Tarot Destesi</button>
             <button type="button" class="pill-tab" data-tab="natal" onclick="tryOpenTab('natal')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Doğum Haritası</button>
             <button type="button" class="pill-tab" data-tab="yildizname" onclick="tryOpenTab('yildizname')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Yıldızname</button>
+            <button type="button" class="pill-tab" data-tab="synastry" onclick="tryOpenTab('synastry')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">İlişki / Sinastri</button>
             <button type="button" class="pill-tab" data-tab="numerology" onclick="tryOpenTab('numerology')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Numeroloji</button>
             <button type="button" class="pill-tab" data-tab="katina" onclick="tryOpenTab('katina')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Katina Falı</button>
             <button type="button" class="pill-tab" data-tab="wand" onclick="tryOpenTab('wand')" style="border-color:rgba(243,220,138,0.38); background:linear-gradient(135deg, rgba(229,193,88,0.10), rgba(109,40,217,0.26)); color:#ffffff; font-weight:600; box-shadow:0 0 6px rgba(243,220,138,0.10);">Sihirli Değnek</button>
@@ -3941,6 +4133,15 @@
                             </div>
                             <div class="home-service-name">Numeroloji</div>
                             <div class="home-service-desc">Ad soyad ve doğum tarihinizle yaşam yolu, kader ve ruh arzusu sayılarınızın analizi.</div>
+                        </button>
+
+                        <button type="button" class="home-service-card" onclick="tryOpenTab('synastry')">
+                            <div class="home-service-top">
+                                <span class="home-service-icon">💞</span>
+                                <span class="home-service-tag">500 Kredi</span>
+                            </div>
+                            <div class="home-service-name">İlişki / Sinastri</div>
+                            <div class="home-service-desc">İki kişinin doğum haritası, gezegen açıları, mizaç, ebced ve numeroloji uyumuyla kapsamlı ilişki analizi.</div>
                         </button>
 
                         <button type="button" class="home-service-card" onclick="tryOpenTab('katina')">
@@ -4253,6 +4454,88 @@
 
                     <div id="yildiznameResult">
                         <div class="info-callout">Bilgilerinizi girerek size özel uzun ve detaylı Yıldızname yorumunuzu oluşturabilirsiniz.</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4C. İLİŞKİ / SİNASTRİ ANALİZİ -->
+            <section id="view-synastry" class="view-panel">
+                <div class="main-card">
+                    <div class="card-title">İlişki / Sinastri Analizi</div>
+                    <div class="card-sub">İki kişinin doğum bilgilerini ve isimlerini girin; gezegenler arası sinastri açıları, element/mizaç uyumu, büyük ebced ve numeroloji rezonansıyla kapsamlı ilişki analizinizi alın.</div>
+
+                    <div class="syn-partner-grid">
+                        <!-- 1. KİŞİ -->
+                        <div class="syn-person-card">
+                            <div class="syn-person-badge">☉ 1. Kişi (Siz)</div>
+                            <div class="field">
+                                <label for="synName1">Ad Soyad *</label>
+                                <input type="text" id="synName1" placeholder="Örn: Ayşe Yılmaz">
+                            </div>
+                            <div class="field">
+                                <label for="synDate1">Doğum Tarihi *</label>
+                                <input type="date" id="synDate1">
+                            </div>
+                            <div class="field">
+                                <label for="synTime1">Doğum Saati (Opsiyonel)</label>
+                                <input type="time" id="synTime1">
+                            </div>
+                            <div class="field">
+                                <label for="synCity1">Doğum Şehri *</label>
+                                <input type="text" id="synCity1" value="İstanbul" placeholder="Örn: İstanbul">
+                            </div>
+                        </div>
+
+                        <!-- 2. KİŞİ -->
+                        <div class="syn-person-card partner">
+                            <div class="syn-person-badge">☽ 2. Kişi (Partner / Aday)</div>
+                            <div class="field">
+                                <label for="synName2">Ad Soyad *</label>
+                                <input type="text" id="synName2" placeholder="Örn: Mehmet Kaya">
+                            </div>
+                            <div class="field">
+                                <label for="synDate2">Doğum Tarihi *</label>
+                                <input type="date" id="synDate2">
+                            </div>
+                            <div class="field">
+                                <label for="synTime2">Doğum Saati (Opsiyonel)</label>
+                                <input type="time" id="synTime2">
+                            </div>
+                            <div class="field">
+                                <label for="synCity2">Doğum Şehri *</label>
+                                <input type="text" id="synCity2" value="İstanbul" placeholder="Örn: Ankara">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid-2">
+                        <div class="field">
+                            <label for="synRelType">İlişki Türü *</label>
+                            <select id="synRelType">
+                                <option value="Romantik İlişki / Sevgili">Romantik İlişki / Sevgili</option>
+                                <option value="Evlilik / Uzun Vadeli Ortaklık">Evlilik / Uzun Vadeli Ortaklık</option>
+                                <option value="Platonik / Yeni Tanışma">Platonik / Yeni Tanışma</option>
+                                <option value="Eski Partner / Yeniden Başlama">Eski Partner / Yeniden Başlama</option>
+                                <option value="Arkadaşlık / Dostluk">Arkadaşlık / Dostluk</option>
+                                <option value="İş / Proje Ortaklığı">İş / Proje Ortaklığı</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label for="synQuestion">Özel Niyet veya Soru (Opsiyonel)</label>
+                            <input type="text" id="synQuestion" placeholder="Örn: İlişkimizin geleceği ve iletişimimiz nasıl olacak?">
+                        </div>
+                    </div>
+
+                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#c084fc; background:rgba(46, 23, 98, 0.35);">
+                        <strong style="color:#e9d5ff;">✦ Nasıl Hesaplanır?</strong>
+                        Her iki kişinin klasik 7 gezegen (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn) konumları, karşılıklı sinastri açıları, element dengesi, mizaç uyumu, büyük ebced ve yaşam yolu sayıları deterministik olarak hesaplanıp yorumlanır. Doğum saati bilinmiyorsa boş bırakabilirsiniz.
+                    </div>
+
+                    <button type="button" class="btn-gold" id="btnAnalyzeSynastry" onclick="analyzeSynastry()">İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR</button>
+
+                    <div id="synastryScoreArea"></div>
+                    <div class="info-callout" id="synastryResult">
+                        İki kişinin bilgilerini girerek detaylı sinastri uyum skorunuzu, gezegen açılarını ve kapsamlı ilişki yorumunuzu oluşturabilirsiniz.
                     </div>
                 </div>
             </section>
@@ -4570,6 +4853,7 @@
             yildizname: { name: 'Yıldızname', cost: 2000, freeOnce: false },
             numerology: { name: 'Numeroloji', cost: 500, freeOnce: false },
             katina:     { name: 'Katina Falı', cost: 500, freeOnce: false },
+            synastry:   { name: 'İlişki / Sinastri Analizi', cost: 500, freeOnce: false },
             wand:       { name: 'Sihirli Değnek', cost: 500, freeOnce: true }
         };
 
@@ -4981,7 +5265,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             const val = String(birthDateVal || '').trim();
             if (!val) return;
             const isoVal = /^\d{4}-\d{2}-\d{2}/.test(val) ? val.slice(0, 10) : val;
-            ['regBirthDate', 'natDate', 'yzBirthDate', 'numBirthDate'].forEach(id => {
+            ['regBirthDate', 'natDate', 'yzBirthDate', 'numBirthDate', 'synDate1'].forEach(id => {
                 const el = document.getElementById(id);
                 if (el && !el.value) el.value = isoVal;
             });
@@ -5436,7 +5720,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     `;
                 }
                 const savedTab = safeStorageGet(ACTIVE_TAB_KEY);
-                const validTabs = ['home', 'coffee', 'palm', 'tarot', 'natal', 'yildizname', 'numerology', 'katina', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
+                const validTabs = ['home', 'coffee', 'palm', 'tarot', 'natal', 'yildizname', 'synastry', 'numerology', 'katina', 'wand', 'dream', 'archive', 'credits', 'private_care', 'membership'];
                 const targetTab = (savedTab && validTabs.includes(savedTab)) ? savedTab : 'home';
                 const homeWelcome = document.getElementById('homeWelcomeTitle');
                 if (homeWelcome && m.fullName) homeWelcome.textContent = `Hoş Geldin, ${m.fullName}`;
@@ -5673,6 +5957,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                     setServiceUnlockedOnce('tarot', false);
                     setServiceUnlockedOnce('natal', false);
                     setServiceUnlockedOnce('yildizname', false);
+                    setServiceUnlockedOnce('synastry', false);
                     setServiceUnlockedOnce('wand', false);
                     const fMap = getFreeUsageMap();
                     const eKey = email.trim().toLowerCase();
@@ -7535,6 +7820,226 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 isDreamRunning = false;
                 if (btn) btn.disabled = false;
                 if (btnVoice) btnVoice.disabled = false;
+            }
+        }
+
+        /* 4C. İLİŞKİ / SİNASTRİ ANALİZİ MOTORU */
+        function computeSynastryCrossAspects(chartA, chartB) {
+            const aspectDefs = [
+                { name: 'Kavuşum', deg: 0, orb: 8, type: 'neutral', score: 3 },
+                { name: 'Altmışlık', deg: 60, orb: 6, type: 'harmonic', score: 2 },
+                { name: 'Kare', deg: 90, orb: 7, type: 'tense', score: -2 },
+                { name: 'Üçgen', deg: 120, orb: 7, type: 'harmonic', score: 3 },
+                { name: 'Karşıt', deg: 180, orb: 8, type: 'tense', score: -1 }
+            ];
+            const found = [];
+            for (const pA of chartA.planets) {
+                for (const pB of chartB.planets) {
+                    let diff = Math.abs(pA.lon - pB.lon);
+                    if (diff > 180) diff = 360 - diff;
+                    for (const ad of aspectDefs) {
+                        const orbDiff = Math.abs(diff - ad.deg);
+                        if (orbDiff <= ad.orb) {
+                            let weight = ad.score;
+                            if (['Güneş','Ay','Venüs','Mars'].includes(pA.key) && ['Güneş','Ay','Venüs','Mars'].includes(pB.key)) {
+                                weight *= 1.6;
+                            }
+                            found.push({
+                                p1: pA.key, p2: pB.key,
+                                aspect: ad.name, type: ad.type,
+                                orb: Number(orbDiff.toFixed(1)),
+                                weight
+                            });
+                            break;
+                        }
+                    }
+                }
+            }
+            found.sort((a, b) => a.orb - b.orb);
+            return found;
+        }
+
+        function computeSynastryMetrics(chartA, chartB, ebcedA, ebcedB, lpA, lpB, nameNumA, nameNumB) {
+            const aspects = computeSynastryCrossAspects(chartA, chartB);
+            const harmonicSum = aspects.filter(a => a.type === 'harmonic').reduce((s, a) => s + Math.abs(a.weight), 0);
+            const tenseSum = aspects.filter(a => a.type === 'tense').reduce((s, a) => s + Math.abs(a.weight), 0);
+            const conjCount = aspects.filter(a => a.type === 'neutral').length;
+
+            // Element uyumu (Ateş-Hava uyumlu, Toprak-Su uyumlu)
+            const fireAirA = (chartA.elemCounts['Ateş'] || 0) + (chartA.elemCounts['Hava'] || 0);
+            const fireAirB = (chartB.elemCounts['Ateş'] || 0) + (chartB.elemCounts['Hava'] || 0);
+            const elemDiff = Math.abs(fireAirA - fireAirB);
+            const elemScore = Math.max(52, Math.min(96, 92 - elemDiff * 6));
+
+            // Duygusal uyum (Ay, Venüs, Güneş açıları ağırlıklı)
+            const emoRaw = 72 + harmonicSum * 3.1 + conjCount * 2.5 - tenseSum * 2.0;
+            const emotionalScore = Math.max(48, Math.min(98, Math.round(emoRaw)));
+
+            // İletişim & Zihin (Merkür + Hava elementi)
+            const commAspects = aspects.filter(a => a.p1 === 'Merkür' || a.p2 === 'Merkür');
+            const commDelta = commAspects.reduce((s, a) => s + a.weight, 0);
+            const commScore = Math.max(50, Math.min(97, Math.round(74 + commDelta * 4.2 + (elemScore - 70) * 0.25)));
+
+            // Tutku & Çekim (Venüs - Mars - Güneş)
+            const passAspects = aspects.filter(a => ['Venüs','Mars'].includes(a.p1) || ['Venüs','Mars'].includes(a.p2));
+            const passDelta = passAspects.reduce((s, a) => s + Math.abs(a.weight) * (a.type === 'tense' ? 0.6 : 1.1), 0);
+            const passionScore = Math.max(52, Math.min(98, Math.round(70 + passDelta * 3.2)));
+
+            // Numeroloji & Ebced rezonansı
+            const lpDiff = Math.abs(lpA - lpB);
+            const ebModA = (ebcedA.nameTotal % 9) || 9;
+            const ebModB = (ebcedB.nameTotal % 9) || 9;
+            const ebDiff = Math.abs(ebModA - ebModB);
+            const karmicScore = Math.max(50, Math.min(97, Math.round(92 - lpDiff * 2.8 - ebDiff * 2.1 + (lpA === lpB ? 4 : 0))));
+
+            const overall = Math.round(emotionalScore * 0.30 + commScore * 0.22 + passionScore * 0.22 + karmicScore * 0.14 + elemScore * 0.12);
+
+            return {
+                overall: Math.max(45, Math.min(98, overall)),
+                emotionalScore,
+                commScore,
+                passionScore,
+                karmicScore,
+                elemScore,
+                aspects
+            };
+        }
+
+        let isSynastryRunning = false;
+
+        async function analyzeSynastry() {
+            if (!requireMember() || isSynastryRunning) return;
+
+            const name1 = (document.getElementById('synName1')?.value || '').trim();
+            const date1 = (document.getElementById('synDate1')?.value || '').trim();
+            const time1 = (document.getElementById('synTime1')?.value || '').trim();
+            const city1 = (document.getElementById('synCity1')?.value || 'İstanbul').trim();
+
+            const name2 = (document.getElementById('synName2')?.value || '').trim();
+            const date2 = (document.getElementById('synDate2')?.value || '').trim();
+            const time2 = (document.getElementById('synTime2')?.value || '').trim();
+            const city2 = (document.getElementById('synCity2')?.value || 'İstanbul').trim();
+
+            const relType = (document.getElementById('synRelType')?.value || 'Romantik İlişki / Sevgili').trim();
+            const question = (document.getElementById('synQuestion')?.value || '').trim();
+            const scoreArea = document.getElementById('synastryScoreArea');
+            const box = document.getElementById('synastryResult');
+            const btn = document.getElementById('btnAnalyzeSynastry');
+
+            if (!name1 || !date1 || !city1 || !name2 || !date2 || !city2) {
+                box.innerHTML = `<span style="color:#fca5a5;">Lütfen her iki kişinin de <strong>Ad Soyad</strong>, <strong>Doğum Tarihi</strong> ve <strong>Doğum Şehri</strong> bilgilerini doldurun.</span>`;
+                return;
+            }
+            if (!consumeServiceAccess('synastry')) return;
+
+            isSynastryRunning = true;
+            if (btn) btn.disabled = true;
+            if (scoreArea) scoreArea.innerHTML = '';
+
+            box.innerHTML = `
+                <div class="syn-loader-stage">
+                    <div class="syn-orbit-pair" aria-hidden="true">
+                        <div class="syn-orb a">☉</div>
+                        <div class="syn-orb b">☽</div>
+                    </div>
+                    <div class="coffee-loader-title">SİNASTRİ VE İLİŞKİ UYUMU HESAPLANIYOR...</div>
+                    <div class="coffee-loader-sub">${escapeHtml(name1)} ve ${escapeHtml(name2)} için gezegen açıları, mizaç, ebced ve numeroloji rezonansı inceleniyor...</div>
+                </div>
+            `;
+
+            try {
+                const chart1 = computeFullClassicalChart(date1, time1, 'Türkiye', city1, '');
+                const chart2 = computeFullClassicalChart(date2, time2, 'Türkiye', city2, '');
+                const ebced1 = runEbcedEngine(name1, '');
+                const ebced2 = runEbcedEngine(name2, '');
+                const lp1 = calcLifePath(date1);
+                const lp2 = calcLifePath(date2);
+                const nameNum1 = calcNameNumerology(name1);
+                const nameNum2 = calcNameNumerology(name2);
+
+                const metrics = computeSynastryMetrics(chart1, chart2, ebced1, ebced2, lp1, lp2, nameNum1, nameNum2);
+
+                // Görsel uyum panosu
+                if (scoreArea) {
+                    const topAspectsHtml = metrics.aspects.slice(0, 10).map(a =>
+                        `<span class="syn-aspect-chip ${a.type}">${escapeHtml(a.p1)} ${escapeHtml(a.aspect)} ${escapeHtml(a.p2)} (${a.orb}°)</span>`
+                    ).join('');
+                    scoreArea.innerHTML = `
+                        <div class="syn-score-board">
+                            <div class="syn-overall-ring">
+                                <span class="syn-overall-val">%${metrics.overall}</span>
+                                <span class="syn-overall-lbl">Genel Uyum</span>
+                            </div>
+                            <div style="font-size:0.86rem; color:#f3dc8a; font-weight:700; margin-bottom:2px;">${escapeHtml(name1)} &amp; ${escapeHtml(name2)}</div>
+                            <div style="font-size:0.78rem; color:var(--text-muted);">${escapeHtml(relType)} • Yaşam Yolu: ${lp1} / ${lp2} • Ebced: ${ebced1.nameTotal} / ${ebced2.nameTotal}</div>
+                            <div class="syn-bars-grid">
+                                <div class="syn-bar-item">
+                                    <div class="syn-bar-head"><span>Duygusal Uyum</span><span>%${metrics.emotionalScore}</span></div>
+                                    <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${metrics.emotionalScore}%;"></div></div>
+                                </div>
+                                <div class="syn-bar-item">
+                                    <div class="syn-bar-head"><span>İletişim &amp; Zihin</span><span>%${metrics.commScore}</span></div>
+                                    <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${metrics.commScore}%;"></div></div>
+                                </div>
+                                <div class="syn-bar-item">
+                                    <div class="syn-bar-head"><span>Tutku &amp; Çekim</span><span>%${metrics.passionScore}</span></div>
+                                    <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${metrics.passionScore}%;"></div></div>
+                                </div>
+                                <div class="syn-bar-item">
+                                    <div class="syn-bar-head"><span>Karmik &amp; Ebced Uyumu</span><span>%${metrics.karmicScore}</span></div>
+                                    <div class="syn-bar-track"><div class="syn-bar-fill" style="width:${metrics.karmicScore}%;"></div></div>
+                                </div>
+                            </div>
+                            ${topAspectsHtml ? `<div class="syn-aspect-chips">${topAspectsHtml}</div>` : ''}
+                        </div>
+                    `;
+                }
+
+                const planets1Str = chart1.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
+                const planets2Str = chart2.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
+                const aspectsStr = metrics.aspects.slice(0, 12).map(a => `${a.p1} ${a.aspect} ${a.p2} (Orb ${a.orb}°)`).join('; ');
+
+                const sysPrompt =
+                    'Sen uzman bir ilişki astroloğu ve sinastri yorumcususun. Sana verilen iki kişinin deterministik gezegen konumlarını, sinastri açılarını, element/mizaç yapılarını, ebced ve numeroloji değerlerini esas alarak son derece detaylı, gerçekçi, samimi ve akıcı bir Türkçe ilişki analizi yaz. ' +
+                    'Kesin evlilik/ayrılık tarihi veya büyü/sadakatsizlik iddiası üretme. ' +
+                    'Yanıtını tam olarak 4 ana bölüm halinde ver ve her bölümü uzun, doyurucu paragraflarla anlat: ' +
+                    '1) Genel Uyum ve Çekim Enerjisi, 2) Duygusal Bağ ve İletişim Dinamiği, 3) Güçlü Yönler, Zorlayıcı Alanlar ve Karmik Tema, 4) İlişki İçin Öne Çıkan Tavsiyeler. ' +
+                    'Yıldız (**) veya madde işareti kullanma.';
+
+                const usrPrompt =
+                    `İlişki Türü: ${relType}
+` +
+                    `Özel Soru / Niyet: "${question || 'Genel ilişki ve sinastri uyumu'}"
+` +
+                    `1. Kişi: ${name1} | Doğum: ${date1} ${time1 || '(Saat bilinmiyor)'} | Şehir: ${city1} | Mizaç: ${chart1.temperament.dominantTemp} | Yaşam Yolu: ${lp1} | İsim Numerolojisi: ${nameNum1} | Ebced: ${ebced1.nameTotal}
+` +
+                    `1. Kişi Gezegenleri: ${planets1Str}
+` +
+                    `2. Kişi: ${name2} | Doğum: ${date2} ${time2 || '(Saat bilinmiyor)'} | Şehir: ${city2} | Mizaç: ${chart2.temperament.dominantTemp} | Yaşam Yolu: ${lp2} | İsim Numerolojisi: ${nameNum2} | Ebced: ${ebced2.nameTotal}
+` +
+                    `2. Kişi Gezegenleri: ${planets2Str}
+` +
+                    `Hesaplanan Başlıca Sinastri Açıları: ${aspectsStr || 'Belirgin majör açı bulunamadı'}
+` +
+                    `Uyum Skorları: Genel %${metrics.overall}, Duygusal %${metrics.emotionalScore}, İletişim %${metrics.commScore}, Tutku/Çekim %${metrics.passionScore}, Karmik/Ebced %${metrics.karmicScore}, Element Uyumu %${metrics.elemScore}.`;
+
+                const waitPromise = waitMs(3500);
+                const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.72, topP: 0.92 });
+                const [aiText] = await Promise.all([aiPromise, waitPromise]);
+                const paras = normalizeReadingParagraphs(aiText);
+
+                box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranından sayfaları gezebilir, yukarıdan uyum skorlarınızı ve açıları inceleyebilirsiniz.';
+                openReadingBook({
+                    title: `SİNASTRİ ANALİZİ • ${name1.toUpperCase()} & ${name2.toUpperCase()}`,
+                    paragraphs: paras,
+                    sourceTab: 'synastry',
+                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri']
+                });
+            } catch (err) {
+                box.innerHTML = `<span style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</span>`;
+            } finally {
+                isSynastryRunning = false;
+                if (btn) btn.disabled = false;
             }
         }
 
