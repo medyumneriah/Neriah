@@ -912,6 +912,25 @@
   new MutationObserver(removeSealFooter).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script>
+(function () {
+  function cleanShadowSeal() {
+    const box = document.getElementById("neriah-shadow-seal");
+    if (!box) return;
+    box.querySelectorAll("div, span").forEach((el) => {
+      const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+      if (txt.includes("Mühür:") || txt.includes("Ateş %") || txt.includes("Hava %") || txt.includes("Su %") || txt.includes("Toprak %")) {
+        el.style.setProperty("display", "none", "important");
+        el.style.setProperty("border", "none", "important");
+        el.style.setProperty("padding", "0", "important");
+        el.style.setProperty("margin", "0", "important");
+      }
+    });
+  }
+  cleanShadowSeal();
+  new MutationObserver(cleanShadowSeal).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
 </body>
 </html>
