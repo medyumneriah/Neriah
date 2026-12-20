@@ -788,6 +788,113 @@
   new MutationObserver(cleanBackHeader).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script>
+(function () {
+  const SHADOW_MAP = {
+    loki: "Kontrolü kaybetmekten çekindiğinde oyun kurucu değil, her şeyi yakan bir kıvılcıma dönüşürsün.",
+    zeus: "Gücün sorgulandığında koruyucu olmak yerine duvar ören ve mesafe koyan bir otoriteye çekilirsin.",
+    odin: "Her şeyi bilme ve öngörme isteğin büyüdüğünde, hissetmekten ve ana teslim olmaktan uzaklaşırsın.",
+    hera: "Sadakat beklentin kırıldığında şefkatin sertleşir;affetmek yerine sessiz bir mesafe kurarsın.",
+    hermes: "Aynı yerde kalma korkusu arttığında, derinleşmek yerine yön değiştirip kaçmayı seçersin.",
+    medusa: "İncinmekten yorulduğunda kalbini kapatır, yaklaşan herkese önce soğuk bir duvar gösterirsin.",
+    horus: "Haklı olduğunu bildiğinde sabrını kaybeder, zamanı beklemek yerine hemen hüküm vermek istersin.",
+    isis: "Başkalarını iyileştirmeye odaklandığında kendi eksiklerini görmezden gelip içten içe yorulursun.",
+    osiris: "Bitişleri kabullenmekte zorlandığında eski olanı bırakmak yerine kendi içinde yeniden yaşatırsın.",
+    pandora: "Merakın sınır tanımadığında, cevabını bilmek istemediğin kapıları bile aralamaktan geri durmazsın.",
+    hephaestus: "Anlaşılmadığını hissettiğinde içine kapanır, sessizce uzaklaşarak kendi dünyana çekilirsin.",
+    hestia: "Huzurunu korumak uğruna söylemen gereken gerçekleri erteler, yükü tek başına taşırsın.",
+    herakles: "Güçlü görünme zorunluluğu ağırlaştığında, yardım istemeyi yenilgi sanıp kendini tüketirsin.",
+    nyx: "Duygularını derinlerde sakladığında kimse seni tam göremez; bu gizem bazen yalnızlığa dönüşür.",
+    orpheus: "Geçmişe dönüp bakma isteğin ağır bastığında, önünde duran yeni ihtimalleri elinden kaçırırsın."
+  };
+
+  function hashSeed(str) {
+    let h = 0;
+    for (let i = 0; i < str.length; i++) {
+      h = (h * 31 + str.charCodeAt(i)) % 100000;
+    }
+    return h;
+  }
+
+  function getCardCharacterKey() {
+    const text = (document.body.innerText || "").toLowerCase();
+    for (const key of Object.keys(SHADOW_MAP)) {
+      if (new RegExp("\\b" + key + "\\b", "i").test(text)) return key;
+    }
+    return null;
+  }
+
+  function getInputValues() {
+    const nameInput = document.querySelector('input[type="text"], input[name*="name" i], input[placeholder*="ad" i]');
+    const dateInput = document.querySelector('input[type="date"]');
+    return {
+      name: (nameInput && nameInput.value ? nameInput.value.trim() : "Neriah"),
+      date: (dateInput && dateInput.value ? dateInput.value.trim() : "0000-00-00")
+    };
+  }
+
+  function getElementsPair(seed) {
+    const pairs = [
+      ["Hava", "Ateş"],
+      ["Su", "Toprak"],
+      ["Ateş", "Hava"],
+      ["Toprak", "Su"],
+      ["Hava", "Su"],
+      ["Ateş", "Toprak"]
+    ];
+    const pair = pairs[seed % pairs.length];
+    const first = 58 + (seed % 21); // %58 - %78
+    return { a: pair[0], av: first, b: pair[1], bv: 100 - first };
+  }
+
+  function renderExtraBox() {
+    const key = getCardCharacterKey();
+    if (!key) return;
+
+    const back =
+      document.querySelector('[class*="card-back"], [class*="back"] .content, [class*="back"]') ||
+      document.querySelector("main");
+    if (!back) return;
+    if (document.getElementById("neriah-shadow-seal")) return;
+
+    const { name, date } = getInputValues();
+    const seed = hashSeed((name + "|" + date + "|" + key).toLowerCase());
+    const sealCode = "NR-" + String(100 + (seed % 900));
+    const el = getElementsPair(seed);
+    const shadowText = SHADOW_MAP[key];
+
+    const box = document.createElement("div");
+    box.id = "neriah-shadow-seal";
+    box.style.cssText = [
+      "margin:14px auto 6px",
+      "padding:12px 14px",
+      "border-radius:12px",
+      "border:1px solid rgba(212,175,55,0.35)",
+      "background:rgba(24,16,48,0.55)",
+      "color:#f6f1e7",
+      "font-size:12.5px",
+      "line-height:1.5",
+      "text-align:left",
+      "max-width:100%",
+      "box-sizing:border-box"
+    ].join(";");
+
+    box.innerHTML =
+      '<div style="color:#e7c976;font-size:11px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px;">Gölge Yüzü</div>' +
+      '<div style="margin-bottom:10px;opacity:.92;">' + shadowText + '</div>' +
+      '<div style="display:flex;justify-content:space-between;gap:8px;padding-top:8px;border-top:1px solid rgba(212,175,55,0.22);font-size:11.5px;color:#e7c976;">' +
+      '<span>Mühür: <strong>' + sealCode + '</strong></span>' +
+      '<span>' + el.a + ' %' + el.av + ' • ' + el.b + ' %' + el.bv + '</span>' +
+      '</div>';
+
+    back.appendChild(box);
+  }
+
+  new MutationObserver(renderExtraBox).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("load", renderExtraBox);
+  setTimeout(renderExtraBox, 500);
+})();
+</script>
 
 </body>
 </html>
