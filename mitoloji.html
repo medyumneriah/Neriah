@@ -692,7 +692,6 @@
         const seed = hashString(`${fullName.toLowerCase()}|${birthVal}`);
         const picked = pool[seed % pool.length];
         const char = picked.data;
-        const idNum = picked.index;
 
         currentCharacterName = char.name;
         document.getElementById("cName").textContent = char.name;
@@ -703,7 +702,7 @@
         const fallback = buildArtSvg(char.icon, char.accent, char.bg);
         imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
         imgEl.alt = char.name;
-        imgEl.src = IMAGE_MAP[char.name] || `./${idNum}.jpg`;
+        imgEl.src = IMAGE_MAP[char.name] || fallback;
 
         introHeader.style.display = "none";
         loader.style.display = "none";
