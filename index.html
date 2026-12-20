@@ -3634,7 +3634,14 @@
         }
         @media (max-width: 720px) {
             .syn-partner-grid {
-                grid-template-columns: 1fr;
+                grid-template-columns: 1fr 1fr;
+                gap: 8px;
+            }
+            .syn-person-card {
+                padding: 12px 8px 4px;
+            }
+            .syn-person-badge {
+                font-size: 0.72rem;
             }
         }
         .syn-person-card {
@@ -3663,8 +3670,8 @@
             width: 100%;
         }
         .syn-person-card.partner .syn-person-badge {
-            color: #e9d5ff;
-            border-bottom-color: rgba(192, 132, 252, 0.26);
+            color: #fde047;
+            border-bottom-color: rgba(229, 193, 88, 0.26);
         }
         .syn-score-board {
             background: radial-gradient(circle at 50% 25%, rgba(229, 193, 88, 0.16) 0%, rgba(76, 29, 149, 0.24) 55%, rgba(12, 6, 30, 0.96) 100%);
@@ -4488,7 +4495,7 @@
 
                         <!-- 2. KİŞİ -->
                         <div class="syn-person-card partner">
-                            <div class="syn-person-badge">☽ 2. Kişi (Partner / Aday)</div>
+                            <div class="syn-person-badge">☉ 2. Kişi (Partner / Aday)</div>
                             <div class="field">
                                 <label for="synName2">Ad Soyad *</label>
                                 <input type="text" id="synName2" placeholder="Örn: Mehmet Kaya">
@@ -4524,11 +4531,6 @@
                             <label for="synQuestion">Özel Niyet veya Soru (Opsiyonel)</label>
                             <input type="text" id="synQuestion" placeholder="Örn: İlişkimizin geleceği ve iletişimimiz nasıl olacak?">
                         </div>
-                    </div>
-
-                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#c084fc; background:rgba(46, 23, 98, 0.35);">
-                        <strong style="color:#e9d5ff;">✦ Nasıl Hesaplanır?</strong>
-                        Her iki kişinin klasik 7 gezegen (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn) konumları, karşılıklı sinastri açıları, element dengesi, mizaç uyumu, büyük ebced ve yaşam yolu sayıları deterministik olarak hesaplanıp yorumlanır. Doğum saati bilinmiyorsa boş bırakabilirsiniz.
                     </div>
 
                     <button type="button" class="btn-gold" id="btnAnalyzeSynastry" onclick="analyzeSynastry()">İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR</button>
@@ -7959,13 +7961,14 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
                 const metrics = computeSynastryMetrics(chart1, chart2, ebced1, ebced2, lp1, lp2, nameNum1, nameNum2);
 
-                // Görsel uyum panosu
-                if (scoreArea) {
+                // Görsel uyum panosu (yorum ekranının ilk sayfasında gösterilecek)
+                let synScoreBoardHtml = '';
+                {
                     const topAspectsHtml = metrics.aspects.slice(0, 10).map(a =>
                         `<span class="syn-aspect-chip ${a.type}">${escapeHtml(a.p1)} ${escapeHtml(a.aspect)} ${escapeHtml(a.p2)} (${a.orb}°)</span>`
                     ).join('');
-                    scoreArea.innerHTML = `
-                        <div class="syn-score-board">
+                    synScoreBoardHtml = `
+                        <div class="syn-score-board" style="margin-bottom:16px;">
                             <div class="syn-overall-ring">
                                 <span class="syn-overall-val">%${metrics.overall}</span>
                                 <span class="syn-overall-lbl">Genel Uyum</span>
@@ -8028,12 +8031,14 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 const [aiText] = await Promise.all([aiPromise, waitPromise]);
                 const paras = normalizeReadingParagraphs(aiText);
 
-                box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranından sayfaları gezebilir, yukarıdan uyum skorlarınızı ve açıları inceleyebilirsiniz.';
+                if (scoreArea) scoreArea.innerHTML = '';
+                box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranının ilk sayfasında genel uyum tablonuzu ve detaylı yorumunuzu inceleyebilirsiniz.';
                 openReadingBook({
                     title: `SİNASTRİ ANALİZİ • ${name1.toUpperCase()} & ${name2.toUpperCase()}`,
                     paragraphs: paras,
                     sourceTab: 'synastry',
-                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri']
+                    themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri'],
+                    extraHeaderHtml: synScoreBoardHtml
                 });
             } catch (err) {
                 box.innerHTML = `<span style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</span>`;
@@ -8613,7 +8618,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             return pages;
         }
 
-        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false }) {
+        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, extraHeaderHtml = '' }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
             const mainTargetPages = hasAdvice ? 3 : 4;
             const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
@@ -8622,7 +8627,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 label: themeLabels[idx] || `${idx + 1}. Bölüm`,
                 paras,
                 isAdvice: false,
-                adviceTitle: ''
+                adviceTitle: '',
+                headerHtml: idx === 0 ? extraHeaderHtml : ''
             }));
 
             if (hasAdvice) {
