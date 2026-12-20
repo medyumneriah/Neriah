@@ -670,7 +670,9 @@
         const fallback = buildArtSvg(char.icon, char.accent, char.bg);
         imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
         imgEl.alt = char.name;
-        imgEl.src = `./${idNum}.jpg`;
+        const IMAGE_MAP = { "Hermes": "./10.jpg", "Anubis": "./17.jpg", "Herakles": "./28.jpg" };
+imgEl.src = IMAGE_MAP[char.name] || `./${idNum}.jpg`;
+
 
         introHeader.style.display = "none";
         loader.style.display = "none";
