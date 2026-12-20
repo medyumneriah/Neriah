@@ -646,5 +646,55 @@
       form.style.display = "block";
     });
   </script>
+  <style>
+  html, body {
+    background: transparent !important;
+    background-color: transparent !important;
+  }
+  .card, .box, .panel, .container, .wrapper, .myth-card, .myth-box,
+  form, section, main, [class*="card"], [class*="box"], [class*="panel"] {
+    background: rgba(24, 16, 48, 0.42) !important;
+    border-color: rgba(212, 175, 55, 0.28) !important;
+    box-shadow: none !important;
+  }
+  .brand, .brand-sub, .subtitle, .header-sub, .logo-sub,
+  [class*="brand"], [class*="subtitle"] {
+    white-space: nowrap !important;
+    font-size: clamp(11px, 3.1vw, 15px) !important;
+  }
+  input, input[type="text"], input[type="date"], textarea, select {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #f6f1e7 !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  }
+  button[type="submit"], .btn, .submit-btn, [class*="btn"] {
+    width: auto !important;
+    min-width: 118px !important;
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+    border-radius: 10px !important;
+  }
+</style>
+<script>
+  (function () {
+    const brandEl = Array.from(document.querySelectorAll("p, span, div, h1, h2, h3, small, a")).find((el) => {
+      if (el.children.length > 0) return false;
+      const t = (el.textContent || "").replace(/\s+/g, " ").trim().toUpperCase();
+      return t.includes("NERİAH") && (t.includes("REHBERLİK") || t.includes("SPİRİTÜEL"));
+    });
+    if (brandEl) {
+      brandEl.textContent = "NERİAH - Spiritüel Rehberlik Platformu";
+      brandEl.style.whiteSpace = "nowrap";
+    }
+    const btn = Array.from(document.querySelectorAll("button, input[type='submit'], a[role='button']")).find((b) =>
+      /kartımı\s*ortaya\s*çıkar/i.test((b.textContent || b.value || "").trim())
+    );
+    if (btn) {
+      if (btn.tagName === "INPUT") btn.value = "GÖNDER";
+      else btn.textContent = "GÖNDER";
+    }
+  })();
+</script>
+
 </body>
 </html>
