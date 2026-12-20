@@ -10108,10 +10108,17 @@ neriahGokyuzuGetir();
 
 function openMythologyView() {
   document.querySelectorAll('.view-panel').forEach((p) => {
-    p.hidden = p.id !== 'view-mythology';
+    p.hidden = true;
+    p.style.display = 'none';
   });
-  window.scrollTo({ top: 0, behavior: 'smooth' });
+  const el = document.getElementById('view-mythology');
+  if (el) {
+    el.hidden = false;
+    el.style.display = 'block';
+  }
+  window.scrollTo(0, 0);
 }
+
 
 
     </script>
