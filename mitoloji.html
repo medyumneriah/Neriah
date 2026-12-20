@@ -186,6 +186,7 @@
       text-align: center;
       border-bottom: 1px solid rgba(212, 175, 55, 0.28);
       padding-bottom: 12px;
+      flex-shrink: 0;
     }
     .back-brand {
       font-family: 'Cinzel', serif;
@@ -205,15 +206,13 @@
       color: var(--text-muted);
       margin-top: 4px;
     }
-    .back-story {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 175, 55, 0.22);
-      border-radius: 14px;
-      padding: 16px;
-      font-size: 0.92rem;
+    /* Kutucuk kaldırıldı: Doğrudan kartın sonuna kadar uzanan sade, akıcı paragraf */
+    .back-story-text {
+      font-size: 0.91rem;
       line-height: 1.72;
       color: #f3effc;
       text-align: left;
+      padding: 0 2px 6px;
     }
 
     .actions {
@@ -276,7 +275,7 @@
             </div>
           </div>
 
-          <!-- ARKA YÜZ: Neriah - Hangi mitolojik karaktersin ? -->
+          <!-- ARKA YÜZ: Kutucuksuz, kartın sonuna kadar uzanan tam paragraf -->
           <div class="card-face card-back">
             <div class="card-back-inner">
               <div class="back-header">
@@ -285,9 +284,7 @@
                 <div class="back-zodiac" id="cZodiac">—</div>
               </div>
 
-              <div class="back-story">
-                <p id="cStory">—</p>
-              </div>
+              <p class="back-story-text" id="cStory">—</p>
             </div>
           </div>
         </div>
@@ -312,7 +309,7 @@
             "icon": "⚡",
             "accent": "#d4af37",
             "bg": "#4c1d95",
-            "story": "Zeus çok güçlüydü ve göklerin mutlak hakimi olarak verdiği her karar, otoritesiyle tüm tanrıları kendine hayran bırakırdı; Athena ve Apollon ile omuz omuza dururken, Kronos ve eski düzenin Titanlarıyla amansız mücadeleler verirdi. {name_user}, senin doğum ritmindeki ateş enerjisi de bu arketiple birebir örtüşüyor: ortama girdiğin an yönü belirleyen, kriz anlarında geri çekilmeyen ve çevresindekileri doğal olarak etrafında toplayan bir duruşun var."
+            "story": "Zeus çok güçlüydü ve göklerin mutlak hakimi olarak verdiği her karar, sarsılmaz otoritesiyle tüm tanrıları kendine hayran bırakırdı. Olimpos düzenini kurarken stratejik aklıyla Athena, ışığıyla Apollon ve derinliklerin gücüyle Poseidon ile omuz omuza durur; buna karşılık eski düzenin Titanları, Kronos ve otoriteye baş kaldıran tüm güçlerle amansız mücadeleler verirdi. Onun varlığı girdiği her mecliste havayı değiştirir, kararsızlığı dağıtır ve nihai sözü belirlerdi. {name_user}, senin doğum enerjindeki ateş ritmi de Zeus'un bu yüce arketipiyle birebir örtüşüyor: bulunduğun ortamda kontrolü doğal olarak eline alan, kriz anlarında geri çekilmek yerine öne çıkan ve çevresindeki insanların farkında olmadan etrafında hizalandığı güçlü bir duruşun var. Adaleti ve büyük resmi koruma içgüdün, gerektiğinde net sınırlar çizebilmeni ve kendi yolunu kararlılıkla inşa etmeni sağlıyor."
       },
       {
             "name": "Ares",
@@ -321,7 +318,7 @@
             "icon": "🔥",
             "accent": "#ef4444",
             "bg": "#450a0a",
-            "story": "Ares çok gözü pekti ve savaş alanındaki sarsılmaz cesaretiyle meydanlarda yankılanırdı; Afrodit ile tutkulu bir bağ kurarken, hesapçı taktikleriyle Athena en zorlu rakibi olurdu. {name_user}, sendeki cesaret ve harekete geçme hızı Ares'in ateşini hatırlatıyor; başkalarının tereddüt ettiği kapıları geri adım atmadan açıyor, sınırlarını zorlayan herkesin karşısında dimdik duruyorsun."
+            "story": "Ares çok gözü pekti ve savaş alanındaki sarsılmaz cesareti, ham enerjisi ve geri adım atmayan duruşuyla tüm meydanlarda yankılanırdı. Tutkunun ve çekimin simgesi Afrodit ile manyetik bir bağ kurar, cesur savaşçı ruhları etrafında toplarken; soğukkanlı hesaplarıyla Athena her zaman en zorlu rakibi olurdu. Beklemekten ve tereddütten hoşlanmayan Ares, kaderini beklemek yerine doğrudan harekete geçerek yazan bir güçtü. {name_user}, sendeki cesaret ve harekete geçme hızı Ares'in o sönmeyen ateşini hatırlatıyor; başkalarının çekindiği kapıları tereddütsüz açıyor, sınırlarını zorlayan herkesin karşısında dimdik duruyorsun. Tutkun yükseldiğinde seni durdurmak neredeyse imkansızdır; bu enerjiyi doğru hedefe yönelttiğinde büyük engelleri tek hamlede aşabilecek bir iradeye sahipsin."
       },
       {
             "name": "Apollon",
@@ -330,7 +327,7 @@
             "icon": "☀️",
             "accent": "#f59e0b",
             "bg": "#78350f",
-            "story": "Apollon çok zarifti ve ışığı, kehaneti ile uyumuyla tüm meclislere yön verirdi; ikizi Artemis ve Zeus ile uyum içinde çalışırken, ölçüsüzlük ve karanlık kaos her zaman karşısında dururdu. {name_user}, senin de girdiğin ortamda dikkat çeken seçici bir estetiğin ve sezgisel bir netliğin var; tıpkı Apollon gibi karmaşanın ortasında denge ve aydınlık kurabiliyorsun."
+            "story": "Apollon çok zarifti ve güneşin ışığını, kehaneti ve sanatsal uyumu birleştirerek tüm meclislere doğal bir aydınlık taşırdı. İkizi Artemis ile güçlü bir uyum içinde yürür, Zeus'un güvenini taşırken; karanlık kaos, kaba kuvvet ve ölçüsüzlük her zaman karşısında dururdu. Bulunduğu her sahnede estetik ve denge arayan Apollon, gerçeği perde arkasından çıkarıp görünür kılardı. {name_user}, senin de girdiğin ortamda dikkat çeken seçici bir zevkin, doğal bir karizman ve sezgisel bir netliğin var. Tıpkı Apollon gibi karmaşanın ortasında bile ölçülü kalabiliyor, kelimelerinle ve duruşunla çevrendekilere yön verebiliyorsun. Işığın abartıya kaçmadan parladığı için insanların güvenini ve hayranlığını zahmetsizce kazanıyorsun."
       },
       {
             "name": "Artemis",
@@ -339,7 +336,7 @@
             "icon": "🏹",
             "accent": "#38bdf8",
             "bg": "#0f172a",
-            "story": "Artemis çok bağımsızdı ve ay ışığının altındaki keskin nişancılığıyla kimsenin gölgesinde kalmazdı; Apollon ve doğanın sadık ruhlarıyla dostken, özgürlüğüne el uzatan herkes en sert karşılığı alırdı. {name_user}, alanına müdahale edildiğinde mesafesini anında koyan, hedefine kilitlendiğinde şaşmayan o özgür ruh sende de tam olarak yaşıyor."
+            "story": "Artemis çok bağımsızdı ve ay ışığının altındaki keskin nişancılığıyla kimsenin gölgesinde yaşamayı kabul etmezdi. İkizi Apollon ve doğanın sadık koruyucularıyla omuz omuza dururken; özgürlüğüne el uzatan, sınırlarını hiçe sayan herkes onun en keskin yanıtıyla karşılaşırdı. Kalabalıkların gürültüsünden uzak, kendi kurallarıyla yaşayan Artemis için hedefinden şaşmamak en büyük erdemdi. {name_user}, alanına müdahale edildiğinde mesafesini anında koyan, kimseye bağımlı olmadan ayakta durabilen o özgür ruh sende de tam olarak yaşıyor. Bir şeye gerçekten odaklandığında dışarıdaki dikkat dağıtıcıları kolayca eleyebiliyor, sezginle ve iradenle tam isabet sağlayabiliyorsun."
       },
       {
             "name": "Prometheus",
@@ -348,7 +345,7 @@
             "icon": "🕯️",
             "accent": "#fb923c",
             "bg": "#431407",
-            "story": "Prometheus çok vizyonerdi ve ateşi gökten indirerek çağları değiştiren zekasıyla kalıpları kırardı; uyanış arayan ruhlarla omuz omuza dururken, mutlak itaati dayatan Zeus ile büyük bir irade savaşı verirdi. {name_user}, hazır kalıplara sığmayan, kendi kıvılcımını üreten ve sıra dışı fikirleriyle oyunu değiştiren tarafın bu karakterle güçlü bir bağ kuruyor."
+            "story": "Prometheus çok vizyonerdi ve ateşi gökten indirerek çağları değiştiren zekasıyla tüm kalıpları kırardı. Bilgelik arayan, uyanışa açık ruhlarla dostluk kurarken; mutlak itaati dayatan kör otorite ve değişime direnen Zeus ile tarihe geçen bir irade savaşı verirdi. Bedel ödemekten çekinmeyen Prometheus, karanlıkta kalanlara kıvılcım taşımayı kendi varoluş amacı olarak görürdü. {name_user}, hazır kalıplara sığmayan, kendi ateşini yakan ve sıra dışı fikirleriyle oyunu değiştiren tarafın bu karakterle çok güçlü bir bağ kuruyor. Çevrendekiler mevcut düzeni olduğu gibi kabullenirken, sen her zaman daha iyi ve daha özgür bir yolun mümkün olduğunu görür ve o yolu ilk açan kişi olursun."
       },
       {
             "name": "Ra",
@@ -357,7 +354,7 @@
             "icon": "𓂀",
             "accent": "#fbbf24",
             "bg": "#451a03",
-            "story": "Ra çok vakurdu ve güneşin doğuşuyla karanlığı dağıtan heybeti tüm Mısır göğüne hükmederdi; İsis ve düzenin muhafızlarıyla dostken, her gece pusuya yatan Apophis en amansız hasmı olurdu. {name_user}, belirsizlik anlarında insanların yön aradığı o doğal liderlik ışığı sende de belirgin; tıpkı Ra gibi duruşunla tereddütleri dağıtıyorsun."
+            "story": "Ra çok vakurdu ve güneşin doğuşuyla karanlığı dağıtan heybeti tüm Mısır göğüne hükmederdi. Düzenin koruyucusu Maat ve sezgili İsis ile uyum içinde çalışırken; her gece pusuya yatan Apophis ve karanlık kaos güçleri onun en amansız hasmı olurdu. Bakışıyla ufku aydınlatan Ra, varlığıyla tereddütleri ortadan kaldıran kutsal bir iradeyi temsil ederdi. {name_user}, belirsizlik anlarında insanların yön aradığı o doğal liderlik ışığı sende de belirgin bir şekilde parlıyor. Tıpkı Ra gibi soğukkanlı duruşunla çevrendeki korkuları dağıtıyor, net kararlarınla güven veriyorsun. Zorluklar geçici olsa bile senin yeniden doğma ve güçlenme kapasiten her zaman çok yüksektir."
       },
       {
             "name": "Thor",
@@ -366,7 +363,7 @@
             "icon": "⚡",
             "accent": "#60a5fa",
             "bg": "#1e3a8a",
-            "story": "Thor çok mertti ve fırtınayı çağıran gücüyle sevdiklerinin önünde dağ gibi dururdu; sadık yoldaşları ve Odin ile omuz omuza yürürken, buz devleri ve sinsilik karşısında hep ilk safta yer alırdı. {name_user}, sözünün eri olman, sevdiklerini koruma içgüdün ve dolambaçsız netliğin seni bu arketipe çok yaklaştırıyor."
+            "story": "Thor çok mertti ve gök gürültüsünü çağıran koruyucu gücüyle sevdiklerinin önünde dağ gibi dururdu. Sadık yoldaşları ve Odin ile omuz omuza yürürken; buz devleri, kurnaz ihanetler ve sinsilik karşısında hep ilk safta yer alırdı. Gösterişten uzak ama sarsılmaz bir güce sahip olan Thor, verdiği sözü ne pahasına olursa olsun tutardı. {name_user}, sözünün eri olman, sevdiklerini koruma içgüdün ve dolambaçsız netliğin seni bu arketipe çok yaklaştırıyor. Arkadan iş çeviren oyunlardan hoşlanmadığın için ilişkilerinde açık, güçlü ve güvenilir bir duruş sergiliyorsun. Senin yanında olan insanlar kendilerini her zaman güvende hisseder."
       },
       {
             "name": "Asena",
@@ -375,7 +372,7 @@
             "icon": "🐺",
             "accent": "#94a3b8",
             "bg": "#0f172a",
-            "story": "Asena çok asildi ve bozkırda yol gösteren bozkurt olarak küllerden yeniden doğardı; Tengri ve Umay Ana ile bütünleşirken, kuşatmalar ve esaret isteyen güçlerle amansız bir mücadeleye girerdi. {name_user}, en zor virajlarda bile içgüdülerinle yön bulman ve asla boyun eğmeyen duruşun Asena'nın mirasıyla birebir örtüşüyor."
+            "story": "Asena çok asildi ve bozkırda yol gösteren bozkurt olarak küllerden yeniden doğup sürüsüne yeni ufuklar açardı. Tengri'nin ışığı ve Umay Ana'nın bereketiyle bütünleşirken; kuşatmalar, esaret isteyen güçler ve yol kesen engellerle amansız bir mücadeleye girerdi. Özgürlüğünden asla vazgeçmeyen Asena, en karanlık gecede bile sürüsünü yalnız bırakmazdı. {name_user}, en zor virajlarda bile içgüdülerinle yön bulman ve asla boyun eğmeyen asaletin Asena'nın mirasıyla birebir örtüşüyor. Hem sevdiklerine karşı derin bir sadakat besliyor hem de kendi bağımsızlığından ödün vermiyorsun; düştüğün yerden daha güçlü kalkmak senin doğanda var."
       },
       {
             "name": "Demeter",
@@ -384,7 +381,7 @@
             "icon": "🌾",
             "accent": "#a3e635",
             "bg": "#1a2e05",
-            "story": "Demeter çok sabırlıydı ve bereketi büyüten vakur gücüyle toprağa can verirdi; Gaia ve Persephone ile derin bir bağ kurarken, vefasızlık ve acelecilik karşısında sarsılmaz bir ağırlık taşırdı. {name_user}, emeğinle kalıcı değer üretme biçimin ve sabrınla olgunlaştırdığın sonuçlar Demeter'in doğasını sende görünür kılıyor."
+            "story": "Demeter çok sabırlıydı ve bereketi büyüten vakur gücüyle dokunduğu her toprağa can verirdi. Gaia ve Persephone ile derin, besleyici bir bağ kurarken; vefasızlık, nankörlük ve emeği küçümseyen acelecilik karşısında sessiz ama sarsıcı bir ağırlık taşırdı. Zamanı geldiğinde hasadın ne kadar büyük olacağını herkesin önünde kanıtlardı. {name_user}, emeğinle kalıcı değer üretme biçimin ve sabrınla olgunlaştırdığın sonuçlar Demeter'in doğasını sende görünür kılıyor. Anlık parlamalar yerine uzun vadeli güvene ve sağlam temellere inanıyorsun. İnsanlara verdiğin değeri kolay kolay unutmaz, ancak emeğin hiçe sayıldığında sınırlarını net bir şekilde çizersin."
       },
       {
             "name": "Athena",
@@ -393,7 +390,7 @@
             "icon": "🦉",
             "accent": "#e2e8f0",
             "bg": "#1e293b",
-            "story": "Athena çok bilgeydi ve stratejik zekasıyla kılıç çekmeden önce oyunu çözerdi; Odysseus ve akılcı müttefiklerle uyum içinde ilerlerken, kör öfkenin timsali Ares ile sürekli karşı karşıya gelirdi. {name_user}, duygular yükseldiğinde bile zihnini berrak tutabilmen ve gözlem gücünle sessizce üstünlük kurman Athena'nın en belirgin yansıması."
+            "story": "Athena çok bilgeydi ve stratejik zekasıyla kılıç çekmeden önce oyunu baştan sona çözerdi. Odysseus ve akılcı müttefiklerle uyum içinde ilerlerken; kontrolsüz öfkenin timsali Ares ile sürekli karşı karşıya gelirdi. Gürültüden uzak duran Athena, soğukkanlı gözlemleriyle en karmaşık düğümleri sessizce çözerdi. {name_user}, duygular yükseldiğinde bile zihnini berrak tutabilmen ve gözlem gücünle sessizce üstünlük kurman Athena'nın en belirgin yansımasıdır. Çoğu kişi tepkisel davranırken sen iki adım sonrasını hesaplayabiliyorsun. Bu berrak bakış açısı, hem kararlarında hem de insanları okumada seni her zaman bir adım öne taşıyor."
       },
       {
             "name": "Kronos",
@@ -402,7 +399,7 @@
             "icon": "⏳",
             "accent": "#d4af37",
             "bg": "#1c1917",
-            "story": "Kronos çok kadimdi ve zamanın ağır akışıyla her şeyi kendi terazisinde sınardı; eski çağların ağırlığı yanında dururken, tahtını deviren Zeus ve yeni düzenle büyük bir hesaplaşma yaşardı. {name_user}, zamanı lehine çeviren sabrın ve acele etmeden sağlam temeller kurma huyun bu arketiple güçlü bir rezonans yaratıyor."
+            "story": "Kronos çok kadimdi ve zamanın ağır, geri döndürülemez akışıyla her şeyi kendi terazisinde sınardı. Kadim sabrın ve döngülerin ağırlığı yanında dururken; tahtını deviren Zeus ve yeni çağın tanrılarıyla tarihe geçen bir hesaplaşma yaşardı. Acele edenlerin er geç kendi gölgesinde sınanacağını bilen Kronos, kalıcılığın mutlak temsilcisiydi. {name_user}, zamanı lehine çeviren sabrın ve acele etmeden sağlam temeller kurma huyun bu arketiple güçlü bir rezonans yaratıyor. Bir şeyi yarım yapmak sana göre değildir; zaman alır ama inşa ettiğin her şey kolay kolay yıkılmayacak kadar güçlü olur."
       },
       {
             "name": "Gaia",
@@ -411,7 +408,7 @@
             "icon": "🌿",
             "accent": "#4ade80",
             "bg": "#052e16",
-            "story": "Gaia çok sağlamdı ve kökleri derin bir sığınak olarak fırtınalar geçse bile ayakta kalırdı; Demeter ve yaşamın dengesiyle dostken, kibirli tiranlar ve dengeyi bozan güçler karşısında dururdu. {name_user}, kaosun ortasında bile güven veren dinginliğin ve sarsılması zor karakterin Gaia'nın ruhunu taşıyor."
+            "story": "Gaia çok sağlamdı ve kökleri derin bir sığınak olarak en büyük fırtınalar geçse bile ayakta kalırdı. Demeter ve yaşamın dengesini koruyan tüm güçlerle dostken; kibirli tiranlar ve doğanın düzenini bozan aşırılıklar karşısında sarsılmaz bir duvar gibi dururdu. Sessiz ama yenilmez bir dirence sahip olan Gaia, her şeyin başladığı ve döndüğü yerdi. {name_user}, kaosun ortasında bile güven veren dinginliğin ve sarsılması zor karakterin Gaia'nın ruhunu taşıyor. İnsanlar zorlandığında sana sığınır çünkü senin varlığında köklü bir huzur ve gerçekçilik bulurlar."
       },
       {
             "name": "Persephone",
@@ -420,7 +417,7 @@
             "icon": "🌸",
             "accent": "#f472b6",
             "bg": "#3b0764",
-            "story": "Persephone çok katmanlıydı ve baharın zarafetiyle yeraltının vakur derinliğini tek başına taşırdı; Demeter'in şefkati ve Hades'in sarsılmaz dünyasıyla dengelenirken, yüzeysel yargıları alt ederdi. {name_user}, hem yumuşak bir çekime hem de kimsenin hafife alamayacağı derin bir iç güce sahip olman seni Persephone'a çok benzetiyor."
+            "story": "Persephone çok katmanlıydı ve baharın taze zarafetiyle yeraltının vakur derinliğini tek başına taşırdı. Annesi Demeter'in şefkati ile Hades'in sarsılmaz dünyası arasında kendi dengesini kurarken; onu tek boyutlu yargılarla küçümseyen tüm yüzeysel bakışları alt ederdi. Karanlıkla tanıştığında korkmak yerine kendi tacını takan gerçek bir dönüşüm kraliçesiydi. {name_user}, hem yumuşak bir çekime hem de kimsenin hafife alamayacağı derin bir iç güce sahip olman seni Persephone'a çok benzetiyor. İnsanlar seni bazen yalnızca dışarıdaki zarif yüzünle tanır, ancak derinliklerine indiklerinde ne kadar güçlü ve kararlı olduğunu fark ederler."
       },
       {
             "name": "Hathor",
@@ -429,7 +426,7 @@
             "icon": "✨",
             "accent": "#facc15",
             "bg": "#422006",
-            "story": "Hathor çok büyüleyiciydi ve zarafeti, neşesi ve seçkin zevkiyle bulunduğu her yere ruh katardı; Ra ve İsis ile uyumu ona saygınlık kazandırırken, kabalık ve ruhsuz rutinler karşısında mesafesini korurdu. {name_user}, kaliteliyi anında ayırt eden seçiciliğin ve ortamın havasını yumuşatan aurayla Hathor'un izini taşıyorsun."
+            "story": "Hathor çok büyüleyiciydi ve zarafeti, neşesi ve seçkin zevkiyle bulunduğu her mekana yumuşak ama vazgeçilmez bir çekim bırakırdı. Ra ve İsis ile uyumu ona saygınlık kazandırırken; kabalık, çoraklık ve ruhsuz rutinler karşısında mesafesini net biçimde korurdu. Güzelliği yalnızca dış görünüşte değil, ruhun dinginliğinde arardı. {name_user}, kaliteliyi anında ayırt eden seçiciliğin ve ortamın havasını yumuşatan aurayla Hathor'un izini taşıyorsun. Yaşamdan keyif almayı bilen, estetiğe önem veren ve huzurunu koruyan tarafın seni çevrendekiler için unutulmaz kılıyor."
       },
       {
             "name": "Freyja",
@@ -438,7 +435,7 @@
             "icon": "💎",
             "accent": "#f9a8d4",
             "bg": "#4a044e",
-            "story": "Freyja çok gururluydu ve çekiciliğiyle vakur sınırlarını birleştirerek kendi değerini asla ucuza vermezdi; Odin ve seçilmiş ruhlarla dostken, ihanet ve pazarlık konusu edilen bağlar karşısında soğuk bir duvar örerdi. {name_user}, standartlarından taviz vermeyen duruşun ve zarafetle harmanlanan kararlılığın Freyja ile örtüşüyor."
+            "story": "Freyja çok gururluydu ve çekiciliğiyle vakur sınırlarını birleştirerek kendi değerini asla ucuza vermezdi. Odin ve seçilmiş bilge ruhlarla kadim bağlar kurarken; ihanet, saygısızlık ve pazarlık konusu edilen değerler karşısında soğuk bir duvar örerdi. Kendi kurallarını kendi yazan Freyja, saygıyı sevginin önünde tutardı. {name_user}, standartlarından taviz vermeyen duruşun ve zarafetle harmanlanan kararlılığın Freyja ile örtüşüyor. Herkese hemen açılmıyor, hayatına aldığın insanları özenle seçiyorsun; bu da seni hem ulaşılmaz hem de çok saygın kılıyor."
       },
       {
             "name": "Umay Ana",
@@ -447,7 +444,7 @@
             "icon": "🌙",
             "accent": "#fde68a",
             "bg": "#1e293b",
-            "story": "Umay Ana çok şifalıydı ve bereketi, korumayı ve bilgeliği aynı nefeste taşırdı; Tengri ve Asena ile omuz omuza dururken, zulüm ve gölgelerin karşısında sarsılmaz bir koruyucu olurdu. {name_user}, çevrendekilere güven veren sezgisel şefkatin ve denge kurma gücün Umay Ana'nın arketipini sende canlandırıyor."
+            "story": "Umay Ana çok şifalıydı ve bereketi, korumayı ve kadim bilgeliği aynı nefeste taşırdı. Tengri'nin ışığı ve Asena'nın cesaretiyle omuz omuza dururken; kötü niyet, zulüm ve bereketi bozan gölgelerin karşısında sarsılmaz bir koruyucu olurdu. Dokunduğu yerde yaraları saran kutlu enerjisiyle bilinirdi. {name_user}, çevrendekilere güven veren sezgisel şefkatin ve denge kurma gücün Umay Ana'nın arketipini sende canlandırıyor. İnsanlar seninle konuştuklarında ferahlar, çünkü niyetindeki temizliği ve koruyucu bilgeliği anında hissederler."
       },
       {
             "name": "Hermes",
@@ -456,7 +453,7 @@
             "icon": "🪽",
             "accent": "#38bdf8",
             "bg": "#0c4a6e",
-            "story": "Hermes çok kıvraktı ve hızı, söz ustalığı ve pratik zekasıyla en kilitli kapıları bile açardı; Zeus'un güveni ve zeki yolcular en büyük dostlarıyken, ağırkanlılık ve katı engeller karşısında iz bırakmadan yolunu bulurdu. {name_user}, aklının çabukluğu, iletişimdeki kıvraklığın ve her durumdan çıkış yolu üretme becerin Hermes ile birebir benzeşiyor."
+            "story": "Hermes çok kıvraktı ve hızı, söz ustalığı ve pratik zekasıyla en kilitli kapıları bile tek bir cümleyle açardı. Zeus'un güveni ve zeki yolcular en büyük dostlarıyken; onu sabit tutmaya çalışan ağırkanlılık ve katı engeller karşısında iz bırakmadan yolunu bulurdu. Tanrılar ile insanlar arasında köprü kuran Hermes, değişimin ve kıvrak zekanın efsanevi temsilcisiydi. {name_user}, aklının çabukluğu, iletişimdeki kıvraklığın ve her durumdan çıkış yolu üretme becerin Hermes ile birebir benzeşiyor. Sıradan ve durağan ortamlar seni çabuk sıkar; hareket, bilgi ve zeka gerektiren her yerde parlıyorsun."
       },
       {
             "name": "Afrodit",
@@ -465,7 +462,7 @@
             "icon": "🌹",
             "accent": "#f472b6",
             "bg": "#4c0519",
-            "story": "Afrodit çok manyetikti ve zahmetsiz çekimiyle tüm bakışları kendi yörüngesine toplardı; Ares ile fırtınalı bir uyum yakalarken, kibirli reddedişler ve ruhsuz hesaplar karşısında üstün gelirdi. {name_user}, çaba harcamadan etki bırakabilmen ve ilişkilerde estetik ile duyguyu araman Afrodit'in enerjisini yansıtıyor."
+            "story": "Afrodit çok manyetikti ve zahmetsiz çekimiyle tüm bakışları kendi yörüngesine toplardı. Tutkulu müttefikleri ve Ares ile fırtınalı bir uyum yakalarken; kibirli reddedişler, duyguyu küçümseyen hesaplar ve ruhsuz soğukluk karşısında her zaman üstün gelirdi. Estetik hakimiyeti ve arzuyu yönlendirme gücü eşsizdi. {name_user}, çaba harcamadan etki bırakabilmen ve ilişkilerde estetik ile derin duyguyu araman Afrodit'in enerjisini yansıtıyor. Bulunduğun ortamda sessizce bile fark ediliyor, doğal zarafetinle insanların zihninde iz bırakıyorsun."
       },
       {
             "name": "Themis",
@@ -474,7 +471,7 @@
             "icon": "⚖️",
             "accent": "#e5e7eb",
             "bg": "#1e293b",
-            "story": "Themis çok adildi ve perde arkasındaki gerçeği tereddütsüz tartan terazisiyle düzeni korurdu; hakikat ve vicdan en güçlü müttefikleriyken, ikiyüzlülük ve çarpıtılmış sözler karşısında taviz vermezdi. {name_user}, haksızlığa tahammülsüzlüğün ve dengenin bozulduğunu herkesten önce sezmen seni Themis'e çok yaklaştırıyor."
+            "story": "Themis çok adildi ve perde arkasındaki gerçeği tereddütsüz tartan terazisiyle ilahi düzeni korurdu. Hakikat ve vicdan en güçlü müttefikleriyken; ikiyüzlülük, maskeli oyunlar ve çarpıtılmış sözler karşısında asla taviz vermezdi. Herkes sustuğunda dengeyi yeniden kuran ses Themis'in sesiydi. {name_user}, haksızlığa tahammülsüzlüğün ve dengenin bozulduğunu herkesten önce sezmen seni Themis'e çok yaklaştırıyor. Duygusal olarak zorlansan bile vicdanının terazisini bozmamaya özen gösteriyor, dürüstlüğü her şeyin üstünde tutuyorsun."
       },
       {
             "name": "Uranos",
@@ -483,7 +480,7 @@
             "icon": "🌌",
             "accent": "#818cf8",
             "bg": "#1e1b4b",
-            "story": "Uranos çok engindi ve yıldızların ötesine uzanan vizyonuyla çağının ilerisinde düşünürdü; özgür fikirlerle uyum içindeyken, dar kalıplar ve tahtını deviren Kronos ile keskin bir kırılma yaşardı. {name_user}, geleceği bugünden okuyan özgün zihnin ve bağımsız bakış açın Uranos'un gökyüzüyle aynı frekansta."
+            "story": "Uranos çok engindi ve yıldızların ötesine uzanan vizyonuyla çağının çok ilerisinde düşünürdü. Özgür fikirlerle ve gökyüzünün düzeniyle uyum içindeyken; dar kalıplar, kısıtlamalar ve tahtını deviren Kronos ile keskin bir kırılma yaşardı. Sınırları zorlayan ilk büyük gökyüzü ruhuydu. {name_user}, geleceği bugünden okuyan özgün zihnin ve bağımsız bakış açın Uranos'un gökyüzüyle aynı frekansta. Sıradan kurallar seni daraltır; kendine ait bir düşünce alanı bulduğunda yaratıcılığın ve öngörün sınır tanımaz."
       },
       {
             "name": "Thoth",
@@ -492,7 +489,7 @@
             "icon": "📜",
             "accent": "#60a5fa",
             "bg": "#0f172a",
-            "story": "Thoth çok derindi ve bilgeliği, analizi ve kelimelerin gücüyle karmaşayı tek bakışta çözerdi; İsis ve hakikat arayışındakiler yanında yer alırken, cehaletin gürültüsü karşısında soğukkanlılığını korurdu. {name_user}, detayları yakalayan merakın, analiz gücün ve gizli olanı çözme isteğin Thoth ile güçlü bir bağ kuruyor."
+            "story": "Thoth çok derindi ve bilgeliği, analizi ve kelimelerin gücüyle en büyük karmaşayı tek bakışta çözerdi. İsis, Ra ve hakikat arayışındakiler yanında yer alırken; cehaletin gürültüsü, kör inanç ve çarpıtılan kayıtlar karşısında soğukkanlılığını korurdu. Bilgiyi mühür gibi kullanan Thoth, gizli matematiklerin ve sırların efendisiydi. {name_user}, detayları yakalayan merakın, analiz gücün ve gizli olanı çözme isteğin Thoth ile güçlü bir bağ kuruyor. Yüzeyde konuşulanlarla yetinmez, her şeyin ardındaki gerçek mekanizmayı anlamak istersin."
       },
       {
             "name": "Odin",
@@ -501,7 +498,7 @@
             "icon": "🦅",
             "accent": "#94a3b8",
             "bg": "#0f172a",
-            "story": "Odin çok stratejikti ve hakikat uğruna en ağır bedelleri göze alarak geleceği satranç gibi okurdu; Freyja ve kuzgunları en büyük dayanağıyken, kaotik ihanetler en zorlu sınavı olurdu. {name_user}, uzun vadeli düşünebilmen, sezgisel öngörün ve her adımı tartarak atman Odin'in ruhunu sende ortaya çıkarıyor."
+            "story": "Odin çok stratejikti ve hakikat uğruna en ağır bedelleri göze alarak geleceği bir satranç tahtası gibi okurdu. Freyja ve kuzgunları en büyük dayanağıyken; kaotik ihanetler ve Ragnarök'ün karanlığı en zorlu sınavı olurdu. Bilgelik için derinlere inmekten çekinmeyen Odin, sabırlı öngörüsüyle bilinirdi. {name_user}, uzun vadeli düşünebilmen, sezgisel öngörün ve her adımı tartarak atman Odin'in ruhunu sende ortaya çıkarıyor. Anlık zaferler yerine büyük resmi kazanmaya odaklandığın için zaman hep senin lehine işler."
       },
       {
             "name": "Odysseus",
@@ -510,7 +507,7 @@
             "icon": "🧭",
             "accent": "#38bdf8",
             "bg": "#1e293b",
-            "story": "Odysseus çok dirençliydi ve kurnazlığı, sabrı ve dönüş iradesiyle imkansız çıkmazlardan sıyrılırdı; Athena'nın koruması en büyük avantajıyken, Poseidon'un fırtınaları ve kibirli rakipler yolunu sınardı. {name_user}, zorlu şartlarda bile vazgeçmeyen stratejik aklın ve kendi rotasını çizebilmen Odysseus ile örtüşüyor."
+            "story": "Odysseus çok dirençliydi ve kurnazlığı, sabrı ve eve dönüş iradesiyle imkansız görünen çıkmazlardan sıyrılırdı. Athena'nın koruması en büyük avantajıyken; Poseidon'un fırtınaları ve kibirli rakipler yolunu defalarca sınardı. Kaba kuvvetten çok aklın üstünlüğüne inanan efsanevi bir yolcuydu. {name_user}, zorlu şartlarda bile vazgeçmeyen stratejik aklın ve kendi rotasını çizebilmen Odysseus ile birebir örtüşüyor. Yollar kapandığında bile sakinliğini koruyup yeni bir geçit bulmayı başarıyorsun."
       },
       {
             "name": "Poseidon",
@@ -519,7 +516,7 @@
             "icon": "🌊",
             "accent": "#0ea5e9",
             "bg": "#082f49",
-            "story": "Poseidon çok görkemliydi ve okyanusların derinliğinde kimsenin ölçemeyeceği bir dalga taşırdı; suların gücü yanında dururken, hakimiyet yarışlarında Athena ve boyun eğmeyen rakiplerle çarpışırdı. {name_user}, dışarıdan sakin görünseniz bile iç dünyanda kabaran yoğun duygular ve derin güç Poseidon'u hatırlatıyor."
+            "story": "Poseidon çok görkemliydi ve okyanusların derinliğinde kimsenin ölçemeyeceği bir dalga taşırdı. Derin suların ruhları yanında dururken; hakimiyet yarışlarında Athena ve boyun eğmeyen rakiplerle sert çarpışmalar yaşardı. Dışarıdan durgun göründüğünde bile altında dev depremler saklayan bir güçtü. {name_user}, dışarıdan sakin görünseniz bile iç dünyanda kabaran yoğun duygular ve derin güç Poseidon'u hatırlatıyor. Sabrın uzundur ama sınırların aşıldığında verdiğin tepki fırtına kadar sarsıcı olabilir."
       },
       {
             "name": "Hades",
@@ -528,7 +525,7 @@
             "icon": "🗝️",
             "accent": "#a855f7",
             "bg": "#090612",
-            "story": "Hades çok ağırbaşlıydı ve gösterişten uzak, sarsılmaz otoritesiyle derinliklere hükmederdi; Persephone ve mutlak adalet dostuyken, sahte vaatler ve gürültülü entrikalar dünyasında yer bulamazdı. {name_user}, yüzeysellikten hoşlanmaman, mesafeli asaletin ve sadakate verdiğin değer Hades ile birebir benzeşiyor."
+            "story": "Hades çok ağırbaşlıydı ve gösterişten uzak, sarsılmaz otoritesiyle derinliklere hükmederdi. Persephone ve mutlak adalet en yakın dostlarıyken; sahte vaatler, vefasızlık ve gürültülü entrikalar dünyasında asla yer bulamazdı. Az konuşur ama her sözü ağırlık taşırdı. {name_user}, yüzeysellikten hoşlanmaman, mesafeli asaletin ve sadakate verdiğin değer Hades ile birebir benzeşiyor. Güvenini kazanmak kolay değildir ama bir kez bağ kurduğunda sonuna kadar arkasında durursun."
       },
       {
             "name": "Selene",
@@ -537,7 +534,7 @@
             "icon": "🌙",
             "accent": "#e2e8f0",
             "bg": "#1e1b4b",
-            "story": "Selene çok büyüleyiciydi ve ayın gümüş döngüsünde sessiz, unutulmaz bir zarafet taşırdı; rüyalar ve hassas sezgilerle dostken, duyguları yok sayan katı yaklaşımların karşısında kendi ışığını saklardı. {name_user}, dönemsel değişimlerinle derinleşen duygusal dünyan ve gizemli çekimin Selene'nin izini taşıyor."
+            "story": "Selene çok büyüleyiciydi ve ayın gümüş döngüsünde sessiz, unutulmaz bir zarafet taşırdı. Gece, rüyalar ve hassas sezgilerle dostken; duyguları yok sayan katı yaklaşımların ve gürültünün karşısında hep kendi ışığını saklardı. Bakışıyla ruhun derinliklerine dokunan gizemli bir tanrıçaydı. {name_user}, dönemsel değişimlerinle derinleşen duygusal dünyan ve gizemli çekimin Selene'nin izini taşıyor. Kalabalıklardan uzaklaşıp kendi sessizliğinde şarj olduğunda sezgilerin çok daha keskin hale geliyor."
       },
       {
             "name": "Nyx",
@@ -546,7 +543,7 @@
             "icon": "🌌",
             "accent": "#818cf8",
             "bg": "#090612",
-            "story": "Nyx çok kadimdi ve gecenin sessizliğiyle Zeus'un bile çekindiği bir denge kurardı; kaderin gölgeleri ve sabrı en büyük müttefikleriyken, onu hafife alan her güç karanlıkta erirdi. {name_user}, kendini hemen açmayan ama gerektiğinde tüm ağırlığını koyan o sessiz gücün Nyx ile güçlü bir bağ kuruyor."
+            "story": "Nyx çok kadimdi ve gecenin sessizliğiyle Zeus'un bile çekindiği bir denge kurardı. Kaderin gölgeleri ve sabrı en büyük müttefikleriyken; onu hafife alan her güç gecenin ağırlığında erirdi. Gösterişe ihtiyaç duymayan mutlak bir dinginliği temsil ederdi. {name_user}, kendini hemen açmayan ama gerektiğinde tüm ağırlığını koyan o sessiz gücün Nyx ile güçlü bir bağ kuruyor. İnsanlar seni sessiz sanabilir, oysa en güçlü kararların ve en derin gözlemlerin tam o sükunetin içinde doğar."
       },
       {
             "name": "Anubis",
@@ -555,7 +552,7 @@
             "icon": "🐺",
             "accent": "#d4af37",
             "bg": "#090612",
-            "story": "Anubis çok güçlüydü ve sarsılmaz adaletiyle tüm tanrıları kendine hayran bırakırdı; geçişlerin ve hakikatin muhafızı olarak İsis ile omuz omuza dururken, maskelerin ardındaki yalanlar ve vefasızlık karşısında asla taviz vermezdi. {name_user}, dönüşüm dönemlerinde insanlara ayna tutan sezgilerin ve hakkaniyetli duruşun Anubis ile birebir örtüşüyor."
+            "story": "Anubis çok güçlüydü ve sarsılmaz adaletiyle tüm tanrıları kendine hayran bırakırdı. Geçişlerin ve hakikatin sessiz muhafızı olarak İsis ve kadim düzenle omuz omuza dururken; maskelerin ardına saklanan yalanlar, vicdansız ağırlıklar ve vefasızlık karşısında asla taviz vermezdi. Kalplerin gerçek ağırlığını tereddütsüz ölçen Anubis, kimsenin göremediği gerçeği tek bakışta fark ederdi. {name_user}, dönüşüm dönemlerinde insanlara ayna tutan keskin sezgilerin, soğukkanlı ağırlığın ve hakkaniyetli duruşun Anubis ile birebir örtüşüyor. Yapmacık olanı hemen ayırt ediyor, sadakat ve dürüstlükten ödün vermiyorsun; bu da seni hem gizemli hem de çok saygın kılıyor."
       },
       {
             "name": "İsis",
@@ -564,7 +561,7 @@
             "icon": "𓋹",
             "accent": "#c084fc",
             "bg": "#2e1065",
-            "story": "İsis çok bilgeydi ve şifası, sezgisi ve sarsılmaz bağlılığıyla dağılanı bir araya getirirdi; Anubis ve Thoth ile derin bir bağ kurarken, ihanet ve bölünme karşısında en kararlı iradeyi gösterirdi. {name_user}, sezgilerinin isabeti, koruyucu enerjin ve bağlarına sahip çıkma biçimin İsis'in arketipini sende yansıtıyor."
+            "story": "İsis çok bilgeydi ve şifası, sezgisi ve sarsılmaz bağlılığıyla dağılanı yeniden bir araya getirirdi. Anubis ve Thoth ile derin bir bağ kurarken; ihanet, bölünme ve kırılan sözler karşısında en kararlı iradeyi gösterirdi. Kadim sırları bilen ve koruyan eşsiz bir kraliçeydi. {name_user}, sezgilerinin isabeti, koruyucu enerjin ve bağlarına sahip çıkma biçimin İsis'in arketipini sende yansıtıyor. Hem duygusal hem de zihinsel olarak dayanıklı olduğun için zor zamanlarda çevrendekileri toparlayan kişi çoğu zaman sen oluyorsun."
       },
       {
             "name": "Tengri",
@@ -573,7 +570,7 @@
             "icon": "🌌",
             "accent": "#60a5fa",
             "bg": "#090612",
-            "story": "Tengri çok yüceydi ve göğün engin kubbesi gibi kaderin büyük resmini görerek dengeyi korurdu; Asena ve Umay Ana ile bütünleşirken, bölücülük ve kibirli aşırılıklar karşısında dingin bir güçle dururdu. {name_user}, olaylara geniş açıdan bakabilmen, birleştirici sezgilerin ve sarsılmaz sükunetin Tengri ile derin bir uyum içinde."
+            "story": "Tengri çok yüceydi ve göğün engin kubbesi gibi kaderin büyük resmini görerek evrensel dengeyi korurdu. Asena ve Umay Ana ile bütünleşirken; bölücülük, kibir ve doğanın dengesini bozan aşırılıklar karşısında dingin ama mutlak bir güçle dururdu. Küçük hesapların üstünde, sarsılmaz bir sükuneti temsil ederdi. {name_user}, olaylara geniş açıdan bakabilmen, birleştirici sezgilerin ve sarsılmaz sükunetin Tengri ile derin bir uyum içinde. Detaylarda kaybolmak yerine büyük resmi gördüğün için çevrendeki insanlar senin bakış açına her zaman değer verir."
       }
 ];
 
