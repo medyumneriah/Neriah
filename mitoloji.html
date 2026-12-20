@@ -28,7 +28,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 32px 16px 48px;
+      padding: 28px 16px 48px;
     }
     .container {
       width: 100%;
@@ -36,7 +36,7 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 22px;
+      gap: 20px;
     }
     .brand {
       font-family: 'Cinzel', serif;
@@ -81,16 +81,17 @@
       font-size: 1rem;
       outline: none;
     }
-    .btn-primary {
-      width: 100%;
-      padding: 14px 18px;
+    .btn-gold {
+      flex: 1;
+      padding: 13px 16px;
       border: none;
       border-radius: 12px;
       background: linear-gradient(135deg, #d4af37 0%, #f3d673 50%, #b8860b 100%);
       color: #161006;
       font-weight: 800;
-      font-size: 1rem;
+      font-size: 0.96rem;
       cursor: pointer;
+      box-shadow: 0 8px 24px rgba(212, 175, 55, 0.22);
     }
     .loader {
       display: none;
@@ -124,7 +125,6 @@
       justify-content: center;
     }
 
-    /* Nizami, düz duran 3D çevrilebilir kart */
     .myth-card-flip {
       position: relative;
       width: 100%;
@@ -151,7 +151,6 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), 0 0 30px rgba(212, 175, 55, 0.22);
     }
 
-    /* ÖN YÜZ: Sadece görsel */
     .card-front-inner {
       width: 100%;
       height: 100%;
@@ -171,7 +170,6 @@
       display: block;
     }
 
-    /* ARKA YÜZ: NERİAH arka planı + özellikler ve benzerlik */
     .card-back {
       transform: rotateY(180deg);
     }
@@ -179,7 +177,7 @@
       width: 100%;
       height: 100%;
       border-radius: 14px;
-      padding: 20px 18px;
+      padding: 18px 16px;
       background:
         radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.18), transparent 45%),
@@ -188,19 +186,20 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      gap: 10px;
       overflow-y: auto;
     }
     .back-header {
       text-align: center;
       border-bottom: 1px solid rgba(212, 175, 55, 0.28);
-      padding-bottom: 12px;
+      padding-bottom: 10px;
     }
     .back-brand {
       font-family: 'Cinzel', serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.25em;
+      font-size: 0.72rem;
+      letter-spacing: 0.16em;
       color: var(--gold);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .back-name {
       font-family: 'Cinzel', serif;
@@ -211,65 +210,48 @@
     .back-zodiac {
       font-size: 0.8rem;
       color: var(--text-muted);
-      margin-top: 4px;
+      margin-top: 3px;
     }
-    .back-section {
+    .back-essay {
       background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(212, 175, 55, 0.2);
+      border: 1px solid rgba(212, 175, 55, 0.22);
       border-radius: 12px;
       padding: 12px;
-      margin-top: 12px;
-    }
-    .back-label {
-      font-size: 0.7rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--gold-soft);
-      margin-bottom: 6px;
-    }
-    .back-text {
-      font-size: 0.86rem;
-      line-height: 1.55;
+      font-size: 0.84rem;
+      line-height: 1.62;
       color: #ede8f7;
     }
-    .similarity-box {
-      margin-top: 12px;
-      background: rgba(212, 175, 55, 0.08);
-      border: 1px solid rgba(212, 175, 55, 0.35);
-      border-radius: 12px;
-      padding: 12px;
+    .back-essay p + p {
+      margin-top: 10px;
     }
-    .sim-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 6px;
+    .relations-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
     }
-    .sim-percent {
-      font-family: 'Cinzel', serif;
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: #ffd966;
+    .rel-box {
+      background: rgba(212, 175, 55, 0.07);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 10px;
+      padding: 9px 10px;
     }
-    .sim-bar {
-      width: 100%;
-      height: 7px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.12);
-      overflow: hidden;
-      margin-bottom: 8px;
+    .rel-title {
+      font-size: 0.66rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--gold-soft);
+      margin-bottom: 4px;
     }
-    .sim-fill {
-      height: 100%;
-      background: linear-gradient(90deg, #d4af37, #f3e5ab);
-      border-radius: 999px;
+    .rel-text {
+      font-size: 0.76rem;
+      line-height: 1.4;
+      color: #f3effc;
     }
     .stats-row {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 6px;
-      margin-top: 12px;
     }
     .stat-pill {
       background: rgba(255, 255, 255, 0.05);
@@ -287,17 +269,6 @@
       width: 100%;
       max-width: 390px;
     }
-    .btn-secondary {
-      flex: 1.1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(20, 15, 36, 0.9);
-      color: var(--gold-soft);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-    }
     .btn-ghost {
       width: 100%;
       max-width: 390px;
@@ -311,7 +282,7 @@
       cursor: pointer;
     }
     footer {
-      margin-top: 28px;
+      margin-top: 24px;
       font-size: 0.78rem;
       color: rgba(183, 174, 209, 0.6);
       text-align: center;
@@ -320,9 +291,10 @@
 </head>
 <body>
   <div class="container">
-    <div class="brand">NERİAH • Spiritüel Rehberlik</div>
-    <h1>BURCUNA GÖRE HANGİ MİTOLOJİK KARAKTERSİN ?</h1>
-    <p class="subtitle">Adın ve doğum tarihinle 30 karakterlik koleksiyondan sana özel kartı aç ve paylaş.</p>
+    <div id="introHeader" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
+      <div class="brand">NERİAH • Spiritüel Rehberlik</div>
+      <h1>BURCUNA GÖRE HANGİ MİTOLOJİK KARAKTERSİN ?</h1>
+    </div>
 
     <form class="form-box" id="mythForm">
       <div class="field">
@@ -333,13 +305,12 @@
         <label for="birthDate">Doğum tarihin :</label>
         <input id="birthDate" type="date" required />
       </div>
-      <button type="submit" class="btn-primary">Kartımı Ortaya Çıkar</button>
+      <button type="submit" class="btn-gold">Kartımı Ortaya Çıkar</button>
     </form>
 
     <div class="loader" id="loader">
       <div class="spinner"></div>
       <div style="color: var(--gold-soft); font-weight: 600;">Doğum haritan okunuyor...</div>
-      <div style="color: var(--text-muted); font-size: 0.85rem;">30 mitolojik karakter arasından ruh eşin seçiliyor</div>
     </div>
 
     <div class="result-wrap" id="resultWrap">
@@ -352,28 +323,30 @@
             </div>
           </div>
 
-          <!-- ARKA YÜZ: Özellikler ve benzerlik -->
+          <!-- ARKA YÜZ: Neriah - Hangi mitolojik karaktersin ? -->
           <div class="card-face card-back">
             <div class="card-back-inner">
               <div>
                 <div class="back-header">
-                  <div class="back-brand">NERİAH • KARAKTER ANALİZİ</div>
+                  <div class="back-brand">NERİAH • HANGİ MİTOLOJİK KARAKTERSİN ?</div>
                   <div class="back-name" id="cName">—</div>
                   <div class="back-zodiac" id="cZodiac">—</div>
                 </div>
 
-                <div class="back-section">
-                  <div class="back-label">Karakterin Özellikleri</div>
-                  <p class="back-text" id="cDesc">—</p>
+                <div class="back-essay">
+                  <p id="cLore">—</p>
+                  <p id="cMatch">—</p>
                 </div>
 
-                <div class="similarity-box">
-                  <div class="sim-top">
-                    <div class="back-label" style="margin:0;">Sana Benzerlik Oranı</div>
-                    <div class="sim-percent" id="cSim">%92</div>
+                <div class="relations-grid" style="margin-top:10px;">
+                  <div class="rel-box">
+                    <div class="rel-title">Dostluk & Uyum</div>
+                    <div class="rel-text" id="cAllies">—</div>
                   </div>
-                  <div class="sim-bar"><div class="sim-fill" id="cSimFill" style="width:92%;"></div></div>
-                  <p class="back-text" id="cSimText">—</p>
+                  <div class="rel-box">
+                    <div class="rel-title">Karşıtlık & Sınama</div>
+                    <div class="rel-text" id="cRivals">—</div>
+                  </div>
                 </div>
               </div>
 
@@ -388,8 +361,8 @@
       </div>
 
       <div class="actions">
-        <button type="button" class="btn-primary" id="shareBtn" style="flex:1;">Kartımı Paylaş</button>
-        <button type="button" class="btn-secondary" id="flipBtn">Kartın Arkasına Bak</button>
+        <button type="button" class="btn-gold" id="shareBtn">Kartımı Paylaş</button>
+        <button type="button" class="btn-gold" id="flipBtn">Kartın Arkasına Bak</button>
       </div>
       <button type="button" class="btn-ghost" id="resetBtn">Farklı İsimle Yeniden Bak</button>
     </div>
@@ -399,37 +372,367 @@
 
   <script>
     const CHARACTERS = [
-      ["Zeus","Yunan","Ateş","⚡","#d4af37","#4c1d95","Odaya girdiğin an hava değişiyor; kontrolün sende olması tesadüf değil. Kararların net, enerjin yüksek ve insanlar farkında olmadan senin etrafında hizalanıyor."],
-      ["Ares","Yunan","Ateş","🔥","#ef4444","#450a0a","İçinde hep 'hadi başlayalım' diyen bir kıvılcım var. Risk almak resmen yakıtın; cesaretinle başkalarının çekindiği kapıları tek hamlede açıyorsun."],
-      ["Apollon","Yunan","Ateş","☀️","#f59e0b","#78350f","Girdiğin ortamda ışık doğal olarak üzerine düşüyor. Zevkli, seçici ve sahnede olmayı bilen bir tarafın var."],
-      ["Artemis","Yunan","Ateş","🏹","#38bdf8","#0f172a","Özgürlüğüne dokunulduğu an ortadan kaybolan bağımsız ruh sensin. Hedefini belirlediğinde ıskalama ihtimalin neredeyse yok."],
-      ["Prometheus","Yunan","Ateş","🕯️","#fb923c","#431407","Kurallara uymak yerine kendi ateşini yakanlardan birisin. Sıra dışı fikirlerinle oyunu değiştiren bir karakterin var."],
-      ["Ra","Mısır","Ateş","𓂀","#fbbf24","#451a03","Liderlik sende doğuştan gelen bir aura. İnsanlar karanlıkta kaldığında yönünü senin ışığına göre buluyor."],
-      ["Thor","İskandinav","Ateş","⚡","#60a5fa","#1e3a8a","Net, güçlü ve koruyucu bir karakterin var. Sevdiklerin için elini taşın altına koymaktan çekinmiyorsun."],
-      ["Asena","Türk","Ateş","🐺","#94a3b8","#0f172a","Sürüsünü koruyan ama özgürlüğünden vazgeçmeyen asil bir ruhsun. Zor zamanlarda içgüdülerin şaşmaz pusula gibi çalışıyor."],
-      ["Demeter","Yunan","Toprak","🌾","#a3e635","#1a2e05","Emeğinle bereket yaratan sabırlı bir ruhsun. Doğru tohumu ekip zamanını bekliyorsun."],
-      ["Athena","Yunan","Toprak","🦉","#e2e8f0","#1e293b","Duyguların yükseldiğinde bile zihnini berrak tutabiliyorsun. Stratejin ve gözlem gücünle tartışmaların sessiz galibi sensin."],
-      ["Kronos","Yunan","Toprak","⏳","#d4af37","#1c1917","Zaman senin müttefikin; sabırla inşa ettiğin şeyler kolay kolay yıkılmıyor."],
-      ["Gaia","Yunan","Toprak","🌿","#4ade80","#052e16","Sağlam, kökleri derin ve sarsılması zor bir doğan var. Kaosun ortasında bile güven veren dingin liman sensin."],
-      ["Persephone","Yunan","Toprak","🌸","#f472b6","#3b0764","Hem bahar kadar zarif hem derinlikler kadar güçlü iki yüzün var. Kendi karanlığını kabullendiğin an tacını takıyorsun."],
-      ["Hathor","Mısır","Toprak","✨","#facc15","#422006","Güzellik, keyif ve huzur senin doğal alanın. Kaliteli olanı hemen ayırt eden seçici bir zevkin var."],
-      ["Freyja","İskandinav","Toprak","💎","#f9a8d4","#4a044e","Hem zarafetin hem güçlü sınırların var. Standartlarından kolay kolay ödün vermiyorsun."],
-      ["Umay Ana","Türk","Toprak","🌙","#fde68a","#1e293b","Koruyucu, şifalı ve bilge bir enerjin var. Bulunduğun yere bereket ve huzur getiriyorsun."],
-      ["Hermes","Yunan","Hava","🪽","#38bdf8","#0c4a6e","Aklın ışık hızında çalışıyor. İletişim gücün ve pratik çözümlerinle girdiğin her kapı açılıyor."],
-      ["Afrodit","Yunan","Hava","🌹","#f472b6","#4c0519","Çekim gücün doğal, zahmetsiz ve büyüleyici. Hem görünümünde hem ilişkilerinde zarafet arıyorsun."],
-      ["Themis","Yunan","Hava","⚖️","#e5e7eb","#1e293b","Haksızlığa tahammülün yok; dengenin bozulduğunu herkesten önce sen fark ediyorsun."],
-      ["Uranos","Yunan","Hava","🌌","#818cf8","#1e1b4b","Zamanının ilerisinde düşünen, özgürlükçü ve özgün bir zihnin var."],
-      ["Thoth","Mısır","Hava","📜","#60a5fa","#0f172a","Bilgiye, analize ve gizemli sırlara karşı bitmeyen bir merakın var."],
-      ["Odin","İskandinav","Hava","🦅","#94a3b8","#0f172a","Bilgi ve öngörü uğruna derinlere inmekten çekinmeyen stratejik bir zihnin var."],
-      ["Odysseus","Yunan","Hava","🧭","#38bdf8","#1e293b","Zor durumlardan kurnazlık ve sabırla çıkan gerçek bir stratejistsin."],
-      ["Poseidon","Yunan","Su","🌊","#0ea5e9","#082f49","Duyguların okyanus gibi; sakin göründüğünde bile derinde dev dalgalar taşıyorsun."],
-      ["Hades","Yunan","Su","🗝️","#a855f7","#090612","Gizemli, ağırbaşlı ve yüzeysellikten hoşlanmayan bir enerjin var."],
-      ["Selene","Yunan","Su","🌙","#e2e8f0","#1e1b4b","Ay gibi döngüsel, duygusal ve büyüleyici bir doğan var."],
-      ["Nyx","Yunan","Su","🌌","#818cf8","#090612","Sessizliğin içinde saklanan çok büyük bir gücün var."],
-      ["Anubis","Mısır","Su","🐺","#d4af37","#090612","Geçiş dönemlerinin ve dönüşümlerin sessiz rehberisin."],
-      ["İsis","Mısır","Su","𓋹","#c084fc","#2e1065","Sezgilerin, şifalı enerjin ve sadakatin seni büyüleyici kılıyor."],
-      ["Tengri","Türk","Su","🌌","#60a5fa","#090612","Büyük resmi gören, derin ve kapsayıcı bir ruhun var."]
-    ];
+      {
+            "name": "Zeus",
+            "origin": "Yunan",
+            "element": "Ateş",
+            "icon": "⚡",
+            "accent": "#d4af37",
+            "bg": "#4c1d95",
+            "allies": "Athena, Apollon ve Poseidon (büyük anlaşmalarda)",
+            "rivals": "Titanlar, Kronos ve düzeni bozan isyankar güçler",
+            "lore": "Zeus, göklerin ve fırtınaların mutlak hakimi olarak otoritesiyle tüm mitolojik düzene yön verirdi; verdiği kararlar yıldırım kadar keskin, duruşuysa sarsılmazdı. Mitolojide en yakın müttefikleri stratejik aklıyla Athena, ışığıyla Apollon ve derinliklerin gücüyle Poseidon olurken; en büyük çatışmaları babası Kronos ve eski düzenin Titanlarıyla yaşanmıştır.",
+            "short": "Odaya girdiğin an hava değişiyor; kontrolün sende olması tesadüf değil."
+      },
+      {
+            "name": "Ares",
+            "origin": "Yunan",
+            "element": "Ateş",
+            "icon": "🔥",
+            "accent": "#ef4444",
+            "bg": "#450a0a",
+            "allies": "Afrodit ve sınır tanımayan savaşçı ruhlar",
+            "rivals": "Athena ve hesapçı stratejistler",
+            "lore": "Ares, savaşın ham ateşini ve geri adım atmayan cesaretini temsil ederdi; öfkesi ve tutkusu meydanlarda anında hissedilirdi. Afrodit ile kurduğu manyetik bağ ve cesur müttefikleri ona güç verirken; soğukkanlı taktikleriyle Athena her zaman en zorlu rakibi olmuştur.",
+            "short": "İçinde hep 'hadi başlayalım' diyen bir kıvılcım var."
+      },
+      {
+            "name": "Apollon",
+            "origin": "Yunan",
+            "element": "Ateş",
+            "icon": "☀️",
+            "accent": "#f59e0b",
+            "bg": "#78350f",
+            "allies": "Artemis, Zeus ve sanatın koruyucuları",
+            "rivals": "Kaos, kaba kuvvet ve ölçüsüzlük",
+            "lore": "Apollon, güneşin zarafetini, kehaneti ve uyumu birleştiren eşsiz bir figürdü; bulunduğu her sahneye doğal bir aydınlık taşırdı. İkizi Artemis ile uyumu ve Zeus'un desteği onu güçlendirirken; ölçüsüzlük ve karanlık kaos her zaman karşısında durmuştur.",
+            "short": "Girdiğin ortamda ışık doğal olarak üzerine düşüyor."
+      },
+      {
+            "name": "Artemis",
+            "origin": "Yunan",
+            "element": "Ateş",
+            "icon": "🏹",
+            "accent": "#38bdf8",
+            "bg": "#0f172a",
+            "allies": "Apollon ve doğanın vahşi koruyucuları",
+            "rivals": "Özgürlüğünü kısıtlayanlar ve saygısız avcılar",
+            "lore": "Artemis, ormanların ve ay ışığının sarsılmaz okçusu olarak kimsenin gölgesinde yaşamayan bağımsız bir güçtü. Doğadaki sadık dostları ve Apollon ile bağı onu korurken; sınırlarını ihlal eden herkes en keskin yanıtıyla karşılaşmıştır.",
+            "short": "Özgürlüğüne dokunulduğu an ortadan kaybolan bağımsız ruh sensin."
+      },
+      {
+            "name": "Prometheus",
+            "origin": "Yunan",
+            "element": "Ateş",
+            "icon": "🕯️",
+            "accent": "#fb923c",
+            "bg": "#431407",
+            "allies": "İnsanlık, bilgelik arayanlar ve öncüler",
+            "rivals": "Kör otorite ve değişime direnen Zeus",
+            "lore": "Prometheus, ateşi ve kıvılcımı gökten indirerek çağları değiştiren vizyoner bir Titan'dı; zekası kalıpları kırmaya yeterdi. Uyanış arayan ruhlarla omuz omuza dururken; mutlak itaati dayatan Zeus ile tarihe geçen bir irade mücadelesine girmiştir.",
+            "short": "Kurallara uymak yerine kendi ateşini yakanlardan birisin."
+      },
+      {
+            "name": "Ra",
+            "origin": "Mısır",
+            "element": "Ateş",
+            "icon": "𓂀",
+            "accent": "#fbbf24",
+            "bg": "#451a03",
+            "allies": "Maat (düzen), İsis ve güneşin muhafızları",
+            "rivals": "Apophis ve karanlık kaos gölgeleri",
+            "lore": "Ra, Mısır göğünün doğan başlı hükümdarı olarak bakışıyla ufku aydınlatır, varlığıyla tereddütleri dağıtırdı. İsis'in sezgisi ve düzenin koruyucuları yanında yer alırken; her gece pusuya yatan Apophis en amansız hasmı olmuştur.",
+            "short": "Liderlik sende doğuştan gelen bir aura."
+      },
+      {
+            "name": "Thor",
+            "origin": "İskandinav",
+            "element": "Ateş",
+            "icon": "⚡",
+            "accent": "#60a5fa",
+            "bg": "#1e3a8a",
+            "allies": "Odin, Sif ve sadık yoldaşlar",
+            "rivals": "Buz devleri ve ihanet eden kurnazlıklar",
+            "lore": "Thor, gök gürültüsünün ve koruyucu gücün simgesi olarak sevdiklerinin önünde dağ gibi duran mert bir savaşçıydı. Sadık dostları ve sarsılmaz sözü en büyük kalkanıyken; buz devleri ve sinsilik karşısında hep ilk safta yer almıştır.",
+            "short": "Net, güçlü ve koruyucu bir karakterin var."
+      },
+      {
+            "name": "Asena",
+            "origin": "Türk",
+            "element": "Ateş",
+            "icon": "🐺",
+            "accent": "#94a3b8",
+            "bg": "#0f172a",
+            "allies": "Tengri, Umay Ana ve bozkırın sadık soyu",
+            "rivals": "Kuşatmalar, esaret ve yol kesenler",
+            "lore": "Asena, bozkırın yol gösteren bozkurdu olarak küllerden yeniden doğan ve sürüsünü asla yalnız bırakmayan asil bir semboldü. Göklerin bereketi ve sadık soyu onunla yürürken; esaret ve kuşatmalar karşısında hep yeni bir rota açmıştır.",
+            "short": "Sürüsünü koruyan ama özgürlüğünden vazgeçmeyen asil bir ruhsun."
+      },
+      {
+            "name": "Demeter",
+            "origin": "Yunan",
+            "element": "Toprak",
+            "icon": "🌾",
+            "accent": "#a3e635",
+            "bg": "#1a2e05",
+            "allies": "Persephone, Gaia ve sabırlı emekçiler",
+            "rivals": "Vefasızlık ve toprağı kurutan acelecilik",
+            "lore": "Demeter, hasadın ve bereketin vakur anası olarak sabırla ekilen her şeyin eninde sonunda meyve verdiğini kanıtlardı. Gaia ve Persephone ile bağı ruhunu beslerken; emeği küçümseyen her düzen karşısında sessiz ama sarsıcı bir ağırlık kurmuştur.",
+            "short": "Emeğinle bereket yaratan sabırlı bir ruhsun."
+      },
+      {
+            "name": "Athena",
+            "origin": "Yunan",
+            "element": "Toprak",
+            "icon": "🦉",
+            "accent": "#e2e8f0",
+            "bg": "#1e293b",
+            "allies": "Odysseus, bilge stratejistler ve Zeus",
+            "rivals": "Ares ve kontrolsüz öfke",
+            "lore": "Athena, aklın ve stratejik zaferin simgesi olarak kılıçtan önce bakışıyla oyunu okur, en karmaşık düğümleri soğukkanlılıkla çözerdi. Zeki müttefikleri ve ölçülü duruşu gücünü büyütürken; kör öfkenin timsali Ares ile sürekli karşı karşıya gelmiştir.",
+            "short": "Duyguların yükseldiğinde bile zihnini berrak tutabiliyorsun."
+      },
+      {
+            "name": "Kronos",
+            "origin": "Yunan",
+            "element": "Toprak",
+            "icon": "⏳",
+            "accent": "#d4af37",
+            "bg": "#1c1917",
+            "allies": "Zamanın döngüsü ve kadim sabır",
+            "rivals": "Zeus ve tahtını deviren yeni çağ",
+            "lore": "Kronos, zamanın ağır ve geri döndürülemez akışını temsil ederdi; acele edenleri er geç kendi gölgesinde sınardı. Kadim çağların ağırlığı yanında dururken; yerini alan Zeus ve yeni nesil tanrılarla en büyük hesaplaşmayı yaşamıştır.",
+            "short": "Zaman senin müttefikin; sabırla inşa ettiğin şeyler kolay kolay yıkılmıyor."
+      },
+      {
+            "name": "Gaia",
+            "origin": "Yunan",
+            "element": "Toprak",
+            "icon": "🌿",
+            "accent": "#4ade80",
+            "bg": "#052e16",
+            "allies": "Demeter, kökler ve doğanın dengesi",
+            "rivals": "Kibirli tiranlar ve dengeyi bozan güçler",
+            "lore": "Gaia, yeryüzünün ilk ve en derin temeli olarak fırtınalar geçse bile ayakta kalan kadim bir sığınaktı. Yaşamı besleyen tüm güçler onun nefesinde birleşirken; kibirle sınır tanımayan yönetciler en sert karşılığı yine topraktan almıştır.",
+            "short": "Sağlam, kökleri derin ve sarsılması zor bir doğan var."
+      },
+      {
+            "name": "Persephone",
+            "origin": "Yunan",
+            "element": "Toprak",
+            "icon": "🌸",
+            "accent": "#f472b6",
+            "bg": "#3b0764",
+            "allies": "Demeter ve derinliklerin sessiz hakimi Hades",
+            "rivals": "Tek boyutlu yargılar ve yüzeysel maskeler",
+            "lore": "Persephone, baharın zarafetiyle yeraltının vakur derinliğini aynı bedende taşıyan iki yüzlü bir kraliçeydi. Demeter'in şefkati ve Hades'in sarsılmaz dünyası arasında kendi tacını kurarken; onu küçümseyen her yüzeysel bakışı alt etmiştir.",
+            "short": "Hem bahar kadar zarif hem derinlikler kadar güçlü iki yüzün var."
+      },
+      {
+            "name": "Hathor",
+            "origin": "Mısır",
+            "element": "Toprak",
+            "icon": "✨",
+            "accent": "#facc15",
+            "bg": "#422006",
+            "allies": "Ra, İsis ve zarafetin koruyucuları",
+            "rivals": "Kabalık, çoraklık ve ruhsuz rutinler",
+            "lore": "Hathor, neşenin, müziğin ve seçkin güzelliğin tanrıçası olarak girdiği her mekana yumuşak ama vazgeçilmez bir çekim bırakırdı. Ra ve İsis ile uyumu ona saygınlık kazandırırken; hayatın tadını öldüren her sertlik karşısında mesafesini korumuştur.",
+            "short": "Güzellik, keyif ve huzur senin doğal alanın."
+      },
+      {
+            "name": "Freyja",
+            "origin": "İskandinav",
+            "element": "Toprak",
+            "icon": "💎",
+            "accent": "#f9a8d4",
+            "bg": "#4a044e",
+            "allies": "Odin, sezgisel bilgelik ve seçilmiş savaşçılar",
+            "rivals": "İhanet, pazarlık konusu edilen değerler",
+            "lore": "Freyja, çekiciliğiyle vakur gururu birleştiren, kendi kurallarını yazan güçlü bir tanrıçaydı; değerini asla ucuza vermezdi. Odin ile kadim bağları ve seçkin çevresi onu yüceltirken; sınırlarını yok sayan herkes karşısında soğuk bir duvar bulmuştur.",
+            "short": "Hem zarafetin hem güçlü sınırların var."
+      },
+      {
+            "name": "Umay Ana",
+            "origin": "Türk",
+            "element": "Toprak",
+            "icon": "🌙",
+            "accent": "#fde68a",
+            "bg": "#1e293b",
+            "allies": "Tengri, Asena ve şifa arayan tüm ruhlar",
+            "rivals": "Kötü niyet, zulüm ve bereketi bozan gölgeler",
+            "lore": "Umay Ana, Türk mitolojisinin koruyucu, şifalı ve bereketli anası olarak dokunduğu yerde yaraları saran kutlu bir güçtü. Tengri'nin ışığı ve Asena'nın cesaretiyle bütünleşirken; masumiyeti hedef alan her karanlığın karşısında durmuştur.",
+            "short": "Koruyucu, şifalı ve bilge bir enerjin var."
+      },
+      {
+            "name": "Hermes",
+            "origin": "Yunan",
+            "element": "Hava",
+            "icon": "🪽",
+            "accent": "#38bdf8",
+            "bg": "#0c4a6e",
+            "allies": "Zeus, Odysseus ve kıvrak zekalı yolcular",
+            "rivals": "Katı engeller, ağırkanlılık ve kapalı kapılar",
+            "lore": "Hermes, haberciliğin, hızın ve kıvrak zekanın ustası olarak en kilitli kapıları bile bir cümleyle açan efsanevi bir figürdü. Zeus'un güveni ve zeki yolcular en büyük dostlarıyken; onu sabit tutmaya çalışan her engel karşısında iz bırakmadan yolunu bulmuştur.",
+            "short": "Aklın ışık hızında çalışıyor."
+      },
+      {
+            "name": "Afrodit",
+            "origin": "Yunan",
+            "element": "Hava",
+            "icon": "🌹",
+            "accent": "#f472b6",
+            "bg": "#4c0519",
+            "allies": "Ares ve çekimin doğal akışı",
+            "rivals": "Kibirli reddedişler ve ruhsuz hesaplar",
+            "lore": "Afrodit, arzunun ve estetik hakimiyetin simgesi olarak çabasız bir büyüyle tüm bakışları kendi yörüngesine çekerdi. Tutkulu müttefikleri ve Ares ile fırtınalı uyumu onu öne çıkarırken; güzelliği ve duyguyu küçümseyen her kibir karşısında üstün gelmiştir.",
+            "short": "Çekim gücün doğal, zahmetsiz ve büyüleyici."
+      },
+      {
+            "name": "Themis",
+            "origin": "Yunan",
+            "element": "Hava",
+            "icon": "⚖️",
+            "accent": "#e5e7eb",
+            "bg": "#1e293b",
+            "allies": "Zeus'un meclisi, hakikat ve vicdan",
+            "rivals": "Haksızlık, ikiyüzlülük ve çarpıtılmış yeminler",
+            "lore": "Themis, ilahi dengenin ve sarsılmaz adaletin timsali olarak perde arkasındaki gerçeği tereddütsüz tartardı. Hakikat ve vicdan en güçlü müttefikleriyken; maskeli oyunlar ve haksız kazançlar onun terazisinde asla ayakta kalamamıştır.",
+            "short": "Haksızlığa tahammülün yok; dengenin bozulduğunu herkesten önce sen fark ediyorsun."
+      },
+      {
+            "name": "Uranos",
+            "origin": "Yunan",
+            "element": "Hava",
+            "icon": "🌌",
+            "accent": "#818cf8",
+            "bg": "#1e1b4b",
+            "allies": "Gökyüzü, yıldızlar ve çağ ötesi fikirler",
+            "rivals": "Dar kalıplar ve tahtı deviren Kronos",
+            "lore": "Uranos, sonsuz göğün ve sınır tanımayan vizyonun ilk temsilcisi olarak zamanın çok ilerisinde bir genişliğe sahipti. Yıldızların düzeni ve özgür fikirler yanında yer alırken; kendi soyundan gelen Kronos ile en keskin kırılmayı yaşamıştır.",
+            "short": "Zamanının ilerisinde düşünen, özgürlükçü ve özgün bir zihnin var."
+      },
+      {
+            "name": "Thoth",
+            "origin": "Mısır",
+            "element": "Hava",
+            "icon": "📜",
+            "accent": "#60a5fa",
+            "bg": "#0f172a",
+            "allies": "İsis, Ra ve hakikatin yazıcıları",
+            "rivals": "Cehalet, kör inanç ve çarpıtılan kayıtlar",
+            "lore": "Thoth, bilgeliğin, yazının ve gizli matematiğin efendisi olarak karmaşayı tek bir bakışta anlamlandırır, kelimeleri mühür gibi kullanırdı. İsis ve hakikat arayışındakiler onun safındayken; bilgisizliğin gürültüsü karşısında hep soğukkanlı kalmıştır.",
+            "short": "Bilgiye, analize ve gizemli sırlara karşı bitmeyen bir merakın var."
+      },
+      {
+            "name": "Odin",
+            "origin": "İskandinav",
+            "element": "Hava",
+            "icon": "🦅",
+            "accent": "#94a3b8",
+            "bg": "#0f172a",
+            "allies": "Freyja, kuzgunları Hugin-Munin ve bilge gezginler",
+            "rivals": "Loki'nin oyunları ve Ragnarök'ün karanlığı",
+            "lore": "Odin, hakikat uğruna en ağır bedelleri ödemekten çekinmeyen, geleceği satranç tahtası gibi okuyan kadim bir hükümdardı. Kuzgunlarının getirdiği sırlar ve Freyja ile bağı onu güçlendirirken; kaotik ihanetler en büyük sınavı olmuştur.",
+            "short": "Bilgi ve öngörü uğruna derinlere inmekten çekinmeyen stratejik bir zihnin var."
+      },
+      {
+            "name": "Odysseus",
+            "origin": "Yunan",
+            "element": "Hava",
+            "icon": "🧭",
+            "accent": "#38bdf8",
+            "bg": "#1e293b",
+            "allies": "Athena ve sadık yol arkadaşları",
+            "rivals": "Poseidon'un fırtınaları ve kör kibir",
+            "lore": "Odysseus, kurnazlığın, sabrın ve eve dönüş iradesinin destanı olarak imkansız görünen çıkmazlardan bile akılla sıyrılırdı. Athena'nın koruması en büyük avantajıyken; denizlerin öfkesi Poseidon ve kibirli rakipler yolunu defalarca sınamıştır.",
+            "short": "Zor durumlardan kurnazlık ve sabırla çıkan gerçek bir stratejistsin."
+      },
+      {
+            "name": "Poseidon",
+            "origin": "Yunan",
+            "element": "Su",
+            "icon": "🌊",
+            "accent": "#0ea5e9",
+            "bg": "#082f49",
+            "allies": "Derin suların ruhları ve Zeus (zaman zaman)",
+            "rivals": "Athena (şehir hakimiyetinde) ve boyun eğmeyenler",
+            "lore": "Poseidon, okyanusların ve depremlerin hakimi olarak dışarıdan sakin görünse bile içinde kimsenin ölçemeyeceği bir kabarma taşırdı. Suların gücü yanında dururken; karadaki hakimiyet yarışlarında Athena ve gururlu rakiplerle sert çarpışmalar yaşamıştır.",
+            "short": "Duyguların okyanus gibi; sakin göründüğünde bile derinde dev dalgalar taşıyorsun."
+      },
+      {
+            "name": "Hades",
+            "origin": "Yunan",
+            "element": "Su",
+            "icon": "🗝️",
+            "accent": "#a855f7",
+            "bg": "#090612",
+            "allies": "Persephone, Anubis benzeri eşik bekçileri ve sadakat",
+            "rivals": "Sahte vaatler ve gürültülü entrikalar",
+            "lore": "Hades, derinliklerin ve sarsılmaz sözlerin efendisi olarak gösterişten uzak, ağırbaşlı bir otoriteyle hükmederdi. Persephone ile bağı ve mutlak adaleti onu korurken; yüzeysel hırslar ve vefasızlık onun dünyasında asla yer bulamamıştır.",
+            "short": "Gizemli, ağırbaşlı ve yüzeysellikten hoşlanmayan bir enerjin var."
+      },
+      {
+            "name": "Selene",
+            "origin": "Yunan",
+            "element": "Su",
+            "icon": "🌙",
+            "accent": "#e2e8f0",
+            "bg": "#1e1b4b",
+            "allies": "Gece, rüyalar ve hassas sezgiler",
+            "rivals": "Gündüzün kör edici gürültüsü ve duygusuzluk",
+            "lore": "Selene, ayın gümüş döngüsünü yöneten, mesafeli ama unutulmaz bir zarafete sahip gece tanrıçasıydı. Sessizliğin ve rüyaların diliyle konuşurken; duyguları yok sayan katı yaklaşımların karşısında hep kendi ışığını saklamıştır.",
+            "short": "Ay gibi döngüsel, duygusal ve büyüleyici bir doğan var."
+      },
+      {
+            "name": "Nyx",
+            "origin": "Yunan",
+            "element": "Su",
+            "icon": "🌌",
+            "accent": "#818cf8",
+            "bg": "#090612",
+            "allies": "Kader iplikleri, sessizlik ve derin bilgelik",
+            "rivals": "Küçümseyen otorite ve gürültülü meydan okumalar",
+            "lore": "Nyx, gecenin en kadim örtüsü olarak Zeus'un bile çekindiği, sessizliğiyle her şeyi dengeleyen gizemli bir güçtü. Kaderin gölgeleri ve sabrı en büyük müttefikleriyken; onu hafife alan her güç gecenin ağırlığında erimiştir.",
+            "short": "Sessizliğin içinde saklanan çok büyük bir gücün var."
+      },
+      {
+            "name": "Anubis",
+            "origin": "Mısır",
+            "element": "Su",
+            "icon": "🐺",
+            "accent": "#d4af37",
+            "bg": "#090612",
+            "allies": "İsis, Osiris ve hakikatin terazisi",
+            "rivals": "Yalan, maskeler ve vicdansız ağırlıklar",
+            "lore": "Anubis çok güçlüydü ve sarsılmaz adaletiyle tüm tanrıların saygısını kazanırdı; geçişlerin ve hakikatin sessiz muhafızı olarak kalplerin ağırlığını tereddütsüz ölçerdi. İsis ve kadim düzenle omuz omuza dururken; maskelerin ardına saklanan yalanlar ve vefasızlık onun karşısında tutunamamıştır.",
+            "short": "Geçiş dönemlerinin ve dönüşümlerin sessiz rehberisin."
+      },
+      {
+            "name": "İsis",
+            "origin": "Mısır",
+            "element": "Su",
+            "icon": "𓋹",
+            "accent": "#c084fc",
+            "bg": "#2e1065",
+            "allies": "Anubis, Thoth ve sadakatin koruyucuları",
+            "rivals": "İhanet, bölünme ve kırılan sözler",
+            "lore": "İsis, bilgeliğin, şifanın ve sarsılmaz bağlılığın kraliçesi olarak dağılanı toplayan, sezgisiyle geleceği gören eşsiz bir güçtü. Anubis ve Thoth ile kurduğu derin bağ onu yenilmez kılarken; ihanet ve bölünme karşısında en kararlı iradeyi göstermiştir.",
+            "short": "Sezgilerin, şifalı enerjin ve sadakatin seni büyüleyici kılıyor."
+      },
+      {
+            "name": "Tengri",
+            "origin": "Türk",
+            "element": "Su",
+            "icon": "🌌",
+            "accent": "#60a5fa",
+            "bg": "#090612",
+            "allies": "Asena, Umay Ana ve evrensel denge",
+            "rivals": "Bölücülük, kibir ve doğanın dengesini bozanlar",
+            "lore": "Tengri, göğün engin kubbesi gibi her şeyi kapsayan, kaderin büyük resmini gören yüce ve dingin bir iradeydi. Asena ve Umay Ana ile bütünleşen ruhu birliği korurken; kibirli ayrışmalar ve dengeyi bozan her aşırılık karşısında mutlak bir sükunetle durmuştur.",
+            "short": "Büyük resmi gören, derin ve kapsayıcı bir ruhun var."
+      }
+];
 
     const ZODIACS = [
       { name: "Oğlak", element: "Toprak", start: [12,22], end: [1,19] },
@@ -477,6 +780,7 @@
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
+    const introHeader = document.getElementById("introHeader");
     const form = document.getElementById("mythForm");
     const loader = document.getElementById("loader");
     const resultWrap = document.getElementById("resultWrap");
@@ -507,30 +811,30 @@
       flipBtn.textContent = "Kartın Arkasına Bak";
 
       setTimeout(() => {
-        const pool = CHARACTERS.map((c, idx) => ({ data: c, index: idx + 1 })).filter(item => item.data[2] === zodiac.element);
+        const pool = CHARACTERS.map((c, idx) => ({ data: c, index: idx + 1 })).filter(item => item.data.element === zodiac.element);
         const seed = hashString(`${fullName.toLowerCase()}|${birthVal}`);
         const picked = pool[seed % pool.length];
-        const [name, origin, element, icon, accent, bgDark, desc] = picked.data;
+        const char = picked.data;
         const idNum = picked.index;
-        const simRate = 82 + (seed % 17);
 
-        document.getElementById("cName").textContent = name;
-        document.getElementById("cZodiac").textContent = `${zodiac.name} • ${element} Elementi`;
-        document.getElementById("cDesc").textContent = desc;
-        document.getElementById("cSim").textContent = `%${simRate}`;
-        document.getElementById("cSimFill").style.width = `${simRate}%`;
-        document.getElementById("cSimText").textContent =
-          `${fullName}, doğum enerjin ${name} arketipiyle %${simRate} oranında örtüşüyor. ${zodiac.name} burcunun ${element.toLowerCase()} enerjisi, bu karakterin sezgisel ve güçlü yönlerini sende doğrudan uyandırıyor.`;
+        document.getElementById("cName").textContent = char.name;
+        document.getElementById("cZodiac").textContent = `${zodiac.name} • ${char.element} Elementi`;
+        document.getElementById("cLore").textContent = char.lore;
+        document.getElementById("cMatch").textContent =
+          `${fullName} ile bu arketip arasındaki bağ, ${zodiac.name} burcunun ${char.element.toLowerCase()} ritminde derinleşiyor: ${char.short} Sen de tıpkı ${char.name} gibi kritik anlarda geri çekilmek yerine kendi çizgini koruyan, sezgisiyle yön bulan ve çevresinde iz bırakan bir duruş sergiliyorsun.`;
+        document.getElementById("cAllies").textContent = char.allies;
+        document.getElementById("cRivals").textContent = char.rivals;
 
         document.getElementById("sInt").textContent = 76 + ((seed >> 2) % 24);
         document.getElementById("sCha").textContent = 78 + ((seed >> 4) % 22);
         document.getElementById("sFate").textContent = 75 + ((seed >> 6) % 25);
 
         const imgEl = document.getElementById("cImg");
-        const fallback = buildArtSvg(icon, accent, bgDark);
+        const fallback = buildArtSvg(char.icon, char.accent, char.bg);
         imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
         imgEl.src = `./${idNum}.jpg`;
 
+        introHeader.style.display = "none";
         loader.style.display = "none";
         resultWrap.style.display = "flex";
       }, 900);
@@ -564,6 +868,7 @@
 
     document.getElementById("resetBtn").addEventListener("click", () => {
       resultWrap.style.display = "none";
+      introHeader.style.display = "flex";
       form.style.display = "block";
     });
   </script>
