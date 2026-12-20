@@ -931,6 +931,164 @@
   new MutationObserver(cleanShadowSeal).observe(document.body, { childList: true, subtree: true });
 })();
 </script>
+<script>
+(function () {
+  const DATA = {
+    loki: {
+      rival: "Hestia",
+      dilemma: "Sır mı saklarsın, yalanı mı ortaya çıkarırsın?",
+      optA: "Sırrı tutarsın; bedelini tek başına ödesen bile oyunun hakimiyeti sende kalır.",
+      optB: "Perdeyi yırtarsın; herkes dağılır ama sen ilk kez nefes alırsın.",
+      note: "Herkesin senden beklediği kişi olmak, senin hikayen değil."
+    },
+    zeus: {
+      rival: "Prometheus",
+      dilemma: "Tahtı mı korursun, ateşi mi paylaşırsın?",
+      optA: "Sınırları sertleştirirsin; düzen kalır ama etrafın sessizleşir.",
+      optB: "Gücün bir kısmını devredersin; sarsılırsın ama efsaneye dönüşürsün.",
+      note: "Yüksekte durmak kolaydır; asıl sınav aşağıdakini duymaktır."
+    },
+    odin: {
+      rival: "Dionysos",
+      dilemma: "Cevabı mı ararsın, sarhoşluğu mu seçersin?",
+      optA: "Hesabı büyütürsün; her şeyi bilirsin ama hiçbir şeye dokunamazsın.",
+      optB: "Planı bırakırsın; ilk kez kontrolsüz bir gerçeğe çarparsın.",
+      note: "Her ihtimali ölçmek, yaşamayı ertelemenin en şık yoludur."
+    },
+    hera: {
+      rival: "Artemis",
+      dilemma: "Bağı mı savunursun, kendi alanını mı?",
+      optA: "Sözü tutarsın; ama içeride kırılan şeyi kimseye göstermezsin.",
+      optB: "Kapıyı açarsın; yara görünür ama yükün yarısı iner.",
+      note: "Sadakat, kendini unutup başkasına kefil olmak değildir."
+    },
+    hermes: {
+      rival: "Kronos",
+      dilemma: "Yeni yola mı çıkarsın, eski izi mi tamamlarsın?",
+      optA: "Yön değiştirirsin; kaçtığın şeyin gölgesi bir sonraki durakta bekler.",
+      optB: "Durup yüzleşirsin; hızın azalır ama yönün netleşir.",
+      note: "Her kapıdan geçebilmek, içeride kalmayı bildiğin anlamına gelmez."
+    }
+  };
+
+  const FALLBACK = {
+    rival: "Satürn / Gölge",
+    dilemma: "Kontrolü mü tutarsın, akışı mı bırakırsın?",
+    optA: "Duvarı kalınlaştırırsın; güvende kalırsın ama kimse yaklaşamaz.",
+    optB: "Çatlağı kabul edersin; ilk an ürkütür ama ışık içeri girer.",
+    note: "Kırıldığın yerden değil, yeniden kurduğun yerden tanınırsın."
+  };
+
+  function detectChar() {
+    const t = (document.body.innerText || "").toLowerCase();
+    for (const k of Object.keys(DATA)) {
+      if (new RegExp("\\b" + k + "\\b", "i").test(t)) return k;
+    }
+    return null;
+  }
+
+  function mountRitual() {
+    const key = detectChar();
+    if (!key && !document.getElementById("neriah-shadow-seal")) return;
+    if (document.getElementById("neriah-ritual-box")) return;
+
+    const host =
+      document.getElementById("neriah-shadow-seal")?.parentElement ||
+      document.querySelector('[class*="card-back"], [class*="back"]');
+    if (!host) return;
+
+    const charKey = key || "default";
+    const info = DATA[key] || FALLBACK;
+    const storageKey = "neriah_letter_" + charKey;
+    const savedLetter = localStorage.getItem(storageKey) || "";
+
+    const box = document.createElement("div");
+    box.id = "neriah-ritual-box";
+    box.style.cssText = [
+      "margin:12px auto 8px",
+      "padding:14px",
+      "border-radius:12px",
+      "border:1px solid rgba(212,175,55,0.35)",
+      "background:rgba(18,12,38,0.68)",
+      "color:#f6f1e7",
+      "font-size:12.5px",
+      "line-height:1.5",
+      "text-align:left",
+      "box-sizing:border-box"
+    ].join(";");
+
+    box.innerHTML =
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;color:#e7c976;font-size:11.5px;">' +
+      '<span>ÇARPIŞMA ARKETİPİ</span>' +
+      '<strong>' + info.rival + '</strong>' +
+      '</div>' +
+
+      '<div style="padding-top:10px;border-top:1px solid rgba(212,175,55,0.2);">' +
+      '<div style="color:#e7c976;font-size:11px;letter-spacing:.06em;margin-bottom:6px;">KIRILMA ANI</div>' +
+      '<div style="margin-bottom:8px;">' + info.dilemma + '</div>' +
+      '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px;">' +
+      '<button type="button" data-pick="A" style="flex:1;min-width:110px;padding:7px 10px;border-radius:8px;border:1px solid rgba(212,175,55,0.45);background:rgba(212,175,55,0.12);color:#f6e7b2;font-size:12px;cursor:pointer;">1. Seçenek</button>' +
+      '<button type="button" data-pick="B" style="flex:1;min-width:110px;padding:7px 10px;border-radius:8px;border:1px solid rgba(212,175,55,0.45);background:rgba(212,175,55,0.12);color:#f6e7b2;font-size:12px;cursor:pointer;">2. Seçenek</button>' +
+      '</div>' +
+      '<div id="neriah-dilemma-out" style="font-size:12px;color:#e8dfd0;min-height:18px;"></div>' +
+      '</div>' +
+
+      '<div style="padding-top:10px;margin-top:10px;border-top:1px solid rgba(212,175,55,0.2);">' +
+      '<button type="button" id="neriah-secret-btn" style="background:none;border:none;padding:0;color:#e7c976;font-size:11.5px;text-decoration:underline;cursor:pointer;">Gizli Dipnotu Aç</button>' +
+      '<div id="neriah-secret-txt" style="display:none;margin-top:6px;font-style:italic;color:#f6e7b2;">' + info.note + '</div>' +
+      '</div>' +
+
+      '<div style="padding-top:10px;margin-top:10px;border-top:1px solid rgba(212,175,55,0.2);">' +
+      '<div style="color:#e7c976;font-size:11px;letter-spacing:.06em;margin-bottom:6px;">KADER MEKTUBU (BU CİHAZDA SAKLANIR)</div>' +
+      '<textarea id="neriah-letter-input" rows="2" placeholder="Kendine tek cümlelik bir not bırak..." style="width:100%;box-sizing:border-box;border-radius:8px;padding:8px;font-size:12px;resize:vertical;">' + savedLetter + '</textarea>' +
+      '<div style="display:flex;gap:8px;margin-top:8px;">' +
+      '<button type="button" id="neriah-save-letter" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(212,175,55,0.5);background:rgba(212,175,55,0.16);color:#f6e7b2;font-size:11.5px;cursor:pointer;">Kaydet</button>' +
+      '<button type="button" id="neriah-copy-letter" style="padding:6px 12px;border-radius:8px;border:1px solid rgba(212,175,55,0.3);background:transparent;color:#e8dfd0;font-size:11.5px;cursor:pointer;">Kopyala</button>' +
+      '</div>' +
+      '</div>';
+
+    host.appendChild(box);
+
+    const out = box.querySelector("#neriah-dilemma-out");
+    box.querySelectorAll("[data-pick]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        out.textContent = btn.dataset.pick === "A" ? info.optA : info.optB;
+      });
+    });
+
+    const secretBtn = box.querySelector("#neriah-secret-btn");
+    const secretTxt = box.querySelector("#neriah-secret-txt");
+    secretBtn.addEventListener("click", () => {
+      const open = secretTxt.style.display === "block";
+      secretTxt.style.display = open ? "none" : "block";
+      secretBtn.textContent = open ? "Gizli Dipnotu Aç" : "Gizli Dipnotu Gizle";
+    });
+
+    const ta = box.querySelector("#neriah-letter-input");
+    const saveBtn = box.querySelector("#neriah-save-letter");
+    const copyBtn = box.querySelector("#neriah-copy-letter");
+
+    saveBtn.addEventListener("click", () => {
+      localStorage.setItem(storageKey, ta.value.trim());
+      saveBtn.textContent = "Kaydedildi";
+      setTimeout(() => { saveBtn.textContent = "Kaydet"; }, 1200);
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const payload = (ta.value.trim() || info.note) + " — " + info.note;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(payload).catch(() => {});
+      }
+      copyBtn.textContent = "Kopyalandı";
+      setTimeout(() => { copyBtn.textContent = "Kopyala"; }, 1200);
+    });
+  }
+
+  new MutationObserver(mountRitual).observe(document.body, { childList: true, subtree: true });
+  window.addEventListener("load", mountRitual);
+  setTimeout(mountRitual, 600);
+})();
+</script>
 
 </body>
 </html>
