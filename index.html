@@ -3663,8 +3663,8 @@
             width: 100%;
         }
         .syn-person-card.partner .syn-person-badge {
-            color: #e9d5ff;
-            border-bottom-color: rgba(192, 132, 252, 0.26);
+            color: #fde047;
+            border-bottom-color: rgba(229, 193, 88, 0.22);
         }
         .syn-score-board {
             background: radial-gradient(circle at 50% 25%, rgba(229, 193, 88, 0.16) 0%, rgba(76, 29, 149, 0.24) 55%, rgba(12, 6, 30, 0.96) 100%);
@@ -4488,7 +4488,7 @@
 
                         <!-- 2. KİŞİ -->
                         <div class="syn-person-card partner">
-                            <div class="syn-person-badge">☽ 2. Kişi (Partner / Aday)</div>
+                            <div class="syn-person-badge">☉ 2. Kişi (Partner / Aday)</div>
                             <div class="field">
                                 <label for="synName2">Ad Soyad *</label>
                                 <input type="text" id="synName2" placeholder="Örn: Mehmet Kaya">
@@ -4524,11 +4524,6 @@
                             <label for="synQuestion">Özel Niyet veya Soru (Opsiyonel)</label>
                             <input type="text" id="synQuestion" placeholder="Örn: İlişkimizin geleceği ve iletişimimiz nasıl olacak?">
                         </div>
-                    </div>
-
-                    <div class="info-callout" style="margin-bottom:16px; padding:12px 14px; font-size:0.8rem; border-left-color:#c084fc; background:rgba(46, 23, 98, 0.35);">
-                        <strong style="color:#e9d5ff;">✦ Nasıl Hesaplanır?</strong>
-                        Her iki kişinin klasik 7 gezegen (Güneş, Ay, Merkür, Venüs, Mars, Jüpiter, Satürn) konumları, karşılıklı sinastri açıları, element dengesi, mizaç uyumu, büyük ebced ve yaşam yolu sayıları deterministik olarak hesaplanıp yorumlanır. Doğum saati bilinmiyorsa boş bırakabilirsiniz.
                     </div>
 
                     <button type="button" class="btn-gold" id="btnAnalyzeSynastry" onclick="analyzeSynastry()">İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR</button>
@@ -8618,7 +8613,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
         function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHtml = '', firstPageLabel = 'GENEL UYUM', firstPageHeaderHtml = '' }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
-            const mainTargetPages = hasAdvice ? 3 : 4;
+            const mainTargetPages = (sourceTab === 'synastry' && firstPageHtml) ? 4 : (hasAdvice ? 3 : 4);
             const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
 
             const pages = mainChunks.map((paras, idx) => ({
