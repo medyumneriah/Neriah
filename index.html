@@ -3634,14 +3634,7 @@
         }
         @media (max-width: 720px) {
             .syn-partner-grid {
-                grid-template-columns: 1fr 1fr;
-                gap: 8px;
-            }
-            .syn-person-card {
-                padding: 12px 8px 4px;
-            }
-            .syn-person-badge {
-                font-size: 0.72rem;
+                grid-template-columns: 1fr;
             }
         }
         .syn-person-card {
@@ -3671,7 +3664,7 @@
         }
         .syn-person-card.partner .syn-person-badge {
             color: #fde047;
-            border-bottom-color: rgba(229, 193, 88, 0.26);
+            border-bottom-color: rgba(229, 193, 88, 0.22);
         }
         .syn-score-board {
             background: radial-gradient(circle at 50% 25%, rgba(229, 193, 88, 0.16) 0%, rgba(76, 29, 149, 0.24) 55%, rgba(12, 6, 30, 0.96) 100%);
@@ -7961,14 +7954,12 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 
                 const metrics = computeSynastryMetrics(chart1, chart2, ebced1, ebced2, lp1, lp2, nameNum1, nameNum2);
 
-                // Görsel uyum panosu (yorum ekranının ilk sayfasında gösterilecek)
-                let synScoreBoardHtml = '';
-                {
-                    const topAspectsHtml = metrics.aspects.slice(0, 10).map(a =>
-                        `<span class="syn-aspect-chip ${a.type}">${escapeHtml(a.p1)} ${escapeHtml(a.aspect)} ${escapeHtml(a.p2)} (${a.orb}°)</span>`
-                    ).join('');
-                    synScoreBoardHtml = `
-                        <div class="syn-score-board" style="margin-bottom:16px;">
+                // Görsel uyum panosu (yorum tamamlandığında okuma ekranının ilk sayfasında gösterilir)
+                const topAspectsHtml = metrics.aspects.slice(0, 10).map(a =>
+                    `<span class="syn-aspect-chip ${a.type}">${escapeHtml(a.p1)} ${escapeHtml(a.aspect)} ${escapeHtml(a.p2)} (${a.orb}°)</span>`
+                ).join('');
+                const scoreBoardHtml = `
+                        <div class="syn-score-board">
                             <div class="syn-overall-ring">
                                 <span class="syn-overall-val">%${metrics.overall}</span>
                                 <span class="syn-overall-lbl">Genel Uyum</span>
@@ -7996,7 +7987,6 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                             ${topAspectsHtml ? `<div class="syn-aspect-chips">${topAspectsHtml}</div>` : ''}
                         </div>
                     `;
-                }
 
                 const planets1Str = chart1.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
                 const planets2Str = chart2.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
@@ -8031,14 +8021,13 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 const [aiText] = await Promise.all([aiPromise, waitPromise]);
                 const paras = normalizeReadingParagraphs(aiText);
 
-                if (scoreArea) scoreArea.innerHTML = '';
-                box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranının ilk sayfasında genel uyum tablonuzu ve detaylı yorumunuzu inceleyebilirsiniz.';
+                box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranından sayfaları gezebilir, yukarıdan uyum skorlarınızı ve açıları inceleyebilirsiniz.';
                 openReadingBook({
                     title: `SİNASTRİ ANALİZİ • ${name1.toUpperCase()} & ${name2.toUpperCase()}`,
                     paragraphs: paras,
                     sourceTab: 'synastry',
                     themeLabels: ['Genel Uyum & Çekim', 'Duygular & İletişim', 'Karmik Bağ & Zorluklar', 'İlişki Tavsiyeleri'],
-                    extraHeaderHtml: synScoreBoardHtml
+                    firstPageHeaderHtml: scoreBoardHtml
                 });
             } catch (err) {
                 box.innerHTML = `<span style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</span>`;
@@ -8618,7 +8607,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             return pages;
         }
 
-        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, extraHeaderHtml = '' }) {
+        function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHeaderHtml = '' }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
             const mainTargetPages = hasAdvice ? 3 : 4;
             const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
@@ -8627,8 +8616,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 label: themeLabels[idx] || `${idx + 1}. Bölüm`,
                 paras,
                 isAdvice: false,
-                adviceTitle: '',
-                headerHtml: idx === 0 ? extraHeaderHtml : ''
+                adviceTitle: ''
             }));
 
             if (hasAdvice) {
