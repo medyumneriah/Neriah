@@ -11,365 +11,102 @@
   <style>
     :root {
       --bg-deep: #090612;
-      --bg-card: #140f24;
       --gold: #d4af37;
       --gold-soft: #f3e5ab;
-      --purple-glow: #7c3aed;
       --text-main: #f8f5ff;
       --text-muted: #b7aed1;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
     body {
-      min-height: 100vh;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.25), transparent 40%),
-        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.16), transparent 45%),
-        var(--bg-deep);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 32px 16px 48px;
+      min-height: 100vh; font-family: 'Plus Jakarta Sans', sans-serif; color: var(--text-main);
+      background: radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.25), transparent 40%),
+                  radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.16), transparent 45%), var(--bg-deep);
+      display: flex; flex-direction: column; align-items: center; padding: 32px 16px 48px;
     }
-
-    .container {
-      width: 100%;
-      max-width: 560px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 24px;
-    }
-
-    .brand {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.28em;
-      font-size: 0.9rem;
-      color: var(--gold);
-      text-transform: uppercase;
-      opacity: 0.95;
-    }
-
+    .container { width: 100%; max-width: 560px; display: flex; flex-direction: column; align-items: center; gap: 22px; }
+    .brand { font-family: 'Cinzel', serif; letter-spacing: 0.28em; font-size: 0.85rem; color: var(--gold); text-transform: uppercase; }
     h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.55rem, 4.5vw, 2.1rem);
-      text-align: center;
-      line-height: 1.25;
+      font-family: 'Cinzel', serif; font-size: clamp(1.5rem, 4.5vw, 2.05rem); text-align: center; line-height: 1.25;
       background: linear-gradient(135deg, #fff6d1 0%, #d4af37 55%, #b8860b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      text-shadow: 0 0 30px rgba(212, 175, 55, 0.2);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
-
-    .subtitle {
-      text-align: center;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      line-height: 1.5;
-      max-width: 440px;
-    }
-
+    .subtitle { text-align: center; color: var(--text-muted); font-size: 0.92rem; line-height: 1.5; max-width: 440px; }
     .form-box {
-      width: 100%;
-      background: rgba(20, 15, 36, 0.82);
-      border: 1px solid rgba(212, 175, 55, 0.3);
-      border-radius: 20px;
-      padding: 24px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
-      backdrop-filter: blur(10px);
+      width: 100%; background: rgba(20, 15, 36, 0.85); border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 20px; padding: 22px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
     }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .field label {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--gold-soft);
-      letter-spacing: 0.03em;
-    }
-
+    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
+    .field label { font-size: 0.9rem; font-weight: 600; color: var(--gold-soft); }
     .field input {
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(9, 6, 18, 0.85);
-      color: #fff;
-      font-size: 1rem;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
+      width: 100%; padding: 13px 15px; border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(9, 6, 18, 0.88); color: #fff; font-size: 1rem; outline: none;
     }
-
-    .field input:focus {
-      border-color: var(--gold);
-      box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.18);
-    }
-
     .btn-primary {
-      width: 100%;
-      padding: 14px 20px;
-      border: none;
-      border-radius: 12px;
+      width: 100%; padding: 14px 18px; border: none; border-radius: 12px;
       background: linear-gradient(135deg, #d4af37 0%, #f3d673 50%, #b8860b 100%);
-      color: #161006;
-      font-weight: 800;
-      font-size: 1rem;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: transform 0.15s, box-shadow 0.2s;
-      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.28);
+      color: #161006; font-weight: 800; font-size: 1rem; cursor: pointer;
     }
-
-    .btn-primary:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 14px 30px rgba(212, 175, 55, 0.38);
-    }
-
-    .loader {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 36px 20px;
-      text-align: center;
-    }
-
-    .spinner {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      border: 3px solid rgba(212, 175, 55, 0.2);
-      border-top-color: var(--gold);
-      animation: spin 1s linear infinite;
-    }
-
+    .loader { display: none; flex-direction: column; align-items: center; gap: 14px; padding: 36px 20px; text-align: center; }
+    .spinner { width: 50px; height: 50px; border-radius: 50%; border: 3px solid rgba(212, 175, 55, 0.2); border-top-color: var(--gold); animation: spin 1s linear infinite; }
     @keyframes spin { to { transform: rotate(360deg); } }
-
-    .result-wrap {
-      display: none;
-      flex-direction: column;
-      align-items: center;
-      gap: 18px;
-      width: 100%;
-    }
-
-    /* Pokémon-style Mythic Card */
-    .card-stage {
-      perspective: 1100px;
-      width: 100%;
-      display: flex;
-      justify-content: center;
-    }
-
+    .result-wrap { display: none; flex-direction: column; align-items: center; gap: 18px; width: 100%; }
+    .card-stage { perspective: 1100px; width: 100%; display: flex; justify-content: center; }
     .myth-card {
-      width: 100%;
-      max-width: 390px;
-      border-radius: 22px;
-      padding: 14px;
+      width: 100%; max-width: 390px; border-radius: 22px; padding: 14px;
       background: linear-gradient(145deg, #f3e5ab 0%, #d4af37 32%, #7a5c12 68%, #f3e5ab 100%);
-      box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.7),
-        0 0 35px rgba(212, 175, 55, 0.25);
-      transition: transform 0.15s ease-out;
-      transform-style: preserve-3d;
-      position: relative;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), 0 0 35px rgba(212, 175, 55, 0.25);
+      transition: transform 0.15s ease-out; transform-style: preserve-3d;
     }
-
     .myth-card-inner {
-      border-radius: 15px;
-      padding: 14px;
+      border-radius: 15px; padding: 14px;
       background: linear-gradient(180deg, #1b1230 0%, #100a1e 55%, #190f2b 100%);
       border: 1px solid rgba(255, 255, 255, 0.15);
-      position: relative;
-      overflow: hidden;
     }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-    }
-
-    .char-name {
-      font-family: 'Cinzel', serif;
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: #fff6d1;
-      line-height: 1.15;
-    }
-
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; gap: 8px; }
+    .char-name { font-family: 'Cinzel', serif; font-size: 1.2rem; font-weight: 800; color: #fff6d1; }
     .card-power {
-      display: flex;
-      align-items: center;
-      gap: 5px;
-      font-weight: 800;
-      font-size: 0.9rem;
-      color: #ffd966;
-      background: rgba(212, 175, 55, 0.14);
-      border: 1px solid rgba(212, 175, 55, 0.4);
-      padding: 4px 9px;
-      border-radius: 999px;
-      white-space: nowrap;
+      display: flex; align-items: center; gap: 5px; font-weight: 800; font-size: 0.9rem;
+      color: #ffd966; background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.4);
+      padding: 4px 9px; border-radius: 999px;
     }
-
     .art-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      border-radius: 12px;
-      overflow: hidden;
-      border: 2px solid rgba(212, 175, 55, 0.7);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: #0e081a;
+      position: relative; width: 100%; aspect-ratio: 4 / 3; border-radius: 12px;
+      overflow: hidden; border: 2px solid rgba(212, 175, 55, 0.7); margin-bottom: 10px; background: #0e081a;
     }
-
-    .art-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
+    .art-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .art-badge {
-      position: absolute;
-      bottom: 8px;
-      left: 8px;
-      background: rgba(9, 6, 18, 0.8);
-      border: 1px solid rgba(212, 175, 55, 0.5);
-      color: var(--gold-soft);
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.04em;
+      position: absolute; bottom: 8px; left: 8px; background: rgba(9, 6, 18, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.5); color: var(--gold-soft);
+      font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px;
     }
-
     .card-meta {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.76rem;
-      color: var(--text-muted);
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      margin-bottom: 10px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem;
+      color: var(--text-muted); padding: 6px 8px; border-radius: 8px; background: rgba(255, 255, 255, 0.04); margin-bottom: 10px;
     }
-
-    .rarity-tag {
-      color: #ffd966;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .card-owner {
-      font-size: 0.82rem;
-      color: var(--gold-soft);
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-
-    .card-desc {
-      font-size: 0.88rem;
-      line-height: 1.58;
-      color: #ede8f7;
-      margin-bottom: 12px;
-      text-align: left;
-    }
-
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .stat-pill {
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(212, 175, 55, 0.2);
-      border-radius: 10px;
-      padding: 7px 6px;
-      text-align: center;
-    }
-
-    .stat-pill .label {
-      font-size: 0.65rem;
-      color: var(--text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    .stat-pill .val {
-      font-size: 0.92rem;
-      font-weight: 800;
-      color: #fff6d1;
-      margin-top: 2px;
-    }
-
+    .rarity-tag { color: #ffd966; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; }
+    .card-owner { font-size: 0.82rem; color: var(--gold-soft); margin-bottom: 8px; font-weight: 600; }
+    .card-desc { font-size: 0.88rem; line-height: 1.58; color: #ede8f7; margin-bottom: 12px; }
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .stat-pill { background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(212, 175, 55, 0.2); border-radius: 10px; padding: 7px 6px; text-align: center; }
+    .stat-pill .label { font-size: 0.65rem; color: var(--text-muted); text-transform: uppercase; }
+    .stat-pill .val { font-size: 0.92rem; font-weight: 800; color: #fff6d1; margin-top: 2px; }
     .card-footer {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.7rem;
-      color: rgba(212, 175, 55, 0.8);
-      border-top: 1px solid rgba(212, 175, 55, 0.2);
-      padding-top: 8px;
+      display: flex; justify-content: space-between; font-size: 0.7rem;
+      color: rgba(212, 175, 55, 0.8); border-top: 1px solid rgba(212, 175, 55, 0.2); padding-top: 8px;
     }
-
-    .actions {
-      display: flex;
-      gap: 10px;
-      width: 100%;
-      max-width: 390px;
-    }
-
+    .actions { display: flex; gap: 10px; width: 100%; max-width: 390px; }
     .btn-secondary {
-      flex: 1;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      background: rgba(20, 15, 36, 0.9);
-      color: var(--gold-soft);
-      font-weight: 700;
-      font-size: 0.92rem;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.15s;
+      flex: 1; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(20, 15, 36, 0.9); color: var(--gold-soft); font-weight: 700; font-size: 0.92rem; cursor: pointer;
     }
-
-    .btn-secondary:hover {
-      background: rgba(212, 175, 55, 0.14);
-      transform: translateY(-1px);
-    }
-
-    footer {
-      margin-top: 32px;
-      font-size: 0.78rem;
-      color: rgba(183, 174, 209, 0.6);
-      text-align: center;
-    }
+    footer { margin-top: 28px; font-size: 0.78rem; color: rgba(183, 174, 209, 0.6); text-align: center; }
   </style>
 </head>
 <body>
   <div class="container">
     <div class="brand">NERİAH • Spiritüel Rehberlik</div>
     <h1>BURCUNA GÖRE HANGİ MİTOLOJİK KARAKTERSİN ?</h1>
-    <p class="subtitle">
-      Adın ve doğum tarihinle gökyüzü haritandaki kadim arketipi çöz; 100 karakterlik koleksiyondan sana özel efsane kartını çıkar ve paylaş.
-    </p>
+    <p class="subtitle">Adın ve doğum tarihinle 30 karakterlik koleksiyondan sana özel kartı aç ve paylaş.</p>
 
     <form class="form-box" id="mythForm">
       <div class="field">
@@ -386,7 +123,7 @@
     <div class="loader" id="loader">
       <div class="spinner"></div>
       <div style="color: var(--gold-soft); font-weight: 600;">Doğum haritan okunuyor...</div>
-      <div style="color: var(--text-muted); font-size: 0.85rem;">100 mitolojik karakter arasından ruh eşlenin seçiliyor</div>
+      <div style="color: var(--text-muted); font-size: 0.85rem;">30 mitolojik karakter arasından ruh eşin seçiliyor</div>
     </div>
 
     <div class="result-wrap" id="resultWrap">
@@ -408,21 +145,12 @@
             <div class="card-owner" id="cOwner">—</div>
             <p class="card-desc" id="cDesc">—</p>
             <div class="stats-row">
-              <div class="stat-pill">
-                <div class="label">Sezgi</div>
-                <div class="val" id="sInt">92</div>
-              </div>
-              <div class="stat-pill">
-                <div class="label">Karizma</div>
-                <div class="val" id="sCha">88</div>
-              </div>
-              <div class="stat-pill">
-                <div class="label">Kader</div>
-                <div class="val" id="sFate">95</div>
-              </div>
+              <div class="stat-pill"><div class="label">Sezgi</div><div class="val" id="sInt">92</div></div>
+              <div class="stat-pill"><div class="label">Karizma</div><div class="val" id="sCha">88</div></div>
+              <div class="stat-pill"><div class="label">Kader</div><div class="val" id="sFate">95</div></div>
             </div>
             <div class="card-footer">
-              <span id="cNo">#001 / 100</span>
+              <span id="cNo">#001 / 030</span>
               <span>neriah.tr</span>
             </div>
           </div>
@@ -439,115 +167,37 @@
   </div>
 
   <script>
-    // 100 Mitolojik Karakter Havuzu
     const CHARACTERS = [
-      // Ateş / Koç, Aslan, Yay
-      ["Zeus","Yunan","Ateş","⚡","#d4af37","#4c1d95","Odaya girdiğin an hava değişiyor; kontrolün sende olması tesadüf değil. Kararların net, enerjin yüksek ve insanlar farkında olmadan senin etrafında hizalanıyor. Sadece öfkeni şimşek gibi değil, ışık gibi kullandığında kimse önünde duramıyor."],
-      ["Ares","Yunan","Ateş","🔥","#ef4444","#450a0a","İçinde hep 'hadi başlayalım' diyen bir kıvılcım var. Sabretmek sana göre değil, risk almak ise resmen yakıtın. Bazen fazla hızlı daldığın oluyor ama cesaretin sayesinde başkalarının hayal bile edemediği kapıları tek hamlede açıyorsun."],
-      ["Apollon","Yunan","Ateş","☀️","#f59e0b","#78350f","Girdiğin ortamda ışık doğal olarak üzerine düşüyor. Zevkli, seçici ve sahnede olmayı bilen bir tarafın var. Enerjin düştüğünde bile duruşundan ödün vermiyorsun; senin parlayan yanın hem ilham veriyor hem de biraz kıskanılıyor."],
-      ["Artemis","Yunan","Ateş","🏹","#38bdf8","#0f172a","Özgürlüğüne dokunulduğu an ortadan kaybolan o bağımsız ruh sensin. Kimseye bağlı kalmadan kendi yönünü bulmayı seviyorsun. Dışarıdan mesafeli gibi görünsen de hedefini belirlediğinde ıskalama ihtimalin neredeyse yok."],
-      ["Prometheus","Yunan","Ateş","🕯️","#fb923c","#431407","Kurallara uymak yerine kendi ateşini yakanlardan birisin. Sıra dışı fikirlerin bazen başta yadırganıyor ama sonunda herkes senin gördüğünü konuşuyor. Kalıpları kırdıkça güçlenen, zekasıyla oyunu değiştiren bir karakterin var."],
-      ["Helios","Yunan","Ateş","🌞","#facc15","#713f12","Sıcak, cömert ve saklayacak şeyi olmayan bir enerjin var. İki yüzlü oyunlardan hoşlanmıyorsun; neysen osun. Çevrendeki insanların modunu yükseltme gücün çok yüksek ama bazen kendini de ısıtmayı unutmaman gerekiyor."],
-      ["Hephaistos","Yunan","Ateş","🔨","#f97316","#27272a","Gösterişten çok gerçek ustalığa inanan bir ruhsun. Zorluklardan şikayet etmek yerine onları eritip şahesere dönüştürüyorsun. Sessiz çalışıp en sağlam işi çıkaran, emeğinin kıymetini çok iyi bilen bir yaratıcılığın var."],
-      ["Herakles","Yunan","Ateş","🦁","#eab308","#3f2d0b","Zor görevler sanki özellikle seni buluyor ama sen her birinden daha güçlü çıkıyorsun. Dayanıklılığın ve azmin çevrendekileri şaşırtıyor. Yorulsan bile vazgeçmeyen bu tarafın seni gerçek bir efsane yapıyor."],
-      ["Ra","Mısır","Ateş","𓂀","#fbbf24","#451a03","Liderlik sende sonradan öğrenilmiş bir şey değil, doğuştan gelen bir aura. Her sabah yeniden doğan bir iradeyle başlıyorsun. İnsanlar karanlıkta kaldığında yönünü senin ışığına göre buluyor."],
-      ["Sekhmet","Mısır","Ateş","🔥","#dc2626","#450a0a","Sevdiğinde koruyan, sınırını aşanlara ise asla tolerans göstermeyen bir ateşin var. İçindeki tutku çok güçlü; doğru yere yönlendirdiğinde hem kendini hem çevreni yeniden inşa edebilirsin."],
-      ["Horus","Mısır","Ateş","🦅","#f59e0b","#1e1b4b","Olayları yukarıdan görüp büyük resmi herkesten önce fark ediyorsun. Keskin sezgilerin ve hedef odaklı bakışın sayesinde kolay kolay yönünü kaybetmiyorsun. Zafer senin için bir şans değil, strateji meselesi."],
-      ["Thor","İskandinav","Ateş","⚡","#60a5fa","#1e3a8a","Net, güçlü ve koruyucu bir karakterin var. Sevdiklerin için elini taşın altına koymaktan çekinmiyorsun. Karmaşık oyunlar yerine doğrudan konuşmayı sevmen seni güvenilir ve sarsılmaz kılıyor."],
-      ["Loki","İskandinav","Ateş","🎭","#a855f7","#3b0764","Zekanla herkesi bir adım geride bırakan, sürprizlerle dolu bir enerjin var. Sıkılmaya asla tahammülün yok; nerede hareket ve değişim varsa sen oradasın. Kurnazlığın sadece oyun için değil, sıkıştığında en parlak çıkış yolunu bulmak için çalışıyor."],
-      ["Amaterasu","Japon","Ateş","🌅","#fde047","#7c2d12","Sakin ama karşı konulmaz bir ışığın var. Kendi içine çekildiğinde ortamın rengi değişiyor, geri döndüğünde ise her şey yeniden canlanıyor. Zarafetinle güç saçan nadir bir auraya sahipsin."],
-      ["Agni","Hint","Ateş","🔥","#f97316","#7c2d12","Dönüştürücü ve temizleyici bir enerjin var. Eskiye takılıp kalmak yerine gereksiz ne varsa yakıp küllerinden yenisini başlatabiliyorsun. Tutkun bulaşıcı; seni tanıyan kolay kolay unutamıyor."],
-      ["Güneş Han","Türk","Ateş","☀️","#fbbf24","#451a03","Köklü, vakur ve aydınlatıcı bir duruşun var. Sözün ağırlığı hissediliyor, bulunduğun yerde güven oluşuyor. Kendi ışığını paylaşmaktan çekinmeyen ama saygı sınırını da net çizen bir ruhsun."],
-      ["Ülgen","Türk","Ateş","✨","#e5e7eb","#1e1b4b","Yüksek idealler ve berrak bir vicdan taşıyorsun. Günlük küçük hesaplar sana dar geliyor; hep daha anlamlı olanın peşindesin. Çevrendekilere ilham veren sakin ama kudretli bir rehberlik yönün var."],
-      ["Erlik","Türk","Ateş","🌑","#dc2626","#18181b","Karanlıkta bile korkmadan yürüyen, gerçeğin en derin halini bilen bir karakterin var. Kimsenin konuşmaya cesaret edemediğini sen sakin bir netlikle söylüyorsun. Bu gizemli gücün hem saygı hem merak uyandırıyor."],
-      ["Asena","Türk","Ateş","🐺","#94a3b8","#0f172a","Sürüsünü koruyan ama kendi özgürlüğünden asla vazgeçmeyen asil bir ruhsun. Zor zamanlarda içgüdülerin şaşmaz bir pusula gibi çalışıyor. Düşsen bile yeniden doğrulup yolu sen açıyorsun."],
-      ["Dionysos","Yunan","Ateş","🍇","#c084fc","#4c1d95","Hayatın tadını çıkarmayı herkesten iyi biliyorsun. Girdiğin ortama neşe, özgürlük ve biraz da tatlı kaos getiriyorsun. Ruhun rutinlerden sıkıldığında kendine yepyeni bir sahne kurmakta ustasın."],
-      ["Hestia","Yunan","Ateş","🏡","#fdba74","#431407","Gürültüsüz ama her şeyi ayakta tutan sıcak bir enerjin var. İnsanlar yanında kendini güvende ve huzurlu hissediyor. Gösterişe ihtiyaç duymadan evin ve kalbin merkezi olmayı başarıyorsun."],
-      ["Bellerophontes","Yunan","Ateş","🐎","#38bdf8","#1e293b","İmkansız denen hedefler senin ilgini daha çok çekiyor. Kanatlı bir hayalin peşinden gitmekten korkmayan cesur bir tarafın var. Sadece yüksekte uçarken ayaklarının yere değmesini unutma."],
-      ["Phaethon","Yunan","Ateş","☄️","#fb7185","#4c0519","Her şeyi en yüksek dozda yaşamak isteyen tutkulu bir ruhsun. Ya hep ya hiç yaklaşımın seni çok heyecan verici kılıyor. Ateşini dengede tuttuğunda parlayışın göz kamaştırıcı oluyor."],
-      ["Gılgamış","Mezopotamya","Ateş","👑","#d4af37","#2e1065","Ölümsüz bir iz bırakma arzun var. Sıradan olan hiçbir şey seni uzun süre tatmin etmiyor. Hem güçlü hem de derin sorgulamalara açık bu yanın seni unutulmaz kılıyor."],
-      ["İnanna","Mezopotamya","Ateş","⭐","#f472b6","#500724","Hem tutku hem strateji sende aynı anda var. İstediğini almak için zarafetini de gücünü de ustalıkla kullanıyorsun. Kendi değerini bildiğinde kimse seni gölgede bırakamıyor."],
-
-      // Toprak / Boğa, Başak, Oğlak
-      ["Demeter","Yunan","Toprak","🌾","#a3e635","#1a2e05","Emeğinle bereket yaratan sabırlı bir ruhsun. Hemen sonuç beklemek yerine doğru tohumu ekip zamanını bekliyorsun. Sevdiklerine duyduğun şefkat kadar onları koruma içgüdün de çok güçlü."],
-      ["Athena","Yunan","Toprak","🦉","#e2e8f0","#1e293b","Duyguların yükseldiğinde bile zihnini berrak tutabiliyorsun. Stratejin, gözlem gücün ve sakin zekan sayesinde tartışmaların sessiz galibi sensin. Sadece mantığın değil, estetik anlayışın da çok keskin."],
-      ["Kronos","Yunan","Toprak","⏳","#d4af37","#1c1917","Zaman senin müttefikin; sabırla inşa ettiğin şeyler kolay kolay yıkılmıyor. Disiplinin ve uzun vadeli bakış açın sayesinde başkalarının yarım bıraktığını sen zirveye taşıyorsun."],
-      ["Gaia","Yunan","Toprak","🌿","#4ade80","#052e16","Sağlam, kökleri derin ve sarsılması zor bir doğan var. Kaosun ortasında bile insanlara güven veren o dingin liman sensin. Doğayla, güzellikle ve gerçek olanla kurduğun bağ seni her zaman besliyor."],
-      ["Rhea","Yunan","Toprak","🪨","#a8a29e","#292524","Ağırbaşlı ve koruyucu bir gücün var. Zor zamanlarda dağılmak yerine herkesi toparlayan sessiz lider sensin. Sadakatin ve dayanıklılığın çevrendekiler için paha biçilmez."],
-      ["Persephone","Yunan","Toprak","🌸","#f472b6","#3b0764","Hem bahar kadar zarif hem de derinlikler kadar güçlü iki yüzün var. Değişen şartlara uyum sağlamakta ustasın. Kendi karanlığını kabullendiğin an gerçek tacını takıyorsun."],
-      ["Taranis","Kelt","Toprak","⚒️","#94a3b8","#0f172a","Sözün özü sağlam, duruşun net. Zorluklar karşısında geri adım atmayan pratik bir zekan var. Gösteriş yerine kalıcı eser bırakmaya odaklanıyorsun."],
-      ["Hathor","Mısır","Toprak","✨","#facc15","#422006","Güzellik, keyif ve huzur senin doğal alanın. Kaliteli olanı hemen ayırt eden seçici bir zevkin var. Yanında zaman daha yavaş ve tatlı akıyor."],
-      ["Osiris","Mısır","Toprak","🌿","#22c55e","#052e16","Kayıplardan bile yeniden doğabilme gücüne sahipsin. Adil, olgun ve derin bir bilgelik taşıyorsun. Hayatının her dönüm noktası seni daha da sağlamlaştırıyor."],
-      ["Geb","Mısır","Toprak","⛰️","#84cc16","#1a2e05","Sakin, güvenilir ve her zaman ayağı yere basan bir enerjin var. Boş vaatler yerine somut adımlara inanıyorsun. Birine söz verdiğinde arkasında kaya gibi duruyorsun."],
-      ["Freyja","İskandinav","Toprak","💎","#f9a8d4","#4a044e","Hem zarafetin hem de güçlü sınırların var. Kendine değer vermeyi iyi biliyorsun ve standartlarından kolay kolay ödün vermiyorsun. Çekim alanın doğal ama bir o kadar da seçici."],
-      ["Freyr","İskandinav","Toprak","🌾","#fde047","#365314","Bolluk, huzur ve üretkenlik enerjisi yayıyorsun. İnsanlarla gereksiz çatışmaya girmek yerine herkesin kazanacağı dengeyi kurmakta ustasın."],
-      ["Skadi","İskandinav","Toprak","❄️","#bae6fd","#0c4a6e","Soğukkanlı, bağımsız ve kimseye muhtaç olmayan güçlü bir ruhsun. Zor şartlarda bile kendi yolunu çizebiliyorsun. Güvenini kazanmak zaman alır ama kazanan çok şanslıdır."],
-      ["Umay Ana","Türk","Toprak","🌙","#fde68a","#1e293b","Koruyucu, şifalı ve bilge bir enerjin var. İnce düşüncen ve sezgilerin sayesinde çevrendekilerin ihtiyacını söylemeden anlıyorsun. Bulunduğun yere bereket ve huzur getiriyorsun."],
-      ["Ötüken","Türk","Toprak","🌲","#4ade80","#064e3b","Köklü, vakur ve sarsılmaz bir iç dünyan var. Geçici hevesler yerine kalıcı değerlere bağlısın. Kendi merkezinde kaldığında kimse seni yolundan döndüremiyor."],
-      ["Ganesha","Hint","Toprak","🐘","#fbbf24","#451a03","Engelleri akıl ve sabırla aşma konusunda ustasın. Yeni başlangıçlarda çevrendekilere şans ve berraklık getiriyorsun. Neşen kadar pratik bilgeliğin de güçlü."],
-      ["Lakshmi","Hint","Toprak","🪷","#f9a8d4","#4c1d95","Zarafet, estetik ve bolluk frekansındasın. Hayatına giren her şeye bir düzen ve güzellik katıyorsun. Kendine güvendiğinde fırsatlar seni kendiliğinden buluyor."],
-      ["Prithvi","Hint","Toprak","🍃","#86efac","#14532d","Dingin ama inanılmaz güçlü bir sabrın var. Kimseyi yargılamadan dinleyen, sonra da en doğru anda en sağlam desteği veren bir doğan var."],
-      ["Pan","Yunan","Toprak","🌿","#a3e635","#14532d","Doğal, içten ve hayatın küçük zevklerine bağlı bir ruhsun. Yapaylıktan hoşlanmıyorsun; nerede samimiyet ve özgürlük varsa orada nefes alıyorsun."],
-      ["Daedalos","Yunan","Toprak","🧭","#cbd5e1","#1e293b","Detaylarda kimsenin görmediğini gören müthiş bir zekan var. En karmaşık labirentlerden bile kendi çözümünle çıkmayı başarıyorsun. Yaratıcılığın pratiklikle birleşiyor."],
-      ["Sisyphos","Yunan","Toprak","🪨","#a8a29e","#18181b","İnatçı bir kararlılığın var; kafana koyduğunu yapana kadar durmuyorsun. Bu direncin doğru hedefle buluştuğunda seni durdurabilecek hiçbir engel yok."],
-      ["Enki","Mezopotamya","Toprak","💧","#38bdf8","#082f49","Hem bilge hem de çözüm odaklı bir zihnin var. Kriz anlarında herkes paniklerken sen sakin kalıp akıllıca bir çıkış yolu buluyorsun."],
-      ["Ninhursag","Mezopotamya","Toprak","🌱","#4ade80","#064e3b","Besleyici, yapıcı ve sabırlı bir yaratıcılığa sahipsin. Elini attığın her işi büyütüp güzelleştirme yeteneğin çok güçlü."],
-      ["Midas","Yunan","Toprak","👑","#facc15","#422006","Değer yaratma ve kaliteyi ayırt etme konusunda doğuştan yeteneklisin. Sadece elindekilerin değerini bilirken gerçek zenginliğin ne olduğunu unutmaman yeterli."],
-      ["Cerberus","Yunan","Toprak","🛡️","#94a3b8","#18181b","Kendi alanına ve sevdiklerine karşı son derece sadık ve korumacısın. Kapılarını herkese açmıyorsun ama içeri aldığın kişiyi sonuna kadar savunuyorsun."],
-
-      // Hava / İkizler, Terazi, Kova
-      ["Hermes","Yunan","Hava","🪽","#38bdf8","#0c4a6e","Aklın ışık hızında çalışıyor; bir konudan diğerine geçerken herkesi peşinden sürüklüyorsun. İletişim gücün, esprili zekan ve pratik çözümlerin sayesinde girdiğin her kapı sana kolayca açılıyor."],
-      ["Afrodit","Yunan","Hava","🌹","#f472b6","#4c0519","Çekim gücün doğal, zahmetsiz ve büyüleyici. Estetik anlayışın çok yüksek; hem görünümünde hem ilişkilerinde zarafet arıyorsun. Kalbini kazanan kendini bir masalın başrolünde hisseder."],
-      ["Themis","Yunan","Hava","⚖️","#e5e7eb","#1e293b","Haksızlığa tahammülün yok; terazinin dengesini herkesten önce sen fark ediyorsun. Soğukkanlı yargın ve adil duruşun sayesinde insanlar senin fikrine ekstra güveniyor."],
-      ["Uranos","Yunan","Hava","🌌","#818cf8","#1e1b4b","Zamanının ilerisinde düşünen, özgürlükçü ve özgün bir zihnin var. Alışılmış kalıplara sığmıyorsun; fikirlerinle çevrendekilerin ufkunu genişletiyorsun."],
-      ["Iris","Yunan","Hava","🌈","#67e8f9","#3b0764","İki farklı dünyayı ve insanı birbirine bağlayan zarif bir köprü gibisin. İletişimde yumuşak ama etkili bir tonun var; bulunduğun yere renk getiriyorsun."],
-      ["Eos","Yunan","Hava","🌤️","#fda4af","#312e81","Her güne yeni bir umut ve taze bir fikirle başlıyorsun. Geçmişin ağırlığını uzun süre taşımayı sevmiyor, ufkunu hep aydınlık tutuyorsun."],
-      ["Zephyros","Yunan","Hava","💨","#7dd3fc","#082f49","Hafif, esnek ve özgür bir ruhsun. Zorlayıcı baskılar yerine nazik ama sürekli bir etkiyle istediğini alıyorsun. Değişimi kolayca kucaklıyorsun."],
-      ["Morpheus","Yunan","Hava","🌙","#a78bfa","#1e1b4b","Hayal gücün çok zengin ve sembolleri okumakta ustasın. İnsanların göremediği detayları rüyalar ve sezgiler üzerinden hissedebiliyorsun."],
-      ["Nike","Yunan","Hava","🏆","#facc15","#1e293b","Hedefe kilitlendiğinde hızını ve enerjini kimse yakalayamıyor. Zarif bir özgüvenle yarışan ve kazanmayı seven bir tarafın var."],
-      ["Thoth","Mısır","Hava","📜","#60a5fa","#0f172a","Bilgiye, analize ve gizemli sırlara karşı bitmeyen bir merakın var. Yazdığın ya da söylediğin her cümle ölçülü ve derinlikli. Kendi çağının bilgesi gibisin."],
-      ["Maat","Mısır","Hava","🪶","#fde68a","#1e293b","Doğruluk ve uyum senin iç pusulan. Kaostan hoşlanmıyorsun; bulunduğun yerde adalet ve berraklık kurulduğunda gerçekten parlıyorsun."],
-      ["Shu","Mısır","Hava","🌬️","#bae6fd","#0f172a","İnsanlara nefes aldıran, ferah ve dengeli bir enerjin var. Fazla baskıdan hoşlanmadığın için ilişkilerde de özgürlük ve saygı alanını koruyorsun."],
-      ["Odin","İskandinav","Hava","🦅","#94a3b8","#0f172a","Bilgi ve öngörü uğruna derinlere inmekten çekinmeyen stratejik bir zihnin var. Sessizce gözlemler, kimsenin görmediği bağlantıları kurarsın."],
-      ["Bragi","İskandinav","Hava","🎵","#c084fc","#2e1065","Kelimelerle büyü yapabiliyorsun. Hikaye anlatma, ikna etme ve duyguları zarifçe ifade etme konusunda doğal bir yeteneğin var."],
-      ["Heimdall","İskandinav","Hava","👁️","#facc15","#1e1b4b","Dikkatinden neredeyse hiçbir şey kaçmıyor. Küçük bir ton değişimini bile anında fark eden keskin bir farkındalığın var."],
-      ["Saraswati","Hint","Hava","🎶","#e2e8f0","#312e81","Sanat, bilgi ve berrak düşünce senin doğanda var. Karmaşık konuları bile sade ve estetik bir dille anlatabiliyorsun."],
-      ["Vayu","Hint","Hava","🌪️","#67e8f9","#0f172a","Yerinde duramayan, hızlı ve yenilikçi bir enerjin var. Tıkanmış ortamlara girdiğinde havayı anında değiştirip hareket getiriyorsun."],
-      ["Kızagan","Türk","Hava","⚔️","#cbd5e1","#1e293b","Keskin zeka ve hızlı refleks sende birleşiyor. Doğru anı bekleyip tek hamlede sonuç alabilen kararlı bir karakterin var."],
-      ["Mergen","Türk","Hava","🏹","#60a5fa","#0f172a","Akılcılığın ve keskin görüşün en güçlü silahın. Duygusal dalgalanmaların ortasında bile en net gerçeği seçip görebiliyorsun."],
-      ["Odysseus","Yunan","Hava","🧭","#38bdf8","#1e293b","Zor durumlardan kas gücüyle değil, kurnazlık ve sabırla çıkan gerçek bir stratejistsin. Her zaman bir B planın mutlaka var."],
-      ["Orpheus","Yunan","Hava","🎼","#d8b4fe","#2e1065","Duygularını estetikle birleştirdiğinde insanları derinlemesine etkileyebiliyorsun. Kalbinden gelen samimi bir cümle en sert kapıları bile açıyor."],
-      ["Cassandra","Yunan","Hava","🔮","#f472b6","#3b0764","İleriyi herkesten önce sezen güçlü bir içgörüye sahipsin. İnsanlar başta tereddüt etse de zaman hep senin haklı çıktığını gösteriyor."],
-      ["Pegasus","Yunan","Hava","🪽","#e0f2fe","#1e3a8a","Yaratıcılığın ve özgürlük duygun sınır tanımıyor. Sıradan olanı yükseğe taşıyan ilham verici bir enerjin var."],
-      ["Eros","Yunan","Hava","💘","#fb7185","#4c0519","İnsanlar arasındaki görünmez çekimi anında hissediyorsun. Zeki, çekici ve duygusal bağ kurmakta ustasın."],
-      ["Anshar","Mezopotamya","Hava","✨","#818cf8","#0f172a","Büyük düşünen, ufkunu daraltmayan ve vizyoner bir karakterin var. Planların her zaman birkaç adım sonrasını hedefliyor."],
-
-      // Su / Yengeç, Akrep, Balık
-      ["Poseidon","Yunan","Su","🌊","#0ea5e9","#082f49","Duyguların okyanus gibi; dışarıdan sakin göründüğünde bile derinde dev dalgalar taşıyorsun. Sezgilerin çok güçlü, ruh halin ise gerçekçi ve tutkulu. Sadakatine değer verenler senin en güvenli kıyını görür."],
-      ["Hades","Yunan","Su","🗝️","#a855f7","#090612","Gizemli, ağırbaşlı ve yüzeysellikten hiç hoşlanmayan bir enerjin var. İnsanların sakladığı gerçekleri tek bakışta okuyabiliyorsun. Kalbinin kapısı herkese açılmaz ama açıldığında sonsuz bir derinlik sunar."],
-      ["Selene","Yunan","Su","🌙","#e2e8f0","#1e1b4b","Ay gibi döngüsel, duygusal ve büyüleyici bir doğan var. Gece saatlerinde zihnin ve sezgilerin daha da keskinleşiyor. Hafızan güçlü; güzel anıları da kırgınlıkları da unutmuyorsun."],
-      ["Nyx","Yunan","Su","🌌","#818cf8","#090612","Sessizliğin içinde saklanan çok büyük bir gücün var. Herkesin çekindiği karanlık bile sana huzur veriyor. Kendine yeten, gizemli ve derin bir aura yayıyorsun."],
-      ["Amphitrite","Yunan","Su","🐚","#22d3ee","#083344","Zarif, akışkan ve derinlikli bir karakterin var. Gereksiz sertliğe başvurmadan sakin bir otoriteyle ortamı yönetebiliyorsun."],
-      ["Tethys","Yunan","Su","💧","#67e8f9","#0f172a","Şefkatli, kabullenici ve iyileştirici bir ruhsun. Çevrendeki insanların duygusal yükünü hafifleten doğal bir dinginliğe sahipsin."],
-      ["Aphrodite Urania","Yunan","Su","✨","#f9a8d4","#1e1b4b","Ruhsal ve derin bir sevgi anlayışın var. Yüzeysel ilişkiler yerine ruhların birbirini tanıdığı anlamlı bağlar arıyorsun."],
-      ["Nereus","Yunan","Su","🔱","#38bdf8","#0c4a6e","Gerçekçi, bilge ve sezgisel bir yapın var. Yalanı hemen fark ediyor, her zaman özüne inmeyi tercih ediyorsun."],
-      ["Anubis","Mısır","Su","🐺","#d4af37","#090612","Geçiş dönemlerinin ve dönüşümlerin sessiz rehberisin. Kriz anlarında soğukkanlı kalabilen, sır saklamakta usta güçlü bir karakterin var."],
-      ["İsis","Mısır","Su","𓋹","#c084fc","#2e1065","Sezgilerin, şifalı enerjin ve sadakatin seni büyüleyici kılıyor. Parçalanmış olanı bile sabırla ve sevgiyle yeniden bir araya getirebiliyorsun."],
-      ["Nephthys","Mısır","Su","🌑","#94a3b8","#18181b","İçe dönük ama son derece güçlü bir farkındalığın var. Başkalarının gözden kaçırdığı duygusal incelikleri hemen yakalıyorsun."],
-      ["Sobek","Mısır","Su","🐊","#22c55e","#052e16","Sessizce bekleyip en doğru anda harekete geçen kararlı bir gücün var. Alanını korumakta ve hedeflerine ulaşmakta ustasın."],
-      ["Njord","İskandinav","Su","⛵","#38bdf8","#082f49","Değişen koşullara rağmen yönünü koruyabilen sakin bir kaptan gibisin. Hem duygusal hem de gerçekçi bir denge taşıyorsun."],
-      ["Ran","İskandinav","Su","🌊","#0ea5e9","#0f172a","Derin, tutkulu ve hafife alınmaması gereken bir doğan var. Duygularını yoğun yaşıyorsun ama kontrolü kolay kolay elden bırakmıyorsun."],
-      ["Su Ana","Türk","Su","💧","#67e8f9","#083344","Berrak sezgilerin ve içtenliğinle insanlara huzur veriyorsun. Rüyaların ve içine doğan hisler çoğu zaman seni yanıltmıyor."],
-      ["Ay Ata","Türk","Su","🌙","#e2e8f0","#0f172a","Sakin, koruyucu ve bilge bir enerjin var. Gürültüden uzaklaştığında en doğru kararları kendiliğinden duyabiliyorsun."],
-      ["Tengri","Türk","Su","🌌","#60a5fa","#090612","Büyük resmi gören, derin ve kapsayıcı bir ruhun var. Küçük hesapların üzerinde durduğunda doğal bir saygınlık yayıyorsun."],
-      ["Varuna","Hint","Su","🌊","#38bdf8","#1e1b4b","Hem sezgisel hem de ilkelere bağlı bir karakterin var. İç dünyan geniş, sınırların ise net ve saygıya dayalı."],
-      ["Kali","Hint","Su","🔥","#f43f5e","#18181b","Köklü dönüşümlerin ve cesur bitişlerin enerjisini taşıyorsun. Artık sana hizmet etmeyen ne varsa bırakıp çok daha güçlü bir hale geliyorsun."],
-      ["Shiva","Hint","Su","🕉️","#a78bfa","#0f172a","Sakinliğin içinde saklanan muazzam bir odaklanma gücün var. Eski kalıpları yıkıp yenisini başlatabilen derin bir bilgelik taşıyorsun."],
-      ["Tsukuyomi","Japon","Su","🌕","#cbd5e1","#1e1b4b","Estetik, ölçülü ve gizemli bir doğan var. Her şeyi herkese anlatmayı sevmiyorsun; bu seçiciliğin seni çok daha çekici kılıyor."],
-      ["Susanoo","Japon","Su","⛈️","#60a5fa","#0f172a","Duyguların güçlü ve fırtınalı ama kalbin son derece mert. Sevdiğin şeyler için sonuna kadar mücadele etmekten çekinmiyorsun."],
-      ["Tiamat","Mezopotamya","Su","🐉","#22d3ee","#0f172a","Ham, yaratıcı ve derin bir yaşam enerjin var. İçindeki potansiyel o kadar büyük ki sınırlandığında rahatsız oluyorsun."],
-      ["Ea","Mezopotamya","Su","💧","#0ea5e9","#082f49","Sezgilerini zekayla birleştiren nadir bir ruhsun. Hem insanların kalbini hem de akıllarını aynı anda okuyabiliyorsun."],
-      ["Sirena","Yunan","Su","🧜‍♀️","#f472b6","#0c4a6e","Büyüleyici bir çekim gücün ve insanları kendine bağlayan doğal bir ritmin var. Gizemini koruduğun sürece herkes daha fazlasını merak ediyor."]
+      ["Zeus","Yunan","Ateş","⚡","#d4af37","#4c1d95","Odaya girdiğin an hava değişiyor; kontrolün sende olması tesadüf değil. Kararların net, enerjin yüksek ve insanlar farkında olmadan senin etrafında hizalanıyor."],
+      ["Ares","Yunan","Ateş","🔥","#ef4444","#450a0a","İçinde hep 'hadi başlayalım' diyen bir kıvılcım var. Risk almak resmen yakıtın; cesaretinle başkalarının çekindiği kapıları tek hamlede açıyorsun."],
+      ["Apollon","Yunan","Ateş","☀️","#f59e0b","#78350f","Girdiğin ortamda ışık doğal olarak üzerine düşüyor. Zevkli, seçici ve sahnede olmayı bilen bir tarafın var."],
+      ["Artemis","Yunan","Ateş","🏹","#38bdf8","#0f172a","Özgürlüğüne dokunulduğu an ortadan kaybolan bağımsız ruh sensin. Hedefini belirlediğinde ıskalama ihtimalin neredeyse yok."],
+      ["Prometheus","Yunan","Ateş","🕯️","#fb923c","#431407","Kurallara uymak yerine kendi ateşini yakanlardan birisin. Sıra dışı fikirlerinle oyunu değiştiren bir karakterin var."],
+      ["Ra","Mısır","Ateş","𓂀","#fbbf24","#451a03","Liderlik sende doğuştan gelen bir aura. İnsanlar karanlıkta kaldığında yönünü senin ışığına göre buluyor."],
+      ["Thor","İskandinav","Ateş","⚡","#60a5fa","#1e3a8a","Net, güçlü ve koruyucu bir karakterin var. Sevdiklerin için elini taşın altına koymaktan çekinmiyorsun."],
+      ["Asena","Türk","Ateş","🐺","#94a3b8","#0f172a","Sürüsünü koruyan ama özgürlüğünden vazgeçmeyen asil bir ruhsun. Zor zamanlarda içgüdülerin şaşmaz pusula gibi çalışıyor."],
+      ["Demeter","Yunan","Toprak","🌾","#a3e635","#1a2e05","Emeğinle bereket yaratan sabırlı bir ruhsun. Doğru tohumu ekip zamanını bekliyorsun."],
+      ["Athena","Yunan","Toprak","🦉","#e2e8f0","#1e293b","Duyguların yükseldiğinde bile zihnini berrak tutabiliyorsun. Stratejin ve gözlem gücünle tartışmaların sessiz galibi sensin."],
+      ["Kronos","Yunan","Toprak","⏳","#d4af37","#1c1917","Zaman senin müttefikin; sabırla inşa ettiğin şeyler kolay kolay yıkılmıyor."],
+      ["Gaia","Yunan","Toprak","🌿","#4ade80","#052e16","Sağlam, kökleri derin ve sarsılması zor bir doğan var. Kaosun ortasında bile güven veren dingin liman sensin."],
+      ["Persephone","Yunan","Toprak","🌸","#f472b6","#3b0764","Hem bahar kadar zarif hem derinlikler kadar güçlü iki yüzün var. Kendi karanlığını kabullendiğin an tacını takıyorsun."],
+      ["Hathor","Mısır","Toprak","✨","#facc15","#422006","Güzellik, keyif ve huzur senin doğal alanın. Kaliteli olanı hemen ayırt eden seçici bir zevkin var."],
+      ["Freyja","İskandinav","Toprak","💎","#f9a8d4","#4a044e","Hem zarafetin hem güçlü sınırların var. Standartlarından kolay kolay ödün vermiyorsun."],
+      ["Umay Ana","Türk","Toprak","🌙","#fde68a","#1e293b","Koruyucu, şifalı ve bilge bir enerjin var. Bulunduğun yere bereket ve huzur getiriyorsun."],
+      ["Hermes","Yunan","Hava","🪽","#38bdf8","#0c4a6e","Aklın ışık hızında çalışıyor. İletişim gücün ve pratik çözümlerinle girdiğin her kapı açılıyor."],
+      ["Afrodit","Yunan","Hava","🌹","#f472b6","#4c0519","Çekim gücün doğal, zahmetsiz ve büyüleyici. Hem görünümünde hem ilişkilerinde zarafet arıyorsun."],
+      ["Themis","Yunan","Hava","⚖️","#e5e7eb","#1e293b","Haksızlığa tahammülün yok; dengenin bozulduğunu herkesten önce sen fark ediyorsun."],
+      ["Uranos","Yunan","Hava","🌌","#818cf8","#1e1b4b","Zamanının ilerisinde düşünen, özgürlükçü ve özgün bir zihnin var."],
+      ["Thoth","Mısır","Hava","📜","#60a5fa","#0f172a","Bilgiye, analize ve gizemli sırlara karşı bitmeyen bir merakın var."],
+      ["Odin","İskandinav","Hava","🦅","#94a3b8","#0f172a","Bilgi ve öngörü uğruna derinlere inmekten çekinmeyen stratejik bir zihnin var."],
+      ["Odysseus","Yunan","Hava","🧭","#38bdf8","#1e293b","Zor durumlardan kurnazlık ve sabırla çıkan gerçek bir stratejistsin."],
+      ["Poseidon","Yunan","Su","🌊","#0ea5e9","#082f49","Duyguların okyanus gibi; sakin göründüğünde bile derinde dev dalgalar taşıyorsun."],
+      ["Hades","Yunan","Su","🗝️","#a855f7","#090612","Gizemli, ağırbaşlı ve yüzeysellikten hoşlanmayan bir enerjin var."],
+      ["Selene","Yunan","Su","🌙","#e2e8f0","#1e1b4b","Ay gibi döngüsel, duygusal ve büyüleyici bir doğan var."],
+      ["Nyx","Yunan","Su","🌌","#818cf8","#090612","Sessizliğin içinde saklanan çok büyük bir gücün var."],
+      ["Anubis","Mısır","Su","🐺","#d4af37","#090612","Geçiş dönemlerinin ve dönüşümlerin sessiz rehberisin."],
+      ["İsis","Mısır","Su","𓋹","#c084fc","#2e1065","Sezgilerin, şifalı enerjin ve sadakatin seni büyüleyici kılıyor."],
+      ["Tengri","Türk","Su","🌌","#60a5fa","#090612","Büyük resmi gören, derin ve kapsayıcı bir ruhun var."]
     ];
 
     const ZODIACS = [
@@ -564,17 +214,15 @@
       { name: "Akrep", element: "Su", start: [10,23], end: [11,21] },
       { name: "Yay", element: "Ateş", start: [11,22], end: [12,21] }
     ];
-
     const RARITIES = ["Nadir", "Kadim", "Efsanevi", "İlahi"];
 
     function getZodiac(month, day) {
       for (const z of ZODIACS) {
-        const [sm, sd] = z.start;
-        const [em, ed] = z.end;
+        const [sm, sd] = z.start, [em, ed] = z.end;
         if (sm > em) {
           if ((month === sm && day >= sd) || (month === em && day <= ed)) return z;
-        } else {
-          if ((month === sm && day >= sd) || (month === em && day <= ed) || (month > sm && month < em)) return z;
+        } else if ((month === sm && day >= sd) || (month === em && day <= ed) || (month > sm && month < em)) {
+          return z;
         }
       }
       return ZODIACS[0];
@@ -589,32 +237,14 @@
       return Math.abs(h);
     }
 
-    // Create a crisp Pokémon-like mythic card illustration SVG data URL
-    function buildArtSvg(name, icon, accent, bgDark, origin, noStr) {
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
-          <defs>
-            <radialGradient id="g1" cx="50%" cy="42%" r="60%">
-              <stop offset="0%" stop-color="${accent}" stop-opacity="0.65"/>
-              <stop offset="55%" stop-color="${bgDark}" stop-opacity="0.96"/>
-              <stop offset="100%" stop-color="#05030b" stop-opacity="1"/>
-            </radialGradient>
-            <radialGradient id="ring" cx="50%" cy="50%" r="50%">
-              <stop offset="70%" stop-color="${accent}" stop-opacity="0"/>
-              <stop offset="95%" stop-color="${accent}" stop-opacity="0.55"/>
-              <stop offset="100%" stop-color="#fff6d1" stop-opacity="0.9"/>
-            </radialGradient>
-          </defs>
-          <rect width="600" height="450" fill="url(#g1)"/>
-          <circle cx="300" cy="205" r="142" fill="none" stroke="${accent}" stroke-opacity="0.35" stroke-width="2" stroke-dasharray="8 8"/>
-          <circle cx="300" cy="205" r="112" fill="url(#ring)" stroke="#f3e5ab" stroke-opacity="0.5" stroke-width="1.5"/>
-          <polygon points="300,68 395,258 205,258" fill="none" stroke="${accent}" stroke-opacity="0.4" stroke-width="1.5"/>
-          <polygon points="300,342 205,152 395,152" fill="none" stroke="#f3e5ab" stroke-opacity="0.28" stroke-width="1.2"/>
-          <text x="300" y="232" text-anchor="middle" font-size="112" font-family="Segoe UI Emoji, Apple Color Emoji, sans-serif">${icon}</text>
-          <text x="300" y="395" text-anchor="middle" fill="#fff6d1" font-family="Georgia, serif" font-size="22" letter-spacing="6" opacity="0.85">${name.toUpperCase()}</text>
-          <text x="560" y="38" text-anchor="end" fill="#f3e5ab" font-family="monospace" font-size="18" opacity="0.7">${noStr}</text>
-          <text x="40" y="38" text-anchor="start" fill="${accent}" font-family="sans-serif" font-size="16" font-weight="bold" opacity="0.85">${origin.toUpperCase()}</text>
-        </svg>`;
+    function buildArtSvg(icon, accent, bgDark, noStr) {
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450">
+        <defs><radialGradient id="g" cx="50%" cy="45%" r="60%"><stop offset="0%" stop-color="${accent}" stop-opacity="0.55"/><stop offset="65%" stop-color="${bgDark}" stop-opacity="0.95"/><stop offset="100%" stop-color="#05030b"/></radialGradient></defs>
+        <rect width="600" height="450" fill="url(#g)"/>
+        <circle cx="300" cy="205" r="125" fill="none" stroke="#f3e5ab" stroke-opacity="0.45" stroke-width="2"/>
+        <text x="300" y="238" text-anchor="middle" font-size="110">${icon}</text>
+        <text x="560" y="38" text-anchor="end" fill="#f3e5ab" font-family="monospace" font-size="18" opacity="0.75">${noStr}</text>
+      </svg>`;
       return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
     }
 
@@ -637,88 +267,63 @@
       resultWrap.style.display = "none";
 
       setTimeout(() => {
-        // Filter characters matching the user's zodiac element (25 each = 100 total)
-        const pool = CHARACTERS
-          .map((c, idx) => ({ data: c, index: idx + 1 }))
-          .filter(item => item.data[2] === zodiac.element);
-
+        const pool = CHARACTERS.map((c, idx) => ({ data: c, index: idx + 1 })).filter(item => item.data[2] === zodiac.element);
         const seed = hashString(`${fullName.toLowerCase()}|${birthVal}`);
         const picked = pool[seed % pool.length];
         const [name, origin, element, icon, accent, bgDark, desc] = picked.data;
-        const cardNo = `#${String(picked.index).padStart(3, "0")} / 100`;
-
-        const power = 78 + (seed % 22);
-        const sInt = 72 + ((seed >> 2) % 28);
-        const sCha = 70 + ((seed >> 4) % 30);
-        const sFate = 75 + ((seed >> 6) % 25);
-        const rarity = RARITIES[seed % RARITIES.length];
+        const idNum = picked.index;
 
         document.getElementById("cName").textContent = name;
         document.getElementById("cIcon").textContent = icon;
-        document.getElementById("cPower").textContent = power;
+        document.getElementById("cPower").textContent = 80 + (seed % 20);
         document.getElementById("cOrigin").textContent = `${origin} Mitolojisi`;
         document.getElementById("cZodiac").textContent = `${zodiac.name} • ${element}`;
-        document.getElementById("cRarity").textContent = rarity;
+        document.getElementById("cRarity").textContent = RARITIES[seed % RARITIES.length];
         document.getElementById("cOwner").textContent = `${fullName} • ${String(d).padStart(2,"0")}/${String(m).padStart(2,"0")}/${y}`;
         document.getElementById("cDesc").textContent = desc;
-        document.getElementById("sInt").textContent = sInt;
-        document.getElementById("sCha").textContent = sCha;
-        document.getElementById("sFate").textContent = sFate;
-        document.getElementById("cNo").textContent = cardNo;
+        document.getElementById("sInt").textContent = 76 + ((seed >> 2) % 24);
+        document.getElementById("sCha").textContent = 78 + ((seed >> 4) % 22);
+        document.getElementById("sFate").textContent = 75 + ((seed >> 6) % 25);
+        document.getElementById("cNo").textContent = `#${String(idNum).padStart(3,"0")} / 030`;
 
         const imgEl = document.getElementById("cImg");
-        const fallbackSvg = buildArtSvg(name, icon, accent, bgDark, origin, `#${String(picked.index).padStart(3,"0")}`);
-        // If you upload real character images as gorseller/1.jpg ... gorseller/100.jpg, it loads them automatically
-        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallbackSvg; };
-        imgEl.src = fallbackSvg;
+        const fallback = buildArtSvg(icon, accent, bgDark, `#${String(idNum).padStart(3,"0")}`);
+        imgEl.onerror = () => { imgEl.onerror = null; imgEl.src = fallback; };
+        imgEl.src = `./${idNum}.jpg`;
 
         loader.style.display = "none";
         resultWrap.style.display = "flex";
-      }, 1300);
+      }, 900);
     });
 
-    // Subtle 3D tilt effect on card
     mythCard.addEventListener("mousemove", (e) => {
       const rect = mythCard.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width - 0.5;
       const y = (e.clientY - rect.top) / rect.height - 0.5;
-      mythCard.style.transform = `rotateY(${x * 12}deg) rotateX(${-y * 12}deg)`;
+      mythCard.style.transform = `rotateY(${x * 10}deg) rotateX(${-y * 10}deg)`;
     });
-    mythCard.addEventListener("mouseleave", () => {
-      mythCard.style.transform = "rotateY(0deg) rotateX(0deg)";
-    });
+    mythCard.addEventListener("mouseleave", () => { mythCard.style.transform = "rotateY(0deg) rotateX(0deg)"; });
 
-    // Share / Download Card as PNG
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareBtn");
       const oldText = btn.textContent;
       btn.textContent = "Hazırlanıyor...";
       mythCard.style.transform = "none";
-
       try {
-        const canvas = await html2canvas(mythCard, {
-          backgroundColor: null,
-          scale: 2,
-          useCORS: true
-        });
+        const canvas = await html2canvas(mythCard, { backgroundColor: null, scale: 2, useCORS: true });
         const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
         const charName = document.getElementById("cName").textContent;
         const file = new File([blob], `neriah-${charName.toLowerCase()}.png`, { type: "image/png" });
-
         if (navigator.canShare && navigator.canShare({ files: [file] })) {
-          await navigator.share({
-            title: "NERİAH Mitolojik Karakter Kartım",
-            text: `NERİAH'ta benim mitolojik karakterim ${charName} çıktı! Seninki ne?`,
-            files: [file]
-          });
+          await navigator.share({ title: "NERİAH Kartım", text: `Mitolojik karakterim ${charName} çıktı!`, files: [file] });
         } else {
-          const link = document.createElement("a");
-          link.download = file.name;
-          link.href = URL.createObjectURL(blob);
-          link.click();
+          const a = document.createElement("a");
+          a.download = file.name;
+          a.href = URL.createObjectURL(blob);
+          a.click();
         }
-      } catch (err) {
-        alert("Kart görseli hazırlanırken bir hata oluştu, ekran görüntüsü alabilirsin.");
+      } catch {
+        alert("Ekran görüntüsü alarak paylaşabilirsin.");
       } finally {
         btn.textContent = oldText;
       }
