@@ -695,6 +695,40 @@
     }
   })();
 </script>
+<style id="neriah-fix">
+  html, body {
+    background: transparent !important;
+    overflow-x: hidden !important;
+  }
+  input, input[type="text"], input[type="date"], textarea, select,
+  input:-webkit-autofill, input:-webkit-autofill:focus {
+    background: rgba(255, 255, 255, 0.07) !important;
+    color: #f6f1e7 !important;
+    -webkit-text-fill-color: #f6f1e7 !important;
+    -webkit-box-shadow: 0 0 0 1000px rgba(24, 16, 48, 0.85) inset !important;
+    box-shadow: 0 0 0 1000px rgba(24, 16, 48, 0.85) inset !important;
+    border: 1px solid rgba(212, 175, 55, 0.35) !important;
+  }
+  input[type="date"] {
+    letter-spacing: -0.05em !important;
+  }
+  [class*="back"] [class*="brand"],
+  [class*="card-back"] p:first-child {
+    display: none !important;
+  }
+  .card, .box, .panel, .container, .wrapper, [class*="card"] {
+    max-width: 100% !important;
+    margin-inline: auto !important;
+    box-sizing: border-box !important;
+  }
+  button[type="submit"], .btn, [class*="btn"] {
+    width: auto !important;
+    min-width: 118px !important;
+    padding: 9px 20px !important;
+    font-size: 13px !important;
+    border-radius: 10px !important;
+  }
+</style>
 
 </body>
 </html>
