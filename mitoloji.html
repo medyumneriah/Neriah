@@ -895,6 +895,23 @@
   setTimeout(renderExtraBox, 500);
 })();
 </script>
+<script>
+(function () {
+  function removeSealFooter() {
+    const box = document.getElementById("neriah-shadow-seal");
+    if (!box) return;
+    const rows = box.querySelectorAll("div");
+    rows.forEach((row) => {
+      const t = (row.textContent || "").trim();
+      if (t.includes("Mühür:") || /%\d+/.test(t)) {
+        row.remove();
+      }
+    });
+  }
+  removeSealFooter();
+  new MutationObserver(removeSealFooter).observe(document.body, { childList: true, subtree: true });
+})();
+</script>
 
 </body>
 </html>
