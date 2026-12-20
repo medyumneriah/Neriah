@@ -10106,6 +10106,14 @@ neriahGokyuzuGetir();
             buildKatinaDeck();
         });
 
+function openMythologyView() {
+  document.querySelectorAll('.view-panel').forEach((p) => {
+    p.hidden = p.id !== 'view-mythology';
+  });
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+
     </script>
 
     <!-- KİLİT UYARI PENCERESİ -->
