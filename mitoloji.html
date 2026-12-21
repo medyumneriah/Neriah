@@ -596,9 +596,25 @@
 const WORKER_URL = 'https://neriah-wand.dmrknsrhn777.workers.dev';
 
 async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
-  const systemPrompt = `Sen NERİAH platformunun derin ve edebi bir mitoloji/astroloji yorumcususun. Her kullanıcıya tamamen özgün, klişeden uzak, sarsıcı ama şefkatli bir GÖLGE YÜZÜ analizi yazarsın.`;
+    const isEn = getSiteLang() === 'en';
 
-  const userPrompt = `Aşağıdaki kişi için tamamen benzersiz bir "GÖLGE YÜZÜ" analizi yaz.
+  const systemPrompt = isEn
+    ? `You are a profound, poetic mythology and astrology reader for the NERİAH platform. Write a completely original, incisive, yet compassionate SHADOW SELF reading in flawless, natural, literary English.`
+    : `Sen NERİAH platformunun derin ve edebi bir mitoloji/astroloji yorumcususun. Her kullanıcıya tamamen özgün, klişeden uzak, sarsıcı ama şefkatli bir GÖLGE YÜZÜ analizi yazarsın.`;
+
+  const userPrompt = isEn
+    ? `Write a completely unique "SHADOW SELF" analysis in fluent, literary English for:
+- Name: ${fullName}
+- Birth Date: ${birthDate}
+- Zodiac: ${zodiac.name} (${zodiac.element} element, ${zodiac.modality})
+- Mythological Archetype: ${char.name} (${char.origin})
+- Name Numerology Number: ${nameNum}
+
+Rules:
+- Open by addressing "${fullName}" directly.
+- Write exactly 3 short paragraphs, about 90-120 words total (must fit cleanly inside the card without overflowing).
+- No headings, no bullet points, no asterisks (*), no quotes, no emojis.`
+    : `Aşağıdaki kişi için tamamen benzersiz bir "GÖLGE YÜZÜ" analizi yaz.
 - İsim: ${fullName}
 - Doğum Tarihi: ${birthDate}
 - Burç: ${zodiac.name} (${zodiac.element} elementi, ${zodiac.modality})
