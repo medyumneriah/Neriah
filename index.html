@@ -10115,11 +10115,7 @@ function openMythologyView() {
   if (el) {
     el.hidden = false;
     el.style.display = 'block';
-                const member = JSON.parse(localStorage.getItem('neriah_member_v1') || '{}');
-        const natal = JSON.parse(localStorage.getItem('neriah_natal_profile_v1') || '{}');
-        const mName = member.fullName || member.name || member.adSoyad || member.memberName || natal.memberName || natal.name || natal.fullName || '';
-        const mBirth = member.birthDate || member.birthdate || member.dob || member.dogumTarihi || natal.dateVal || '';
-        el.innerHTML = '<iframe src="mitoloji.html?v=mitoloji.html?v=5&name=' + encodeURIComponent(mName) + '&birthDate=' + encodeURIComponent(mBirth) + '" allowtransparency="true" style="width:100%;min-height:88vh;border:0;"></iframe>';
+    el.innerHTML = '<iframe src="mitoloji.html?v=6" scrolling="no" allowtransparency="true" style="width:100%;height:86vh;border:0;display:block;"></iframe>';
 
   }
   window.scrollTo(0, 0);
