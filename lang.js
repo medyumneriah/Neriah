@@ -42,6 +42,12 @@
   }
 
   const dict = [
+     ["SORUNUZU SORUN VE YILDIZA DOKUNUN.", "ASK YOUR QUESTION AND TAP THE STAR."],
+ ["SORUNUZU SORUN VE STARA DOKUNUN.", "ASK YOUR QUESTION AND TAP THE STAR."],
+ ["soru şeklinde sorunuz", "ask as a question"],
+ ["Soru şeklinde sorunuz", "Ask as a question"],
+ ["SORU ŞEKLİNDE SORUNUZ", "ASK AS A QUESTION"],
+
     // --- ÜST BAR & MENÜ ---
     ["Spiritüel Rehberlik Platformu", "Spiritual Guidance Platform"],
     ["Anasayfa", "Home"],
