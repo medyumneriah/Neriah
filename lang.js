@@ -1,7 +1,6 @@
 (function () {
   const STORAGE_KEY = "neriah_lang";
 
-  // Stil dosyasını otomatik ekle
   function injectStyles() {
     if (document.getElementById("neriah-lang-styles")) return;
     const style = document.createElement("style");
@@ -42,7 +41,7 @@
     document.head.appendChild(style);
   }
 
-  // Çeviri Sözlüğü (Türkçe büyük/küçük harf duyarsız, uzun cümleler önce işlenir)
+  // Tam ve kesin sözlük (Önce uzun cümleler, sonra kısa parçalar)
   const dict = [
     // --- ÜST BAR & MENÜ ---
     ["Spiritüel Rehberlik Platformu", "Spiritual Guidance Platform"],
@@ -68,15 +67,23 @@
     ["Kredi Yükle", "Top Up Credits"],
     ["Çıkış Yap", "Log Out"],
 
-    // --- ANASAYFA KARŞILAMA ---
+    // --- ANASAYFA KARŞILAMA (BÖLÜNMÜŞ PARAGRAF DAHİL) ---
     ["HOŞ GELDİN,", "WELCOME,"],
+    ["HOŞ GELDİN", "WELCOME"],
     [
       "Astroloji, yıldızname, tarot, kahve falı, el falı, numeroloji ve rüya tabiri alanlarında size özel hazırlanan analizlerle yolculuğunuza ışık tutuyoruz.",
       "We illuminate your journey with personalized analyses in astrology, yildizname, tarot, coffee reading, palm reading, numerology, and dream interpretation."
     ],
+    [
+      "Astroloji, Yildizname (Star Chart), tarot, Coffee Reading, Palm Reading, Numerology ve Dream Interpretation alanlarında size özel hazırlanan analizlerle yolculuğunuza ışık tutuyoruz.",
+      "We illuminate your journey with personalized analyses in astrology, yildizname, tarot, coffee reading, palm reading, numerology, and dream interpretation."
+    ],
     ["Tüm yorumlar arka planda", "All readings are carefully prepared behind the scenes by a"],
     ["gerçek bir ekip", "real team"],
-    ["tarafından titizlikle ele alınır ve kişisel gizliliğiniz en üst düzeyde korunur.", "and your personal privacy is protected at the highest level."],
+    [
+      "tarafından titizlikle ele alınır ve kişisel gizliliğiniz en üst düzeyde korunur.",
+      "and your personal privacy is protected at the highest level."
+    ],
 
     // --- HİZMETLER ---
     ["Verdiğimiz Hizmetler", "Our Services"],
@@ -85,6 +92,7 @@
       "Tap any card below to go directly to that reading tab. For our new members,"
     ],
     ["Kahve Falı ve Sihirli Değnek", "Coffee Reading and Magic Wand"],
+    ["Coffee Reading ve Magic Wand", "Coffee Reading and Magic Wand"],
     ["ilk kullanımda ücretsizdir.", "are free on first use."],
     ["İlk Hak Ücretsiz", "First Reading Free"],
     ["Özel Hizmet", "Exclusive"],
@@ -141,7 +149,7 @@
       "Direct communication via WhatsApp for one-on-one, comprehensive private consultation requests."
     ],
 
-    // --- ALT BÖLÜM: GERÇEK EKİP ---
+    // --- ALT BÖLÜM: GERÇEK EKİP (BÖLÜNMÜŞ PARAGRAF DAHİL) ---
     ["Arka Planda Gerçek Bir Ekip", "A Real Team Behind the Scenes"],
     [
       "NERİAH olarak size sıradan, kopyala-yapıştır ya da otomatik kalıp cümleler sunmuyoruz. Her bir bakım talebiniz; arka planda",
@@ -186,6 +194,20 @@
       "bölümünden geçmiş kayıtlarınızı ve hesabınızı istediğiniz an kalıcı olarak silebilirsiniz.",
       "section."
     ],
+
+    // --- YÜKLEME / ANALİZ EKRANLARI (TÜM SEKMELER) ---
+    ["NERİAH KAHVE FALINIZI YORUMLUYOR..", "NERİAH IS INTERPRETING YOUR COFFEE READING..."],
+    ["NERİAH KAHVE FALINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR COFFEE READING..."],
+    ["Fincan ve tabak izleriniz niyetinizle birlikte inceleniyor...", "Your cup and saucer patterns are being analyzed with your intention..."],
+    ["NERİAH EL FALINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR PALM READING..."],
+    ["Avuç içi çizgileriniz inceleniyor...", "Your palm lines are being analyzed..."],
+    ["NERİAH TAROT KARTLARINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR TAROT CARDS..."],
+    ["NERİAH DOĞUM HARİTANIZI HESAPLIYOR...", "NERİAH IS CALCULATING YOUR BIRTH CHART..."],
+    ["NERİAH YILDIZNAMENİZİ HAZIRLIYOR...", "NERİAH IS PREPARING YOUR YILDIZNAME..."],
+    ["NERİAH RÜYANIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR DREAM..."],
+    ["Yorumunuz hazırlanıyor...", "Your reading is being prepared..."],
+    ["Lütfen bekleyin...", "Please wait..."],
+    ["Analiz ediliyor...", "Analyzing..."],
 
     // --- KREDİ UYARI MODALI ---
     ["Kredi Gerekli", "Credits Required"],
@@ -429,27 +451,31 @@
     if (!text || !text.trim()) return text;
     let result = text;
 
-    // Dinamik sayı ve cümle kalıpları
-    result = result.replace(/\b(\d+)\.(\d+)\s*(Kredi|Credits)\b/gi, "$1,$2 Credits");
-    result = result.replace(/\b(\d+)\s*kredi\b/gi, "$1 Credits");
-    result = result.replace(/kilitlidir\.\s*Kilidi açmak için\s*(\d[\d.,]*\s*Credits)\s*gerekiyor\./gi, "is locked. You need $1 to unlock it.");
-    result = result.replace(/kilidini açmak için\s*(\d[\d.,]*\s*Credits)\s*düşülecektir\./gi, "will deduct $1 to unlock.");
+    // Fazla boşlukları ve satır sonlarını tek boşluğa indirge (bölünen cümleler için)
+    const normalized = result.replace(/\s+/g, " ");
 
-    const trimmed = result.trim();
+    // Dinamik sayı ve cümle kalıpları
+    let out = normalized;
+    out = out.replace(/\b(\d+)\.(\d+)\s*(Kredi|Credits)\b/gi, "$1,$2 Credits");
+    out = out.replace(/\b(\d+)\s*kredi\b/gi, "$1 Credits");
+    out = out.replace(/kilitlidir\.\s*Kilidi açmak için\s*(\d[\d.,]*\s*Credits)\s*gerekiyor\./gi, "is locked. You need $1 to unlock it.");
+    out = out.replace(/kilidini açmak için\s*(\d[\d.,]*\s*Credits)\s*düşülecektir\./gi, "will deduct $1 to unlock.");
+
+    const trimmed = out.trim();
     const lowerTrimmed = trLower(trimmed);
     if (exactSingleWords.has(lowerTrimmed)) {
-      return result.replace(trimmed, exactSingleWords.get(lowerTrimmed));
+      return out.replace(trimmed, exactSingleWords.get(lowerTrimmed));
     }
 
     const sorted = [...dict].sort((a, b) => b[0].length - a[0].length);
     for (const [tr, en] of sorted) {
-      if (trLower(result).includes(trLower(tr))) {
+      if (trLower(out).includes(trLower(tr))) {
         const re = new RegExp(escapeRegExp(tr), "gi");
-        result = result.replace(re, en);
+        out = out.replace(re, en);
       }
     }
 
-    return result;
+    return out;
   }
 
   function applyLanguage(lang) {
@@ -527,4 +553,42 @@
   } else {
     init();
   }
+    // --- YAPAY ZEKA YORUMLARINI OTOMATİK İNGİLİZCE İSTEME (FETCH INTERCEPTOR) ---
+  const originalFetch = window.fetch;
+  window.fetch = async function (...args) {
+    const lang = localStorage.getItem(STORAGE_KEY) || "tr";
+    if (lang === "en" && args[1] && typeof args[1].body === "string") {
+      try {
+        const bodyObj = JSON.parse(args[1].body);
+        const enInstruction = "\n\nIMPORTANT: Respond entirely in fluent, natural English. Do not use Turkish.";
+
+        // OpenAI / standart chat messages formatı
+        if (Array.isArray(bodyObj.messages)) {
+          bodyObj.messages.push({ role: "system", content: enInstruction });
+          args[1].body = JSON.stringify(bodyObj);
+        }
+        // Gemini API contents formatı
+        else if (Array.isArray(bodyObj.contents)) {
+          bodyObj.contents.push({ role: "user", parts: [{ text: enInstruction }] });
+          args[1].body = JSON.stringify(bodyObj);
+        }
+        // Özel backend prompt / text / question / intention formatları
+        else if (typeof bodyObj.prompt === "string") {
+          bodyObj.prompt += enInstruction;
+          args[1].body = JSON.stringify(bodyObj);
+        } else if (typeof bodyObj.message === "string") {
+          bodyObj.message += enInstruction;
+          args[1].body = JSON.stringify(bodyObj);
+        } else if (typeof bodyObj.language === "string" || bodyObj.lang !== undefined) {
+          bodyObj.language = "en";
+          bodyObj.lang = "en";
+          args[1].body = JSON.stringify(bodyObj);
+        }
+      } catch (e) {
+        // JSON olmayan istekleri bozmadan geçir
+      }
+    }
+    return originalFetch.apply(this, args);
+  };
+
 })();
