@@ -448,6 +448,9 @@
   const originalPlaceholders = new WeakMap();
   const translatedCache = new Map();
 
+  let isTranslating = false;
+  let observerTimer = null;
+
   function translateString(text) {
     if (!text || !text.trim()) return text;
     if (translatedCache.has(text)) return translatedCache.get(text);
@@ -479,6 +482,10 @@
   }
 
   function applyLanguage(lang) {
+    // Dil seçimini HER ŞEYDEN ÖNCE kaydet (TR'ye basınca geri EN'e dönmesini önler)
+    localStorage.setItem(STORAGE_KEY, lang);
+    document.documentElement.lang = lang;
+
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     let node;
     while ((node = walker.nextNode())) {
@@ -514,8 +521,6 @@
       }
     }
 
-    document.documentElement.lang = lang;
-    localStorage.setItem(STORAGE_KEY, lang);
     const btns = document.querySelectorAll(".neriah-lang-btn");
     for (let i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", btns[i].dataset.lang === lang);
@@ -533,13 +538,17 @@
     wrap.addEventListener("click", (e) => {
       const btn = e.target.closest(".neriah-lang-btn");
       if (!btn) return;
-      applyLanguage(btn.dataset.lang);
+      const selectedLang = btn.dataset.lang;
+      clearTimeout(observerTimer);
+      isTranslating = true;
+      localStorage.setItem(STORAGE_KEY, selectedLang);
+      applyLanguage(selectedLang);
+      setTimeout(() => {
+        isTranslating = false;
+      }, 150);
     });
     document.body.appendChild(wrap);
   }
-
-  let isTranslating = false;
-  let observerTimer = null;
 
   function init() {
     injectStyles();
@@ -552,6 +561,7 @@
       if ((localStorage.getItem(STORAGE_KEY) || "tr") !== "en") return;
       clearTimeout(observerTimer);
       observerTimer = setTimeout(() => {
+        if ((localStorage.getItem(STORAGE_KEY) || "tr") !== "en") return;
         isTranslating = true;
         observer.disconnect();
         applyLanguage("en");
