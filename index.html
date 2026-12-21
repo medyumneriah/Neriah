@@ -5450,7 +5450,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 if (bal >= PRIVATE_CARE_COST) {
                     if (warnBox) warnBox.style.borderLeftColor = '#34d399';
                     accessText.innerHTML = `Mevcut bakiyeniz <strong>${formatted} Kredi (${formatted} TL)</strong>. ÖZEL BAKIM erişiminiz hazır; butona tıkladığınızda WhatsApp hattı açılır.`;
-                    actionBtn.textContent = 'ÖZEL BAKIM Başlat (WhatsApp)';
+                    actionBtn.textContent = 'ÖZEL BAKIM Başlat';
                 } else {
                     const missing = (PRIVATE_CARE_COST - bal).toLocaleString('tr-TR');
                     if (warnBox) warnBox.style.borderLeftColor = '#f59e0b';
@@ -5494,18 +5494,54 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
         }
 
         function handlePrivateCarePrimaryAction() {
-            if (!requireMember()) return;
-            const bal = getCreditBalance();
-            if (bal < PRIVATE_CARE_COST) {
-                openTab('credits');
-                return;
-            }
-            const newBal = bal - PRIVATE_CARE_COST;
-            setCreditBalance(newBal);
-            updateCreditUI();
-            const member = getMember();
-            openPrivateCareWhatsApp(member, PRIVATE_CARE_COST);
+    if (!requireMember()) return;
+    const bal = getCreditBalance();
+    if (bal < PRIVATE_CARE_COST) {
+        openTab('credits');
+        return;
+    }
+
+    // Zaten açıksa tekrar oluşturma
+    const existing = document.getElementById('privateCareConfirmOverlay');
+    if (existing) existing.remove();
+
+    const overlay = document.createElement('div');
+    overlay.id = 'privateCareConfirmOverlay';
+    overlay.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(6,4,14,0.78);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:16px;';
+
+    overlay.innerHTML = `
+        <div style="width:min(90vw,340px);background:#120b24;border:1px solid rgba(212,175,55,0.55);border-radius:16px;padding:22px 18px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.65);">
+            <p style="color:#f8f5ff;font-size:0.95rem;line-height:1.5;margin:0 0 18px;">
+                <strong style="color:#f7e08a;">5.000 Krediniz</strong> hesap kredi bakiyenizden düşülecektir. Onaylıyor musunuz?
+            </p>
+            <div style="display:flex;gap:12px;justify-content:center;">
+                <button type="button" id="pcConfirmYes" style="flex:1;padding:10px 0;border-radius:10px;border:none;background:linear-gradient(135deg,#e5c158,#b88b2a);color:#120b24;font-weight:700;font-size:0.9rem;cursor:pointer;">Evet</button>
+                <button type="button" id="pcConfirmNo" style="flex:1;padding:10px 0;border-radius:10px;border:1px solid rgba(212,175,55,0.45);background:rgba(255,255,255,0.06);color:#f3e5ab;font-weight:600;font-size:0.9rem;cursor:pointer;">Hayır</button>
+            </div>
+        </div>
+    `;
+
+    document.body.appendChild(overlay);
+
+    document.getElementById('pcConfirmNo').onclick = function() {
+        overlay.remove();
+    };
+
+    document.getElementById('pcConfirmYes').onclick = function() {
+        overlay.remove();
+        const currentBal = getCreditBalance();
+        if (currentBal < PRIVATE_CARE_COST) {
+            openTab('credits');
+            return;
         }
+        const newBal = currentBal - PRIVATE_CARE_COST;
+        setCreditBalance(newBal);
+        updateCreditUI();
+        const member = getMember();
+        openPrivateCareWhatsApp(member, PRIVATE_CARE_COST);
+    };
+}
+
 
         function showMerchantIbanOnPayment() {
             if (!requireMember()) return;
