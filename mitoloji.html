@@ -715,7 +715,7 @@ Kurallar:
         currentCharacterName = char.name;
         document.getElementById("cStory").textContent = buildStoryAnalysis(fullName, zodiac, char, nameNum);
             const shadowEl = document.getElementById("cShadow");
-    shadowEl.textContent = "Gölge yüzün okunuyor...";
+    shadowEl.textContent = MYTH_I18N[getSiteLang()].loadingShadow;
     generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum).then((aiText) => {
       shadowEl.textContent = aiText;
     });
@@ -732,7 +732,7 @@ Kurallar:
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareBtn");
       const oldText = btn.textContent;
-      btn.textContent = "Hazırlanıyor...";
+      btn.textContent = MYTH_I18N[getSiteLang()].preparing;
       const isFlipped = mythCard.classList.contains("is-flipped");
       const targetFace = mythCard.querySelector(isFlipped ? ".card-back" : ".card-front");
       try {
@@ -751,7 +751,7 @@ Kurallar:
       } catch {
         alert("Ekran görüntüsü alarak paylaşabilirsin.");
       } finally {
-        btn.textContent = oldText;
+        btn.textContent = MYTH_I18N[getSiteLang()].shareBtn;
       }
   });
 
