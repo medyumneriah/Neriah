@@ -450,7 +450,46 @@
     }
 
     /* Üye bilgisini otomatik olarak URL, localStorage veya sessionStorage üzerinden oku */
-    function readMemberProfile() {
+        function readMemberProfile() {
+      const params = new URLSearchParams(window.location.search);
+      const stores = [localStorage, sessionStorage];
+
+      let name = params.get("name") || params.get("fullName") || params.get("adSoyad") || "";
+      let birthDate = params.get("birthDate") || params.get("dob") || params.get("dogumTarihi") || "";
+
+      for (const s of stores) {
+        try {
+          // 1. Gerçek üye kaydı (index.html MEMBER_KEY)
+          const memberRaw = s.getItem("neriah_member_v1");
+          if (memberRaw) {
+            const member = JSON.parse(memberRaw);
+            if (!name) name = member.fullName || member.name || member.adSoyad || member.memberName || "";
+            if (!birthDate) birthDate = member.birthDate || member.birthdate || member.dob || member.dogumTarihi || "";
+          }
+
+          // 2. Doğum haritası kaydından doğum tarihi yedeği
+          const natalRaw = s.getItem("neriah_natal_profile_v1");
+          if (natalRaw) {
+            const natal = JSON.parse(natalRaw);
+            if (!birthDate && natal.dateVal) birthDate = natal.dateVal;
+            if (!name && (natal.memberName || natal.name || natal.fullName)) {
+              name = natal.memberName || natal.name || natal.fullName;
+            }
+          }
+        } catch {}
+      }
+
+      if (/^\d{2}[./-]\d{2}[./-]\d{4}$/.test(birthDate)) {
+        const [dd, mm, yyyy] = birthDate.split(/[./-]/);
+        birthDate = `${yyyy}-${mm}-${dd}`;
+      }
+
+      return {
+        fullName: formatTitleCaseTR(name.trim()),
+        birthDate: /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? birthDate : ""
+      };
+    }
+
       const params = new URLSearchParams(window.location.search);
       const stores = [localStorage, sessionStorage];
 
@@ -507,6 +546,11 @@
     const flipBtn = document.getElementById("flipBtn");
     const reel = document.getElementById("neriahMythReel");
     const reelImg = document.getElementById("reelImg");
+          if (!fullName || !birthDate) {
+        alert("Mitolojik karakterini hesaplayabilmemiz için lütfen önce profilinden Ad Soyad ve Doğum Tarihi bilgilerini tamamla.");
+        return;
+      }
+
 
     const page1 = document.getElementById("page1");
     const page2 = document.getElementById("page2");
