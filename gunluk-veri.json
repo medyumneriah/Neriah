@@ -1,34 +1,34 @@
 {
-  "tarih": "2026-12-20",
-  "gun": "Pazar",
-  "gununGezegeni": "Güneş",
-  "gununOdagi": "Yaşam enerjisi, özgüven ve parlama",
+  "tarih": "2026-12-21",
+  "gun": "Pazartesi",
+  "gununGezegeni": "Ay",
+  "gununOdagi": "Duygusal denge, aile ve sezgi",
   "gunes": {
     "burc": "Yay",
-    "derece": 28.2,
+    "derece": 29.2,
     "element": "Ateş",
     "nitelik": "Değişken"
   },
   "ay": {
     "burc": "Boğa",
-    "derece": 5.4,
+    "derece": 19.5,
     "element": "Toprak",
     "nitelik": "Sabit",
     "faz": "Büyüyen Ay",
-    "aydinlanmaYuzdesi": 80
+    "aydinlanmaYuzdesi": 88
   },
   "gunesAyAcisi": {
-    "aciDerecesi": 127.2,
+    "aciDerecesi": 140.2,
     "yorum": "Üçgen Açı – Akış, uyum, gelişim ve görünür olma enerjisi yüksek."
   },
   "numeroloji": {
-    "evrenselGunSayisi": 6,
-    "tema": "Aile, sevgi, denge, şifa ve sorumluluk"
+    "evrenselGunSayisi": 7,
+    "tema": "İçe dönüş, maneviyat, derin analiz ve gizli ilimler"
   },
   "uyumOnerileri": {
-    "renk": "Altın / Turuncu",
-    "tas": "Sitrin",
-    "esma": "Ya Nur / Ya Hayy"
+    "renk": "Gümüş / Beyaz",
+    "tas": "Ay Taşı",
+    "esma": "Ya Latif / Ya Selam"
   },
   "burclar": {
     "Koç": {
@@ -38,7 +38,7 @@
       "enerjiDurumu": "Derinleşme ve Farkındalık",
       "yorum": "Bugün Para ve Özdeğer alanında perde arkasındaki detayları fark etme günü. Maddi konular, kazançlar ve kendine verdiğin değer konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
       "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 7
+      "sansliSayi": 8
     },
     "Boğa": {
       "element": "Toprak",
@@ -47,7 +47,7 @@
       "enerjiDurumu": "Yüksek / Destekleyici",
       "yorum": "Bugün Ay'ın Boğa burcundaki seyri senin Benlik ve Başlangıçlar alanını doğrudan besliyor. Kendini ön plana koyma, imaj ve kişisel kararlar konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
       "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
-      "sansliSayi": 8
+      "sansliSayi": 9
     },
     "İkizler": {
       "element": "Hava",
@@ -56,7 +56,7 @@
       "enerjiDurumu": "Derinleşme ve Farkındalık",
       "yorum": "Bugün Bilinçaltı ve Arınma alanında perde arkasındaki detayları fark etme günü. Rüyalar, gizli kalan konular, dinlenme ve ruhsal şifa konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
       "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 9
+      "sansliSayi": 1
     },
     "Yengeç": {
       "element": "Su",
@@ -65,7 +65,7 @@
       "enerjiDurumu": "Fırsat ve İletişim",
       "yorum": "Ay'ın Boğa enerjisi bugün senin Sosyal Çevre ve Hayaller alanında hoş fırsatlar yaratıyor. Arkadaşlar, gelecek planları, gruplar ve dilekler başlıklarında sürpriz bir haber veya destek alabilirsin.",
       "tavsiye": "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir.",
-      "sansliSayi": 1
+      "sansliSayi": 2
     },
     "Aslan": {
       "element": "Ateş",
@@ -74,7 +74,7 @@
       "enerjiDurumu": "Dikkat ve Denge",
       "yorum": "Gökyüzü bugün Kariyer ve Toplum Önü alanında biraz hassasiyet ve farkındalık istiyor. Hedefler, iş hayatı, otorite figürleri ve görünürlük konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
       "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
-      "sansliSayi": 2
+      "sansliSayi": 3
     },
     "Başak": {
       "element": "Toprak",
@@ -83,7 +83,7 @@
       "enerjiDurumu": "Yüksek / Destekleyici",
       "yorum": "Bugün Ay'ın Boğa burcundaki seyri senin Ufuklar ve İnançlar alanını doğrudan besliyor. Uzak yolculuklar, eğitim, hukuk ve hayat felsefesi konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
       "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
-      "sansliSayi": 3
+      "sansliSayi": 4
     },
     "Terazi": {
       "element": "Hava",
@@ -92,7 +92,7 @@
       "enerjiDurumu": "Derinleşme ve Farkındalık",
       "yorum": "Bugün Dönüşüm ve Sezgi alanında perde arkasındaki detayları fark etme günü. Ortak paralar, derin duygular, kriz yönetimi ve içsel güç konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
       "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 4
+      "sansliSayi": 5
     },
     "Akrep": {
       "element": "Su",
@@ -101,7 +101,7 @@
       "enerjiDurumu": "Dikkat ve Denge",
       "yorum": "Gökyüzü bugün İlişkiler ve Ortaklıklar alanında biraz hassasiyet ve farkındalık istiyor. İkili ilişkiler, evlilik, anlaşmalar ve denge arayışı konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
       "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
-      "sansliSayi": 5
+      "sansliSayi": 6
     },
     "Yay": {
       "element": "Ateş",
@@ -110,7 +110,7 @@
       "enerjiDurumu": "Derinleşme ve Farkındalık",
       "yorum": "Bugün İş, Düzen ve Sağlık alanında perde arkasındaki detayları fark etme günü. Günlük rutinler, çalışma ortamı ve bedensel denge konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
       "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 6
+      "sansliSayi": 7
     },
     "Oğlak": {
       "element": "Toprak",
@@ -119,7 +119,7 @@
       "enerjiDurumu": "Yüksek / Destekleyici",
       "yorum": "Bugün Ay'ın Boğa burcundaki seyri senin Aşk ve Yaratıcılık alanını doğrudan besliyor. Romantik gelişmeler, keyif, hobiler ve kalpten gelen arzular konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
       "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
-      "sansliSayi": 7
+      "sansliSayi": 8
     },
     "Kova": {
       "element": "Hava",
@@ -128,7 +128,7 @@
       "enerjiDurumu": "Dikkat ve Denge",
       "yorum": "Gökyüzü bugün Ev ve Aile alanında biraz hassasiyet ve farkındalık istiyor. Hane içi konular, duygusal güven ve geçmişe dair meseleler konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
       "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
-      "sansliSayi": 8
+      "sansliSayi": 9
     },
     "Balık": {
       "element": "Su",
@@ -137,7 +137,7 @@
       "enerjiDurumu": "Fırsat ve İletişim",
       "yorum": "Ay'ın Boğa enerjisi bugün senin İletişim ve Yakın Çevre alanında hoş fırsatlar yaratıyor. Haberler, kısa yolculuklar, kardeşler ve anlaşmalar başlıklarında sürpriz bir haber veya destek alabilirsin.",
       "tavsiye": "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir.",
-      "sansliSayi": 9
+      "sansliSayi": 1
     }
   },
   "guncelleme": "Otomatik 06:00"
