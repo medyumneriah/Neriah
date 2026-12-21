@@ -41,7 +41,6 @@
     document.head.appendChild(style);
   }
 
-  // Tam ve kesin sözlük
   const dict = [
     // --- ÜST BAR & MENÜ ---
     ["Spiritüel Rehberlik Platformu", "Spiritual Guidance Platform"],
@@ -198,6 +197,7 @@
     // --- YÜKLEME / ANALİZ EKRANLARI ---
     ["NERİAH KAHVE FALINIZI YORUMLUYOR..", "NERİAH IS INTERPRETING YOUR COFFEE READING..."],
     ["NERİAH KAHVE FALINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR COFFEE READING..."],
+    ["NERİAH KAHVE FALINIZI YORUMLADI..", "NERİAH INTERPRETED YOUR COFFEE READING..."],
     ["Fincan ve tabak izleriniz niyetinizle birlikte inceleniyor...", "Your cup and saucer patterns are being analyzed with your intention..."],
     ["NERİAH EL FALINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR PALM READING..."],
     ["Avuç içi çizgileriniz inceleniyor...", "Your palm lines are being analyzed..."],
@@ -253,6 +253,7 @@
     ["+ Sol Elinizin Avuç İçi Fotoğrafını Yükleyin", "+ Upload Left Palm Photo"],
     ["Kamera veya Galeri", "Camera or Gallery"],
     ["El falına şimdi baktır", "Get Palm Reading Now"],
+    ["Lütfen önce sağ veya sol elinizin avuç içi fotoğrafını yükleyin.", "Please upload a photo of your right or left palm first."],
 
     // --- KAHVE FALI SEKMESİ ---
     ["4 Açıdan Kahve Falı", "Coffee Reading (4 Angles)"],
@@ -267,6 +268,10 @@
     [
       "Yalnızca kahve fincanı veya fincan tabağı fotoğraflarını yükleyerek kahve falı yorumunu alabilirsin.",
       "You can get your reading by uploading photos of your coffee cup or saucer only."
+    ],
+    [
+      "Önce en az bir açıdan kahve fincanı veya fincan tabağı fotoğrafı yüklemelisin.",
+      "Please upload at least one photo of your coffee cup or saucer first."
     ],
 
     // --- TAROT SEKMESİ ---
@@ -359,6 +364,10 @@
       "İki kişinin bilgilerini girerek detaylı sinastri uyum skorunuzu, gezegen açılarını ve kapsamlı ilişki yorumunuzu oluşturabilirsiniz.",
       "Enter both people's details to generate your detailed synastry compatibility score, planetary aspects, and comprehensive relationship reading."
     ],
+    [
+      "Lütfen her iki kişinin de Ad Soyad, Doğum Tarihi ve Doğum Şehri bilgilerini doldurun.",
+      "Please fill in Full Name, Date of Birth, and Birth City for both people."
+    ],
 
     // --- NUMEROLOJİ SEKMESİ ---
     ["Numerology Analizi", "Numerology Analysis"],
@@ -375,6 +384,10 @@
     [
       "Bilgilerinizi girerek sayıların hayatınızdaki rehberliğini keşfedebilirsiniz.",
       "Enter your details to discover the guidance of numbers in your life."
+    ],
+    [
+      "Lütfen Ad Soyad ve Doğum Tarihi alanlarını doldurun.",
+      "Please fill in the Full Name and Date of Birth fields."
     ],
 
     // --- KATİNA FALI SEKMESİ ---
@@ -395,6 +408,7 @@
     // --- SİHİRLİ DEĞNEK SEKMESİ ---
     ["SORUNUZU SORUN VE YILDIZA DOKUNUN.", "ASK YOUR QUESTION AND TAP THE STAR."],
     ["Sorunu buraya yaz...", "Write your question here..."],
+    ["soru şeklinde sorunuz", "ask as a question"],
 
     // --- RÜYA TABİRİ SEKMESİ ---
     [
@@ -418,6 +432,10 @@
       "Rüyanızı yazarak veya ses kaydı bırakarak ücretsiz ve derinlemesine rüya tabirinizi alabilirsiniz.",
       "You can get a free, in-depth dream interpretation by writing your dream or leaving a voice recording."
     ],
+    [
+      "Lütfen önce rüyanızı yazın veya ses kaydı olarak anlatın.",
+      "Please write your dream or record a voice note first."
+    ],
 
     // --- BAKIM ARŞİVİM SEKMESİ ---
     ["Tüm Arşivi Temizle", "Clear All Archive"],
@@ -432,7 +450,6 @@
     ["Paylaş", "Share"]
   ];
 
-  // Kuralları SADECE 1 KEZ derle (donmayı tamamen bitirir)
   const sortedDict = [...dict].sort((a, b) => b[0].length - a[0].length);
   const compiledRules = sortedDict.map(([tr, en]) => ({
     trLower: tr.toLocaleLowerCase("tr-TR"),
@@ -448,6 +465,7 @@
   const originalPlaceholders = new WeakMap();
   const translatedCache = new Map();
 
+  let observer = null;
   let isTranslating = false;
   let observerTimer = null;
 
@@ -481,49 +499,63 @@
     return out;
   }
 
-  function applyLanguage(lang) {
-    // Dil seçimini HER ŞEYDEN ÖNCE kaydet (TR'ye basınca geri EN'e dönmesini önler)
-    localStorage.setItem(STORAGE_KEY, lang);
-    document.documentElement.lang = lang;
-
-    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
-    let node;
-    while ((node = walker.nextNode())) {
-      const parent = node.parentNode;
-      if (!parent) continue;
-      const tag = parent.tagName;
-      if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") continue;
-      if (parent.closest && parent.closest(".neriah-lang-switch")) continue;
-
-      if (!originalTexts.has(node)) {
-        originalTexts.set(node, node.nodeValue);
-      }
-
-      const original = originalTexts.get(node);
-      if (lang === "en") {
-        const translated = translateString(original);
-        if (node.nodeValue !== translated) node.nodeValue = translated;
-      } else {
-        if (node.nodeValue !== original) node.nodeValue = original;
-      }
-    }
-
-    const inputs = document.querySelectorAll("input[placeholder], textarea[placeholder]");
-    for (let i = 0; i < inputs.length; i++) {
-      const el = inputs[i];
-      if (!originalPlaceholders.has(el)) {
-        originalPlaceholders.set(el, el.getAttribute("placeholder"));
-      }
-      const orig = originalPlaceholders.get(el);
-      const next = lang === "en" ? translateString(orig) : orig;
-      if (el.getAttribute("placeholder") !== next) {
-        el.setAttribute("placeholder", next);
-      }
-    }
-
+  function updateSwitcherUI(lang) {
     const btns = document.querySelectorAll(".neriah-lang-btn");
     for (let i = 0; i < btns.length; i++) {
       btns[i].classList.toggle("active", btns[i].dataset.lang === lang);
+    }
+  }
+
+  function applyLanguage(lang) {
+    const normalizedLang = lang === "en" ? "en" : "tr";
+    localStorage.setItem(STORAGE_KEY, normalizedLang);
+    document.documentElement.lang = normalizedLang;
+
+    if (observer) observer.disconnect();
+    isTranslating = true;
+
+    try {
+      const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+      let node;
+      while ((node = walker.nextNode())) {
+        const parent = node.parentNode;
+        if (!parent) continue;
+        const tag = parent.tagName;
+        if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") continue;
+        if (parent.closest && parent.closest(".neriah-lang-switch")) continue;
+
+        if (!originalTexts.has(node)) {
+          originalTexts.set(node, node.nodeValue);
+        }
+
+        const original = originalTexts.get(node);
+        if (normalizedLang === "en") {
+          const translated = translateString(original);
+          if (node.nodeValue !== translated) node.nodeValue = translated;
+        } else {
+          if (node.nodeValue !== original) node.nodeValue = original;
+        }
+      }
+
+      const inputs = document.querySelectorAll("input[placeholder], textarea[placeholder]");
+      for (let i = 0; i < inputs.length; i++) {
+        const el = inputs[i];
+        if (!originalPlaceholders.has(el)) {
+          originalPlaceholders.set(el, el.getAttribute("placeholder"));
+        }
+        const orig = originalPlaceholders.get(el);
+        const next = normalizedLang === "en" ? translateString(orig) : orig;
+        if (el.getAttribute("placeholder") !== next) {
+          el.setAttribute("placeholder", next);
+        }
+      }
+
+      updateSwitcherUI(normalizedLang);
+    } finally {
+      isTranslating = false;
+      if (observer && document.body) {
+        observer.observe(document.body, { childList: true, subtree: true });
+      }
     }
   }
 
@@ -538,14 +570,8 @@
     wrap.addEventListener("click", (e) => {
       const btn = e.target.closest(".neriah-lang-btn");
       if (!btn) return;
-      const selectedLang = btn.dataset.lang;
       clearTimeout(observerTimer);
-      isTranslating = true;
-      localStorage.setItem(STORAGE_KEY, selectedLang);
-      applyLanguage(selectedLang);
-      setTimeout(() => {
-        isTranslating = false;
-      }, 150);
+      applyLanguage(btn.dataset.lang);
     });
     document.body.appendChild(wrap);
   }
@@ -554,22 +580,18 @@
     injectStyles();
     createSwitcher();
     const saved = localStorage.getItem(STORAGE_KEY) || "tr";
-    applyLanguage(saved);
 
-    const observer = new MutationObserver(() => {
+    observer = new MutationObserver(() => {
       if (isTranslating) return;
       if ((localStorage.getItem(STORAGE_KEY) || "tr") !== "en") return;
       clearTimeout(observerTimer);
       observerTimer = setTimeout(() => {
         if ((localStorage.getItem(STORAGE_KEY) || "tr") !== "en") return;
-        isTranslating = true;
-        observer.disconnect();
         applyLanguage("en");
-        observer.observe(document.body, { childList: true, subtree: true });
-        isTranslating = false;
-      }, 300);
+      }, 250);
     });
-    observer.observe(document.body, { childList: true, subtree: true });
+
+    applyLanguage(saved);
   }
 
   if (document.readyState === "loading") {
