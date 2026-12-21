@@ -594,6 +594,49 @@
       return `${char.story}\n\n${fullName}, doğum haritandaki ${zodiac.name} burcunun ${zodiac.element.toLowerCase()} enerjisi ile bu mitolojik anlatı derin bir uyum içinde. ${matchText}\n\nZorlu dönemlerde bile kendi çizgini koruman, hem içsel gücünü hem de çevrendeki insanların sana duyduğu saygıyı besleyen en belirgin özelliğin olarak öne çıkıyor. Kendini olduğun gibi ifade ettiğinde ${char.name} arketipinin en parlak yönünü doğal olarak yansıtıyorsun.`;
     }
 const WORKER_URL = 'https://neriah-wand.dmrknsrhn777.workers.dev';
+async function generateStoryWithAI(fullName, birthDate, zodiac, char, nameNum) {
+  const isEn = getSiteLang() === 'en';
+  const systemPrompt = isEn
+    ? `You are a poetic mythology and astrology storyteller for NERİAH. Write a compelling, mystical mythological story and zodiac/numerology match in fluent, natural English.`
+    : `Sen NERİAH platformunun edebi bir mitoloji ve astroloji anlatıcısısın.`;
+
+  const userPrompt = isEn
+    ? `Write a vivid, poetic mythological story and personal match in English for:
+- Name: ${fullName}
+- Birth Date: ${birthDate}
+- Zodiac: ${zodiac.name} (${zodiac.element} element, ${zodiac.modality})
+- Mythological Archetype: ${char.name} (${char.origin})
+- Name Numerology Number: ${nameNum}
+
+Rules:
+- Paragraph 1: Introduce ${char.name} in ${char.origin} mythology and their core archetype.
+- Paragraph 2: Connect ${fullName}'s ${zodiac.name} energy and numerology number ${nameNum} directly to this archetype.
+- Total about 85-110 words so it fits cleanly inside the card. No headings, no asterisks (*), no quotes, no emojis.`
+    : `Aşağıdaki kişi için mitolojik hikâye ve burç/isim uyumu yaz.
+- İsim: ${fullName}
+- Doğum Tarihi: ${birthDate}
+- Burç: ${zodiac.name} (${zodiac.element} elementi, ${zodiac.modality})
+- Mitolojik Arketip: ${char.name} (${char.origin})
+- İsim Numerolojisi Sayısı: ${nameNum}
+
+Kurallar:
+- 2 kısa paragraf, toplam 85-110 kelime (kartın içine sığsın).
+- Başlık, yıldız (*), tırnak veya emoji kullanma.`;
+
+  const payload = {
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+    generationConfig: { temperature: 0.9, maxOutputTokens: 350 }
+  };
+
+  const res = await fetch(WORKER_URL, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  });
+  const data = await res.json();
+  return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || buildStoryAnalysis(fullName, zodiac, char, nameNum);
+}
 
 async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
     const isEn = getSiteLang() === 'en';
@@ -687,7 +730,9 @@ Kurallar:
 
     flipBtn.addEventListener("click", () => {
       const flipped = mythCard.classList.toggle("is-flipped");
-      flipBtn.textContent = flipped ? "Kartın Önüne Dön" : "Kartın Arkasına Bak";
+      const t = MYTH_I18N[getSiteLang()];
+    flipBtn.textContent = flipped ? t.flipBack : t.flipFront;
+
       if (flipped) setBackPage(1);
     });
 
