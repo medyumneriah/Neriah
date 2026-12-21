@@ -5502,6 +5502,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             }
             const newBal = bal - PRIVATE_CARE_COST;
             setCreditBalance(newBal);
+            updateCreditUI();
             const member = getMember();
             openPrivateCareWhatsApp(member, PRIVATE_CARE_COST);
         }
