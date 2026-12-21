@@ -5323,6 +5323,8 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             memoryCreditFallback = safeAmount;
             safeStorageSet(CREDIT_KEY, String(safeAmount));
             updateCreditUI();
+            syncCreditsToSheet(safeAmount);
+
         }
 
 
