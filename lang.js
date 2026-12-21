@@ -42,7 +42,7 @@
     document.head.appendChild(style);
   }
 
-  // Çeviri Sözlüğü (Türkçe büyük/küçük harf duyarsız)
+  // Çeviri Sözlüğü (Türkçe büyük/küçük harf duyarsız, uzun cümleler önce işlenir)
   const dict = [
     // --- ÜST BAR & MENÜ ---
     ["Spiritüel Rehberlik Platformu", "Spiritual Guidance Platform"],
@@ -59,7 +59,9 @@
     ["Rüya Tabiri", "Dream Interpretation"],
     ["Bakım Arşivim", "My Readings"],
     ["KREDİLER", "CREDITS"],
+    ["Krediler", "Credits"],
     ["ÖZEL BAKIM", "PRIVATE READING"],
+    ["Özel Bakım", "Private Reading"],
     ["Üye Bilgileri", "Member Info"],
     ["Kredi Bakiyesi", "Credit Balance"],
     ["Profilim", "My Profile"],
@@ -88,7 +90,6 @@
     ["Özel Hizmet", "Exclusive"],
     ["Ücretsiz", "Free"],
     ["Mitoloji", "Mythology"],
-    ["Özel Bakım", "Private Reading"],
 
     // --- HİZMET KART AÇIKLAMALARI ---
     [
@@ -189,10 +190,36 @@
     // --- KREDİ UYARI MODALI ---
     ["Kredi Gerekli", "Credits Required"],
     ["Kredi Satın Al", "Buy Credits"],
+    ["KİLİDİ AÇ", "UNLOCK"],
     ["Kilidi Aç", "Unlock"],
     ["Kapat", "Close"],
     ["Tek kullanımlık hizmetten sonra sekme tekrar kilitlenecektir.", "The tab will lock again after this single-use reading."],
     ["Mevcut bakiyeniz:", "Current balance:"],
+
+    // --- KREDİLER SEKMESİ ---
+    ["Mevcut Bakiye:", "Current Balance:"],
+    ["1 Credits = 1 TL karşılığıdır ve PRIVATE READING erişimi için", "1 Credit = 1 TL, and PRIVATE READING access requires"],
+    ["1 Kredi = 1 TL karşılığıdır ve ÖZEL BAKIM erişimi için", "1 Credit = 1 TL, and PRIVATE READING access requires"],
+    ["gerekir.", "is required."],
+    ["Kredi Seçimi (1 Credits = 1 TL)", "Select Credits (1 Credit = 1 TL)"],
+    ["Kredi Seçimi (1 Kredi = 1 TL)", "Select Credits (1 Credit = 1 TL)"],
+    ["Ödeme Yapan Ad Soyad *", "Payer Full Name *"],
+    ["Adınız Soyadınız", "Your Full Name"],
+    ["Alınacak Kredi Miktarı (1 Credits = 1 TL) *", "Credit Amount to Purchase (1 Credit = 1 TL) *"],
+    ["Alınacak Kredi Miktarı (1 Kredi = 1 TL) *", "Credit Amount to Purchase (1 Credit = 1 TL) *"],
+    ["Ödenecek Tutar:", "Amount to Pay:"],
+    ["Ödeme Yap", "Make Payment"],
+
+    // --- ÖZEL BAKIM SEKMESİ ---
+    ["UYARI : Private Reading yaptırmanız için", "WARNING: You need"],
+    ["UYARI : Özel Bakım yaptırmanız için", "WARNING: You need"],
+    ["gereklidir.", "for a Private Reading."],
+    ["Şu anki bakiyeniz", "Your current balance is"],
+    ["eksik:", "short:"],
+    ["Kredi almak için", "To buy credits, go to the"],
+    ["kısmına gidebilirsiniz.", "section."],
+    ["Krediler Kısmına Git", "Go to Credits"],
+    ["Credits Al)", "Credits)"],
 
     // --- EL FALI SEKMESİ ---
     ["El Falı Analizi", "Palm Reading Analysis"],
@@ -253,10 +280,140 @@
     [
       "Doğum tarihi, doğum saati ve doğum yeri bilgilerini girerek haritandaki tüm yerleşimlerin detaylı yapay zeka analizini alabilirsin.",
       "Enter your birth date, time, and place to get a detailed AI analysis of all placements in your chart."
-    ]
+    ],
+
+    // --- YILDIZNAME SEKMESİ ---
+    [
+      "Yildizname (Star Chart) Analizi (Klasik İlm-i Nücum, Büyük Ebced & Mizaç)",
+      "Yildizname (Star Chart) Analysis (Classical Ilm al-Nujum, Major Abjad & Temperament)"
+    ],
+    [
+      "Yıldızname Analizi (Klasik İlm-i Nücum, Büyük Ebced & Mizaç)",
+      "Yildizname (Star Chart) Analysis (Classical Ilm al-Nujum, Major Abjad & Temperament)"
+    ],
+    [
+      "Bilgilerinizi eksiksiz girerek size özel hazırlanan kapsamlı ve detaylı Yildizname (Star Chart) yorumunuzu alabilirsiniz.",
+      "Enter your details completely to receive your comprehensive and detailed personalized Yildizname (Star Chart) reading."
+    ],
+    ["Adı ve Soyadı *", "Full Name *"],
+    ["Adınız ve Soyadınız", "Your Full Name"],
+    ["Anne Adı *", "Mother's Name *"],
+    ["Anne Adı", "Mother's Name"],
+    ["Doğum Saati (Bilinmiyorsa boş bırakın)", "Birth Time (Leave blank if unknown)"],
+    ["Doğum Ülkesi *", "Birth Country *"],
+    ["Doğum Şehri *", "Birth City *"],
+    ["Doğum İlçesi (Varsa)", "Birth District (Optional)"],
+    ["Cinsiyet (İsteğe bağlı)", "Gender (Optional)"],
+    ["Belirtmek istemiyorum", "Prefer not to say"],
+    [
+      "Gizlilik & Şeffaflık: Girdiğiniz bilgiler yalnızca size özel hesaplama ve yorum için kullanılır; başka üyelerin verileriyle karıştırılmaz. Doğum saati girilmezse Yükselen burç, MC/IC ve evler kesin hesaplanmış gibi sunulmaz.",
+      "Privacy & Transparency: The information you enter is used solely for your personalized calculation and reading; it is never mixed with other members' data. If birth time is omitted, Rising sign, MC/IC, and houses are not presented as exact."
+    ],
+    ["YILDIZNAME YORUMUNU OLUŞTUR", "GENERATE YILDIZNAME READING"],
+    [
+      "Bilgilerinizi girerek size özel uzun ve detaylı Yildizname (Star Chart) yorumunuzu oluşturabilirsiniz.",
+      "Enter your details to generate your long and detailed personalized Yildizname (Star Chart) reading."
+    ],
+
+    // --- İLİŞKİ / SİNASTRİ SEKMESİ ---
+    ["Relationship / Synastry Analizi", "Relationship / Synastry Analysis"],
+    ["İlişki / Sinastri Analizi", "Relationship / Synastry Analysis"],
+    [
+      "İki kişinin doğum bilgilerini ve isimlerini girin; gezegenler arası sinastri açıları, element/mizaç uyumu, büyük ebced ve Numerology rezonansıyla kapsamlı ilişki analizinizi alın.",
+      "Enter both people's birth details and names to receive a comprehensive relationship analysis with synastry aspects, element/temperament compatibility, major abjad, and numerology resonance."
+    ],
+    ["1. KİŞİ (SİZ)", "1ST PERSON (YOU)"],
+    ["2. KİŞİ (PARTNER / ADAY)", "2ND PERSON (PARTNER / CRUSH)"],
+    ["Ad Soyad *", "Full Name *"],
+    ["Örn: Ayşe Yılmaz", "e.g., Jane Doe"],
+    ["Örn: Mehmet Kaya", "e.g., John Smith"],
+    ["Doğum Saati (Opsiyonel)", "Birth Time (Optional)"],
+    ["İlişki Türü *", "Relationship Type *"],
+    ["Romantik İlişki", "Romantic Relationship"],
+    ["Özel Niyet veya Soru (Opsiyonel)", "Special Intention or Question (Optional)"],
+    ["Örn: İlişkimizin geleceği", "e.g., The future of our relationship"],
+    ["İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR", "GENERATE RELATIONSHIP / SYNASTRY ANALYSIS"],
+    [
+      "İki kişinin bilgilerini girerek detaylı sinastri uyum skorunuzu, gezegen açılarını ve kapsamlı ilişki yorumunuzu oluşturabilirsiniz.",
+      "Enter both people's details to generate your detailed synastry compatibility score, planetary aspects, and comprehensive relationship reading."
+    ],
+
+    // --- NUMEROLOJİ SEKMESİ ---
+    ["Numerology Analizi", "Numerology Analysis"],
+    ["Numeroloji Analizi", "Numerology Analysis"],
+    [
+      "Ad soyadınız ve doğum tarihinizle Yaşam Yolu, İfade (Kader), Ruh Arzusu ve Kişilik sayılarınızı hesaplayıp derinlemesine yorum alın.",
+      "Calculate your Life Path, Expression (Destiny), Soul Urge, and Personality numbers with your full name and birth date for an in-depth reading."
+    ],
+    ["Focus Topic (İsteğe bağlı)", "Focus Topic (Optional)"],
+    ["Odak Konusu (İsteğe bağlı)", "Focus Topic (Optional)"],
+    ["Örn: Kariyer, aşk, kişisel gelişim...", "e.g., Career, love, personal growth..."],
+    ["Numerology Analizimi Oluştur", "Generate My Numerology Analysis"],
+    ["Numeroloji Analizimi Oluştur", "Generate My Numerology Analysis"],
+    [
+      "Bilgilerinizi girerek sayıların hayatınızdaki rehberliğini keşfedebilirsiniz.",
+      "Enter your details to discover the guidance of numbers in your life."
+    ],
+
+    // --- KATİNA FALI SEKMESİ ---
+    [
+      "Katina'nın kadim aşk ve kader destesinden kartlarınızı seçerek ilişkileriniz, kalbiniz ve geleceğiniz için derin yorum alın.",
+      "Select your cards from Katina's ancient deck of love and destiny for a deep reading on your relationships, heart, and future."
+    ],
+    ["Niyetin veya Sorun :", "Your Intention or Question :"],
+    ["3 Kartlık Hızlı Açılım", "3-Card Quick Spread"],
+    ["3 Kartlık Hızlı Aç", "3-Card Quick Spread"],
+    ["Örn: Aklımdaki kişi", "e.g., The person on my mind"],
+    ["Desteyi Karıştır", "Shuffle Deck"],
+    [
+      "Niyetinize odaklanıp desteden kartlarınızı seçerek Katina Reading yorumunuzu alabilirsiniz.",
+      "Focus on your intention and select your cards from the deck to receive your Katina Reading."
+    ],
+
+    // --- SİHİRLİ DEĞNEK SEKMESİ ---
+    ["SORUNUZU SORUN VE YILDIZA DOKUNUN.", "ASK YOUR QUESTION AND TAP THE STAR."],
+    ["Sorunu buraya yaz...", "Write your question here..."],
+
+    // --- RÜYA TABİRİ SEKMESİ ---
+    [
+      "Gördüğünüz rüyayı tüm ayrıntılarıyla yazın veya ses kaydı olarak anlatın. Rüyanızdaki semboller, hisler ve işaretler derinlemesine yorumlansın.",
+      "Write your dream in full detail or record it as a voice note. Let the symbols, feelings, and signs in your dream be deeply interpreted."
+    ],
+    ["Rüyanızı buraya yazın", "Write your dream here"],
+    [
+      "Rüyanızda neler gördünüz? Hangi duyguları hissettiniz, renkler, mekânlar, kişiler ve olayların akışı nasıldı? Ne kadar detaylı yazarsanız yorum o kadar derinleşir...",
+      "What did you see in your dream? What emotions did you feel, what were the colors, places, people, and flow of events? The more detail you share, the deeper the reading..."
+    ],
+    ["Ses Kaydı Başlat", "Start Voice Recording"],
+    ["İsterseniz rüyanızı sesli olarak anlatabilirsiniz.", "You can also tell your dream by voice if you prefer."],
+    ["Rüyamı Yorumla", "Interpret My Dream"],
+    ["Rüyanızı sesli yorumlatın", "Get an audio interpretation"],
+    [
+      "Rüyanızı yazarak veya ses kaydı bırakarak Free ve derinlemesine Dream Interpretationnizi alabilirsiniz.",
+      "You can get a free, in-depth dream interpretation by writing your dream or leaving a voice recording."
+    ],
+    [
+      "Rüyanızı yazarak veya ses kaydı bırakarak ücretsiz ve derinlemesine rüya tabirinizi alabilirsiniz.",
+      "You can get a free, in-depth dream interpretation by writing your dream or leaving a voice recording."
+    ],
+
+    // --- BAKIM ARŞİVİM SEKMESİ ---
+    ["Tüm Arşivi Temizle", "Clear All Archive"],
+    [
+      "Daha önce yaptırdığınız tüm bakımlara buradan ulaşabilir, tekrar okuyabilir, PDF olarak indirebilir, paylaşabilir veya arşivden silebilirsiniz.",
+      "You can access all your past readings here, re-read them, download as PDF, share, or delete them from your archive."
+    ],
+    ["NERİAH PERİ SORUNUZU CEVAPLADI", "NERİAH FAIRY ANSWERED YOUR QUESTION"],
+    ["Sil", "Delete"],
+    ["Tekrar Oku", "Read Again"],
+    ["PDF İndir", "Download PDF"],
+    ["Paylaş", "Share"]
   ];
 
-  const exactSingleWords = new Map([["yeni", "New"]]);
+  const exactSingleWords = new Map([
+    ["yeni", "New"],
+    ["sil", "Delete"]
+  ]);
   const originalTexts = new WeakMap();
   const originalPlaceholders = new WeakMap();
 
@@ -272,6 +429,7 @@
     if (!text || !text.trim()) return text;
     let result = text;
 
+    // Dinamik sayı ve cümle kalıpları
     result = result.replace(/\b(\d+)\.(\d+)\s*(Kredi|Credits)\b/gi, "$1,$2 Credits");
     result = result.replace(/\b(\d+)\s*kredi\b/gi, "$1 Credits");
     result = result.replace(/kilitlidir\.\s*Kilidi açmak için\s*(\d[\d.,]*\s*Credits)\s*gerekiyor\./gi, "is locked. You need $1 to unlock it.");
