@@ -100,7 +100,6 @@
     ["Anahtar", "Key"],
     ["Güneş", "Sun"],
     ["Ay", "Moon"],
-    ["Yıldız", "Star"],
     ["Kalp", "Heart"],
     ["Çiçek", "Flower"],
     ["Köpek", "Dog"],
