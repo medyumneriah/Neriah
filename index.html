@@ -5609,7 +5609,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
         }
 
         function tryOpenTab(tabName) {
-          // if (!isMemberRegistered()) return;
+           if (!isMemberRegistered()) return;
             if (SERVICE_COSTS[tabName] && isServiceLocked(tabName)) {
                 openLockModal(tabName);
                 return;
@@ -5627,7 +5627,7 @@ if (mythView && tabName !== 'mythology') {
     mythView.style.pointerEvents = 'none';
 }
 
-          // if (tabName !== 'membership' && !isMemberRegistered()) return;
+           if (tabName !== 'membership' && !isMemberRegistered()) return;
             safeStorageSet(ACTIVE_TAB_KEY, tabName);
             if (typeof stopDreamVoiceNarration === 'function') stopDreamVoiceNarration();
             const dvBarTab = document.getElementById('dreamVoicePlayerBar');
