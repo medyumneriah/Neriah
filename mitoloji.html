@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>NERİAH | Burcuna Göre Hangi Mitolojik Karaktersin?</title>
+  <title>NERİAH | Mitoloji</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -26,96 +26,24 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      padding: 20px 12px 44px;
+      justify-content: center;
+      padding: 12px 10px 24px;
     }
     .container {
       width: 100%;
-      max-width: 580px;
+      max-width: 420px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 16px;
-    }
-    .brand {
-      font-family: 'Cinzel', serif;
-      letter-spacing: 0.16em;
-      font-size: clamp(11px, 3.1vw, 14px);
-      color: var(--gold);
-      text-transform: uppercase;
-      white-space: nowrap;
-    }
-    h1 {
-      font-family: 'Cinzel', serif;
-      font-size: clamp(1.5rem, 4.5vw, 2.05rem);
-      text-align: center;
-      line-height: 1.25;
-      background: linear-gradient(135deg, #fff6d1 0%, #d4af37 55%, #b8860b 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-    .form-box {
-      width: 100%;
-      background: rgba(20, 15, 36, 0.72);
-      border: 1px solid rgba(212, 175, 55, 0.34);
-      border-radius: 20px;
-      padding: 22px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
-    }
-    .field { display: flex; flex-direction: column; gap: 8px; margin-bottom: 15px; }
-    .field label { font-size: 0.9rem; font-weight: 600; color: var(--gold-soft); }
-    .field input,
-    .field input:-webkit-autofill,
-    .field input:-webkit-autofill:hover,
-    .field input:-webkit-autofill:focus {
-      width: 100%;
-      padding: 13px 15px;
-      border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.38);
-      background: rgba(18, 12, 38, 0.85) !important;
-      color: #f6f1e7 !important;
-      -webkit-text-fill-color: #f6f1e7 !important;
-      -webkit-box-shadow: 0 0 0 9999px rgba(18, 12, 38, 0.88) inset !important;
-      font-size: 1rem;
-      outline: none;
-      letter-spacing: -0.02em;
-    }
-    .btn-gold {
-      width: 100%;
-      padding: 11px 18px;
-      border: 1px solid rgba(212, 175, 55, 0.45);
-      border-radius: 11px;
-      background: linear-gradient(135deg, #d4af37 0%, #f3d673 50%, #b8860b 100%);
-      color: #161006;
-      font-weight: 800;
-      font-size: 0.9rem;
-      cursor: pointer;
+      gap: 12px;
     }
 
-    /* Şeffaf arka planlı, sarı yazılı butonlar */
-    .btn-mystic {
-      flex: 1;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid rgba(212, 175, 55, 0.48);
-      background: rgba(16, 10, 32, 0.25);
-      backdrop-filter: blur(4px);
-      color: #f3d673;
-      font-weight: 700;
-      font-size: 0.82rem;
-      letter-spacing: 0.02em;
-      cursor: pointer;
-      white-space: nowrap;
-      text-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
-      transition: border-color 0.2s ease, transform 0.15s ease;
-    }
-    .btn-mystic:active { transform: scale(0.97); }
-    .btn-mystic:hover { border-color: rgba(243, 214, 115, 0.85); }
-
+    /* Kart boyutu: telefonda butonlarla birlikte tam sığacak şekilde dengeli */
     .result-wrap {
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 14px;
+      gap: 12px;
       width: 100%;
     }
     .card-stage {
@@ -124,13 +52,10 @@
       display: flex;
       justify-content: center;
     }
-    /* Daha büyük ve ferah kart boyutu */
     .myth-card-flip {
       position: relative;
-      width: 100%;
-      max-width: 460px;
-      min-height: 560px;
-      aspect-ratio: 2 / 3;
+      width: min(82vw, 330px);
+      height: min(62vh, 470px);
       transform-style: preserve-3d;
       transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
@@ -143,21 +68,18 @@
       height: 100%;
       backface-visibility: hidden;
       -webkit-backface-visibility: hidden;
-      border-radius: 18px;
-      padding: 4px;
+      border-radius: 16px;
+      padding: 3px;
       background: linear-gradient(145deg, #f3e5ab 0%, #d4af37 35%, #8a6918 68%, #f3e5ab 100%);
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 22px rgba(212, 175, 55, 0.18);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.65), 0 0 18px rgba(212, 175, 55, 0.16);
     }
     .card-front-inner {
       width: 100%;
       height: 100%;
-      border-radius: 14px;
+      border-radius: 13px;
       overflow: hidden;
       background: #0e081a;
       border: 1px solid rgba(212, 175, 55, 0.45);
-      display: flex;
-      align-items: center;
-      justify-content: center;
     }
     .card-front-inner img {
       width: 100%;
@@ -169,112 +91,120 @@
     .card-back-inner {
       width: 100%;
       height: 100%;
-      border-radius: 14px;
-      padding: 20px 18px 14px;
+      border-radius: 13px;
+      padding: 16px 15px 12px;
       background:
         radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
-        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.16), transparent 45%),
+        radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.14), transparent 45%),
         var(--bg-deep);
       border: 1px solid rgba(212, 175, 55, 0.42);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
       overflow: hidden;
     }
     .back-header {
       text-align: center;
-      border-bottom: 1px solid rgba(212, 175, 55, 0.26);
-      padding-bottom: 10px;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+      padding-bottom: 8px;
       flex-shrink: 0;
     }
     .back-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.5rem;
+      font-size: 1.28rem;
       font-weight: 800;
       color: #fff6d1;
     }
     .back-zodiac {
-      font-size: 0.82rem;
+      font-size: 0.76rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
 
     .back-pages {
       position: relative;
-      flex: 1;
+      flex: 1 1 auto;
       overflow-y: auto;
-      padding-right: 2px;
+      padding-right: 3px;
     }
     .back-page {
       display: none;
-      animation: pageFade 0.28s ease;
+      animation: pageFade 0.26s ease;
     }
     .back-page.is-active { display: block; }
     @keyframes pageFade {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .back-story-text,
     .shadow-text {
-      font-size: 0.89rem;
-      line-height: 1.72;
+      font-size: 0.85rem;
+      line-height: 1.65;
       color: #f3effc;
       text-align: left;
     }
 
-    /* Sadece yön oku */
+    /* Eşit ve simetrik yön okları */
     .page-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding-top: 6px;
       flex-shrink: 0;
+      padding-top: 4px;
     }
     .arrow-btn {
-      width: 38px;
+      width: 36px;
       height: 32px;
+      padding: 0;
       border-radius: 9px;
-      border: 1px solid rgba(212, 175, 55, 0.48);
+      border: 1px solid rgba(212, 175, 55, 0.52);
       background: rgba(212, 175, 55, 0.08);
       color: #f3d673;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
+      font-weight: 700;
       line-height: 1;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease, opacity 0.2s ease;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
     .arrow-btn:hover { border-color: #f3e5ab; }
+    .arrow-btn:active { transform: scale(0.95); }
     .arrow-btn.is-hidden { visibility: hidden; pointer-events: none; }
 
+    /* Şeffaf arka planlı, sarı yazılı kompakt butonlar */
     .actions {
       display: flex;
       gap: 10px;
-      width: 100%;
-      max-width: 460px;
+      width: min(82vw, 330px);
     }
-    .btn-ghost {
-      width: 100%;
-      max-width: 460px;
-      padding: 9px 12px;
+    .btn-mystic {
+      flex: 1;
+      padding: 9px 10px;
       border-radius: 10px;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      background: rgba(20, 15, 36, 0.4);
-      color: var(--text-muted);
-      font-weight: 600;
-      font-size: 0.8rem;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      background: rgba(16, 10, 32, 0.25);
+      backdrop-filter: blur(4px);
+      color: #f3d673;
+      font-weight: 700;
+      font-size: 0.78rem;
+      letter-spacing: 0.02em;
       cursor: pointer;
+      white-space: nowrap;
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
     }
+    .btn-mystic:active { transform: scale(0.97); }
+
     footer {
-      margin-top: 18px;
-      font-size: 0.76rem;
-      color: rgba(183, 174, 209, 0.6);
+      margin-top: 4px;
+      font-size: 0.72rem;
+      color: rgba(183, 174, 209, 0.58);
       text-align: center;
     }
 
-    /* Gerçek suretli 4.6 sn Kart Akışı Animasyonu */
+    /* Arka planı tamamen şeffaf, yıldızların göründüğü nefes alan animasyon */
     #neriahMythReel {
       position: fixed;
       inset: 0;
@@ -283,31 +213,31 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 16px;
-      padding: 24px;
-      background: radial-gradient(circle at 50% 42%, rgba(46, 26, 92, 0.92), rgba(9, 6, 18, 0.97));
-      backdrop-filter: blur(8px);
+      gap: 14px;
+      padding: 20px;
+      background: transparent !important;
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
       opacity: 0;
-      transition: opacity 0.45s ease;
+      transition: opacity 0.4s ease;
     }
     #neriahMythReel.is-active { display: flex; opacity: 1; }
     #neriahMythReel.is-leaving { opacity: 0; }
     .reel-ring {
-      width: 250px;
+      width: min(68vw, 240px);
       aspect-ratio: 2 / 3;
-      border-radius: 18px;
-      padding: 4px;
+      border-radius: 16px;
+      padding: 3px;
       background: linear-gradient(145deg, #f7e3a1, rgba(212, 175, 55, 0.25), #d4af37);
-      box-shadow: 0 24px 65px rgba(0, 0, 0, 0.75), 0 0 32px rgba(212, 175, 55, 0.22);
-      animation: reelFloat 1.4s ease-in-out infinite alternate;
+      box-shadow: 0 20px 55px rgba(0, 0, 0, 0.55), 0 0 26px rgba(212, 175, 55, 0.2);
+      animation: reelPulse 1.8s ease-in-out infinite alternate;
     }
     .reel-card {
       width: 100%;
       height: 100%;
-      border-radius: 14px;
+      border-radius: 13px;
       background: #0e081a;
       overflow: hidden;
-      position: relative;
       border: 1px solid rgba(212, 175, 55, 0.4);
     }
     .reel-card img {
@@ -317,10 +247,10 @@
       display: block;
     }
     .reel-bar {
-      width: 250px;
+      width: min(68vw, 240px);
       height: 2px;
       border-radius: 999px;
-      background: rgba(212, 175, 55, 0.2);
+      background: rgba(212, 175, 55, 0.22);
       overflow: hidden;
     }
     .reel-bar > i {
@@ -333,74 +263,17 @@
     #neriahMythReel.is-active .reel-bar > i {
       animation: reelProgress 4600ms linear forwards;
     }
-    @keyframes reelFloat {
-      from { transform: translateY(0) scale(0.985); }
-      to { transform: translateY(-6px) scale(1.015); }
+    @keyframes reelPulse {
+      from { transform: scale(0.92); }
+      to { transform: scale(1.04); }
     }
     @keyframes reelProgress {
       to { transform: translateX(0%); }
     }
-    /* Dengeli kart boyutu */
-.myth-card-flip {
-  width: min(86vw, 355px) !important;
-  max-width: 355px !important;
-  min-height: 500px !important;
-  aspect-ratio: 2 / 3 !important;
-}
-.actions, .btn-ghost {
-  max-width: 355px !important;
-}
-
-/* Yazı alanını sayfa sonuna kadar doldur */
-.card-back-inner {
-  padding: 18px 16px 12px !important;
-  justify-content: space-between !important;
-}
-.back-pages {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-}
-.back-page.is-active {
-  flex: 1 1 auto !important;
-  display: flex !important;
-  flex-direction: column !important;
-  justify-content: space-between !important;
-}
-.back-story-text, .shadow-text {
-  font-size: 0.89rem !important;
-  line-height: 1.76 !important;
-  margin: 0 !important;
-}
-
-/* Animasyon arka planını tamamen şeffaf yap (ışıltılar görünsün) */
-#neriahMythReel {
-  background: transparent !important;
-  backdrop-filter: none !important;
-  -webkit-backdrop-filter: none !important;
-}
-
   </style>
 </head>
 <body>
   <div class="container">
-    <div id="introHeader" style="display:flex;flex-direction:column;align-items:center;gap:14px;">
-      <div class="brand">NERİAH - Spiritüel Rehberlik Platformu</div>
-      <h1>BURCUNA GÖRE HANGİ MİTOLOJİK KARAKTERSİN ?</h1>
-    </div>
-
-    <form class="form-box" id="mythForm">
-      <div class="field">
-        <label for="fullName">Ad Soyad :</label>
-        <input id="fullName" type="text" placeholder="Örn: Serhan Demirkan" required />
-      </div>
-      <div class="field">
-        <label for="birthDate">Doğum tarihin :</label>
-        <input id="birthDate" type="date" required />
-      </div>
-      <button type="submit" class="btn-gold">GÖNDER</button>
-    </form>
-
     <div class="result-wrap" id="resultWrap">
       <div class="card-stage">
         <div class="myth-card-flip" id="mythCard">
@@ -439,12 +312,12 @@
         <button type="button" class="btn-mystic" id="shareBtn">Kartımı Paylaş</button>
         <button type="button" class="btn-mystic" id="flipBtn">Kartın Arkasına Bak</button>
       </div>
-      <button type="button" class="btn-ghost" id="resetBtn">Farklı İsimle Yeniden Bak</button>
     </div>
 
     <footer>© 2026 NERİAH • Tüm hakları saklıdır.</footer>
   </div>
 
+  <!-- Şeffaf arka planlı animasyon -->
   <div id="neriahMythReel" aria-hidden="true">
     <div class="reel-ring">
       <div class="reel-card">
@@ -456,11 +329,11 @@
 
   <script>
     const CHARACTERS = [
-      { name: "Zeus", origin: "Yunan", element: "Ateş", image: "./zeus.jpg", story: "Zeus, Yunan mitolojisinde göklerin mutlak hakimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken Olimpos düzenini kurarken, buna karşılık eski düzenin aşırılıklarıyla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. Onun hikâyesinde yüzeydeki gösterişten çok, zamanla sınanmış bir ağırlık ve kimsenin kolayca silemeyeceği bir iz vardır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile liderlik ve kararlılık çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor." },
-      { name: "Ares", origin: "Yunan", element: "Ateş", image: "./ares.jpg", story: "Ares, Yunan mitolojisinde savaş alanının gözü pek gücü olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile atılganlık ve irade çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor." },
-      { name: "Apollon", origin: "Yunan", element: "Ateş", image: "./apollo.jpg", story: "Apollon, Yunan mitolojisinde güneşin, kehanetin ve uyumun tanrısı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Karizma ve netlik çizginden kopmaman, çevrendeki insanların sana hayranlık ve saygı duymasını sağlıyor." },
-      { name: "Artemis", origin: "Yunan", element: "Ateş", image: "./artemis.jpg", story: "Artemis, Yunan mitolojisinde ay ışığının bağımsız okçusu olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Özgürlük ve odak çizgin seni her fırtınada ayakta tutuyor." },
-      { name: "Thor", origin: "İskandinav", element: "Ateş", image: "./thor.jpg", story: "Thor, İskandinav mitolojisinde gök gürültüsünün koruyucu muhafızı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Mertlik ve güven çizgin çevrende güçlü bir saygı uyandırıyor." },
+      { name: "Zeus", origin: "Yunan", element: "Ateş", image: "./zeus.jpg", story: "Zeus, Yunan mitolojisinde göklerin mutlak hakimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken eski düzenin aşırılıklarıyla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile liderlik ve kararlılık çizginden kopmaman, çevrendeki insanların sana saygı duymasını sağlıyor." },
+      { name: "Ares", origin: "Yunan", element: "Ateş", image: "./ares.jpg", story: "Ares, Yunan mitolojisinde savaş alanının gözü pek gücü olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Atılganlık ve irade çizginden kopmaman çevrende güçlü bir saygı uyandırıyor." },
+      { name: "Apollon", origin: "Yunan", element: "Ateş", image: "./apollo.jpg", story: "Apollon, Yunan mitolojisinde güneşin, kehanetin ve uyumun tanrısı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Artemis", origin: "Yunan", element: "Ateş", image: "./artemis.jpg", story: "Artemis, Yunan mitolojisinde ay ışığının bağımsız okçusu olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Thor", origin: "İskandinav", element: "Ateş", image: "./thor.jpg", story: "Thor, İskandinav mitolojisinde gök gürültüsünün koruyucu muhafızı olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Demeter", origin: "Yunan", element: "Toprak", image: "./demeter.jpg", story: "Demeter, Yunan mitolojisinde bereketin ve sabrın kraliçesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Athena", origin: "Yunan", element: "Toprak", image: "./athena.jpg", story: "Athena, Yunan mitolojisinde stratejik aklın ve bilgeliğin simgesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Persephone", origin: "Yunan", element: "Toprak", image: "./persephone.jpg", story: "Persephone, Yunan mitolojisinde bahar ile derinliğin dönüşüm kraliçesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
@@ -479,7 +352,7 @@
       { name: "Hestia", origin: "Yunan", element: "Ateş", image: "./hestia.jpg", story: "Hestia, Yunan mitolojisinde ocağın ve içsel huzurun bekçisi olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Horus", origin: "Mısır", element: "Ateş", image: "./horus.jpg", story: "Horus, Mısır mitolojisinde göklerin keskin görüşlü şahini olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Bastet", origin: "Mısır", element: "Toprak", image: "./bastet.jpg", story: "Bastet, Mısır mitolojisinde zarafetin ve çevik korumanın ruhu olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
-      { name: "Loki", origin: "İskandinav", element: "Hava", image: "./loki.jpg", story: "Loki, İskandinav mitolojisinde dönüşümün ve beklenmedik hamlenin ustası olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken oyunun kurallarını değiştirirken, buna karşılık katı kalıplarla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile uyum ve zekâ çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor." },
+      { name: "Loki", origin: "İskandinav", element: "Hava", image: "./loki.jpg", story: "Loki, İskandinav mitolojisinde dönüşümün ve beklenmedik hamlenin ustası olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken oyunun kurallarını değiştirir; katı kalıplarla sınavdan geçerken geri adım atmayan duruşu sayesinde her fırtınadan kimliğini daha da berraklaştırarak çıkar. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Uyum ve zekâ çizginden kopmaman, çevrendeki insanların sana hem hayranlık hem de saygı duymasını sağlıyor." },
       { name: "Medusa", origin: "Yunan", element: "Su", image: "./medusa.jpg", story: "Medusa, Yunan mitolojisinde unutulmaz bakışın ve savunmanın simgesi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Achilles", origin: "Yunan", element: "Ateş", image: "./achilles.jpg", story: "Achilles, Yunan mitolojisinde destanların sönmeyen mücadele ruhu olarak anılır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Herakles", origin: "Yunan", element: "Toprak", image: "./herakles.jpg", story: "Herakles, Yunan mitolojisinde imkânsız sınavların dayanıklı kahramanı olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
@@ -488,7 +361,6 @@
       { name: "Dionysus", origin: "Yunan", element: "Su", image: "./dionysus.jpg", story: "Dionysus, Yunan mitolojisinde coşkunun ve maskesiz hakikatin tanrısı olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." }
     ];
 
-    // Animasyonda takılmadan akması için tüm karakter görsellerini ön belleğe al
     const resolvedImages = {};
     CHARACTERS.forEach((c) => {
       const img = new Image();
@@ -577,6 +449,43 @@
       return `${fullName}, aynaya baktığında gördüğün suret değil asıl mesele; yüzleşmekten en çok kaçtığın an, kimsenin seni kurtarmaya gelmeyeceğini fark ettiğin o ilk saniye. ${core} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]} ${cycleNote}`;
     }
 
+    /* Üye bilgisini otomatik olarak URL, localStorage veya sessionStorage üzerinden oku */
+    function readMemberProfile() {
+      const params = new URLSearchParams(window.location.search);
+      const stores = [localStorage, sessionStorage];
+
+      let name = params.get("name") || params.get("fullName") || params.get("adSoyad") || "";
+      let birthDate = params.get("birthDate") || params.get("dob") || params.get("dogumTarihi") || "";
+
+      for (const s of stores) {
+        try {
+          if (!name) {
+            name = s.getItem("neriah_user_name") || s.getItem("fullName") || s.getItem("adSoyad") || s.getItem("userName") || "";
+          }
+          if (!birthDate) {
+            birthDate = s.getItem("neriah_birth_date") || s.getItem("birthDate") || s.getItem("dogumTarihi") || s.getItem("dob") || "";
+          }
+          const rawObj = s.getItem("neriah_user") || s.getItem("user") || s.getItem("member") || s.getItem("uye");
+          if (rawObj && (!name || !birthDate)) {
+            const obj = JSON.parse(rawObj);
+            if (!name) name = obj.fullName || obj.name || obj.adSoyad || "";
+            if (!birthDate) birthDate = obj.birthDate || obj.dob || obj.dogumTarihi || "";
+          }
+        } catch {}
+      }
+
+      // GÜN/AY/YIL formatı gelirse YYYY-MM-DD'ye çevir
+      if (/^\d{2}[./-]\d{2}[./-]\d{4}$/.test(birthDate)) {
+        const [dd, mm, yyyy] = birthDate.split(/[./-]/);
+        birthDate = `${yyyy}-${mm}-${dd}`;
+      }
+
+      return {
+        fullName: formatTitleCaseTR(name.trim() || "Değerli Üyemiz"),
+        birthDate: /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? birthDate : "1996-06-17"
+      };
+    }
+
     function setImgWithFallback(imgEl, char) {
       if (resolvedImages[char.name]) {
         imgEl.src = resolvedImages[char.name];
@@ -593,8 +502,6 @@
       imgEl.src = char.image;
     }
 
-    const introHeader = document.getElementById("introHeader");
-    const form = document.getElementById("mythForm");
     const resultWrap = document.getElementById("resultWrap");
     const mythCard = document.getElementById("mythCard");
     const flipBtn = document.getElementById("flipBtn");
@@ -647,40 +554,29 @@
       }, 4600);
     }
 
-    form.addEventListener("submit", (e) => {
-      e.preventDefault();
-      const rawName = document.getElementById("fullName").value.trim();
-      const fullName = formatTitleCaseTR(rawName);
-      const birthVal = document.getElementById("birthDate").value;
-      if (!fullName || !birthVal) return;
-
-      const [, m, d] = birthVal.split("-").map(Number);
+    function startAutoExperience() {
+      const { fullName, birthDate } = readMemberProfile();
+      const [, m, d] = birthDate.split("-").map(Number);
       const zodiac = getZodiac(m, d);
       const pool = CHARACTERS.filter(c => c.element === zodiac.element);
-      const seed = hashString(`${rawName.toLocaleLowerCase("tr-TR")}|${birthVal}`);
+      const seed = hashString(`${fullName.toLocaleLowerCase("tr-TR")}|${birthDate}`);
       const char = pool[seed % pool.length];
-
-      form.style.display = "none";
-      resultWrap.style.display = "none";
-      mythCard.classList.remove("is-flipped");
-      flipBtn.textContent = "Kartın Arkasına Bak";
-      setBackPage(1);
 
       playMythReel(() => {
         currentCharacterName = char.name;
         document.getElementById("cName").textContent = char.name;
         document.getElementById("cZodiac").textContent = `${zodiac.name} • ${char.element} Elementi`;
         document.getElementById("cStory").textContent = char.story.replaceAll("{name_user}", fullName);
-        document.getElementById("cShadow").textContent = buildShadowAnalysis(fullName, birthVal, zodiac, char);
+        document.getElementById("cShadow").textContent = buildShadowAnalysis(fullName, birthDate, zodiac, char);
 
         const imgEl = document.getElementById("cImg");
         imgEl.alt = char.name;
         setImgWithFallback(imgEl, char);
 
-        introHeader.style.display = "none";
+        setBackPage(1);
         resultWrap.style.display = "flex";
       });
-    });
+    }
 
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareBtn");
@@ -708,11 +604,7 @@
       }
     });
 
-    document.getElementById("resetBtn").addEventListener("click", () => {
-      resultWrap.style.display = "none";
-      introHeader.style.display = "flex";
-      form.style.display = "block";
-    });
+    window.addEventListener("DOMContentLoaded", startAutoExperience);
   </script>
 </body>
 </html>
