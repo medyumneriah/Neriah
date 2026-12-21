@@ -629,17 +629,24 @@ Kurallar:
         generationConfig: { temperature: 0.9, maxOutputTokens: 350 }
       };
 
-      try {
+            try {
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify(payload)
         });
+        if (!res.ok) throw new Error('API hatası');
         const data = await res.json();
-        return data?.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || buildStoryAnalysis(fullName, zodiac, char, nameNum);
+        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.text || data?.reply;
+        if (text && text.trim().length > 20) return text.trim();
+        throw new Error('Boş yanıt');
       } catch (err) {
+        if (isEn) {
+          return `${char.name} stands in ${char.origin} mythology as a powerful archetype of transformation and inner strength.\n\n${fullName}, your ${zodiac.name} energy and numerology number ${nameNum} resonate deeply with this myth, reflecting a path shaped by sharp intuition and resilience.`;
+        }
         return buildStoryAnalysis(fullName, zodiac, char, nameNum);
       }
+
     }
 
     async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
