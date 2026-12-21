@@ -714,7 +714,11 @@ Kurallar:
       playMythReel(() => {
         currentCharacterName = char.name;
         document.getElementById("cStory").textContent = buildStoryAnalysis(fullName, zodiac, char, nameNum);
-        document.getElementById("cShadow").textContent = buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum);
+            const shadowEl = document.getElementById("cShadow");
+    shadowEl.textContent = "Gölge yüzün okunuyor...";
+    generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum).then((aiText) => {
+      shadowEl.textContent = aiText;
+    });
 
         const imgEl = document.getElementById("cImg");
         imgEl.alt = char.name;
