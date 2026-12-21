@@ -272,6 +272,55 @@
     @keyframes reelProgress {
       to { transform: translateX(0%); }
     }
+    /* Kartı uzat, yandaki scroll çubuğunu kaldır */
+.myth-card-flip {
+  width: min(86vw, 360px) !important;
+  height: min(72vh, 570px) !important;
+}
+.actions {
+  width: min(86vw, 360px) !important;
+}
+.card-back-inner {
+  padding: 20px 18px 14px !important;
+  justify-content: space-between !important;
+}
+.back-pages {
+  flex: 1 1 auto !important;
+  overflow: hidden !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+.back-page.is-active {
+  flex: 1 1 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+}
+.back-story-text, .shadow-text {
+  font-size: 0.87rem !important;
+  line-height: 1.68 !important;
+}
+
+/* Eşit ve simetrik yön okları */
+.page-nav {
+  display: flex !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  padding-top: 8px !important;
+}
+.arrow-btn {
+  width: 40px !important;
+  height: 34px !important;
+  min-width: 40px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  font-size: 1.15rem !important;
+  line-height: 1 !important;
+}
+
   </style>
 </head>
 <body>
