@@ -369,6 +369,40 @@
   line-height: 1 !important;
   box-sizing: border-box !important;
 }
+/* Autofill beyazlığını tamamen engelle */
+input:-webkit-autofill,
+input:-webkit-autofill:hover,
+input:-webkit-autofill:focus,
+input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 1000px #06040e inset !important;
+  -webkit-text-fill-color: #ffffff !important;
+  caret-color: #ffffff !important;
+}
+
+/* Kart içi başlık ve metinlerin sayfa sonuna kadar nizami dolması */
+.card-back-inner {
+  padding: 18px 16px 14px !important;
+}
+.shadow-title {
+  margin-bottom: 10px !important;
+  padding-bottom: 7px !important;
+  font-size: 0.82rem !important;
+  letter-spacing: 0.14em !important;
+}
+.back-story-text,
+.shadow-text {
+  font-size: 0.82rem !important;
+  line-height: 1.62 !important;
+  text-align: justify !important;
+}
+.arrow-btn {
+  width: 44px !important;
+  height: 36px !important;
+  padding: 0 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
 
   </style>
 </head>
