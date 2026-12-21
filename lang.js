@@ -49,7 +49,10 @@
     ["El Falı", "Palm Reading"],
     ["Tarot Destesi", "Tarot Deck"],
     ["Doğum Haritası", "Birth Chart"],
-    ["Yıldızname", "Yildizname (Star Chart)"],
+    ["Yildizname (Star Chart)", "Star Chart"],
+    ["Yıldızname (Star Chart)", "Star Chart"],
+    ["Yıldızname", "Star Chart"],
+    ["Yildizname", "Star Chart"],
     ["İlişki / Sinastri", "Relationship / Synastry"],
     ["Numeroloji", "Numerology"],
     ["Katina Falı", "Katina Reading"],
@@ -71,11 +74,11 @@
     ["HOŞ GELDİN", "WELCOME"],
     [
       "Astroloji, yıldızname, tarot, kahve falı, el falı, numeroloji ve rüya tabiri alanlarında size özel hazırlanan analizlerle yolculuğunuza ışık tutuyoruz.",
-      "We illuminate your journey with personalized analyses in astrology, yildizname, tarot, coffee reading, palm reading, numerology, and dream interpretation."
+      "We illuminate your journey with personalized analyses in astrology, star chart, tarot, coffee reading, palm reading, numerology, and dream interpretation."
     ],
     [
       "Astroloji, Yildizname (Star Chart), tarot, Coffee Reading, Palm Reading, Numerology ve Dream Interpretation alanlarında size özel hazırlanan analizlerle yolculuğunuza ışık tutuyoruz.",
-      "We illuminate your journey with personalized analyses in astrology, yildizname, tarot, coffee reading, palm reading, numerology, and dream interpretation."
+      "We illuminate your journey with personalized analyses in astrology, star chart, tarot, coffee reading, palm reading, numerology, and dream interpretation."
     ],
     ["Tüm yorumlar arka planda", "All readings are carefully prepared behind the scenes by a"],
     ["gerçek bir ekip", "real team"],
@@ -154,7 +157,7 @@
       "NERİAH olarak size sıradan, kopyala-yapıştır ya da otomatik kalıp cümleler sunmuyoruz. Her bir bakım talebiniz; arka planda",
       "At NERİAH, we do not give you generic, copy-pasted, or automated templates. Every single reading request is prepared behind the scenes in"
     ],
-    ["astroloji, yıldızname, tarot, kahve falı ve enerji yorumculuğu", "astrology, yildizname, tarot, coffee reading, and energy reading"],
+    ["astroloji, yıldızname, tarot, kahve falı ve enerji yorumculuğu", "astrology, star chart, tarot, coffee reading, and energy reading"],
     ["alanında çalışan", "by a"],
     ["tarafından incelenerek size özel olarak hazırlanır.", "exclusively for you."],
     ["Kişiye Özel İnceleme", "Personalized Review"],
@@ -203,7 +206,7 @@
     ["Avuç içi çizgileriniz inceleniyor...", "Your palm lines are being analyzed..."],
     ["NERİAH TAROT KARTLARINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR TAROT CARDS..."],
     ["NERİAH DOĞUM HARİTANIZI HESAPLIYOR...", "NERİAH IS CALCULATING YOUR BIRTH CHART..."],
-    ["NERİAH YILDIZNAMENİZİ HAZIRLIYOR...", "NERİAH IS PREPARING YOUR YILDIZNAME..."],
+    ["NERİAH YILDIZNAMENİZİ HAZIRLIYOR...", "NERİAH IS PREPARING YOUR STAR CHART..."],
     ["NERİAH RÜYANIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR DREAM..."],
     ["Yorumunuz hazırlanıyor...", "Your reading is being prepared..."],
     ["Lütfen bekleyin...", "Please wait..."],
@@ -228,7 +231,6 @@
     ["Ödeme Yapan Ad Soyad *", "Payer Full Name *"],
     ["Adınız Soyadınız", "Your Full Name"],
     ["Alınacak Kredi Miktarı (1 Credits = 1 TL) *", "Credit Amount to Purchase (1 Credit = 1 TL) *"],
-    ["Alınacak Kredi Miktarı (1 Kredi = 1 TL) *", "Credit Amount to Purchase (1 Credit = 1 TL) *"],
     ["Ödenecek Tutar:", "Amount to Pay:"],
     ["Ödeme Yap", "Make Payment"],
 
@@ -283,7 +285,12 @@
     ["Açılım Tipi", "Spread Type"],
     ["Odak Konusu", "Focus Topic"],
     ["3 Kartlık Açılım", "3-Card Spread"],
+    ["5 Kartlık Açılım", "5-Card Spread"],
+    ["10 Kartlık Kelt Haçı", "10-Card Celtic Cross"],
     ["Genel Yaşam", "General Life"],
+    ["Aşk & İlişkiler", "Love & Relationships"],
+    ["Kariyer & İş", "Career & Work"],
+    ["Para & Bereket", "Money & Abundance"],
     ["Niyetiniz veya Sorunuz (İsteğe bağlı)", "Your Intention or Question (Optional)"],
     ["Örn: Önümüzdeki 3 ayda ilişkim / kariyerim", "e.g., My relationship / career in the next 3 months"],
     ["Ters kartları (Reversed) dahil et", "Include reversed cards"],
@@ -309,18 +316,18 @@
       "Enter your birth date, time, and place to get a detailed AI analysis of all placements in your chart."
     ],
 
-    // --- YILDIZNAME SEKMESİ ---
+    // --- STAR CHART SEKMESİ ---
     [
       "Yildizname (Star Chart) Analizi (Klasik İlm-i Nücum, Büyük Ebced & Mizaç)",
-      "Yildizname (Star Chart) Analysis (Classical Ilm al-Nujum, Major Abjad & Temperament)"
+      "Star Chart Analysis (Classical Ilm al-Nujum, Major Abjad & Temperament)"
     ],
     [
       "Yıldızname Analizi (Klasik İlm-i Nücum, Büyük Ebced & Mizaç)",
-      "Yildizname (Star Chart) Analysis (Classical Ilm al-Nujum, Major Abjad & Temperament)"
+      "Star Chart Analysis (Classical Ilm al-Nujum, Major Abjad & Temperament)"
     ],
     [
       "Bilgilerinizi eksiksiz girerek size özel hazırlanan kapsamlı ve detaylı Yildizname (Star Chart) yorumunuzu alabilirsiniz.",
-      "Enter your details completely to receive your comprehensive and detailed personalized Yildizname (Star Chart) reading."
+      "Enter your details completely to receive your comprehensive and detailed personalized Star Chart reading."
     ],
     ["Adı ve Soyadı *", "Full Name *"],
     ["Adınız ve Soyadınız", "Your Full Name"],
@@ -332,14 +339,17 @@
     ["Doğum İlçesi (Varsa)", "Birth District (Optional)"],
     ["Cinsiyet (İsteğe bağlı)", "Gender (Optional)"],
     ["Belirtmek istemiyorum", "Prefer not to say"],
+    ["Kadın", "Female"],
+    ["Erkek", "Male"],
+    ["Diğer", "Other"],
     [
       "Gizlilik & Şeffaflık: Girdiğiniz bilgiler yalnızca size özel hesaplama ve yorum için kullanılır; başka üyelerin verileriyle karıştırılmaz. Doğum saati girilmezse Yükselen burç, MC/IC ve evler kesin hesaplanmış gibi sunulmaz.",
       "Privacy & Transparency: The information you enter is used solely for your personalized calculation and reading; it is never mixed with other members' data. If birth time is omitted, Rising sign, MC/IC, and houses are not presented as exact."
     ],
-    ["YILDIZNAME YORUMUNU OLUŞTUR", "GENERATE YILDIZNAME READING"],
+    ["YILDIZNAME YORUMUNU OLUŞTUR", "GENERATE STAR CHART READING"],
     [
       "Bilgilerinizi girerek size özel uzun ve detaylı Yildizname (Star Chart) yorumunuzu oluşturabilirsiniz.",
-      "Enter your details to generate your long and detailed personalized Yildizname (Star Chart) reading."
+      "Enter your details to generate your long and detailed personalized Star Chart reading."
     ],
 
     // --- İLİŞKİ / SİNASTRİ SEKMESİ ---
@@ -356,7 +366,13 @@
     ["Örn: Mehmet Kaya", "e.g., John Smith"],
     ["Doğum Saati (Opsiyonel)", "Birth Time (Optional)"],
     ["İlişki Türü *", "Relationship Type *"],
+    ["Romantic Relationship / Sevgili", "Romantic Relationship"],
     ["Romantik İlişki", "Romantic Relationship"],
+    ["Evlilik / Uzun Vadeli Ortaklık", "Marriage / Long-Term Partnership"],
+    ["Platonik / Yeni Tanışma", "Platonic / New Connection"],
+    ["Eski Partner / Yeniden Başlama", "Ex-Partner / Fresh Start"],
+    ["Arkadaşlık / Dostluk", "Friendship / Companionship"],
+    ["İş / Proje Ortaklığı", "Business / Project Partnership"],
     ["Özel Niyet veya Soru (Opsiyonel)", "Special Intention or Question (Optional)"],
     ["Örn: İlişkimizin geleceği", "e.g., The future of our relationship"],
     ["İLİŞKİ / SİNASTRİ ANALİZİNİ OLUŞTUR", "GENERATE RELATIONSHIP / SYNASTRY ANALYSIS"],
@@ -380,7 +396,6 @@
     ["Odak Konusu (İsteğe bağlı)", "Focus Topic (Optional)"],
     ["Örn: Kariyer, aşk, kişisel gelişim...", "e.g., Career, love, personal growth..."],
     ["Numerology Analizimi Oluştur", "Generate My Numerology Analysis"],
-    ["Numeroloji Analizimi Oluştur", "Generate My Numerology Analysis"],
     [
       "Bilgilerinizi girerek sayıların hayatınızdaki rehberliğini keşfedebilirsiniz.",
       "Enter your details to discover the guidance of numbers in your life."
@@ -397,6 +412,7 @@
     ],
     ["Niyetin veya Sorun :", "Your Intention or Question :"],
     ["3 Kartlık Hızlı Açılım", "3-Card Quick Spread"],
+    ["5 Kartlık Aşk & Kader Açılımı", "5-Card Love & Destiny Spread"],
     ["3 Kartlık Hızlı Aç", "3-Card Quick Spread"],
     ["Örn: Aklımdaki kişi", "e.g., The person on my mind"],
     ["Desteyi Karıştır", "Shuffle Deck"],
@@ -459,8 +475,10 @@
 
   const exactSingleWords = new Map([
     ["yeni", "New"],
-    ["sil", "Delete"]
+    ["sil", "Delete"],
+    ["ve", "and"]
   ]);
+
   const originalTexts = new WeakMap();
   const originalPlaceholders = new WeakMap();
   const translatedCache = new Map();
@@ -509,6 +527,7 @@
   function applyLanguage(lang) {
     const normalizedLang = lang === "en" ? "en" : "tr";
     localStorage.setItem(STORAGE_KEY, normalizedLang);
+    window.NERIAH_LANG = normalizedLang;
     document.documentElement.lang = normalizedLang;
 
     if (observer) observer.disconnect();
@@ -547,6 +566,19 @@
         const next = normalizedLang === "en" ? translateString(orig) : orig;
         if (el.getAttribute("placeholder") !== next) {
           el.setAttribute("placeholder", next);
+        }
+      }
+
+      const options = document.querySelectorAll("select option");
+      for (let i = 0; i < options.length; i++) {
+        const opt = options[i];
+        if (!originalTexts.has(opt)) {
+          originalTexts.set(opt, opt.textContent);
+        }
+        const origOpt = originalTexts.get(opt);
+        const nextOpt = normalizedLang === "en" ? translateString(origOpt) : origOpt;
+        if (opt.textContent !== nextOpt) {
+          opt.textContent = nextOpt;
         }
       }
 
