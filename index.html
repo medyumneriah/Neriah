@@ -5449,7 +5449,7 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             if (accessText && actionBtn) {
                 if (bal >= PRIVATE_CARE_COST) {
                     if (warnBox) warnBox.style.borderLeftColor = '#34d399';
-                    accessText.innerHTML = `Mevcut bakiyeniz <strong>${formatted} Kredi (${formatted} TL)</strong>. ÖZEL BAKIM erişiminiz hazır; butona tıkladığınızda WhatsApp hattı (0533 509 11 45) açılır.`;
+                    accessText.innerHTML = `Mevcut bakiyeniz <strong>${formatted} Kredi (${formatted} TL)</strong>. ÖZEL BAKIM erişiminiz hazır; butona tıkladığınızda WhatsApp hattı açılır.`;
                     actionBtn.textContent = 'ÖZEL BAKIM Başlat (WhatsApp)';
                 } else {
                     const missing = (PRIVATE_CARE_COST - bal).toLocaleString('tr-TR');
