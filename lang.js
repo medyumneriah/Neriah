@@ -263,11 +263,27 @@
       }
 
       updateSwitcherUI(normalizedLang);
+      applyExtraScreenFixes(normalizedLang);
+
     } finally {
       isTranslating = false;
       if (observer && document.body) {
         observer.observe(document.body, { childList: true, subtree: true, characterData: true });
       }
+    }
+  }
+  function applyExtraScreenFixes(lang) {
+    const isEn = lang === "en";
+    const wandTitle = document.querySelector(".wand-ask-title");
+    if (wandTitle) {
+      if (!wandTitle.dataset.trText) wandTitle.dataset.trText = wandTitle.textContent.trim();
+      wandTitle.textContent = isEn ? "ASK YOUR QUESTION AND TAP THE STAR." : wandTitle.dataset.trText;
+    }
+
+    const wandInput = document.getElementById("wandQuestion");
+    if (wandInput) {
+      if (!wandInput.dataset.trPh) wandInput.dataset.trPh = wandInput.getAttribute("placeholder") || "";
+      wandInput.setAttribute("placeholder", isEn ? "Write your question here..." : wandInput.dataset.trPh);
     }
   }
 
