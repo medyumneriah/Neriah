@@ -534,6 +534,9 @@
     document.body.appendChild(wrap);
   }
 
+    let isTranslating = false;
+  let observerTimer = null;
+
   function init() {
     injectStyles();
     createSwitcher();
@@ -541,9 +544,17 @@
     applyLanguage(saved);
 
     const observer = new MutationObserver(() => {
-      if ((localStorage.getItem(STORAGE_KEY) || "tr") === "en") {
+      if (isTranslating) return;
+      if ((localStorage.getItem(STORAGE_KEY) || "tr") !== "en") return;
+
+      clearTimeout(observerTimer);
+      observerTimer = setTimeout(() => {
+        isTranslating = true;
+        observer.disconnect();
         applyLanguage("en");
-      }
+        observer.observe(document.body, { childList: true, subtree: true });
+        isTranslating = false;
+      }, 250);
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
