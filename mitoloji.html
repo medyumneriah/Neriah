@@ -626,10 +626,10 @@ Kurallar:
       const payload = {
         system_instruction: { parts: [{ text: systemPrompt }] },
         contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        generationConfig: { temperature: 0.9, maxOutputTokens: 350 }
+        generationConfig: { temperature: 0.9, topP: 0.95 }
       };
 
-            try {
+      try {
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -646,7 +646,6 @@ Kurallar:
         }
         return buildStoryAnalysis(fullName, zodiac, char, nameNum);
       }
-
     }
 
     async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
@@ -724,6 +723,24 @@ Kurallar:
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
     let currentCharacterName = "";
+    let currentCardData = null;
+
+    function loadCardTexts(data) {
+      const lang = getSiteLang();
+      const t = MYTH_I18N[lang];
+      const storyEl = document.getElementById("cStory");
+      const shadowEl = document.getElementById("cShadow");
+
+      storyEl.textContent = t.loadingStory;
+      generateStoryWithAI(data.fullName, data.birthDate, data.zodiac, data.char, data.nameNum).then(aiStory => {
+        if (getSiteLang() === lang) storyEl.textContent = aiStory;
+      });
+
+      shadowEl.textContent = t.loadingShadow;
+      generateShadowWithAI(data.fullName, data.birthDate, data.zodiac, data.char, data.nameNum).then(aiText => {
+        if (getSiteLang() === lang) shadowEl.textContent = aiText;
+      });
+    }
 
     function setBackPage(num) {
       const isSecond = num === 2;
@@ -780,20 +797,12 @@ Kurallar:
       const char = selectCharacterByBirthDate(birthDate, zodiac);
       const nameNum = getNameNumerology(fullName);
 
+      currentCardData = { fullName, birthDate, zodiac, char, nameNum };
       mythForm.style.display = "none";
+
       playMythReel(() => {
         currentCharacterName = char.name;
-        const storyEl = document.getElementById("cStory");
-        storyEl.textContent = MYTH_I18N[getSiteLang()].loadingStory;
-        generateStoryWithAI(fullName, birthDate, zodiac, char, nameNum).then(aiStory => {
-          storyEl.textContent = aiStory;
-        });
-
-        const shadowEl = document.getElementById("cShadow");
-        shadowEl.textContent = MYTH_I18N[getSiteLang()].loadingShadow;
-        generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum).then((aiText) => {
-          shadowEl.textContent = aiText;
-        });
+        loadCardTexts(currentCardData);
 
         const imgEl = document.getElementById("cImg");
         imgEl.alt = char.name;
@@ -836,6 +845,9 @@ Kurallar:
     function setSiteLang(lang) {
       localStorage.setItem('neriah_lang', lang);
       applyMythLang();
+      if (currentCardData && resultWrap.style.display === 'flex') {
+        loadCardTexts(currentCardData);
+      }
     }
 
     const MYTH_I18N = {
