@@ -37,8 +37,18 @@
       align-items: center;
       gap: 12px;
     }
-
-    /* Kart boyutu: telefonda butonlarla birlikte tam sığacak şekilde dengeli */
+    .missing-box {
+      display: none;
+      width: min(88vw, 350px);
+      padding: 20px 18px;
+      border-radius: 16px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      background: rgba(16, 10, 32, 0.85);
+      text-align: center;
+      font-size: 0.9rem;
+      line-height: 1.6;
+      color: var(--gold-soft);
+    }
     .result-wrap {
       display: none;
       flex-direction: column;
@@ -54,13 +64,12 @@
     }
     .myth-card-flip {
       position: relative;
-      width: min(82vw, 330px);
-      height: min(62vh, 470px);
+      width: min(84vw, 345px);
+      height: min(64vh, 490px);
       transform-style: preserve-3d;
       transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
     }
     .myth-card-flip.is-flipped { transform: rotateY(180deg); }
-
     .card-face {
       position: absolute;
       inset: 0;
@@ -112,16 +121,15 @@
     }
     .back-name {
       font-family: 'Cinzel', serif;
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       font-weight: 800;
       color: #fff6d1;
     }
     .back-zodiac {
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       margin-top: 2px;
     }
-
     .back-pages {
       position: relative;
       flex: 1 1 auto;
@@ -137,15 +145,21 @@
       from { opacity: 0; transform: translateY(5px); }
       to { opacity: 1; transform: translateY(0); }
     }
+    .shadow-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.14em;
+      color: #d4af37;
+      text-align: center;
+      margin-bottom: 8px;
+    }
     .back-story-text,
     .shadow-text {
-      font-size: 0.85rem;
-      line-height: 1.65;
+      font-size: 0.86rem;
+      line-height: 1.66;
       color: #f3effc;
       text-align: left;
     }
-
-    /* Eşit ve simetrik yön okları */
     .page-nav {
       display: flex;
       justify-content: space-between;
@@ -168,17 +182,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: transform 0.15s ease, border-color 0.2s ease;
     }
-    .arrow-btn:hover { border-color: #f3e5ab; }
-    .arrow-btn:active { transform: scale(0.95); }
     .arrow-btn.is-hidden { visibility: hidden; pointer-events: none; }
-
-    /* Şeffaf arka planlı, sarı yazılı kompakt butonlar */
     .actions {
       display: flex;
       gap: 10px;
-      width: min(82vw, 330px);
+      width: min(84vw, 345px);
     }
     .btn-mystic {
       flex: 1;
@@ -190,21 +199,16 @@
       color: #f3d673;
       font-weight: 700;
       font-size: 0.78rem;
-      letter-spacing: 0.02em;
       cursor: pointer;
       white-space: nowrap;
       text-shadow: 0 0 8px rgba(212, 175, 55, 0.45);
     }
-    .btn-mystic:active { transform: scale(0.97); }
-
     footer {
       margin-top: 4px;
       font-size: 0.72rem;
       color: rgba(183, 174, 209, 0.58);
       text-align: center;
     }
-
-    /* Arka planı tamamen şeffaf, yıldızların göründüğü nefes alan animasyon */
     #neriahMythReel {
       position: fixed;
       inset: 0;
@@ -216,8 +220,6 @@
       gap: 14px;
       padding: 20px;
       background: transparent !important;
-      backdrop-filter: none !important;
-      -webkit-backdrop-filter: none !important;
       opacity: 0;
       transition: opacity 0.4s ease;
     }
@@ -274,6 +276,10 @@
 </head>
 <body>
   <div class="container">
+    <div class="missing-box" id="missingBox">
+      Mitolojik karakterini hesaplayabilmemiz için lütfen önce profilinden Ad Soyad ve Doğum Tarihi bilgilerini tamamla.
+    </div>
+
     <div class="result-wrap" id="resultWrap">
       <div class="card-stage">
         <div class="myth-card-flip" id="mythCard">
@@ -295,6 +301,7 @@
                   <p class="back-story-text" id="cStory">—</p>
                 </div>
                 <div class="back-page" id="page2">
+                  <div class="shadow-title">GÖLGE YÜZÜ</div>
                   <p class="shadow-text" id="cShadow">—</p>
                 </div>
               </div>
@@ -317,7 +324,6 @@
     <footer>© 2026 NERİAH • Tüm hakları saklıdır.</footer>
   </div>
 
-  <!-- Şeffaf arka planlı animasyon -->
   <div id="neriahMythReel" aria-hidden="true">
     <div class="reel-ring">
       <div class="reel-card">
@@ -340,7 +346,7 @@
       { name: "Freyja", origin: "İskandinav", element: "Toprak", image: "./freya.jpg", story: "Freyja, İskandinav mitolojisinde gururun ve asaletin kraliçesi olarak anılır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Hermes", origin: "Yunan", element: "Hava", image: "./hermes.jpg", story: "Hermes, Yunan mitolojisinde hızın, sözün ve kıvrak zekânın ustası olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Afrodit", origin: "Yunan", element: "Hava", image: "./aphrodite.jpg", story: "Afrodit, Yunan mitolojisinde zahmetsiz çekimin ve estetiğin gücü olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
-      { name: "Odin", origin: "İskandinav", element: "Hava", image: "./odin.jpg", story: "Odin, İskandinav mitolojisinde kadim öngörünün ve bilginin gezgini olarak anılır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor." },
+      { name: "Odin", origin: "İskandinav", element: "Hava", image: "./odin.jpg", story: "Odin, İskandinav mitolojisinde kadim öngörünün ve bilginin gezgini olarak anılır; bulunduğu her ortamda perde arkasındaki gerçekleri herkesten önce fark eder. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Zihinsel derinliğin ve stratejik sabrın sayesinde karmaşık dönemlerden bile kendi çizgini bozmadan çıkıyorsun." },
       { name: "Poseidon", origin: "Yunan", element: "Su", image: "./poseidon.jpg", story: "Poseidon, Yunan mitolojisinde okyanusların derin ve sarsılmaz gücü olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Hades", origin: "Yunan", element: "Su", image: "./hades.jpg", story: "Hades, Yunan mitolojisinde derinliklerin ağırbaşlı hakimi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
       { name: "Nyx", origin: "Yunan", element: "Su", image: "./nyx.jpg", story: "Nyx, Yunan mitolojisinde gecenin kadim ve sükûnetli dengesi olarak anılır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor." },
@@ -376,24 +382,24 @@
     });
 
     const SHADOW_CORES = {
-      Loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi. Güldüğün anlarda bile içten içe çıkış kapısını kolluyorsun, çünkü güvenmek sana her zaman savunmasız kalmak gibi geldi.",
-      Zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun. Yüzleşmekten kaçtığın gerçek şu: Çevrendekileri koruduğunu sanırken aslında kendi kontrol alanını kaybetmekten çekiniyorsun.",
-      Odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu. Asıl korkun karanlıkta kalmak değil; ne yaparsan yap kontrol edemeyeceğin bir duygunun seni savunmasız bırakması.",
-      Medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman. En çok korktuğun şey yeniden güvenip aynı yerden kırılmak.",
-      Nyx: "Gece çöktüğünde kimsenin tam okuyamadığı yerde güvende hisseden o karanlık sığınak senin gerçek refleksin. Sessizliğini bir kalkan gibi kullanıyor, ama içten içe gerçekten tanınmamaktan korkuyorsun."
+      Loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi.",
+      Zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun.",
+      Odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu.",
+      Medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman.",
+      Nyx: "Sessizliğini bir kalkan gibi kullanıyor, ama içten içe gerçekten tanınmamaktan korkuyorsun."
     };
 
     const ELEMENT_SHADOW = {
-      Ateş: "Öfken yükseldiğinde karşındakini değil, aslında kendi içinde bastırdığın hayal kırıklığını yakıyorsun; yenilgiyi kabullenemediğin ilk saniye gerçek yüzünü ele veriyor.",
-      Toprak: "Dışarıdan ne kadar sakin görünürsen görün, düzenin sarsıldığında kimseye belli etmeden kilitleniyor ve bırakman gereken yükleri elinde tutarak kendini tüketiyorsun.",
-      Hava: "Her şeyi mantığa oturtarak duygusal yaralardan kaçıyorsun; oysa en ürpertici yanın, konuşmayı kestiğin ve birini zihninden tamamen sildiğin o buz gibi sessizlik.",
-      Su: "Başkalarının duygularını taşırken kendi kırgınlığını içine gömüyorsun; taştığında kimsenin beklemediği kadar keskin ve geri dönüşsüz bir mesafe koyuyorsun."
+      Ateş: "Öfken yükseldiğinde karşındakini değil, kendi içinde bastırdığın hayal kırıklığını yakıyorsun.",
+      Toprak: "Düzenin sarsıldığında kimseye belli etmeden kilitleniyor ve bırakman gereken yükleri elinde tutarak kendini tüketiyorsun.",
+      Hava: "Her şeyi mantığa oturtarak duygusal yaralardan kaçıyorsun; oysa en keskin yanın buz gibi sessizliğin.",
+      Su: "Başkalarının duygularını taşırken kendi kırgınlığını içine gömüyor, taştığında geri dönüşsüz bir mesafe koyuyorsun."
     };
 
     const MODALITY_SHADOW = {
-      Öncü: "Her şeyi başlatma ve yön verme arzun yüksek; ama kontrolün elinden çıktığı anlarda içten içe büyük bir huzursuzluk duyuyorsun.",
-      Sabit: "Alıştığın düzeni ve inandığın insanları korumakta çok dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni yıpratıyor.",
-      Değişken: "Her duruma uyum sağlayabilmen büyük bir güç olsa da, net bir sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
+      Öncü: "Her şeyi başlatma arzun yüksek; kontrolün elinden çıktığı anlarda içten içe huzursuzluk duyuyorsun.",
+      Sabit: "Alıştığın düzeni korumakta dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni yıpratıyor.",
+      Değişken: "Uyum yeteneğin güçlü; ancak net sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
     };
 
     const ZODIACS = [
@@ -441,33 +447,27 @@
       const year = Number((birthDate || "").split("-")[0]) || 1996;
       const saturnCycle = year % 29;
       const core = SHADOW_CORES[char.name] ||
-        `Masken düştüğünde ${char.name} arketipinin ardında sakladığın o çıplak refleks ortaya çıkıyor: ${char.origin} mitinin ağırlığı altında kimseye göstermediğin bir kırılganlık ve onaylanma açlığı taşıyorsun.`;
+        `Masken düştüğünde ${char.name} arketipinin ardında sakladığın kırılganlık ve onaylanma açlığı ortaya çıkıyor.`;
       const cycleNote = saturnCycle < 10
         ? "Doğum yılının taşıdığı erken eşik gerilimi, seni başkalarının beklentilerini kendi sınırlarının önüne koymaya itiyor."
         : "Doğum yılının taşıdığı geç olgunlaşan gerilim, kırıldığın anlarda bile dışarıya tek parça görünme zorunluluğunu besliyor.";
-
       return `${fullName}, aynaya baktığında gördüğün suret değil asıl mesele; yüzleşmekten en çok kaçtığın an, kimsenin seni kurtarmaya gelmeyeceğini fark ettiğin o ilk saniye. ${core} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]} ${cycleNote}`;
     }
 
-    /* Üye bilgisini otomatik olarak URL, localStorage veya sessionStorage üzerinden oku */
-        function readMemberProfile() {
+    function readMemberProfile() {
       const params = new URLSearchParams(window.location.search);
       const stores = [localStorage, sessionStorage];
-
       let name = params.get("name") || params.get("fullName") || params.get("adSoyad") || "";
       let birthDate = params.get("birthDate") || params.get("dob") || params.get("dogumTarihi") || "";
 
       for (const s of stores) {
         try {
-          // 1. Gerçek üye kaydı (index.html MEMBER_KEY)
           const memberRaw = s.getItem("neriah_member_v1");
           if (memberRaw) {
             const member = JSON.parse(memberRaw);
             if (!name) name = member.fullName || member.name || member.adSoyad || member.memberName || "";
             if (!birthDate) birthDate = member.birthDate || member.birthdate || member.dob || member.dogumTarihi || "";
           }
-
-          // 2. Doğum haritası kaydından doğum tarihi yedeği
           const natalRaw = s.getItem("neriah_natal_profile_v1");
           if (natalRaw) {
             const natal = JSON.parse(natalRaw);
@@ -490,73 +490,16 @@
       };
     }
 
-      const params = new URLSearchParams(window.location.search);
-      const stores = [localStorage, sessionStorage];
-
-      let name = params.get("name") || params.get("fullName") || params.get("adSoyad") || "";
-      let birthDate = params.get("birthDate") || params.get("dob") || params.get("dogumTarihi") || "";
-
-      for (const s of stores) {
-        try {
-          if (!name) {
-            name = s.getItem("neriah_user_name") || s.getItem("fullName") || s.getItem("adSoyad") || s.getItem("userName") || "";
-          }
-          if (!birthDate) {
-            birthDate = s.getItem("neriah_birth_date") || s.getItem("birthDate") || s.getItem("dogumTarihi") || s.getItem("dob") || "";
-          }
-          const rawObj = s.getItem("neriah_user") || s.getItem("user") || s.getItem("member") || s.getItem("uye");
-          if (rawObj && (!name || !birthDate)) {
-            const obj = JSON.parse(rawObj);
-            if (!name) name = obj.fullName || obj.name || obj.adSoyad || "";
-            if (!birthDate) birthDate = obj.birthDate || obj.dob || obj.dogumTarihi || "";
-          }
-        } catch {}
-      }
-
-      // GÜN/AY/YIL formatı gelirse YYYY-MM-DD'ye çevir
-      if (/^\d{2}[./-]\d{2}[./-]\d{4}$/.test(birthDate)) {
-        const [dd, mm, yyyy] = birthDate.split(/[./-]/);
-        birthDate = `${yyyy}-${mm}-${dd}`;
-      }
-
-      return {
-        fullName: formatTitleCaseTR(name.trim() || "Değerli Üyemiz"),
-        birthDate: /^\d{4}-\d{2}-\d{2}$/.test(birthDate) ? birthDate : "1996-06-17"
-      };
-    }
-
-    function setImgWithFallback(imgEl, char) {
-      if (resolvedImages[char.name]) {
-        imgEl.src = resolvedImages[char.name];
-        return;
-      }
-      const baseName = char.image.replace("./", "");
-      imgEl.onerror = () => {
-        if (!imgEl.dataset.triedFolder) {
-          imgEl.dataset.triedFolder = "1";
-          imgEl.src = `./gorseller/${baseName}`;
-        }
-      };
-      delete imgEl.dataset.triedFolder;
-      imgEl.src = char.image;
-    }
-
+    const missingBox = document.getElementById("missingBox");
     const resultWrap = document.getElementById("resultWrap");
     const mythCard = document.getElementById("mythCard");
     const flipBtn = document.getElementById("flipBtn");
     const reel = document.getElementById("neriahMythReel");
     const reelImg = document.getElementById("reelImg");
-          if (!fullName || !birthDate) {
-        alert("Mitolojik karakterini hesaplayabilmemiz için lütfen önce profilinden Ad Soyad ve Doğum Tarihi bilgilerini tamamla.");
-        return;
-      }
-
-
     const page1 = document.getElementById("page1");
     const page2 = document.getElementById("page2");
     const prevPageBtn = document.getElementById("prevPageBtn");
     const nextPageBtn = document.getElementById("nextPageBtn");
-
     let currentCharacterName = "";
 
     function setBackPage(num) {
@@ -578,14 +521,15 @@
 
     function playMythReel(onDone) {
       let idx = 0;
-      const stepMs = Math.max(145, Math.floor(4600 / CHARACTERS.length));
-      setImgWithFallback(reelImg, CHARACTERS[0]);
+      const stepMs = 155;
       reel.classList.remove("is-leaving");
       reel.classList.add("is-active");
+      reelImg.src = resolvedImages[CHARACTERS[0].name] || CHARACTERS[0].image;
 
       const interval = setInterval(() => {
         idx = (idx + 1) % CHARACTERS.length;
-        setImgWithFallback(reelImg, CHARACTERS[idx]);
+        const ch = CHARACTERS[idx];
+        reelImg.src = resolvedImages[ch.name] || ch.image;
       }, stepMs);
 
       setTimeout(() => {
@@ -600,6 +544,11 @@
 
     function startAutoExperience() {
       const { fullName, birthDate } = readMemberProfile();
+      if (!fullName || !birthDate) {
+        missingBox.style.display = "block";
+        return;
+      }
+
       const [, m, d] = birthDate.split("-").map(Number);
       const zodiac = getZodiac(m, d);
       const pool = CHARACTERS.filter(c => c.element === zodiac.element);
@@ -615,7 +564,7 @@
 
         const imgEl = document.getElementById("cImg");
         imgEl.alt = char.name;
-        setImgWithFallback(imgEl, char);
+        imgEl.src = resolvedImages[char.name] || char.image;
 
         setBackPage(1);
         resultWrap.style.display = "flex";
