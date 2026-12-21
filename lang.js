@@ -41,7 +41,7 @@
     document.head.appendChild(style);
   }
 
-  // Tam ve kesin sözlük (Önce uzun cümleler, sonra kısa parçalar)
+  // Tam ve kesin sözlük
   const dict = [
     // --- ÜST BAR & MENÜ ---
     ["Spiritüel Rehberlik Platformu", "Spiritual Guidance Platform"],
@@ -67,7 +67,7 @@
     ["Kredi Yükle", "Top Up Credits"],
     ["Çıkış Yap", "Log Out"],
 
-    // --- ANASAYFA KARŞILAMA (BÖLÜNMÜŞ PARAGRAF DAHİL) ---
+    // --- ANASAYFA KARŞILAMA ---
     ["HOŞ GELDİN,", "WELCOME,"],
     ["HOŞ GELDİN", "WELCOME"],
     [
@@ -149,7 +149,7 @@
       "Direct communication via WhatsApp for one-on-one, comprehensive private consultation requests."
     ],
 
-    // --- ALT BÖLÜM: GERÇEK EKİP (BÖLÜNMÜŞ PARAGRAF DAHİL) ---
+    // --- ALT BÖLÜM: GERÇEK EKİP ---
     ["Arka Planda Gerçek Bir Ekip", "A Real Team Behind the Scenes"],
     [
       "NERİAH olarak size sıradan, kopyala-yapıştır ya da otomatik kalıp cümleler sunmuyoruz. Her bir bakım talebiniz; arka planda",
@@ -195,7 +195,7 @@
       "section."
     ],
 
-    // --- YÜKLEME / ANALİZ EKRANLARI (TÜM SEKMELER) ---
+    // --- YÜKLEME / ANALİZ EKRANLARI ---
     ["NERİAH KAHVE FALINIZI YORUMLUYOR..", "NERİAH IS INTERPRETING YOUR COFFEE READING..."],
     ["NERİAH KAHVE FALINIZI YORUMLUYOR...", "NERİAH IS INTERPRETING YOUR COFFEE READING..."],
     ["Fincan ve tabak izleriniz niyetinizle birlikte inceleniyor...", "Your cup and saucer patterns are being analyzed with your intention..."],
@@ -432,49 +432,49 @@
     ["Paylaş", "Share"]
   ];
 
+  // Kuralları SADECE 1 KEZ derle (donmayı tamamen bitirir)
+  const sortedDict = [...dict].sort((a, b) => b[0].length - a[0].length);
+  const compiledRules = sortedDict.map(([tr, en]) => ({
+    trLower: tr.toLocaleLowerCase("tr-TR"),
+    regex: new RegExp(tr.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "gi"),
+    en
+  }));
+
   const exactSingleWords = new Map([
     ["yeni", "New"],
     ["sil", "Delete"]
   ]);
   const originalTexts = new WeakMap();
   const originalPlaceholders = new WeakMap();
-
-  function trLower(s) {
-    return s.toLocaleLowerCase("tr-TR");
-  }
-
-  function escapeRegExp(s) {
-    return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-  }
+  const translatedCache = new Map();
 
   function translateString(text) {
     if (!text || !text.trim()) return text;
-    let result = text;
+    if (translatedCache.has(text)) return translatedCache.get(text);
 
-    // Fazla boşlukları ve satır sonlarını tek boşluğa indirge (bölünen cümleler için)
-    const normalized = result.replace(/\s+/g, " ");
-
-    // Dinamik sayı ve cümle kalıpları
-    let out = normalized;
+    let out = text.replace(/\s+/g, " ");
     out = out.replace(/\b(\d+)\.(\d+)\s*(Kredi|Credits)\b/gi, "$1,$2 Credits");
     out = out.replace(/\b(\d+)\s*kredi\b/gi, "$1 Credits");
     out = out.replace(/kilitlidir\.\s*Kilidi açmak için\s*(\d[\d.,]*\s*Credits)\s*gerekiyor\./gi, "is locked. You need $1 to unlock it.");
     out = out.replace(/kilidini açmak için\s*(\d[\d.,]*\s*Credits)\s*düşülecektir\./gi, "will deduct $1 to unlock.");
 
     const trimmed = out.trim();
-    const lowerTrimmed = trLower(trimmed);
+    const lowerTrimmed = trimmed.toLocaleLowerCase("tr-TR");
     if (exactSingleWords.has(lowerTrimmed)) {
-      return out.replace(trimmed, exactSingleWords.get(lowerTrimmed));
+      const res = out.replace(trimmed, exactSingleWords.get(lowerTrimmed));
+      translatedCache.set(text, res);
+      return res;
     }
 
-    const sorted = [...dict].sort((a, b) => b[0].length - a[0].length);
-    for (const [tr, en] of sorted) {
-      if (trLower(out).includes(trLower(tr))) {
-        const re = new RegExp(escapeRegExp(tr), "gi");
-        out = out.replace(re, en);
+    const outLower = out.toLocaleLowerCase("tr-TR");
+    for (let i = 0; i < compiledRules.length; i++) {
+      const rule = compiledRules[i];
+      if (outLower.includes(rule.trLower)) {
+        out = out.replace(rule.regex, rule.en);
       }
     }
 
+    translatedCache.set(text, out);
     return out;
   }
 
@@ -482,9 +482,11 @@
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
     let node;
     while ((node = walker.nextNode())) {
-      const parentTag = node.parentNode && node.parentNode.tagName;
-      if (parentTag === "SCRIPT" || parentTag === "STYLE") continue;
-      if (node.parentNode && node.parentNode.closest(".neriah-lang-switch")) continue;
+      const parent = node.parentNode;
+      if (!parent) continue;
+      const tag = parent.tagName;
+      if (tag === "SCRIPT" || tag === "STYLE" || tag === "TEXTAREA") continue;
+      if (parent.closest && parent.closest(".neriah-lang-switch")) continue;
 
       if (!originalTexts.has(node)) {
         originalTexts.set(node, node.nodeValue);
@@ -499,23 +501,25 @@
       }
     }
 
-    document.querySelectorAll("input[placeholder], textarea[placeholder]").forEach((el) => {
+    const inputs = document.querySelectorAll("input[placeholder], textarea[placeholder]");
+    for (let i = 0; i < inputs.length; i++) {
+      const el = inputs[i];
       if (!originalPlaceholders.has(el)) {
         originalPlaceholders.set(el, el.getAttribute("placeholder"));
       }
       const orig = originalPlaceholders.get(el);
-      if (lang === "en") {
-        el.setAttribute("placeholder", translateString(orig));
-      } else {
-        el.setAttribute("placeholder", orig);
+      const next = lang === "en" ? translateString(orig) : orig;
+      if (el.getAttribute("placeholder") !== next) {
+        el.setAttribute("placeholder", next);
       }
-    });
+    }
 
     document.documentElement.lang = lang;
     localStorage.setItem(STORAGE_KEY, lang);
-    document.querySelectorAll(".neriah-lang-btn").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.lang === lang);
-    });
+    const btns = document.querySelectorAll(".neriah-lang-btn");
+    for (let i = 0; i < btns.length; i++) {
+      btns[i].classList.toggle("active", btns[i].dataset.lang === lang);
+    }
   }
 
   function createSwitcher() {
@@ -534,7 +538,7 @@
     document.body.appendChild(wrap);
   }
 
-    let isTranslating = false;
+  let isTranslating = false;
   let observerTimer = null;
 
   function init() {
@@ -546,7 +550,6 @@
     const observer = new MutationObserver(() => {
       if (isTranslating) return;
       if ((localStorage.getItem(STORAGE_KEY) || "tr") !== "en") return;
-
       clearTimeout(observerTimer);
       observerTimer = setTimeout(() => {
         isTranslating = true;
@@ -554,7 +557,7 @@
         applyLanguage("en");
         observer.observe(document.body, { childList: true, subtree: true });
         isTranslating = false;
-      }, 250);
+      }, 300);
     });
     observer.observe(document.body, { childList: true, subtree: true });
   }
@@ -564,7 +567,8 @@
   } else {
     init();
   }
-    // --- YAPAY ZEKA YORUMLARINI OTOMATİK İNGİLİZCE İSTEME (FETCH INTERCEPTOR) ---
+
+  // Yapay zeka yorumlarını otomatik İngilizce isteme
   const originalFetch = window.fetch;
   window.fetch = async function (...args) {
     const lang = localStorage.getItem(STORAGE_KEY) || "tr";
@@ -572,19 +576,13 @@
       try {
         const bodyObj = JSON.parse(args[1].body);
         const enInstruction = "\n\nIMPORTANT: Respond entirely in fluent, natural English. Do not use Turkish.";
-
-        // OpenAI / standart chat messages formatı
         if (Array.isArray(bodyObj.messages)) {
           bodyObj.messages.push({ role: "system", content: enInstruction });
           args[1].body = JSON.stringify(bodyObj);
-        }
-        // Gemini API contents formatı
-        else if (Array.isArray(bodyObj.contents)) {
+        } else if (Array.isArray(bodyObj.contents)) {
           bodyObj.contents.push({ role: "user", parts: [{ text: enInstruction }] });
           args[1].body = JSON.stringify(bodyObj);
-        }
-        // Özel backend prompt / text / question / intention formatları
-        else if (typeof bodyObj.prompt === "string") {
+        } else if (typeof bodyObj.prompt === "string") {
           bodyObj.prompt += enInstruction;
           args[1].body = JSON.stringify(bodyObj);
         } else if (typeof bodyObj.message === "string") {
@@ -595,11 +593,8 @@
           bodyObj.lang = "en";
           args[1].body = JSON.stringify(bodyObj);
         }
-      } catch (e) {
-        // JSON olmayan istekleri bozmadan geçir
-      }
+      } catch (e) {}
     }
     return originalFetch.apply(this, args);
   };
-
 })();
