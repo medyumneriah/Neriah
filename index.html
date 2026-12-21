@@ -10154,8 +10154,7 @@ neriahGokyuzuGetir();
 
 function openMythologyView() {
     document.querySelectorAll('.view-panel').forEach(p => {
-        p.hidden = true;
-        p.style.display = 'none';
+        p.classList.remove('active');
     });
     const el = document.getElementById('view-mythology');
     if (el) {
