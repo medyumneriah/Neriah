@@ -223,8 +223,10 @@
 
     // --- KREDİLER SEKMESİ ---
     ["Mevcut Bakiye:", "Current Balance:"],
-    ["1 Credits = 1 TL karşılığıdır ve PRIVATE READING erişimi için", "1 Credit = 1 TL, and PRIVATE READING access requires"],
-    ["1 Kredi = 1 TL karşılığıdır ve ÖZEL BAKIM erişimi için", "1 Credit = 1 TL, and PRIVATE READING access requires"],
+    ["karşılığıdır ve PRIVATE READING erişimi için", "equals 1 TL, and for PRIVATE READING access"],
+    ["karşılığıdır ve ÖZEL BAKIM erişimi için", "equals 1 TL, and for PRIVATE READING access"],
+    ["1 Credits = 1 TL karşılığıdır ve PRIVATE READING erişimi için", "1 Credit = 1 TL, and for PRIVATE READING access"],
+    ["1 Kredi = 1 TL karşılığıdır ve ÖZEL BAKIM erişimi için", "1 Credit = 1 TL, and for PRIVATE READING access"],
     ["gerekir.", "is required."],
     ["Kredi Seçimi (1 Credits = 1 TL)", "Select Credits (1 Credit = 1 TL)"],
     ["Kredi Seçimi (1 Kredi = 1 TL)", "Select Credits (1 Credit = 1 TL)"],
@@ -315,6 +317,10 @@
       "Doğum tarihi, doğum saati ve doğum yeri bilgilerini girerek haritandaki tüm yerleşimlerin detaylı yapay zeka analizini alabilirsin.",
       "Enter your birth date, time, and place to get a detailed AI analysis of all placements in your chart."
     ],
+    [
+      "Lütfen Doğum Tarihi, Doğum Saati ve Doğum Yeri (Ülke, İl, İlçe) alanlarını doldur.",
+      "Please fill in Birth Date, Birth Time, and Birth Place (Country, City, District)."
+    ],
 
     // --- STAR CHART SEKMESİ ---
     [
@@ -351,6 +357,14 @@
       "Bilgilerinizi girerek size özel uzun ve detaylı Yildizname (Star Chart) yorumunuzu oluşturabilirsiniz.",
       "Enter your details to generate your long and detailed personalized Star Chart reading."
     ],
+    [
+      "Lütfen Adı ve Soyadı, Mother's Name, Doğum Tarihi, Doğum Ülkesi and Doğum Şehri alanlarını doldurun.",
+      "Please fill in Full Name, Mother's Name, Birth Date, Birth Country, and Birth City."
+    ],
+    [
+      "Lütfen Adı ve Soyadı, Anne Adı, Doğum Tarihi, Doğum Ülkesi ve Doğum Şehri alanlarını doldurun.",
+      "Please fill in Full Name, Mother's Name, Birth Date, Birth Country, and Birth City."
+    ],
 
     // --- İLİŞKİ / SİNASTRİ SEKMESİ ---
     ["Relationship / Synastry Analizi", "Relationship / Synastry Analysis"],
@@ -381,6 +395,10 @@
       "Enter both people's details to generate your detailed synastry compatibility score, planetary aspects, and comprehensive relationship reading."
     ],
     [
+      "Lütfen her iki kişinin de Ad Soyad, Doğum Tarihi and Doğum Şehri bilgilerini doldurun.",
+      "Please fill in Full Name, Date of Birth, and Birth City for both people."
+    ],
+    [
       "Lütfen her iki kişinin de Ad Soyad, Doğum Tarihi ve Doğum Şehri bilgilerini doldurun.",
       "Please fill in Full Name, Date of Birth, and Birth City for both people."
     ],
@@ -395,10 +413,15 @@
     ["Focus Topic (İsteğe bağlı)", "Focus Topic (Optional)"],
     ["Odak Konusu (İsteğe bağlı)", "Focus Topic (Optional)"],
     ["Örn: Kariyer, aşk, kişisel gelişim...", "e.g., Career, love, personal growth..."],
+    ["Numerology Analysismi Oluştur", "Generate My Numerology Analysis"],
     ["Numerology Analizimi Oluştur", "Generate My Numerology Analysis"],
     [
       "Bilgilerinizi girerek sayıların hayatınızdaki rehberliğini keşfedebilirsiniz.",
       "Enter your details to discover the guidance of numbers in your life."
+    ],
+    [
+      "Lütfen Ad Soyad and Doğum Tarihi alanlarını doldurun.",
+      "Please fill in the Full Name and Date of Birth fields."
     ],
     [
       "Lütfen Ad Soyad ve Doğum Tarihi alanlarını doldurun.",
@@ -475,8 +498,7 @@
 
   const exactSingleWords = new Map([
     ["yeni", "New"],
-    ["sil", "Delete"],
-    ["ve", "and"]
+    ["sil", "Delete"]
   ]);
 
   const originalTexts = new WeakMap();
@@ -512,6 +534,23 @@
         out = out.replace(rule.regex, rule.en);
       }
     }
+
+    // Kalan tekil alan/bağlaç kalıntılarını temizle
+    out = out
+      .replace(/\bAdı ve Soyadı\b/g, "Full Name")
+      .replace(/\bAd Soyad\b/g, "Full Name")
+      .replace(/\bAnne Adı\b/g, "Mother's Name")
+      .replace(/\bDoğum Tarihi\b/g, "Date of Birth")
+      .replace(/\bDoğum Ülkesi\b/g, "Birth Country")
+      .replace(/\bDoğum Şehri\b/g, "Birth City")
+      .replace(/\bDoğum Yeri\b/g, "Birth Place")
+      .replace(/\bDoğum Saati\b/g, "Birth Time")
+      .replace(/\bYıldızname\b/gi, "Star Chart")
+      .replace(/\bYildizname\b/gi, "Star Chart")
+      .replace(/\bLütfen\s+([^\n]+?)\s+alanlarını doldurun\.?/g, "Please fill in $1.")
+      .replace(/\bLütfen\s+([^\n]+?)\s+alanlarını doldur\.?/g, "Please fill in $1.")
+      .replace(/(\w+),\s+and\s+(\w+)/g, "$1, $2")
+      .replace(/\band\b(?=\s+(?:Doğum|Mother's|Ad|Anne|Birth))/g, "and");
 
     translatedCache.set(text, out);
     return out;
