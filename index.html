@@ -5620,6 +5620,13 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
         const ACTIVE_TAB_KEY = 'neriah_active_tab_v1';
 
         function openTab(tabName) {
+            const mythView = document.getElementById('view-mythology');
+if (mythView && tabName !== 'mythology') {
+    mythView.style.display = 'none';
+    mythView.style.zIndex = '1';
+    mythView.style.pointerEvents = 'none';
+}
+
             if (tabName !== 'membership' && !isMemberRegistered()) return;
             safeStorageSet(ACTIVE_TAB_KEY, tabName);
             if (typeof stopDreamVoiceNarration === 'function') stopDreamVoiceNarration();
