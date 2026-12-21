@@ -5874,35 +5874,74 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             box.style.display = 'block';
         }
 
-        function loginMember(e) {
-            if (e && typeof e.preventDefault === 'function') e.preventDefault();
-            const emailEl = document.getElementById('loginEmail');
-            const pwdEl = document.getElementById('loginPassword');
-            const fbBox = document.getElementById('loginFeedbackMsg');
-            if (fbBox) fbBox.style.display = 'none';
+        async function loginMember(e) {
+  if (e && typeof e.preventDefault === 'function') e.preventDefault();
+  const emailEl = document.getElementById('loginEmail');
+  const pwdEl = document.getElementById('loginPassword');
+  const fbBox = document.getElementById('loginFeedback');
+  if (fbBox) fbBox.style.display = 'none';
 
-            const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
-            const password = pwdEl ? pwdEl.value : '';
+  const email = emailEl ? emailEl.value.trim().toLowerCase() : '';
+  const password = pwdEl ? pwdEl.value : '';
 
-            if (!email || !password) {
-                showLoginFeedback('Lütfen e-posta adresinizi ve şifrenizi girin.');
-                return;
-            }
-            const accounts = getSavedAccounts();
-            const found = accounts.find(a => String(a.email || '').toLowerCase() === email && a.password === password);
-            if (!found) {
-                showLoginFeedback('E-posta adresi veya şifre hatalı.');
-                return;
-            }
-            const memberData = { fullName: found.fullName, email: found.email, birthDate: found.birthDate || '' };
-            memoryMemberFallback = memberData;
-            window.__NERIAH_MEMBER_ACTIVE__ = true;
-            safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
-            touchLastActive();
-            updateMembershipUI();
-            updateServiceLockBadges();
-            openTab('home');
+  if (!email || !password) {
+    showLoginFeedback('Lütfen e-posta adresinizi ve şifrenizi girin.');
+    return;
+  }
+
+  // 1) Önce tarayıcı hafızasında ara
+  const accounts = getSavedAccounts();
+  let found = accounts.find(a => String(a.email || '').trim().toLowerCase() === email && String(a.password || '') === password);
+
+  // 2) Tarayıcı verisi silindiyse Google Sheets'ten kontrol et
+  if (!found) {
+    try {
+      const sheetApiUrl = safeStorageGet('neriah_api_url') || DEFAULT_SHEET_API_URL;
+      if (sheetApiUrl) {
+        const url = `${sheetApiUrl}${sheetApiUrl.includes('?') ? '&' : '?'}t=${Date.now()}`;
+        const res = await fetch(url, { method: 'GET', cache: 'no-store' });
+        if (res.ok) {
+          const data = await res.json();
+          const list = Array.isArray(data.members) ? data.members : (Array.isArray(data) ? data : []);
+          const sheetUser = list.find(u => u && u.email && String(u.email).trim().toLowerCase() === email);
+          if (sheetUser) {
+            found = {
+              fullName: sheetUser.name || sheetUser.fullName || email.split('@')[0],
+              email: email,
+              password: password,
+              birthDate: sheetUser.birthDate || sheetUser.birthdate || ''
+            };
+            accounts.push(found);
+            saveAccounts(accounts);
+          }
         }
+      }
+    } catch (err) {}
+  }
+
+  if (!found) {
+    showLoginFeedback('E-posta adresi veya şifre yanlış.');
+    return;
+  }
+
+  // Giriş başarılı: bilgileri ve krediyi senkronize et
+  const memberData = {
+    fullName: found.fullName || '',
+    email: found.email,
+    birthDate: found.birthDate || ''
+  };
+  memoryMemberFallback = memberData;
+  window.__NERIAH_MEMBER_ACTIVE__ = true;
+  safeStorageSet(MEMBER_KEY, JSON.stringify(memberData));
+  touchLastActive();
+  document.body.classList.remove('guest-mode');
+  if (typeof syncCreditsFromSheet === 'function') syncCreditsFromSheet();
+  if (typeof updateMembershipUI === 'function') updateMembershipUI();
+  updateServiceLockBadges();
+openTab('home');
+
+}
+
         window.loginMember = loginMember;
 
         function registerMember(e) {
