@@ -185,6 +185,7 @@
       .replace(/\bDoğum Saati\b/g, "Birth Time")
       .replace(/\bYıldızname\b/gi, "Star Chart")
       .replace(/\bYildizname\b/gi, "Star Chart")
+      .replace(/\bYıldız\b/gi, "Star")
       .replace(/\bLütfen\s+([^\n]+?)\s+alanlarını doldurun\.?/g, "Please fill in $1.")
       .replace(/\bLütfen\s+([^\n]+?)\s+alanlarını doldur\.?/g, "Please fill in $1.")
       .replace(/\band\s+(?=Doğum|Ad|Anne)/g, "and ");
