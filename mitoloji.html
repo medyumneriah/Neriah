@@ -753,12 +753,59 @@ Kurallar:
       } finally {
         btn.textContent = oldText;
       }
-    });
-  </script>
-</body>
-  <div style="position:fixed;top:14px;right:14px;z-index:9999;display:flex;gap:4px;background:rgba(18,11,36,0.88);border:1px solid rgba(212,175,55,0.5);border-radius:999px;padding:4px;backdrop-filter:blur(6px);">
+  });
+
+  function getSiteLang() {
+    return localStorage.getItem('neriah_lang') || 'tr';
+  }
+
+  function setSiteLang(lang) {
+    localStorage.setItem('neriah_lang', lang);
+    applyMythLang();
+  }
+
+  const MYTH_I18N = {
+    tr: {
+      loadingShadow: "Gölge yüzün okunuyor...",
+      shareBtn: "Kartımı Paylaş",
+      preparing: "Hazırlanıyor...",
+      flipBack: "Kartın Önüne Dön",
+      flipShadow: "Gölge Yüzünü Gör"
+    },
+    en: {
+      loadingShadow: "Reading your shadow self...",
+      shareBtn: "Share My Card",
+      preparing: "Preparing...",
+      flipBack: "Back to Front",
+      flipShadow: "Reveal Shadow Self"
+    }
+  };
+
+  function applyMythLang() {
+    const lang = getSiteLang();
+    const t = MYTH_I18N[lang];
+    const trBtn = document.getElementById('langTrBtn');
+    const enBtn = document.getElementById('langEnBtn');
+    if (trBtn && enBtn) {
+      trBtn.style.background = lang === 'tr' ? 'linear-gradient(135deg,#e5c158,#b88b2a)' : 'transparent';
+      trBtn.style.color = lang === 'tr' ? '#120b24' : '#f3e5ab';
+      enBtn.style.background = lang === 'en' ? 'linear-gradient(135deg,#e5c158,#b88b2a)' : 'transparent';
+      enBtn.style.color = lang === 'en' ? '#120b24' : '#f3e5ab';
+    }
+    const shareBtn = document.getElementById('shareBtn');
+    if (shareBtn && shareBtn.textContent !== MYTH_I18N.tr.preparing && shareBtn.textContent !== MYTH_I18N.en.preparing) {
+      shareBtn.textContent = t.shareBtn;
+    }
+    document.documentElement.lang = lang;
+  }
+
+  document.addEventListener('DOMContentLoaded', applyMythLang);
+</script>
+
+<div style="position:fixed;top:14px;right:14px;z-index:9999;display:flex;gap:4px;background:rgba(18,11,36,0.88);border:1px solid rgba(212,175,55,0.5);border-radius:999px;padding:4px;backdrop-filter:blur(6px);">
   <button type="button" id="langTrBtn" onclick="setSiteLang('tr')" style="border:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#e5c158,#b88b2a);color:#120b24;">TR</button>
   <button type="button" id="langEnBtn" onclick="setSiteLang('en')" style="border:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:#f3e5ab;">EN</button>
 </div>
 
+</body>
 </html>
