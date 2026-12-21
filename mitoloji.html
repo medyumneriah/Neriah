@@ -782,6 +782,10 @@ Kurallar:
 
   const MYTH_I18N = {
   tr: {
+    labelName: "Ad Soyad",
+    placeholderName: "Örn: Serhan Demirkan",
+    labelBirth: "Doğum Tarihi",
+    submitBtn: "KARTIMI GÖSTER",
     loadingShadow: "Gölge yüzün okunuyor...",
     loadingStory: "Mitolojik hikâyen yazılıyor...",
     shareBtn: "Kartımı Paylaş",
@@ -792,6 +796,10 @@ Kurallar:
     copyright: "© 2026 NERİAH • Tüm hakları saklıdır."
   },
   en: {
+    labelName: "Full Name",
+    placeholderName: "e.g. Serhan Demirkan",
+    labelBirth: "Date of Birth",
+    submitBtn: "REVEAL MY CARD",
     loadingShadow: "Reading your shadow self...",
     loadingStory: "Writing your mythological story...",
     shareBtn: "Share My Card",
@@ -801,6 +809,61 @@ Kurallar:
     shadowTitle: "SHADOW SELF",
     copyright: "© 2026 NERİAH • All rights reserved."
   }
+};
+
+function applyMythLang() {
+  const lang = getSiteLang();
+  const t = MYTH_I18N[lang];
+
+  const trBtn = document.getElementById('langTrBtn');
+  const enBtn = document.getElementById('langEnBtn');
+  if (trBtn && enBtn) {
+    trBtn.style.background = lang === 'tr' ? 'linear-gradient(135deg,#e5c158,#b88b2a)' : 'transparent';
+    trBtn.style.color = lang === 'tr' ? '#120b24' : '#f3e5ab';
+    enBtn.style.background = lang === 'en' ? 'linear-gradient(135deg,#e5c158,#b88b2a)' : 'transparent';
+    enBtn.style.color = lang === 'en' ? '#120b24' : '#f3e5ab';
+  }
+
+  // Form etiketleri ve placeholder
+  document.querySelectorAll('label').forEach(el => {
+    const txt = el.textContent.trim();
+    if (txt === 'Ad Soyad' || txt === 'Full Name') el.textContent = t.labelName;
+    if (txt === 'Doğum Tarihi' || txt === 'Date of Birth') el.textContent = t.labelBirth;
+  });
+
+  const nameInput = document.getElementById('fullName') || document.querySelector('input[type="text"]');
+  if (nameInput) nameInput.placeholder = t.placeholderName;
+
+  const submitBtn = document.querySelector('button[type="submit"]');
+  if (submitBtn) submitBtn.textContent = t.submitBtn;
+
+  // Paylaş ve çevir butonları
+  const shareBtn = document.getElementById('shareBtn');
+  if (shareBtn && shareBtn.textContent !== MYTH_I18N.tr.preparing && shareBtn.textContent !== MYTH_I18N.en.preparing) {
+    shareBtn.textContent = t.shareBtn;
+  }
+
+  const flipBtn = document.getElementById('flipBtn') || document.querySelector('[onclick*="flip"]');
+  const isFlipped = document.getElementById('mythCard')?.classList.contains('is-flipped');
+  if (flipBtn) {
+    flipBtn.textContent = isFlipped ? t.flipBack : t.flipFront;
+  }
+
+  // Başlıklar ve telif yazısı
+  document.querySelectorAll('h2, h3, .shadow-title, div, p, footer').forEach(el => {
+    if (el.children.length === 0) {
+      const txt = el.textContent.trim();
+      if (txt === 'GÖLGE YÜZÜ' || txt === 'SHADOW SELF') {
+        el.textContent = t.shadowTitle;
+      } else if (txt.includes('Tüm hakları saklıdır') || txt.includes('All rights reserved')) {
+        el.textContent = t.copyright;
+      }
+    }
+  });
+
+  document.documentElement.lang = lang;
+}
+
 };
 
 function applyMythLang() {
