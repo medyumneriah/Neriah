@@ -774,7 +774,12 @@ Kurallar:
       mythForm.style.display = "none";
       playMythReel(() => {
         currentCharacterName = char.name;
-        document.getElementById("cStory").textContent = buildStoryAnalysis(fullName, zodiac, char, nameNum);
+        const storyEl = document.getElementById("cStory");
+storyEl.textContent = MYTH_I18N[getSiteLang()].loadingStory;
+generateStoryWithAI(fullName, birthDate, zodiac, char, nameNum).then(aiStory => {
+  storyEl.textContent = aiStory;
+});
+
             const shadowEl = document.getElementById("cShadow");
     shadowEl.textContent = MYTH_I18N[getSiteLang()].loadingShadow;
     generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum).then((aiText) => {
