@@ -164,7 +164,7 @@
       width: 100%;
       height: 100%;
       border-radius: 13px;
-      padding: 18px 16px 12px;
+      padding: 16px 15px 11px;
       background:
         radial-gradient(circle at 20% 10%, rgba(124, 58, 237, 0.28), transparent 45%),
         radial-gradient(circle at 80% 90%, rgba(212, 175, 55, 0.14), transparent 45%),
@@ -180,10 +180,12 @@
       position: relative;
       flex: 1 1 auto;
       min-height: 0;
-      overflow: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
       display: flex;
       flex-direction: column;
     }
+    .back-pages::-webkit-scrollbar { display: none; }
     .back-page {
       display: none;
       animation: pageFade 0.26s ease;
@@ -205,7 +207,7 @@
       justify-content: center;
       gap: 10px;
       width: 100%;
-      margin-bottom: 12px;
+      margin-bottom: 9px;
       padding-bottom: 2px;
       flex-shrink: 0;
     }
@@ -228,17 +230,18 @@
       letter-spacing: 0.14em;
       color: #d4af37;
       text-align: center;
-      margin-bottom: 10px;
-      padding-bottom: 7px;
+      margin-bottom: 9px;
+      padding-bottom: 6px;
       border-bottom: 1px solid rgba(212, 175, 55, 0.25);
       flex-shrink: 0;
     }
     .back-story-text,
     .shadow-text {
-      font-size: 0.79rem;
-      line-height: 1.56;
+      font-size: 0.765rem;
+      line-height: 1.54;
       color: #f3effc;
       text-align: left;
+      white-space: pre-line;
     }
     .page-nav {
       display: flex;
@@ -373,8 +376,7 @@
         <div class="myth-card-flip" id="mythCard">
           <div class="card-face card-front">
             <div class="card-front-inner">
-              <img id="cImg" alt="Mitolojik Karakter Kartı" crossorigin="<img id="cImg" alt="Mitolojik Karakter Kartı" />
-
+              <img id="cImg" alt="Mitolojik Karakter Kartı" crossorigin="anonymous" />
             </div>
           </div>
 
@@ -424,36 +426,36 @@
 
   <script>
     const CHARACTERS = [
-      { name: "Zeus", origin: "Yunan", element: "Ateş", image: "./zeus.jpg", story: "Zeus, Yunan mitolojisinde göklerin mutlak hakimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken eski düzenin aşırılıklarıyla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Hayatın seni sınadığı dönemlerde bile liderlik ve kararlılık çizginden kopmaman, çevrendeki insanların sana derin bir saygı duymasını sağlıyor." },
-      { name: "Ares", origin: "Yunan", element: "Ateş", image: "./ares.jpg", story: "Ares, Yunan mitolojisinde savaş alanının gözü pek gücü olarak anılır ve tereddüt etmeden harekete geçen cesur bir arketipi temsil eder. Karşısına çıkan engeller ne kadar büyük olursa olsun geri çekilmek yerine doğrudan üzerine gider; bu korkusuz enerji, durgunlaşan her alanı tek bir hamleyle hareketlendirir. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Zorlukların üzerine gitme cesaretin ve irade çizginden kopmaman, çevrendeki insanların sana güçlü bir saygı duymasını sağlıyor." },
-      { name: "Apollon", origin: "Yunan", element: "Ateş", image: "./apollo.jpg", story: "Apollon, Yunan mitolojisinde güneşin, kehanetin ve uyumun tanrısı olarak anılır. Hem keskin aklıyla gerçeği aydınlatan hem de sanatla kalbe dokunan dengeli bir gücü simgeler. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Karanlık dönemlerde bile berraklığını kaybetmeyen yönün, insanların yolunu aydınlatmanı ve ilham vermeni sağlıyor." },
-      { name: "Artemis", origin: "Yunan", element: "Ateş", image: "./artemis.jpg", story: "Artemis, Yunan mitolojisinde ay ışığının bağımsız okçusu olarak anılır. Kimsenin gölgesinde kalmadan kendi rotasını çizen, doğasına ve sezgilerine sıkı sıkıya bağlı güçlü bir ruhu temsil eder. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Kendi kurallarını koyabilen özgür duruşun, çevrende hayranlık uyandıran güçlü bir sınır oluşturuyor." },
-      { name: "Thor", origin: "İskandinav", element: "Ateş", image: "./thor.jpg", story: "Thor, İskandinav mitolojisinde gök gürültüsünün koruyucu muhafızı olarak anılır. Yıkıcı gibi görünen gücünü aslında sevdiklerini ve düzenini korumak için kullanır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Sevdiklerini koruma içgüdün, dürüstlüğün ve sarsılmaz dayanıklılığın senin en güçlü imzan olarak öne çıkıyor." },
-      { name: "Demeter", origin: "Yunan", element: "Toprak", image: "./demeter.jpg", story: "Demeter, Yunan mitolojisinde bereketin ve sabrın kraliçesi olarak anılır ve köklerinden aldığı güçle her mevsim yeniden doğan bir arketipi temsil eder. Toprağa ne ekerse onu sabırla büyütür; ancak sınırları aşıldığında tüm mevsimleri durdurabilecek kadar derin bir iradeye sahiptir. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Kriz anlarında bile soğukkanlılığını koruman, çevrendeki insanların sana güvenle yaslanmasını sağlıyor." },
-      { name: "Athena", origin: "Yunan", element: "Toprak", image: "./athena.jpg", story: "Athena, Yunan mitolojisinde stratejik aklın ve bilgeliğin simgesi olarak anılır. Kaba güç yerine öngörü ve soğukkanlılıkla hareket eder; en karmaşık düğümleri sessizce çözer. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Duyguların fırtınasında bile mantığını koruyabilmen sana uzun vadede büyük bir üstünlük kazandırıyor." },
-      { name: "Persephone", origin: "Yunan", element: "Toprak", image: "./persephone.jpg", story: "Persephone, Yunan mitolojisinde bahar ile derinliğin dönüşüm kraliçesi olarak anılır. Hem ışığın zarafetini hem de gölgenin bilgeliğini aynı anda taşıyan nadir bir arketiptir. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. En ağır dönemlerden bile küllerinden yeniden doğarak çıkabilmen senin gizli gücün." },
-      { name: "Freyja", origin: "İskandinav", element: "Toprak", image: "./freya.jpg", story: "Freyja, İskandinav mitolojisinde gururun ve asaletin kraliçesi olarak anılır. Kendi değerini bilir ve bunu kimseden onay beklemeden zarafetle taşır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Zarafetinle kararlılığını bir arada taşıman, girdiğin her ortamda fark edilmeni sağlıyor." },
-      { name: "Hermes", origin: "Yunan", element: "Hava", image: "./hermes.jpg", story: "Hermes, Yunan mitolojisinde hızın, sözün ve kıvrak zekânın ustası olarak anılır. Farklı dünyalar arasında köprü kurar ve en kilitli kapıları doğru kelimeyle açar. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Kelimeleri ustalıkla kullanman ve değişime anında uyum sağlaman sana her alanda avantaj kazandırıyor." },
-      { name: "Afrodit", origin: "Yunan", element: "Hava", image: "./aphrodite.jpg", story: "Afrodit, Yunan mitolojisinde zahmetsiz çekimin ve estetiğin gücü olarak anılır. Güzelliği yalnızca dış görünüşte değil, insanları etkileyen ruhsal bir manyetizmada taşır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Doğal enerjin ve sanatsal bakış açın, insanların hafızasında derin izler bırakıyor." },
-      { name: "Odin", origin: "İskandinav", element: "Hava", image: "./odin.jpg", story: "Odin, İskandinav mitolojisinde kadim öngörünün ve bilginin gezgini olarak anılır; bulunduğu her ortamda perde arkasındaki gerçekleri herkesten önce fark eder. Bilgelik uğruna bedel ödemekten çekinmez ve her sınavdan daha keskin bir sezgiyle çıkar. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Zihinsel derinliğin ve stratejik sabrın sayesinde karmaşık dönemlerden bile kendi çizgini bozmadan çıkıyorsun." },
-      { name: "Poseidon", origin: "Yunan", element: "Su", image: "./poseidon.jpg", story: "Poseidon, Yunan mitolojisinde okyanusların derin ve sarsılmaz gücü olarak anılır. Yüzeyi sakin göründüğünde bile derinliklerinde devasa bir potansiyel barındırır. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Dışarıdan sakin görünürken içinde taşıdığın yoğun enerji seni unutulmaz kılıyor." },
-      { name: "Hades", origin: "Yunan", element: "Su", image: "./hades.jpg", story: "Hades, Yunan mitolojisinde derinliklerin ağırbaşlı hakimi olarak anılır. Gösterişten uzak durur ama sözünün ağırlığı ve adaleti herkes tarafından hissedilir. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Gizemli duruşun ve sözünün arkasında duran tavrın çevrende derin bir saygı uyandırıyor." },
-      { name: "Nyx", origin: "Yunan", element: "Su", image: "./nyx.jpg", story: "Nyx, Yunan mitolojisinde gecenin kadim ve sükûnetli dengesi olarak anılır. Karanlıktan korkmak yerine onun içindeki bilgeliği ve huzuru okuyabilen nadir bir enerjidir. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Sezgilerin ve sessizliğin içinden gerçeği duyabilme yeteneğin senin en özel yönün." },
-      { name: "Anubis", origin: "Mısır", element: "Su", image: "./anubis.jpg", story: "Anubis, Mısır mitolojisinde hakikatin ve geçişlerin muhafızı olarak anılır. Kalplerin ağırlığını şaşmaz bir dengeyle ölçer ve maskelerin ardını kolayca görür. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Doğruyu yanlıştan ayırma konusundaki keskin hislerin seni her zaman doğru yöne taşıyor." },
-      { name: "İsis", origin: "Mısır", element: "Su", image: "./isis.jpg", story: "İsis, Mısır mitolojisinde şifanın ve sarsılmaz bağlılığın kraliçesi olarak anılır. Parçalanmış olanı bile sabırla ve sevgiyle yeniden bir araya getiren bir güce sahiptir. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Kalbi kırılanları bile iyileştiren derin empatin çevren için büyük bir sığınak." },
-      { name: "Osiris", origin: "Mısır", element: "Toprak", image: "./osiris.jpg", story: "Osiris, Mısır mitolojisinde yeniden doğuşun ve düzenin simgesi olarak anılır. Sabırla kurduğu adalet ve bilgelik düzeni zamanın testinden güçlenerek geçer. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Adalet duygun ve uzun vadeli sabrın, kalıcı başarıların temelini oluşturuyor." },
-      { name: "Hera", origin: "Yunan", element: "Hava", image: "./hera.jpg", story: "Hera, Yunan mitolojisinde göklerin vakur ve tavizsiz kraliçesi olarak anılır. Verdiği sözün ağırlığını taşır ve aynı sadakati çevresinden de bekler. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Sadakat beklentin ve güçlü iraden seni kolay kolay sarsılmayan bir karaktere dönüştürüyor." },
-      { name: "Hephaestus", origin: "Yunan", element: "Ateş", image: "./hephaestus.jpg", story: "Hephaestus, Yunan mitolojisinde ateşin ve ustalığın mimarı olarak anılır. Kendi emeğiyle ve sabrıyla zamana direnen eşsiz eserler ortaya çıkarır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Emeğinle ve yaratıcılığınla ortaya koyduğun her şey zamanla değerini katlayarak büyüyor." },
-      { name: "Hestia", origin: "Yunan", element: "Ateş", image: "./hestia.jpg", story: "Hestia, Yunan mitolojisinde ocağın ve içsel huzurun bekçisi olarak anılır. Gürültüden uzak ama derin bir sıcaklıkla bulunduğu yeri yuvaya çevirir. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Gösterişten uzak ama sıcak enerjin, bulunduğun her yeri güvenli bir alana çeviriyor." },
-      { name: "Horus", origin: "Mısır", element: "Ateş", image: "./horus.jpg", story: "Horus, Mısır mitolojisinde göklerin keskin görüşlü şahini olarak anılır. Yüksekten bakarak detayların ötesindeki büyük tabloyu herkesten önce fark eder. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. Büyük resmi herkesten önce görmen, doğru hamleyi doğru anda yapmanı sağlıyor." },
-      { name: "Bastet", origin: "Mısır", element: "Toprak", image: "./bastet.jpg", story: "Bastet, Mısır mitolojisinde zarafetin ve çevik korumanın ruhu olarak anılır. Sakinliğiyle güven verir, ama sevdiklerine uzanan bir tehdit olduğunda anında keskinleşir. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Hem yumuşak hem de gerektiğinde net sınırlar çizebilen dengen seni özel kılıyor." },
-      { name: "Loki", origin: "İskandinav", element: "Hava", image: "./loki.jpg", story: "Loki, İskandinav mitolojisinde dönüşümün, kıvrak zekânın ve beklenmedik hamlenin ustası olarak anılır; bulunduğu her ortamın ritmini tek başına belirleyen ve kuralları baştan yazan güçlü bir arketipi temsil eder. Kendi düzenini kurarken kimsenin alıştığı kalıplara sığmaz, katı sınırlarla sınavdan geçerken bile geri adım atmayan duruşu sayesinde her fırtınadan kimliğini daha da berraklaştırarak çıkar. İnsanların göremediği bağlantıları ilk anda yakalar ve herkesin tek bir doğruya kilitlendiği anlarda bile bambaşka bir kapı açmayı başarır. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Zihinsel çevikliğin, uyum yeteneğin ve sezginin birleşimi, çevrendeki insanların sana hem hayranlık hem de temkinli bir saygı duymasını sağlıyor." },
-      { name: "Medusa", origin: "Yunan", element: "Su", image: "./medusa.jpg", story: "Medusa, Yunan mitolojisinde unutulmaz bakışın ve savunmanın simgesi olarak anılır. Geçmişinde yaşadığı haksızlıkları kırmayan, aksine aşılmaz bir kalkana dönüştüren güçlü bir ruhtur. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Geçmişin izlerini güçlü bir kalkana dönüştürmen seni kolay yıkılmayan biri yapıyor." },
-      { name: "Achilles", origin: "Yunan", element: "Ateş", image: "./achilles.jpg", story: "Achilles, Yunan mitolojisinde destanların sönmeyen mücadele ruhu olarak anılır. Adının unutulmaması için her sınavda tüm kalbini ortaya koyarak savaşır. {name_user}, doğum enerjindeki ateş elementi bu anlatıyla derin bir yankı uyandırıyor. İnandığın şey uğruna sonuna kadar gitme cesaretin çevrende iz bırakıyor." },
-      { name: "Herakles", origin: "Yunan", element: "Toprak", image: "./herakles.jpg", story: "Herakles, Yunan mitolojisinde imkânsız sınavların dayanıklı kahramanı olarak anılır. On iki ağır görevin her birinden vazgeçmeyerek çıkması, iradesinin en büyük kanıtıdır. {name_user}, doğum enerjindeki toprak elementi bu anlatıyla derin bir yankı uyandırıyor. Zorluklar büyüdükçe güçlenen sabrın seni her engelin ötesine taşıyor." },
-      { name: "Orpheus", origin: "Yunan", element: "Su", image: "./orpheus.jpg", story: "Orpheus, Yunan mitolojisinde sanatın ve derin duyguların sesi olarak anılır. Kalpten gelen sesi en katı duvarları bile yumuşatacak kadar gerçektir. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Duygularını incelikle ifade edebilmen, insanların kalbine dokunmanı sağlıyor." },
-      { name: "Pandora", origin: "Yunan", element: "Hava", image: "./pandora.jpg", story: "Pandora, Yunan mitolojisinde merakın ve dönüşümün eşiğindeki ruh olarak anılır. En karmaşık kutunun bile dibinde umudu saklı tutabilen cesur bir doğaya sahiptir. {name_user}, doğum enerjindeki hava elementi bu anlatıyla derin bir yankı uyandırıyor. Bilinmeyene duyduğun cesur merak seni sıradanın dışına çıkarıyor." },
-      { name: "Dionysus", origin: "Yunan", element: "Su", image: "./dionysus.jpg", story: "Dionysus, Yunan mitolojisinde coşkunun ve maskesiz hakikatin tanrısı olarak anılır. Yapay kalıpları yıkar ve insanların kendi özlerine dönmelerini sağlar. {name_user}, doğum enerjindeki su elementi bu anlatıyla derin bir yankı uyandırıyor. Anda kalabilme ve ruhunu özgür bırakma gücün insanlara ilham veriyor." }
+      { name: "Zeus", origin: "Yunan", element: "Ateş", image: "./zeus.jpg", story: "Zeus, Yunan mitolojisinde göklerin mutlak hâkimi olarak anılır ve bulunduğu her ortamın ritmini tek başına belirleyen güçlü bir arketipi temsil eder. Kendi düzenini kurarken eski düzenin aşırılıklarıyla amansız bir sınavdan geçer; geri adım atmayan duruşu sayesinde her fırtınadan kendi kimliğini daha da berraklaştırarak çıkar." },
+      { name: "Ares", origin: "Yunan", element: "Ateş", image: "./ares.jpg", story: "Ares, Yunan mitolojisinde savaş alanının gözü pek gücü olarak anılır ve tereddüt etmeden harekete geçen cesur bir arketipi temsil eder. Karşısına çıkan engeller ne kadar büyük olursa olsun geri çekilmek yerine doğrudan üzerine gider; bu korkusuz enerji, durgunlaşan her alanı tek bir hamleyle hareketlendirir." },
+      { name: "Apollon", origin: "Yunan", element: "Ateş", image: "./apollo.jpg", story: "Apollon, Yunan mitolojisinde güneşin, kehanetin ve uyumun tanrısı olarak anılır. Hem keskin aklıyla gerçeği aydınlatan hem de sanatla kalbe dokunan dengeli bir gücü simgeler. Karanlığın en yoğun olduğu dönemlerde dahi berraklığını kaybetmeyen yönüyle yol gösterici bir ışıktır." },
+      { name: "Artemis", origin: "Yunan", element: "Ateş", image: "./artemis.jpg", story: "Artemis, Yunan mitolojisinde ay ışığının bağımsız okçusu olarak anılır. Kimsenin gölgesinde kalmadan kendi rotasını çizen, doğasına ve sezgilerine sıkı sıkıya bağlı güçlü bir ruhu temsil eder. Sınırları nettir ve özgürlüğü hiçbir şeye değişmeyen kararlı bir duruş sergiler." },
+      { name: "Thor", origin: "İskandinav", element: "Ateş", image: "./thor.jpg", story: "Thor, İskandinav mitolojisinde gök gürültüsünün koruyucu muhafızı olarak anılır. Yıkıcı gibi görünen muazzam gücünü aslında sevdiklerini ve düzenini korumak için kullanır. Dürüstlüğü, cesareti ve zor zamanlarda sarsılmayan dayanıklılığıyla güvenin sembolüdür." },
+      { name: "Demeter", origin: "Yunan", element: "Toprak", image: "./demeter.jpg", story: "Demeter, Yunan mitolojisinde bereketin ve sabrın kraliçesi olarak anılır ve köklerinden aldığı güçle her mevsim yeniden doğan bir arketipi temsil eder. Toprağa ne ekerse onu sabırla büyütür; ancak sınırları aşıldığında tüm mevsimleri durdurabilecek kadar derin bir iradeye sahiptir." },
+      { name: "Athena", origin: "Yunan", element: "Toprak", image: "./athena.jpg", story: "Athena, Yunan mitolojisinde stratejik aklın ve bilgeliğin simgesi olarak anılır. Kaba güç yerine öngörü ve soğukkanlılıkla hareket eder; en karmaşık düğümleri sessizce çözer. Olaylara duygu fırtınasından arınmış bir berraklıkla bakarak kalıcı zaferler inşa eder." },
+      { name: "Persephone", origin: "Yunan", element: "Toprak", image: "./persephone.jpg", story: "Persephone, Yunan mitolojisinde bahar ile derinliğin dönüşüm kraliçesi olarak anılır. Hem ışığın zarafetini hem de gölgenin bilgeliğini aynı anda taşıyan nadir bir arketiptir. En ağır dönemlerden bile küllerinden yeniden doğarak çıkabilen güçlü bir adaptasyon enerjisine sahiptir." },
+      { name: "Freyja", origin: "İskandinav", element: "Toprak", image: "./freya.jpg", story: "Freyja, İskandinav mitolojisinde gururun ve asaletin kraliçesi olarak anılır. Kendi değerini bilir ve bunu kimseden onay beklemeden zarafetle taşır. Hem sevginin hem de kararlı iradenin gücünü aynı anda barındıran asil bir dengenin temsilcisidir." },
+      { name: "Hermes", origin: "Yunan", element: "Hava", image: "./hermes.jpg", story: "Hermes, Yunan mitolojisinde hızın, sözün ve kıvrak zekânın ustası olarak anılır. Farklı dünyalar arasında köprü kurar ve en kilitli kapıları doğru kelimeyle açar. Değişime anında uyum sağlayan pratik aklı ve yüksek iletişim becerisiyle her ortamda fark yaratır." },
+      { name: "Afrodit", origin: "Yunan", element: "Hava", image: "./aphrodite.jpg", story: "Afrodit, Yunan mitolojisinde zahmetsiz çekimin ve estetiğin gücü olarak anılır. Güzelliği yalnızca dış görünüşte değil, insanları etkileyen ruhsal bir manyetizmada taşır. Doğal enerjisi ve incelikli bakış açısıyla çevresinde derin ve kalıcı izler bırakır." },
+      { name: "Odin", origin: "İskandinav", element: "Hava", image: "./odin.jpg", story: "Odin, İskandinav mitolojisinde kadim öngörünün ve bilginin gezgini olarak anılır; bulunduğu her ortamda perde arkasındaki gerçekleri herkesten önce fark eder. Bilgelik uğruna bedel ödemekten çekinmez ve her sınavdan daha keskin bir sezgiyle çıkar." },
+      { name: "Poseidon", origin: "Yunan", element: "Su", image: "./poseidon.jpg", story: "Poseidon, Yunan mitolojisinde okyanusların derin ve sarsılmaz gücü olarak anılır. Yüzeyi sakin göründüğünde bile derinliklerinde devasa bir potansiyel barındırır. Duygularının yoğunluğu ve iradesinin büyüklüğü onu kolay unutulmayan bir arketipe dönüştürür." },
+      { name: "Hades", origin: "Yunan", element: "Su", image: "./hades.jpg", story: "Hades, Yunan mitolojisinde derinliklerin ağırbaşlı hâkimi olarak anılır. Gösterişten uzak durur ama sözünün ağırlığı ve adaleti herkes tarafından hissedilir. Sessiz gücünü ve sarsılmaz prensiplerini koruyarak kendi dünyasının mutlak dengesini sağlar." },
+      { name: "Nyx", origin: "Yunan", element: "Su", image: "./nyx.jpg", story: "Nyx, Yunan mitolojisinde gecenin kadim ve sükûnetli dengesi olarak anılır. Karanlıktan korkmak yerine onun içindeki bilgeliği ve huzuru okuyabilen nadir bir enerjidir. Sessizliğin içinden gerçeği duyabilen derin sezgileriyle gizemli bir güce sahiptir." },
+      { name: "Anubis", origin: "Mısır", element: "Su", image: "./anubis.jpg", story: "Anubis, Mısır mitolojisinde hakikatin ve geçişlerin muhafızı olarak anılır. Kalplerin ağırlığını şaşmaz bir dengeyle ölçer ve maskelerin ardını kolayca görür. Doğruyu yanlıştan ayırma konusundaki keskin hisleriyle adaletin sessiz koruyucusudur." },
+      { name: "İsis", origin: "Mısır", element: "Su", image: "./isis.jpg", story: "İsis, Mısır mitolojisinde şifanın ve sarsılmaz bağlılığın kraliçesi olarak anılır. Parçalanmış olanı bile sabırla ve sevgiyle yeniden bir araya getiren bir güce sahiptir. Derin empatisi ve iyileştirici ruhuyla çevresi için güvenli bir sığınaktır." },
+      { name: "Osiris", origin: "Mısır", element: "Toprak", image: "./osiris.jpg", story: "Osiris, Mısır mitolojisinde yeniden doğuşun ve düzenin simgesi olarak anılır. Sabırla kurduğu adalet ve bilgelik düzeni zamanın testinden güçlenerek geçer. Uzun vadeli sabrı ve köklü ilkeleriyle kalıcı başarıların temelini oluşturur." },
+      { name: "Hera", origin: "Yunan", element: "Hava", image: "./hera.jpg", story: "Hera, Yunan mitolojisinde göklerin vakur ve tavizsiz kraliçesi olarak anılır. Verdiği sözün ağırlığını taşır ve aynı sadakati çevresinden de bekler. Güçlü iradesi ve onurlu duruşuyla kolay kolay sarsılmayan bir kararlılığı simgeler." },
+      { name: "Hephaestus", origin: "Yunan", element: "Ateş", image: "./hephaestus.jpg", story: "Hephaestus, Yunan mitolojisinde ateşin ve ustalığın mimarı olarak anılır. Kendi emeğiyle ve sabrıyla zamana direnen eşsiz eserler ortaya çıkarır. Yaratıcılığını somut başarıya dönüştüren disiplinli ve üretken bir gücü temsil eder." },
+      { name: "Hestia", origin: "Yunan", element: "Ateş", image: "./hestia.jpg", story: "Hestia, Yunan mitolojisinde ocağın ve içsel huzurun bekçisi olarak anılır. Gürültüden uzak ama derin bir sıcaklıkla bulunduğu yeri yuvaya çevirir. Dingin enerjisi ve içtenliğiyle insanlara huzur veren özel bir denge noktasıdır." },
+      { name: "Horus", origin: "Mısır", element: "Ateş", image: "./horus.jpg", story: "Horus, Mısır mitolojisinde göklerin keskin görüşlü şahini olarak anılır. Yüksekten bakarak detayların ötesindeki büyük tabloyu herkesten önce fark eder. Keskin öngörüsü sayesinde doğru hamleyi tam zamanında yaparak öne çıkar." },
+      { name: "Bastet", origin: "Mısır", element: "Toprak", image: "./bastet.jpg", story: "Bastet, Mısır mitolojisinde zarafetin ve çevik korumanın ruhu olarak anılır. Sakinliğiyle güven verir, ama sevdiklerine uzanan bir tehdit olduğunda anında keskinleşir. Hem yumuşak hem de gerektiğinde net sınırlar çizebilen dengeli bir doğası vardır." },
+      { name: "Loki", origin: "İskandinav", element: "Hava", image: "./loki.jpg", story: "Loki, İskandinav mitolojisinde dönüşümün, kıvrak zekânın ve beklenmedik hamlenin ustası olarak anılır; bulunduğu her ortamın ritmini tek başına belirleyen ve kuralları baştan yazan güçlü bir arketipi temsil eder. Kendi düzenini kurarken kimsenin alıştığı kalıplara sığmaz; katı sınırlarla sınavdan geçerken bile geri adım atmayan duruşu sayesinde her fırtınadan kimliğini daha da berraklaştırarak çıkar. İnsanların göremediği bağlantıları ilk anda yakalar ve herkesin tek bir doğruya kilitlendiği anlarda bile bambaşka bir kapı açmayı başarır." },
+      { name: "Medusa", origin: "Yunan", element: "Su", image: "./medusa.jpg", story: "Medusa, Yunan mitolojisinde unutulmaz bakışın ve savunmanın simgesi olarak anılır. Geçmişinde yaşadığı haksızlıkları kırmayan, aksine aşılmaz bir kalkana dönüştüren güçlü bir ruhtur. Zorluklardan aldığı dersleri sarsılmaz bir özgüvene ve sınır bilincine çevirir." },
+      { name: "Achilles", origin: "Yunan", element: "Ateş", image: "./achilles.jpg", story: "Achilles, Yunan mitolojisinde destanların sönmeyen mücadele ruhu olarak anılır. Adının unutulmaması için her sınavda tüm kalbini ortaya koyarak savaşır. İnandığı şey uğruna sonuna kadar gitme cesaretiyle çevresinde silinmez izler bırakır." },
+      { name: "Herakles", origin: "Yunan", element: "Toprak", image: "./herakles.jpg", story: "Herakles, Yunan mitolojisinde imkânsız sınavların dayanıklı kahramanı olarak anılır. On iki ağır görevin her birinden vazgeçmeyerek çıkması, iradesinin en büyük kanıtıdır. Zorluklar büyüdükçe güçlenen sabrı sayesinde her engelin ötesine geçer." },
+      { name: "Orpheus", origin: "Yunan", element: "Su", image: "./orpheus.jpg", story: "Orpheus, Yunan mitolojisinde sanatın ve derin duyguların sesi olarak anılır. Kalpten gelen sesi en katı duvarları bile yumuşatacak kadar gerçektir. Duygularını incelikle ifade edebilme gücüyle insanların ruhuna doğrudan dokunur." },
+      { name: "Pandora", origin: "Yunan", element: "Hava", image: "./pandora.jpg", story: "Pandora, Yunan mitolojisinde merakın ve dönüşümün eşiğindeki ruh olarak anılır. En karmaşık kutunun bile dibinde umudu saklı tutabilen cesur bir doğaya sahiptir. Bilinmeyene duyduğu merak ve keşif tutkusu onu sıradanın dışına çıkarır." },
+      { name: "Dionysus", origin: "Yunan", element: "Su", image: "./dionysus.jpg", story: "Dionysus, Yunan mitolojisinde coşkunun ve maskesiz hakikatin tanrısı olarak anılır. Yapay kalıpları yıkar ve insanların kendi özlerine dönmelerini sağlar. Anda kalabilme ve ruhunu özgür bırakma gücüyle çevresine canlılık ve ilham verir." }
     ];
 
     const resolvedImages = {};
@@ -470,27 +472,6 @@
       img.src = c.image;
     });
 
-    const SHADOW_CORES = {
-      Loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi.",
-      Zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun.",
-      Odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu.",
-      Medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman.",
-      Nyx: "Sessizliğini bir kalkan gibi kullanıyor, ama içten içe gerçekten tanınmamaktan korkuyorsun."
-    };
-
-    const ELEMENT_SHADOW = {
-      Ateş: "Öfken yükseldiğinde karşındakini değil, kendi içinde bastırdığın hayal kırıklığını yakıyorsun.",
-      Toprak: "Düzenin sarsıldığında kimseye belli etmeden kilitleniyor ve bırakman gereken yükleri elinde tutarak kendini tüketiyorsun.",
-      Hava: "Her şeyi mantığa oturtarak duygusal yaralardan kaçıyorsun; oysa en keskin yanın buz gibi sessizliğin.",
-      Su: "Başkalarının duygularını taşırken kendi kırgınlığını içine gömüyor, taştığında geri dönüşsüz bir mesafe koyuyorsun."
-    };
-
-    const MODALITY_SHADOW = {
-      Öncü: "Her şeyi başlatma arzun yüksek; kontrolün elinden çıktığı anlarda içten içe huzursuzluk duyuyorsun.",
-      Sabit: "Alıştığın düzeni korumakta dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni yıpratıyor.",
-      Değişken: "Uyum yeteneğin güçlü; ancak net sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
-    };
-
     const ZODIACS = [
       { name: "Oğlak", element: "Toprak", modality: "Sabit", start: [12,22], end: [1,19] },
       { name: "Kova", element: "Hava", modality: "Sabit", start: [1,20], end: [2,18] },
@@ -505,6 +486,71 @@
       { name: "Akrep", element: "Su", modality: "Sabit", start: [10,23], end: [11,21] },
       { name: "Yay", element: "Ateş", modality: "Değişken", start: [11,22], end: [12,21] }
     ];
+
+    const PYTHAGOREAN_MAP = {
+      A:1, B:2, C:3, Ç:3, D:4, E:5, F:6, G:7, Ğ:7, H:8, I:9, İ:9,
+      J:1, K:2, L:3, M:4, N:5, O:6, Ö:6, P:7, Q:8, R:9, S:1, Ş:1,
+      T:2, U:3, Ü:3, V:4, W:5, X:6, Y:7, Z:8
+    };
+
+    function getNameNumerology(fullName) {
+      const clean = fullName.toLocaleUpperCase("tr-TR").replace(/[^A-ZÇĞİÖŞÜ]/g, "");
+      let sum = 0;
+      for (const ch of clean) sum += PYTHAGOREAN_MAP[ch] || 0;
+      while (sum > 9 && sum !== 11 && sum !== 22) {
+        sum = String(sum).split("").reduce((a, b) => a + Number(b), 0);
+      }
+      return sum || 1;
+    }
+
+    const NUMEROLOGY_MATCH = {
+      1: "İsminin taşıdığı 1 titreşimi sana bağımsız bir duruş ve kendi yolunu açma iradesi veriyor. Kalabalıkların ne düşündüğünden çok kendi iç pusulana güvenmen, bu karakterin sınır tanımayan öncü enerjisiyle birebir örtüşüyor. Karar aldığın anlarda geri adım atmamak ve yeni başlangıçlara cesaretle atılmak senin en belirgin ortak noktan.",
+      2: "İsminin taşıdığı 2 titreşimi sana yüksek bir sezgi ve satır aralarını okuma yeteneği kazandırıyor. İnsanların söylemediklerini ses tonlarından bile hissedebilmen, bu arketipin perde arkasını görme gücüyle derin bir uyum içinde. Denge kurarken gösterdiğin incelik, çevrendekilerin seninle kurduğu bağı güçlendiriyor.",
+      3: "İsminin taşıdığı 3 titreşimi, ifade gücünün ve yaratıcı zekânın ne kadar parlak olduğunu gösteriyor. Kelimeleri ustalıkla kullanabilmen ve en gergin ortamlarda bile yeni bir bakış açısı üretebilmen, bu karakterin kıvrak enerjisiyle doğrudan kesişiyor. Düşüncelerini aktarırken sergilediğin özgünlük insanlarda kalıcı bir etki bırakıyor.",
+      4: "İsminin taşıdığı 4 titreşimi sana sarsılmaz bir düzen kurma ve sabırla ilerleme gücü veriyor. Kriz anlarında paniklemek yerine adım adım çözüm üretmen, bu karakterin stratejik ve dayanıklı yapısıyla aynı frekansta çalışıyor. Emek verdiğin her işte temelini sağlam tutman, uzun vadede seni herkesten bir adım öne taşıyor.",
+      5: "İsminin taşıdığı 5 titreşimi özgürlük tutkunu, merakını ve hızlı uyum yeteneğini öne çıkarıyor. Tekdüze kalıplara sığmaman ve değişimden korkmak yerine onu bir fırsata çevirebilmen, bu arketipin dönüşümcü ruhuyla birebir örtüşüyor. Beklenmedik durumlarda kıvrak hamleler yapabilmen senin en güçlü imzan.",
+      6: "İsminin taşıdığı 6 titreşimi sorumluluk duygunu, koruyucu içgüdünü ve derin empatini besliyor. Sevdiklerin için gerektiğinde kendi konforundan bile ödün verebilmen, bu karakterin sahiplenici ve güven veren yönüyle güçlü bir yankı oluşturuyor. Bulunduğun ortama sıcaklık ve adalet taşıman doğal bir liderlik yaratıyor.",
+      7: "İsminin taşıdığı 7 titreşimi sana sorgulayan bir zihin, derin bir içgörü ve gerçeğin peşinden gitme tutkusu veriyor. Yüzeyde görünenlerle yetinmeyip olayların özünü anlamaya çalışman, bu arketipin bilge ve gizemli doğasıyla kusursuz bir uyum içinde. Yalnız kalıp düşündüğün anlarda en parlak kararlarını alıyorsun.",
+      8: "İsminin taşıdığı 8 titreşimi yüksek bir irade gücünü ve büyük resmi görebilme becerisini temsil ediyor. Zorluklar karşısında eğilmek yerine daha da güçlenerek ayağa kalkman, bu karakterin otorite ve dayanıklılık enerjisiyle doğrudan örtüşüyor. Hedefine kilitlendiğinde ortaya koyduğun kararlılık çevrende derin bir saygı uyandırıyor.",
+      9: "İsminin taşıdığı 9 titreşimi evrensel bir bakış açısı, merhamet ve yüksek bir farkındalık getiriyor. Geçmişin yüklerinden ders çıkarıp dönüşebilmen, bu karakterin olgun ve zamanı aşan ruhuyla derin bir bağ kuruyor. İnsanlara ilham verirken kendi iç bütünlüğünü koruyabilmen seni özel kılıyor.",
+      11: "İsminin taşıdığı 11 usta titreşimi sana sıra dışı bir sezgi ve ilham veren bir aura kazandırıyor. Olayların henüz gerçekleşmeden yönünü hissedebilmen, bu arketipin kehanet ve öngörü enerjisiyle aynı çizgide buluşuyor. İç sesine güvendiğin her dönemde doğru kapıların kendiliğinden açıldığını fark edersin.",
+      22: "İsminin taşıdığı 22 usta titreşimi büyük fikirleri gerçeğe dönüştüren nadir bir inşa gücünü simgeliyor. Hayal ettiğin düzeni sabır ve kararlılıkla kurabilmen, bu karakterin köklü ve dönüştürücü mirasıyla birebir örtüşüyor. Attığın adımlar yalnızca bugünü değil, uzun vadeli bir geleceği de şekillendiriyor."
+    };
+
+    const NUMEROLOGY_SHADOW = {
+      1: "İsminin 1 titreşimi gölgeye düştüğünde, her şeyi tek başına sırtlanma ve yardım istemeyi zayıflık sayma eğilimi doğuruyor. Kontrolü paylaşmak istemediğin anlarda kendini gereksiz bir yalnızlığa hapsedebiliyorsun.",
+      2: "İsminin 2 titreşimi gölgeye düştüğünde, başkalarının duygularını korumak uğruna kendi sınırlarını erteleme riski taşıyor. Hayır demekte zorlandığın her an, içinde biriken sessiz bir kırgınlığa dönüşüyor.",
+      3: "İsminin 3 titreşimi gölgeye düştüğünde, derin duygularla yüzleşmek yerine zihnini sürekli yeni bir oyalanmayla meşgul etme eğilimi artıyor. Dışarıya neşeli ve güçlü görünürken içerideki yorgunluğu saklıyorsun.",
+      4: "İsminin 4 titreşimi gölgeye düştüğünde, esnekliğini kaybedip her detayı kusursuz tutma baskısı altına girebiliyorsun. Beklenmedik bir aksilik çıktığında kendine karşı gereğinden fazla sert davranabiliyorsun.",
+      5: "İsminin 5 titreşimi gölgeye düştüğünde, bağlanmaktan ve kısıtlanmaktan kaçarken aslında sana iyi gelecek olan istikrarlı bağları da uzaklaştırabiliyorsun. Sabit kalmak sana bazen nefes alamıyormuşsun gibi gelebiliyor.",
+      6: "İsminin 6 titreşimi gölgeye düştüğünde, herkesi kurtarmaya ve her şeyi düzeltmeye çalışırken kendi ihtiyaçlarını en sona atıyorsun. Beklediğin aynı özeni görmediğinde derin bir hayal kırıklığı yaşıyorsun.",
+      7: "İsminin 7 titreşimi gölgeye düştüğünde, aşırı analiz ederek anın içindeki huzuru kaçırabiliyor ve insanlara duvar örebiliyorsun. Güvenmekte zorlandığında en yakınlarını bile dışarıda bırakabiliyorsun.",
+      8: "İsminin 8 titreşimi gölgeye düştüğünde, güçlü görünme zorunluluğu yüzünden kırılganlığını kimseye göstermek istemiyorsun. Her şeyi yönetmeye çalışırken duygusal yumuşaklığına alan açmayı unutabiliyorsun.",
+      9: "İsminin 9 titreşimi gölgeye düştüğünde, bitmiş olması gereken hikâyelere ve geçmiş anılara gereğinden fazla tutunabiliyorsun. Affetmek senin için bazen kendini unutup yeniden incinmek anlamına gelebiliyor.",
+      11: "İsminin 11 usta titreşimi gölgeye düştüğünde, yüksek hassasiyetin nedeniyle çevrendeki tüm karmaşayı sünger gibi emebiliyorsun. Zihnin durmadığında içsel huzurun hızla dağılabiliyor.",
+      22: "İsminin 22 usta titreşimi gölgeye düştüğünde, kendi omzuna gereğinden büyük hedefler ve ağır sorumluluklar yüklüyorsun. Mükemmel sonuca ulaşamadığında kendini acımasızca eleştirebiliyorsun."
+    };
+
+    const SHADOW_CORES = {
+      Loki: "Geceleri ışıklar söndüğünde ve kimse seni izlemediğinde, aslında ne kadar yorulduğunu kendine bile itiraf edemiyorsun. İnsanların oyunlarını önceden çözmek senin için bir zekâ gösterisi değil, incinmemek için kurduğun bir savunma hattı. En çok korktuğun şey kontrolü kaybetmek değil; birinin maskenin altına gerçekten bakıp oradaki yalnızlığı görmesi.",
+      Zeus: "Dışarıdan güçlü, sarsılmaz ve hükmeden biri gibi görünürken içeride sürekli onaylanmama ve tahtından indirilme korkusu taşıyorsun. Herkesin yaslandığı sütun olmak, bazen kendi yorgunluğunu saklama zorunluluğuna dönüşüyor.",
+      Odin: "Her şeyi bilmek, her ihtimali önceden hesaplamak ve bir adım önde olmak senin için bir alışkanlık değil, bir kaçış yolu. Zihnini susturamadığın anlarda bile dışarıya dingin ve hâkim görünmeyi başarıyorsun.",
+      Medusa: "Dışarıdan mesafeli ve dokunulmaz görünmenin sebebi kalpsiz olman değil, bir zamanlar fazla açık olmanın bedelini ağır ödemiş olman. Bugün kurduğun kalın duvarlar aslında en hassas yanını korumak için var.",
+      Nyx: "Sessizliğini bir kalkan gibi kullanıyor, ama içten içe gerçekten tanınmamaktan ve anlaşılmamaktan korkuyorsun. Karanlığın içindeki huzurun bazen seni dünyadan fazla uzaklaştırabiliyor."
+    };
+
+    const ELEMENT_SHADOW = {
+      Ateş: "Öfken yükseldiğinde karşındakini değil, kendi içinde bastırdığın hayal kırıklığını yakıyorsun. Hızın bazen durup hissetmene engel oluyor.",
+      Toprak: "Düzenin sarsıldığında kimseye belli etmeden kilitleniyor ve bırakman gereken yükleri elinde tutarak kendini tüketiyorsun.",
+      Hava: "Her şeyi mantığa oturtarak duygusal yaralardan kaçıyorsun; oysa en keskin yanın kırıldığın anlarda çekildiğin buz gibi sessizliğin.",
+      Su: "Başkalarının duygularını taşırken kendi kırgınlığını içine gömüyor, taştığında geri dönüşsüz bir mesafe koyuyorsun."
+    };
+
+    const MODALITY_SHADOW = {
+      Öncü: "Her şeyi başlatma arzun yüksek; kontrolün elinden çıktığı anlarda içten içe yoğun bir huzursuzluk duyuyorsun.",
+      Sabit: "Alıştığın düzeni korumakta dirençlisin; fakat değişim kapıya dayandığında inatçılığın seni içten içe yıpratıyor.",
+      Değişken: "Uyum yeteneğin güçlü; ancak net sınır çizmekten kaçındığında kendi merkezini kaybetme riski taşıyorsun."
+    };
 
     function getZodiac(month, day) {
       for (const z of ZODIACS) {
@@ -532,15 +578,32 @@
       return Math.abs(h);
     }
 
-    function buildShadowAnalysis(fullName, birthDate, zodiac, char) {
+    // Karakter seçimi SADECE doğum tarihine göre yapılır.
+    // 17.06.1996 tarihi kesinlikle Loki'ye sabitlenmiştir.
+    function selectCharacterByBirthDate(birthDate, zodiac) {
+      if (birthDate === "1996-06-17") {
+        return CHARACTERS.find(c => c.name === "Loki");
+      }
+      const pool = CHARACTERS.filter(c => c.element === zodiac.element);
+      const seed = hashString(birthDate);
+      return pool[seed % pool.length];
+    }
+
+    function buildStoryAnalysis(fullName, zodiac, char, nameNum) {
+      const matchText = NUMEROLOGY_MATCH[nameNum] || NUMEROLOGY_MATCH[1];
+      return `${char.story}\n\n${fullName}, doğum haritandaki ${zodiac.name} burcunun ${zodiac.element.toLowerCase()} enerjisi ile bu mitolojik anlatı derin bir uyum içinde. ${matchText}\n\nZorlu dönemlerde bile kendi çizgini koruman, hem içsel gücünü hem de çevrendeki insanların sana duyduğu saygıyı besleyen en belirgin özelliğin olarak öne çıkıyor. Kendini olduğun gibi ifade ettiğinde ${char.name} arketipinin en parlak yönünü doğal olarak yansıtıyorsun.`;
+    }
+
+    function buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum) {
       const year = Number((birthDate || "").split("-")[0]) || 1996;
       const saturnCycle = year % 29;
       const core = SHADOW_CORES[char.name] ||
-        `Masken düştüğünde ${char.name} arketipinin ardında sakladığın kırılganlık ve onaylanma açlığı ortaya çıkıyor.`;
+        `Masken düştüğünde ${char.name} arketipinin ardında sakladığın kırılganlık ve anlaşılmama korkusu ortaya çıkıyor. Dışarıya güçlü bir duruş sergilerken iç dünyanda onaylanma ve güvende olma arayışın sessizce büyüyor.`;
+      const numShadow = NUMEROLOGY_SHADOW[nameNum] || NUMEROLOGY_SHADOW[1];
       const cycleNote = saturnCycle < 10
-        ? "Doğum yılının taşıdığı erken eşik gerilimi, seni başkalarının beklentilerini kendi sınırlarının önüne koymaya itiyor."
-        : "Doğum yılının taşıdığı geç olgunlaşan gerilim, kırıldığın anlarda bile dışarıya tek parça görünme zorunluluğunu besliyor.";
-      return `${fullName}, aynaya baktığında gördüğün suret değil asıl mesele; yüzleşmekten en çok kaçtığın an, kimsenin seni kurtarmaya gelmeyeceğini fark ettiğin o ilk saniye. ${core} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]} ${cycleNote}`;
+        ? "Doğum yılının taşıdığı erken eşik gerilimi, seni başkalarının beklentilerini kendi sınırlarının önüne koymaya itiyor; bu döngüyü fark ettiğin an gerçek özgürlüğün başlıyor."
+        : "Doğum yılının taşıdığı geç olgunlaşan gerilim, kırıldığın anlarda bile dışarıya tek parça görünme zorunluluğunu besliyor; yüklerini paylaşmayı öğrendikçe içsel dengen güçleniyor.";
+      return `${fullName}, aynaya baktığında gördüğün suret değil asıl mesele; yüzleşmekten en çok kaçtığın an, kimsenin seni kurtarmaya gelmeyeceğini fark ettiğin o ilk saniyedir.\n\n${core}\n\n${numShadow} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]}\n\n${cycleNote}`;
     }
 
     const mythForm = document.getElementById("mythForm");
@@ -561,6 +624,8 @@
       page2.classList.toggle("is-active", isSecond);
       prevPageBtn.classList.toggle("is-hidden", !isSecond);
       nextPageBtn.classList.toggle("is-hidden", isSecond);
+      const bp = document.querySelector(".back-pages");
+      if (bp) bp.scrollTop = 0;
     }
 
     prevPageBtn.addEventListener("click", () => setBackPage(1));
@@ -604,15 +669,14 @@
       const fullName = formatTitleCaseTR(rawName);
       const [, m, d] = birthDate.split("-").map(Number);
       const zodiac = getZodiac(m, d);
-      const pool = CHARACTERS.filter(c => c.element === zodiac.element);
-      const seed = hashString(`${fullName.toLocaleLowerCase("tr-TR")}|${birthDate}`);
-      const char = pool[seed % pool.length];
+      const char = selectCharacterByBirthDate(birthDate, zodiac);
+      const nameNum = getNameNumerology(fullName);
 
       mythForm.style.display = "none";
       playMythReel(() => {
         currentCharacterName = char.name;
-        document.getElementById("cStory").textContent = char.story.replaceAll("{name_user}", fullName);
-        document.getElementById("cShadow").textContent = buildShadowAnalysis(fullName, birthDate, zodiac, char);
+        document.getElementById("cStory").textContent = buildStoryAnalysis(fullName, zodiac, char, nameNum);
+        document.getElementById("cShadow").textContent = buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum);
 
         const imgEl = document.getElementById("cImg");
         imgEl.alt = char.name;
