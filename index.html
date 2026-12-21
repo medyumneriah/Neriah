@@ -10276,6 +10276,338 @@ function openMythologyView() {
             <button type="button" class="btn-dark-gold" style="margin-bottom:0;" onclick="closeArchiveShareModal()">Kapat</button>
         </div>
     </div>
+<!-- NERİAH TR / EN Tak-Çalıştır Dil Modülü -->
+<style>
+  .neriah-lang-switch {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    z-index: 99999;
+    display: inline-flex;
+    align-items: center;
+    background: rgba(20, 14, 38, 0.92);
+    border: 1px solid rgba(235, 198, 102, 0.65);
+    border-radius: 999px;
+    padding: 3px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+    font-family: inherit;
+  }
+  .neriah-lang-btn {
+    border: none;
+    background: transparent;
+    color: #e8e1f5;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .neriah-lang-btn.active {
+    background: linear-gradient(135deg, #f3d27a, #c99738);
+    color: #160f29;
+  }
+</style>
+
+<script>
+(function () {
+  const STORAGE_KEY = "neriah_lang";
+
+  // TR -> EN Tam Sözlük (Ekran görüntülerindeki tüm metinler)
+  const dict = [
+    // Üst Bar & Navigasyon
+    ["Spiritüel Rehberlik Platformu", "Spiritual Guidance Platform"],
+    ["Anasayfa", "Home"],
+    ["Kahve Falı", "Coffee Reading"],
+    ["El Falı", "Palm Reading"],
+    ["Tarot Destesi", "Tarot Deck"],
+    ["Doğum Haritası", "Birth Chart"],
+    ["Yıldızname", "Yildizname (Star Chart)"],
+    ["İlişki / Sinastri", "Relationship / Synastry"],
+    ["Numeroloji", "Numerology"],
+    ["Katina Falı", "Katina Reading"],
+    ["Sihirli Değnek", "Magic Wand"],
+    ["Rüya Tabiri", "Dream Interpretation"],
+    ["Bakım Arşivim", "My Readings"],
+    ["KREDİLER", "CREDITS"],
+    ["ÖZEL BAKIM", "PRIVATE READING"],
+
+    // Üye / Hamburger Menü Paneli
+    ["Üye Bilgileri", "Member Info"],
+    ["Kredi Bakiyesi", "Credit Balance"],
+    ["0 Kredi", "0 Credits"],
+    ["Profilim", "My Profile"],
+    ["Kredi Yükle", "Top Up Credits"],
+    ["Çıkış Yap", "Log Out"],
+
+    // Karşılama Kartı
+    ["HOŞ GELDİN,", "WELCOME,"],
+    [
+      "Astroloji, yıldızname, tarot, kahve falı, el falı, numeroloji ve rüya tabiri alanlarında size özel hazırlanan analizlerle yolculuğunuza ışık tutuyoruz.",
+      "We illuminate your journey with personalized analyses in astrology, yildizname, tarot, coffee reading, palm reading, numerology, and dream interpretation."
+    ],
+    [
+      "Tüm yorumlar arka planda",
+      "All readings are carefully prepared behind the scenes by a"
+    ],
+    ["gerçek bir ekip", "real team"],
+    [
+      "tarafından titizlikle ele alınır ve kişisel gizliliğiniz en üst düzeyde korunur.",
+      "and your personal privacy is protected at the highest level."
+    ],
+
+    // Hizmetler Başlığı & Açıklaması
+    ["VERDİĞİMİZ HİZMETLER", "OUR SERVICES"],
+    [
+      "Aşağıdaki kartlara dokunarak doğrudan ilgili bakım sekmesine geçebilirsiniz. Yeni üyelerimiz için",
+      "Tap any card below to go directly to that reading tab. For our new members,"
+    ],
+    [
+      "Kahve Falı ve Sihirli Değnek",
+      "Coffee Reading and Magic Wand"
+    ],
+    [
+      "ilk kullanımda ücretsizdir.",
+      "are free on first use."
+    ],
+
+    // Rozetler / Fiyat Etiketleri
+    ["İlk Hak Ücretsiz", "First Reading Free"],
+    ["500 Kredi", "500 Credits"],
+    ["2.000 Kredi", "2,000 Credits"],
+    ["Yeni", "New"],
+    ["Ücretsiz", "Free"],
+    ["Özel Hizmet", "Exclusive"],
+
+    // Hizmet Kartları (Başlıklar)
+    ["KAHVE FALI", "COFFEE READING"],
+    ["SİHİRLİ DEĞNEK", "MAGIC WAND"],
+    ["TAROT DESTESİ", "TAROT DECK"],
+    ["MİTOLOJİ", "MYTHOLOGY"],
+    ["EL FALI", "PALM READING"],
+    ["DOĞUM HARİTASI", "BIRTH CHART"],
+    ["YILDIZNAME", "YILDIZNAME"],
+    ["NUMEROLOJİ", "NUMEROLOGY"],
+    ["İLİŞKİ / SİNASTRİ", "RELATIONSHIP / SYNASTRY"],
+    ["KATİNA FALI", "KATINA READING"],
+    ["RÜYA TABİRİ", "DREAM INTERPRETATION"],
+
+    // Hizmet Kartları (Açıklamalar)
+    [
+      "4 farklı açıdan fincan ve tabak fotoğraflarınız niyetinizle birlikte incelenir.",
+      "Photos of your cup and saucer from 4 different angles are analyzed along with your intention."
+    ],
+    [
+      "Aklınızdaki soruyu sorun; doğrudan sorunuzun özüne inen detaylı bir yanıt ve tavsiye alın.",
+      "Ask the question on your mind and receive a detailed answer and guidance straight to the heart of your issue."
+    ],
+    [
+      "Büyük ve Küçük Arkana kartlarıyla pozisyon bazlı derinlikli tarot açılımı ve yorum.",
+      "In-depth, position-based tarot spread and interpretation using Major and Minor Arcana cards."
+    ],
+    [
+      "Burcuna göre hangi mitolojik karaktersin ?",
+      "Which mythological character are you based on your zodiac sign?"
+    ],
+    [
+      "Sağ ve sol elinizin avuç içi çizgileri karakter ve yaşam akışı odağında yorumlanır.",
+      "The palm lines of your right and left hands are interpreted with a focus on character and life flow."
+    ],
+    [
+      "Güneş, Yükselen (ASC) ve Tepe Noktası (MC) yerleşimleriyle kapsamlı harita analizi.",
+      "Comprehensive chart analysis covering your Sun, Rising (ASC), and Midheaven (MC) placements."
+    ],
+    [
+      "Klasik ilm-i nücum, büyük ebced, mizaç analizi ve 3 özel soru hakkıyla tam rapor.",
+      "Full report including classical Ilm al-Nujum, major abjad calculation, temperament analysis, and 3 custom questions."
+    ],
+    [
+      "Ad soyad ve doğum tarihinizle yaşam yolu, kader ve ruh arzusu sayılarınzın analizi.",
+      "Analysis of your life path, destiny, and soul urge numbers using your full name and birth date."
+    ],
+    [
+      "Ad soyad ve doğum tarihinizle yaşam yolu, kader ve ruh arzusu sayılarınızın analizi.",
+      "Analysis of your life path, destiny, and soul urge numbers using your full name and birth date."
+    ],
+    [
+      "İki kişinin doğum haritası, gezegen açıları, mizaç, ebced ve numeroloji uyumuyla kapsamlı ilişki analizi.",
+      "Comprehensive relationship analysis combining both birth charts, planetary aspects, temperament, abjad, and numerology compatibility."
+    ],
+    [
+      "Aşk, kalp bağları ve yakın gelecek için kadim Katina destesinde kart açılımı.",
+      "Card spread from the ancient Katina deck for love, emotional bonds, and the near future."
+    ],
+    [
+      "Aşk, kalp bağları ve yakın gelecek için kadim Katina destesinden kart açılımı.",
+      "Card spread from the ancient Katina deck for love, emotional bonds, and the near future."
+    ],
+    [
+      "Yazılı veya sesli olarak anlattığınız rüyaların yazılı ve sesli mistik tabiri.",
+      "Written and audio mystical interpretation of dreams you share by text or voice."
+    ],
+    [
+      "Birebir ve kapsamlı özel danışmanlık talepleriniz için WhatsApp üzerinden doğrudan iletişim.",
+      "Direct communication via WhatsApp for one-on-one, comprehensive private consultation requests."
+    ],
+
+    // Alt Bölüm: Arka Planda Gerçek Bir Ekip
+    ["ARKA PLANDA GERÇEK BİR EKİP", "A REAL TEAM BEHIND THE SCENES"],
+    [
+      "NERİAH olarak size sıradan, kopyala-yapıştır ya da otomatik kalıp cümleler sunmuyoruz. Her bir bakım talebiniz; arka planda",
+      "At NERİAH, we do not give you generic, copy-pasted, or automated templates. Every single reading request is prepared specifically for you behind the scenes by a real team working in"
+    ],
+    [
+      "astroloji, yıldızname, tarot, kahve falı ve enerji yorumculuğu",
+      "astrology, yildizname, tarot, coffee reading, and energy reading"
+    ],
+    [
+      "alanında çalışan",
+      "fields, reviewed by a"
+    ],
+    [
+      "tarafından incelenerek size özel olarak hazırlanır.",
+      "just for you."
+    ],
+    ["Kişiye Özel İnceleme", "Personalized Review"],
+    [
+      "Gönderdiğiniz fotoğraf, soru ve doğum bilgileriniz yalnızca sizin için okunur.",
+      "Your submitted photos, questions, and birth details are read exclusively for you."
+    ],
+    ["Uzman Bakış Açısı", "Expert Perspective"],
+    [
+      "Geleneksel kaynaklar ve modern yorumlama dili dengeli bir üslupla birleştirilir.",
+      "Traditional sources and modern interpretive language are blended in a balanced tone."
+    ],
+    ["Şeffaf ve Güvenilir Süreç", "Transparent & Reliable Process"],
+    [
+      "Tüm bakımlarınıza dilediğiniz zaman",
+      "You can access all your readings anytime from the"
+    ],
+    [
+      "sekmesinden ulaşabilirsiniz.",
+      "tab."
+    ],
+
+    // Alt Bölüm: Gizlilik
+    ["GİZLİLİĞİNİZ BİZİM İÇİN ÇOK ÖNEMLİ", "YOUR PRIVACY MATTERS TO US"],
+    [
+      "Kişisel verilerinizi, fotoğraflarınızı ve bizimle paylaştığınız özel konularınızı korumak en büyük önceliğimizdir.",
+      "Protecting your personal data, photos, and private matters shared with us is our highest priority."
+    ],
+    ["ÜÇÜNCÜ ŞAHISLARLA PAYLAŞILMAZ", "NEVER SHARED WITH THIRD PARTIES"],
+    [
+      "Adınız, iletişim bilgileriniz, fincan/el fotoğraflarınız ve sorduğunuz sorular hiçbir kişi veya kurumla kesinlikle paylaşılmaz.",
+      "Your name, contact details, cup/palm photos, and questions are strictly never shared with any person or organization."
+    ],
+    ["TAMAMEN SİZE ÖZEL ALAN", "COMPLETELY PRIVATE SPACE"],
+    [
+      "Girdiğiniz her bilgi yalnızca sizin bakımınız için işlenir; başka üyelerin kayıtları veya analizleriyle asla karıştırılmaz.",
+      "Every piece of information you enter is processed solely for your reading and is never mixed with other members' records or analyses."
+    ],
+    ["KONTROL HER ZAMAN SİZDE", "YOU ARE ALWAYS IN CONTROL"],
+    [
+      "Profil sayfanızdan veya",
+      "You can permanently delete your past records and account at any time from your profile page or the"
+    ],
+    [
+      "bölümünden geçmiş kayıtlarınızı ve hesabınızı istediğiniz an kalıcı olarak silebilirsiniz.",
+      "section."
+    ]
+  ];
+
+  // Orijinal Türkçe metinleri saklamak için WeakMap
+  const originalTexts = new WeakMap();
+
+  function translateText(text, lang) {
+    if (!text || !text.trim()) return text;
+    let result = text;
+
+    if (lang === "en") {
+      // "1500 Kredi" gibi dinamik kredi sayıları
+      result = result.replace(/\b(\d[\d.]*)\s+Kredi\b/g, "$1 Credits");
+      // Uzun ifadelerden kısaya doğru değiştir
+      const sorted = [...dict].sort((a, b) => b[0].length - a[0].length);
+      for (const [tr, en] of sorted) {
+        if (result.includes(tr)) {
+          result = result.split(tr).join(en);
+        }
+      }
+    }
+    return result;
+  }
+
+  function applyLanguage(lang) {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+    let node;
+    while ((node = walker.nextNode())) {
+      const parentTag = node.parentNode && node.parentNode.tagName;
+      if (parentTag === "SCRIPT" || parentTag === "STYLE") continue;
+      if (node.parentNode && node.parentNode.closest(".neriah-lang-switch")) continue;
+
+      if (!originalTexts.has(node)) {
+        originalTexts.set(node, node.nodeValue);
+      }
+
+      const original = originalTexts.get(node);
+      if (lang === "en") {
+        const translated = translateText(original, "en");
+        if (node.nodeValue !== translated) node.nodeValue = translated;
+      } else {
+        if (node.nodeValue !== original) node.nodeValue = original;
+      }
+    }
+
+    document.documentElement.lang = lang;
+    localStorage.setItem(STORAGE_KEY, lang);
+    updateButtons(lang);
+  }
+
+  function updateButtons(lang) {
+    document.querySelectorAll(".neriah-lang-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.lang === lang);
+    });
+  }
+
+  function createSwitcher() {
+    if (document.querySelector(".neriah-lang-switch")) return;
+    const wrap = document.createElement("div");
+    wrap.className = "neriah-lang-switch";
+    wrap.innerHTML = `
+      <button type="button" class="neriah-lang-btn" data-lang="tr">TR</button>
+      <button type="button" class="neriah-lang-btn" data-lang="en">EN</button>
+    `;
+    wrap.addEventListener("click", (e) => {
+      const btn = e.target.closest(".neriah-lang-btn");
+      if (!btn) return;
+      applyLanguage(btn.dataset.lang);
+    });
+    document.body.appendChild(wrap);
+  }
+
+  function init() {
+    createSwitcher();
+    const saved = localStorage.getItem(STORAGE_KEY) || "tr";
+    applyLanguage(saved);
+
+    // Dinamik açılan menü / sekme içeriklerini de anında çevir
+    const observer = new MutationObserver(() => {
+      const current = localStorage.getItem(STORAGE_KEY) || "tr";
+      if (current === "en") {
+        applyLanguage("en");
+      }
+    });
+    observer.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
 
 </body>
 </html>
