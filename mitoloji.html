@@ -593,6 +593,44 @@
       const matchText = NUMEROLOGY_MATCH[nameNum] || NUMEROLOGY_MATCH[1];
       return `${char.story}\n\n${fullName}, doğum haritandaki ${zodiac.name} burcunun ${zodiac.element.toLowerCase()} enerjisi ile bu mitolojik anlatı derin bir uyum içinde. ${matchText}\n\nZorlu dönemlerde bile kendi çizgini koruman, hem içsel gücünü hem de çevrendeki insanların sana duyduğu saygıyı besleyen en belirgin özelliğin olarak öne çıkıyor. Kendini olduğun gibi ifade ettiğinde ${char.name} arketipinin en parlak yönünü doğal olarak yansıtıyorsun.`;
     }
+const WORKER_URL = 'https://neriah-wand.dmrknsrhn777.workers.dev';
+
+async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
+  const systemPrompt = `Sen NERİAH platformunun derin ve edebi bir mitoloji/astroloji yorumcususun. Her kullanıcıya tamamen özgün, klişeden uzak, sarsıcı ama şefkatli bir GÖLGE YÜZÜ analizi yazarsın.`;
+
+  const userPrompt = `Aşağıdaki kişi için tamamen benzersiz bir "GÖLGE YÜZÜ" analizi yaz.
+- İsim: ${fullName}
+- Doğum Tarihi: ${birthDate}
+- Burç: ${zodiac.name} (${zodiac.element} elementi, ${zodiac.modality})
+- Mitolojik Arketip: ${char.name} (${char.origin})
+- İsim Numerolojisi Sayısı: ${nameNum}
+
+Kurallar:
+- Doğrudan "${fullName}" diye hitap ederek başla.
+- 3 kısa paragraf, toplam yaklaşık 90-120 kelime olsun (kartın içine tam sığsın, taşmasın).
+- Başlık, madde işareti, yıldız (*), tırnak veya emoji kullanma.`;
+
+  const payload = {
+    system_instruction: { parts: [{ text: systemPrompt }] },
+    contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+    generationConfig: { temperature: 0.95, topP: 0.95 }
+  };
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error('API hatası');
+    const data = await res.json();
+    const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.text || data?.reply;
+    if (text && text.trim().length > 30) return text.trim();
+    throw new Error('Boş yanıt');
+  } catch (err) {
+    return buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum);
+  }
+}
 
     function buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum) {
       const year = Number((birthDate || "").split("-")[0]) || 1996;
