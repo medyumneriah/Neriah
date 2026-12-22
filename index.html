@@ -7660,7 +7660,14 @@ const usrPrompt =
                 clearInterval(emTimer);
 
                 const cleanAi = String(rawAi || '').replace(/\*\*/g, '').trim();
-                const blocks = cleanAi.split(/#{1,6}\s*SORU\s*\d+\s*:?/i).map(s => s.trim()).filter(Boolean);
+                const startIdx = cleanAi.search(/#{1,6}\s*SORU\s*1\b/i);
+const trimmedAi = startIdx >= 0 ? cleanAi.slice(startIdx) : cleanAi;
+const blocks = trimmedAi
+  .split(/#{1,6}\s*SORU\s*\d+\s*:?\s*/i)
+  .map(s => s.trim())
+  .filter(Boolean)
+  .slice(0, questions.length);
+
 
                 try {
                     const qaItems = questions.map((qText, i) => ({ q: qText, a: blocks[i] || cleanAi }));
