@@ -596,9 +596,25 @@
 const WORKER_URL = 'https://neriah-wand.dmrknsrhn777.workers.dev';
 
 async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
-  const systemPrompt = `Sen NERİAH platformunun derin ve edebi bir mitoloji/astroloji yorumcususun. Her kullanıcıya tamamen özgün, klişeden uzak, sarsıcı ama şefkatli bir GÖLGE YÜZÜ analizi yazarsın.`;
+    const isEn = getSiteLang() === 'en';
 
-  const userPrompt = `Aşağıdaki kişi için tamamen benzersiz bir "GÖLGE YÜZÜ" analizi yaz.
+  const systemPrompt = isEn
+    ? `You are a profound, poetic mythology and astrology reader for the NERİAH platform. Write a completely original, incisive, yet compassionate SHADOW SELF reading in flawless, natural, literary English.`
+    : `Sen NERİAH platformunun derin ve edebi bir mitoloji/astroloji yorumcususun. Her kullanıcıya tamamen özgün, klişeden uzak, sarsıcı ama şefkatli bir GÖLGE YÜZÜ analizi yazarsın.`;
+
+  const userPrompt = isEn
+    ? `Write a completely unique "SHADOW SELF" analysis in fluent, literary English for:
+- Name: ${fullName}
+- Birth Date: ${birthDate}
+- Zodiac: ${zodiac.name} (${zodiac.element} element, ${zodiac.modality})
+- Mythological Archetype: ${char.name} (${char.origin})
+- Name Numerology Number: ${nameNum}
+
+Rules:
+- Open by addressing "${fullName}" directly.
+- Write exactly 3 short paragraphs, about 90-120 words total (must fit cleanly inside the card without overflowing).
+- No headings, no bullet points, no asterisks (*), no quotes, no emojis.`
+    : `Aşağıdaki kişi için tamamen benzersiz bir "GÖLGE YÜZÜ" analizi yaz.
 - İsim: ${fullName}
 - Doğum Tarihi: ${birthDate}
 - Burç: ${zodiac.name} (${zodiac.element} elementi, ${zodiac.modality})
@@ -715,7 +731,7 @@ Kurallar:
         currentCharacterName = char.name;
         document.getElementById("cStory").textContent = buildStoryAnalysis(fullName, zodiac, char, nameNum);
             const shadowEl = document.getElementById("cShadow");
-    shadowEl.textContent = "Gölge yüzün okunuyor...";
+    shadowEl.textContent = MYTH_I18N[getSiteLang()].loadingShadow;
     generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum).then((aiText) => {
       shadowEl.textContent = aiText;
     });
@@ -732,7 +748,7 @@ Kurallar:
     document.getElementById("shareBtn").addEventListener("click", async () => {
       const btn = document.getElementById("shareBtn");
       const oldText = btn.textContent;
-      btn.textContent = "Hazırlanıyor...";
+      btn.textContent = MYTH_I18N[getSiteLang()].preparing;
       const isFlipped = mythCard.classList.contains("is-flipped");
       const targetFace = mythCard.querySelector(isFlipped ? ".card-back" : ".card-front");
       try {
@@ -751,14 +767,88 @@ Kurallar:
       } catch {
         alert("Ekran görüntüsü alarak paylaşabilirsin.");
       } finally {
-        btn.textContent = oldText;
+        btn.textContent = MYTH_I18N[getSiteLang()].shareBtn;
       }
-    });
-  </script>
-</body>
-  <div style="position:fixed;top:14px;right:14px;z-index:9999;display:flex;gap:4px;background:rgba(18,11,36,0.88);border:1px solid rgba(212,175,55,0.5);border-radius:999px;padding:4px;backdrop-filter:blur(6px);">
+  });
+
+  function getSiteLang() {
+    return localStorage.getItem('neriah_lang') || 'tr';
+  }
+
+  function setSiteLang(lang) {
+    localStorage.setItem('neriah_lang', lang);
+    applyMythLang();
+  }
+
+  const MYTH_I18N = {
+  tr: {
+    loadingShadow: "Gölge yüzün okunuyor...",
+    loadingStory: "Mitolojik hikâyen yazılıyor...",
+    shareBtn: "Kartımı Paylaş",
+    preparing: "Hazırlanıyor...",
+    flipBack: "Kartın Önüne Dön",
+    flipFront: "Kartın Arkasına Bak",
+    shadowTitle: "GÖLGE YÜZÜ",
+    copyright: "© 2026 NERİAH • Tüm hakları saklıdır."
+  },
+  en: {
+    loadingShadow: "Reading your shadow self...",
+    loadingStory: "Writing your mythological story...",
+    shareBtn: "Share My Card",
+    preparing: "Preparing...",
+    flipBack: "Back to Front",
+    flipFront: "Flip Card",
+    shadowTitle: "SHADOW SELF",
+    copyright: "© 2026 NERİAH • All rights reserved."
+  }
+};
+
+function applyMythLang() {
+  const lang = getSiteLang();
+  const t = MYTH_I18N[lang];
+
+  const trBtn = document.getElementById('langTrBtn');
+  const enBtn = document.getElementById('langEnBtn');
+  if (trBtn && enBtn) {
+    trBtn.style.background = lang === 'tr' ? 'linear-gradient(135deg,#e5c158,#b88b2a)' : 'transparent';
+    trBtn.style.color = lang === 'tr' ? '#120b24' : '#f3e5ab';
+    enBtn.style.background = lang === 'en' ? 'linear-gradient(135deg,#e5c158,#b88b2a)' : 'transparent';
+    enBtn.style.color = lang === 'en' ? '#120b24' : '#f3e5ab';
+  }
+
+  const shareBtn = document.getElementById('shareBtn');
+  if (shareBtn && shareBtn.textContent !== MYTH_I18N.tr.preparing && shareBtn.textContent !== MYTH_I18N.en.preparing) {
+    shareBtn.textContent = t.shareBtn;
+  }
+
+  const flipBtn = document.getElementById('flipBtn') || document.querySelector('[onclick*="flip"]');
+  const isFlipped = document.getElementById('mythCard')?.classList.contains('is-flipped');
+  if (flipBtn) {
+    flipBtn.textContent = isFlipped ? t.flipBack : t.flipFront;
+  }
+
+  document.querySelectorAll('h2, h3, .shadow-title, div').forEach(el => {
+    if (el.children.length === 0) {
+      const txt = el.textContent.trim();
+      if (txt === 'GÖLGE YÜZÜ' || txt === 'SHADOW SELF') {
+        el.textContent = t.shadowTitle;
+      } else if (txt.includes('Tüm hakları saklıdır') || txt.includes('All rights reserved')) {
+        el.textContent = t.copyright;
+      }
+    }
+  });
+
+  document.documentElement.lang = lang;
+}
+
+
+  document.addEventListener('DOMContentLoaded', applyMythLang);
+</script>
+
+<div style="position:fixed;top:14px;right:14px;z-index:9999;display:flex;gap:4px;background:rgba(18,11,36,0.88);border:1px solid rgba(212,175,55,0.5);border-radius:999px;padding:4px;backdrop-filter:blur(6px);">
   <button type="button" id="langTrBtn" onclick="setSiteLang('tr')" style="border:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;background:linear-gradient(135deg,#e5c158,#b88b2a);color:#120b24;">TR</button>
   <button type="button" id="langEnBtn" onclick="setSiteLang('en')" style="border:none;border-radius:999px;padding:5px 11px;font-size:12px;font-weight:700;cursor:pointer;background:transparent;color:#f3e5ab;">EN</button>
 </div>
 
+</body>
 </html>
