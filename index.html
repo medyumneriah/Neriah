@@ -10078,13 +10078,65 @@ neriahGokyuzuGetir();
             `;
 
             try {
-                const sysPrompt =
-                    'Sen uzman bir numerologsun. Danışanın Yaşam Yolu, İfade (Kader), Ruh Arzusu ve Kişilik sayılarını dikkate alarak ' +
-                    'kişilik yapısı, aşk/ilişkiler, kariyer/para, güçlü yönler ve dikkat edilmesi gereken konular hakkında akıcı, samimi ve uzun paragraflar halinde Türkçe yorum yaz. Yıldız (**) veya madde işareti kullanma.';
-                const usrPrompt =
-                    `Danışan: ${fullName}, Doğum Tarihi: ${birthDate}. Odak: "${focus || 'Genel yaşam analizi'}". ` +
-                    `Sayılar -> Yaşam Yolu: ${lifePath}, İfade (Kader): ${exprNum}, Ruh Arzusu: ${soulNum}, Kişilik: ${persNum}. ` +
-                    `Bu sayılara göre 4 uzun paragraflık derinlemesine bir numeroloji yorumu yaz.`;
+                const _reduceNum = (n, keepMaster = true) => {
+  let s = Math.abs(parseInt(n, 10) || 0);
+  while (s > 9 && !(keepMaster && (s === 11 || s === 22))) {
+    s = String(s).split('').reduce((a, b) => a + Number(b), 0);
+  }
+  return s || 1;
+};
+const _bParts = String(birthDate || '').split(/[-./]/).map(Number);
+const _bYear = _bParts[0] > 1000 ? _bParts[0] : (_bParts[2] || 1996);
+const _bMonth = _bParts[1] || 1;
+const _bDay = _bParts[0] > 1000 ? (_bParts[2] || 1) : (_bParts[0] || 1);
+const _dayStr = `${_bDay}/${_reduceNum(_bDay)}`;
+const _soulNum = typeof calcSoulUrge === 'function' ? calcSoulUrge(fullName) : _reduceNum(_bDay);
+const _persNum = typeof calcPersonalityNum === 'function' ? calcPersonalityNum(fullName) : _reduceNum(_bMonth);
+const _exprNum = typeof calcNameNumerology === 'function' ? calcNameNumerology(fullName) : _reduceNum(_soulNum + _persNum);
+const _now = new Date();
+const _curYear = _now.getFullYear();
+const _curMonth = _now.getMonth() + 1;
+const _nextMonth = _curMonth === 12 ? 1 : _curMonth + 1;
+const _nextMonthYear = _curMonth === 12 ? _curYear + 1 : _curYear;
+const _monthsTR = ['Ocak', 'Şubat', 'Mart', 'Nisan', 'Mayıs', 'Haziran', 'Temmuz', 'Ağustos', 'Eylül', 'Ekim', 'Kasım', 'Aralık'];
+const _nextMonthName = `${_monthsTR[_nextMonth - 1]} ${_nextMonthYear}`;
+const _py = (y) => _reduceNum(_reduceNum(_bDay, false) + _reduceNum(_bMonth, false) + _reduceNum(y, false), false);
+const _pyNow = _py(_curYear);
+const _pyNext = _py(_curYear + 1);
+const _pyAfter = _py(_curYear + 2);
+const _pmNext = _reduceNum(_py(_nextMonthYear) + _nextMonth, false);
+const _karmicSet = [13, 14, 16, 19];
+const _karmicFound = [_bDay, _soulNum, _persNum, _exprNum].filter(v => _karmicSet.includes(v));
+const _karmicText = _karmicFound.length ? _karmicFound.map(v => `${v}/${_reduceNum(v, false)}`).join(', ') : 'Belirgin karmik borç sayısı yok';
+
+const sysPrompt =
+  'Sen üst düzey, keskin, gerçekçi ve analitik bir numerologsun. ' +
+  'Süslü, abartılı, mistik klişe ve pohpohlayıcı dil ("Sevgili", "haritan muazzam", "evren seninle" vb.) YASAKTIR. ' +
+  'Pisagor numerolojisi, karmik etkiler, davranışsal psikoloji ve zaman döngülerini tek bir akıcı ve somut analizde harmanla. ' +
+  'İlk ekranda görünen hiçbir sayıyı (Yaşam Yolu, Ruh Dürtüsü/Arzu, İfade, Kişilik, Doğum Günü) atlama; hepsini metin içinde doğrudan yorumla. ' +
+  'Her bölümü ayrı bir paragrafta ve doğrudan başlıkla yaz:\n' +
+  '1) Temel Yapı ve İçsel Çelişki (Yaşam Yolu, Ruh Dürtüsü/Arzu, İfade, Doğum Günü ve Kişilik sayısı; içerideki yapı ile dışarıdan algılanan imaj farkı)\n' +
+  '2) Özel Yaşantı ve İlişkiler (Bağlanma ve güven dinamikleri, ilişkilerde tekrar eden kalıplar, nasıl bir partnerle dengelenir)\n' +
+  '3) İş, Kariyer, Para ve Başarı Potansiyeli (En verimli iş alanları, somut başarı anahtarları, finansal sınırlar)\n' +
+  '4) Duygusal Yaralar, Travmalar ve İyileşme Yolu (Haritadaki hassas noktalar, bastırılan duygular ve kendini onarmak için somut adımlar)\n' +
+  '5) Enerji, Stres ve Günlük Sağlık Rutini (Tıbbi teşhis veya hastalık iddiası kurmadan; stresin uyku, zihinsel yorgunluk ve enerji dengesine etkisi ile iyi oluş önerileri)\n' +
+  '6) Nelere Dikkat Etmelisin ve Kimlerden Uzak Durmalısın? (Karmik tuzaklar, enerji sömüren insan tipleri ve yanında yükselmesini sağlayacak çevre)\n' +
+  '7) Gelecek Ay ve Önündeki Yıllık Süreç (Gelecek ayın kişisel ay teması, mevcut yılın kapanışı, gelecek yıl ve bir sonraki atılım yılı)\n' +
+  'Yıldız (*), markdown (#) veya emoji kullanma. Net, samimi, doğrudan hayatın içinden Türkçe kullan.';
+
+const usrPrompt =
+  `Danışan: ${fullName} | Doğum Tarihi: ${birthDate}\n` +
+  `Hesaplanan Sayılar:\n` +
+  `- Yaşam Yolu: ${lifePath}\n` +
+  `- Ruh Dürtüsü (Arzu Sayısı): ${_soulNum}\n` +
+  `- İfade Sayısı: ${_exprNum}\n` +
+  `- Kişilik Sayısı: ${_persNum}\n` +
+  `- Doğum Günü Sayısı: ${_dayStr}\n` +
+  `- Karmik Etkiler: ${_karmicText}\n` +
+  `- Gelecek Ay (${_nextMonthName}) Kişisel Ayı: ${_pmNext}\n` +
+  `- ${_curYear} Kişisel Yılı: ${_pyNow} | ${_curYear + 1} Kişisel Yılı: ${_pyNext} | ${_curYear + 2} Kişisel Yılı: ${_pyAfter}\n` +
+  `Tüm bu sayıları eksiksiz geçirerek, klişeden uzak, nokta atışı, somut ve tamamen danışana özel derin bir numeroloji analizi yaz.`;
+
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.85 });
                 const paras = normalizeReadingParagraphs(aiText);
 
