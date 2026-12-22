@@ -8752,7 +8752,9 @@ window.__yzQStep = function(delta) {
         function openReadingBook({ title, paragraphs, adviceTitle = '', adviceParagraphs = [], sourceTab = 'natal', themeLabels = [], extraYildiznameQuestionsPage = false, firstPageHeaderHtml = '' }) {
             const hasAdvice = Array.isArray(adviceParagraphs) && adviceParagraphs.length > 0;
             const mainTargetPages = hasAdvice ? 3 : 4;
-            const mainChunks = splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
+            const mainChunks = String(title || '').includes('PERİ')
+  ? [paragraphs]
+  : splitTextIntoBalancedChunks(paragraphs, mainTargetPages);
 
             const pages = mainChunks.map((paras, idx) => ({
                 label: themeLabels[idx] || `${idx + 1}. Bölüm`,
