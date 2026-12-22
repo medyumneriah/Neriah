@@ -8524,8 +8524,8 @@ window.__yzQStep = function(delta) {
   'Giriş selamı ("Sevgili", "Merhaba"), edebiyat, tekrar veya "tohumlar filizleniyor / rüzgar arkandan esiyor" gibi süslü laflar YASAKTIR. ' +
   'Arka planda verilen doğum haritası ve numeroloji verilerini isimlerini anmadan hissettirerek doğrudan kullanıcının sorusuna cevap ver. ' +
   'Yanıtını KESİNLİKLE sadece 2 çok kısa bölümde kur: ' +
-  '1) İlk olarak TEK BİR paragrafta (en fazla 4 net cümle, yaklaşık 70-90 kelime) sorunun doğrudan ve çarpıcı cevabını ver. ' +
-  '2) Ardından yeni satırda tam olarak "NERİAH PERİ\'NİN SANA TAVSİYESİ :" yaz ve altına TEK BİR kısa paragrafta (en fazla 2 cümle, yaklaşık 40-60 kelime) somut, uygulanabilir bir tavsiye yaz. ' +
+  '1) İlk olarak TEK BİR paragrafta (en en az 4 net cümle, yaklaşık 80-90 kelime) sorunun doğrudan ve çarpıcı cevabını ver. ' +
+  '2) Ardından yeni satırda tam olarak "NERİAH PERİ\'NİN SANA TAVSİYESİ :" yaz ve altına TEK BİR kısa paragrafta (en az 5 cümle, yaklaşık 90-100 kelime) somut, uygulanabilir bir tavsiye yaz. ' +
   'Yıldız (*), madde işareti, emoji veya tarih/ay adı kullanma.';
 
             const userPrompt =
@@ -8543,7 +8543,9 @@ window.__yzQStep = function(delta) {
                 const rawParts = String(rawAi || '').split(splitMarker);
 
                 let answerParas = normalizeReadingParagraphs(rawParts[0] || rawAi, { sanitizeWand: true });
+                if (answerParas.length > 1) answerParas = [answerParas.join(' ')];
                 let adviceParas = normalizeReadingParagraphs(rawParts[1] || '', { sanitizeWand: true });
+                if (adviceParas.length > 1) adviceParas = [adviceParas.join(' ')];
 
                 if (!answerParas.length && rawAi) answerParas = [sanitizeWandOutput(rawAi)];
                 if (!adviceParas.length) {
@@ -8561,7 +8563,8 @@ window.__yzQStep = function(delta) {
                     adviceTitle: "NERİAH PERİ'NİN SANA TAVSİYESİ :",
                     adviceParagraphs: adviceParas,
                     sourceTab: 'wand',
-                    themeLabels: ['İlk İşaret', 'Derin Bakış', 'Yakın Akış', 'Perinin Tavsiyesi']
+                    themeLabels: ['Perinin Cevabı', 'Perinin Tavsiyesi'],
+
                 });
             } catch (err) {
                 box.style.display = 'block';
