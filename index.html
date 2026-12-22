@@ -7686,7 +7686,9 @@ const blocks = trimmedAi
                 } catch (e) {}
 
                 if (statusArea) {
-                    blocks.map((b, i) => `
+                      if (blocks.length >= 1) {
+    statusArea.innerHTML = blocks.map((b, i) => `
+
   <div class="yz-q-answer-card" data-yz-q="${i}" style="${i === 0 ? '' : 'display:none;'}">
     <div class="yz-q-answer-title">✦ ${i + 1}. SORUNUZUN CEVABI</div>
     <div class="reading-paragraph" style="margin-bottom:0;">${escapeHtml(b)}</div>
