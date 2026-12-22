@@ -7686,13 +7686,28 @@ const blocks = trimmedAi
                 } catch (e) {}
 
                 if (statusArea) {
-                    if (blocks.length >= 1) {
-                        statusArea.innerHTML = blocks.map((b, i) => `
-                            <div class="yz-q-answer-card">
-                                <div class="yz-q-answer-title">✦ ${i + 1}. SORUNUZUN CEVABI</div>
-                                <div class="reading-paragraph" style="margin-bottom:0;">${escapeHtml(b)}</div>
-                            </div>
-                        `).join('');
+                    blocks.map((b, i) => `
+  <div class="yz-q-answer-card" data-yz-q="${i}" style="${i === 0 ? '' : 'display:none;'}">
+    <div class="yz-q-answer-title">✦ ${i + 1}. SORUNUZUN CEVABI</div>
+    <div class="reading-paragraph" style="margin-bottom:0;">${escapeHtml(b)}</div>
+  </div>
+`).join('') + (blocks.length > 1 ? `
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;">
+    <button type="button" onclick="window.__yzQStep(-1)" style="flex:1;padding:9px;border-radius:10px;border:1px solid rgba(212,175,55,0.45);background:rgba(16,10,32,0.55);color:#f3e5ab;font-weight:600;cursor:pointer;">‹ Önceki</button>
+    <span id="yzQPageInfo" style="font-size:0.82rem;color:#d4af37;font-weight:700;min-width:48px;text-align:center;">1 / ${blocks.length}</span>
+    <button type="button" onclick="window.__yzQStep(1)" style="flex:1;padding:9px;border-radius:10px;border:1px solid rgba(212,175,55,0.45);background:linear-gradient(135deg,#e5c158,#b88b2a);color:#120b24;font-weight:700;cursor:pointer;">Sonraki ›</button>
+  </div>
+` : '');
+window.__yzQIdx = 0;
+window.__yzQStep = function(delta) {
+  const cards = document.querySelectorAll('[data-yz-q]');
+  if (!cards.length) return;
+  window.__yzQIdx = Math.max(0, Math.min(cards.length - 1, window.__yzQIdx + delta));
+  cards.forEach((c, idx) => { c.style.display = idx === window.__yzQIdx ? '' : 'none'; });
+  const info = document.getElementById('yzQPageInfo');
+  if (info) info.textContent = `${window.__yzQIdx + 1} / ${cards.length}`;
+};
+
                     } else {
                         statusArea.innerHTML = `
                             <div class="yz-q-answer-card">
