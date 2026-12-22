@@ -6370,7 +6370,7 @@ openTab('home');
   '[[HEADING]] İKİ ELİN SIRRI VE İÇSEL ÇELİŞKİN\n\n[Doğuştan gelen yapı ile zamanla oluşan karakter arasındaki farkı, tepeleri ve yaşam çizgisi enerjisini anlatan 5 vurucu cümlelik paragraf]\n\n' +
   '[[HEADING]] KALP ÇİZGİSİ, GÜVEN VE GİZLİ İHTİYAÇ\n\n[Kalp çizgisi, Venüs/Ay tepesi ve bağ izlerinden yola çıkarak ilişkilerdeki gerçek refleksi ve kör noktayı söyleyen 5 vurucu cümlelik paragraf]\n\n' +
   '[[HEADING]] AKIL, KADER ÇİZGİSİ VE BÜYÜK EŞİK\n\n[Akıl, kader ve Güneş çizgisinden karar tarzı, para/üretim gücü ve önündeki en kritik eşiği anlatan 5 vurucu cümlelik paragraf]\n\n' +
-  'Ardından yeni satırda tam olarak "NERİAH\'IN SANA TAVSİYELERİ :" yaz, bir boş satır bırak ve eldeki somut işaretlere göre kişinin kendi kendini engellemesini kıracak 4-5 net, keskin, uygulanabilir cümlelik tek bir tavsiye paragrafı yaz.\n\n' +
+  'Ardından yeni satırda tam olarak "NERİAH\'IN SANA TAVSİYELERİ:" yaz, bir boş satır bırak ve eldeki somut işaretlere göre kişinin kendi kendini engellemesini kıracak 4-5 net, keskin, uygulanabilir cümlelik tek bir tavsiye paragrafı yaz.\n\n' +
   'Yıldız (*), madde işareti veya emoji kullanma. Türkçe yazım ve noktalama kurallarına kusursuz uy; hiçbir kelimenin veya ekin arasına fazladan boşluk koyma.';
 
                 const usrPrompt = `Danışan: ${memberName}. Yüklenen el fotoğrafı sayısı: ${activeSlots.length}. Avuç içi çizgileri ve genel enerjiye göre detaylı yorum ve tavsiyeler yaz.`;
@@ -6387,10 +6387,11 @@ openTab('home');
                 openReadingBook({
                     title: 'NERİAH EL FALINI YORUMLADI..',
                     paragraphs: mainParas,
-                    adviceTitle: "NERİAH'IN SANA TAVSİYELERİ :",
+                    adviceTitle: "NERİAH'IN SANA TAVSİYELERİ",
+
                     adviceParagraphs: advParas,
                     sourceTab: 'palm',
-                    themeLabels: ['Çizgilerin Dili', 'Karakter & İçsel Güç', 'Yaşam Akışı', "NERİAH'ın Tavsiyesi"]
+                    themeLabels: ['Çizgilerin Dili', 'Karakter & İçsel Güç', 'Yaşam Akışı', 'Sonuç & Yol Haritası']
                 });
             } catch (err) {
                 box.innerHTML = `<div class="info-callout" style="color:#fca5a5;"><strong>Bağlantı Hatası:</strong> ${escapeHtml(err.message)}</div>`;
