@@ -6591,9 +6591,16 @@ openTab('home');
                 const cardsSummary = selectedTarotCards
                     .map(item => `${item.pos.full}: ${item.cardData.name} (${item.cardData.meaning})`)
                     .join(' | ');
-                const sysPrompt =
-                    'Sen usta bir tarot yorumcususun. Açılan 8 tarot kartının her birini pozisyonuna göre tek tek, akıcı ve uzun paragraflar halinde Türkçe yorumla. Yıldız (**) kullanma.';
-                const usrPrompt = `Danışan: ${memberName}. Açılan 8 kart: ${cardsSummary}. Her kartı pozisyonuna göre derinlemesine yorumla.`;
+                const rawQuestion = (document.getElementById('tarotQuestionInput')?.value || '').trim();
+const topicSel = document.getElementById('tarotTopic');
+const topicText = topicSel ? topicSel.options[topicSel.selectedIndex].text : 'Genel Yaşam';
+
+const sysPrompt =
+  `Sen usta, derin ve sezgisel bir tarot yorumcususun. Açılan ${selectedTarotCards.length} kartın tamamını danışanın odak konusuna ve sorusuna göre yorumla. Danışan özel bir soru veya isim yazdıysa, tüm kartları ve final sonucunu doğrudan o soruya ve adı geçen kişiye bağla; alakasız genel geçer veya iş/kariyer cümleleri kurma. Her kartı ayrı paragrafta yaz ve her kart paragrafına şu formatla başla: "1. Kart • Kök Enerji: [Kart Adı] — ". Düz ve akıcı Türkçe kullan; yıldız (*), markdown veya emoji kullanma.`;
+
+const usrPrompt =
+  `Danışan: ${memberName}. Odak Konusu: ${topicText}. ${rawQuestion ? `Danışanın Sorusu / Niyeti: "${rawQuestion}".` : 'Danışan özel bir soru belirtmedi, odak konusuna göre yorumla.'} Açılan Kartlar: ${cardsSummary}. Her kartı doğrudan bu soruya bağlayarak yorumla ve son paragrafta soruya net bir sonuç ver.`;
+
 
                 const aiText = await callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.9 });
                 const paras = normalizeReadingParagraphs(aiText);
