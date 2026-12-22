@@ -5123,7 +5123,9 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
                 ],
                 generationConfig: {
                     temperature: extraConfig.temperature ?? 0.95,
-                    topP: extraConfig.topP ?? 0.95
+                    topP: extraConfig.topP ?? 0.95,
+                    maxOutputTokens: 4096
+
                 }
             };
 
