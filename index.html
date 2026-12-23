@@ -8155,11 +8155,37 @@ window.__yzQStep = function(delta) {
                 const planets2Str = chart2.planets.map(p => `${p.key}: ${p.degStr}`).join(', ');
                 const aspectsStr = metrics.aspects.slice(0, 12).map(a => `${a.p1} ${a.aspect} ${a.p2} (Orb ${a.orb}°)`).join('; ');
 
-                const person1Meta =
-  `${p1Name} | dogum: ${p1BirthDate || 'yok'} | saat: ${p1BirthTime || 'bilinmiyor'} | yer: ${p1BirthPlace || 'bilinmiyor'}`;
+                const _p1Name =
+  typeof p1Name !== 'undefined' ? p1Name :
+  (window.currentUser?.fullName || window.currentUser?.name || window.userProfile?.fullName || 'Üye');
+const _p1BirthDate =
+  typeof p1BirthDate !== 'undefined' ? p1BirthDate :
+  (window.currentUser?.birthDate || window.userProfile?.birthDate || 'yok');
+const _p1BirthTime =
+  typeof p1BirthTime !== 'undefined' ? p1BirthTime :
+  (window.currentUser?.birthTime || window.userProfile?.birthTime || 'bilinmiyor');
+const _p1BirthPlace =
+  typeof p1BirthPlace !== 'undefined' ? p1BirthPlace :
+  (window.currentUser?.birthCity || window.userProfile?.birthCity || 'bilinmiyor');
 
+const _p2Name =
+  typeof p2Name !== 'undefined' ? p2Name :
+  (document.querySelector('input[placeholder*="Mustafa"], input[name*="partner"], #partnerName')?.value || 'Partner');
+const _p2BirthDate =
+  typeof p2BirthDate !== 'undefined' ? p2BirthDate :
+  (document.querySelector('input[type="date"], input[name*="birthDate"], #partnerBirthDate')?.value || 'yok');
+const _p2BirthTime =
+  typeof p2BirthTime !== 'undefined' ? p2BirthTime :
+  (document.querySelector('input[type="time"], input[name*="birthTime"], #partnerBirthTime')?.value || 'bilinmiyor');
+const _p2BirthPlace =
+  typeof p2BirthPlace !== 'undefined' ? p2BirthPlace :
+  (document.querySelector('input[name*="city"], input[name*="City"], #partnerCity')?.value || 'bilinmiyor');
+
+const person1Meta =
+  `${_p1Name} | dogum: ${_p1BirthDate || 'yok'} | saat: ${_p1BirthTime || 'bilinmiyor'} | yer: ${_p1BirthPlace || 'bilinmiyor'}`;
 const person2Meta =
-  `${p2Name} | dogum: ${p2BirthDate || 'yok'} | saat: ${p2BirthTime || 'bilinmiyor'} | yer: ${p2BirthPlace || 'bilinmiyor'}`;
+  `${_p2Name} | dogum: ${_p2BirthDate || 'yok'} | saat: ${_p2BirthTime || 'bilinmiyor'} | yer: ${_p2BirthPlace || 'bilinmiyor'}`;
+const knowledgeRefStr = typeof knowledgeRefStr !== 'undefined' ? knowledgeRefStr : '';
 
 const sysPrompt =
   'Sen NERİAH ilişki ve sinastri analiz ustasısın. Amacın, iki kişinin ad-soyad yapısı, doğum tarihi, doğum saati (varsa), hesaplanmış harita/sinastri açıları ve arka plandan aktarılan referans notlarına dayanarak okuyan kişiye "bunu nasıl bu kadar birebir bildi?" dedirten, keskin ve tekrarsız bir analiz üretmektir. ' +
