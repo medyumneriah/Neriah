@@ -10797,6 +10797,155 @@ function openMythologyView() {
     });
   })();
 </script>
+<style>
+  #neriahDownloadBanner,
+  #neriahTopBanner { display: none !important; }
+
+  #neriahTopBannerV2 {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px;
+    background: linear-gradient(90deg, #1b0f3b, #120a2c);
+    border-bottom: 1.5px solid #fde047;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body.neriah-v2-banner-open {
+    padding-top: 64px;
+  }
+  #neriahTopBannerV2 .neriah-v2-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  #neriahTopBannerV2 .neriah-v2-logo {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(253, 224, 71, 0.55);
+  }
+  #neriahTopBannerV2 .neriah-v2-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+    min-width: 0;
+  }
+  #neriahTopBannerV2 .neriah-v2-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: #fff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #neriahTopBannerV2 .neriah-v2-sub {
+    font-size: 11px;
+    color: #cbd5e1;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #neriahTopBannerV2 .neriah-v2-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  #neriahTopBannerV2 .neriah-v2-btn {
+    background: #fde047;
+    color: #120a2c;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  #neriahTopBannerV2 .neriah-v2-close {
+    background: transparent;
+    border: none;
+    color: #cbd5e1;
+    font-size: 16px;
+    line-height: 1;
+    padding: 4px 6px;
+    cursor: pointer;
+  }
+</style>
+
+<div id="neriahTopBannerV2" role="region" aria-label="Uygulamayı İndir">
+  <div class="neriah-v2-left">
+    <img src="./logo.jpg" alt="NERİAH" class="neriah-v2-logo" />
+    <div class="neriah-v2-text">
+      <span class="neriah-v2-title">NERİAH - Spiritüel Rehberlik Platformu</span>
+      <span class="neriah-v2-sub">Hızlı ve kolay mobil erişim</span>
+    </div>
+  </div>
+  <div class="neriah-v2-right">
+    <a id="neriahTopBannerV2Btn" href="#install" class="neriah-v2-btn">Uygulamayı İndir</a>
+    <button id="neriahTopBannerV2Close" type="button" class="neriah-v2-close" aria-label="Kapat">✕</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const KEY = "neriah_top_banner_v2_closed";
+    const bar = document.getElementById("neriahTopBannerV2");
+    const btn = document.getElementById("neriahTopBannerV2Btn");
+    const closeBtn = document.getElementById("neriahTopBannerV2Close");
+    let promptEvt = null;
+
+    if (!bar) return;
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone || localStorage.getItem(KEY) === "1") {
+      bar.style.display = "none";
+      return;
+    }
+
+    document.body.classList.add("neriah-v2-banner-open");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      promptEvt = e;
+    });
+
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (promptEvt) {
+        promptEvt.prompt();
+        await promptEvt.userChoice;
+        promptEvt = null;
+        return;
+      }
+      const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+      alert(
+        isIOS
+          ? "Safari'de Paylaş simgesine basıp 'Ana Ekrana Ekle' de."
+          : "Tarayıcı menüsünden 'Ana ekrana ekle' veya 'Uygulamayı yükle' seçeneğine bas."
+      );
+    });
+
+    closeBtn.addEventListener("click", () => {
+      localStorage.setItem(KEY, "1");
+      bar.style.display = "none";
+      document.body.classList.remove("neriah-v2-banner-open");
+    });
+  })();
+</script>
 
 </body>
 </html>
