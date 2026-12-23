@@ -10730,6 +10730,73 @@ function openMythologyView() {
     });
   })();
 </script>
+<style>
+  #neriahDownloadBanner { display: none !important; }
+  #neriahTopBanner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #1b0f3b;
+    border-bottom: 2px solid #fde047;
+    color: #fff;
+    font-family: system-ui, sans-serif;
+  }
+  #neriahTopBanner a {
+    background: #fde047;
+    color: #120a2c;
+    font-weight: 800;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+  }
+  #neriahTopBanner button {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 16px;
+    padding: 4px 8px;
+  }
+</style>
+
+<div id="neriahTopBanner">
+  <span><strong>NERİAH</strong> · Uygulamayı İndir</span>
+  <div>
+    <a id="neriahTopInstallBtn" href="#install">Kur</a>
+    <button id="neriahTopCloseBtn" type="button">✕</button>
+  </div>
+</div>
+
+<script>
+  (function () {
+    const KEY = "neriah_top_banner_closed";
+    const bar = document.getElementById("neriahTopBanner");
+    const btn = document.getElementById("neriahTopInstallBtn");
+    const close = document.getElementById("neriahTopCloseBtn");
+    let promptEvt = null;
+
+    if (!bar) return;
+    if (localStorage.getItem(KEY) === "1") { bar.style.display = "none"; return; }
+
+    window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); promptEvt = e; });
+    btn.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (promptEvt) { promptEvt.prompt(); promptEvt = null; }
+      else { alert("Tarayıcı menüsünden 'Ana ekrana ekle' de."); }
+    });
+    close.addEventListener("click", () => {
+      localStorage.setItem(KEY, "1");
+      bar.style.display = "none";
+    });
+  })();
+</script>
 
 </body>
 </html>
