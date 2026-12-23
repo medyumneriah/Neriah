@@ -12,16 +12,16 @@
   "lang": "tr",
   "icons": [
     {
-      "src": "/Neriah/logo.png",
+      "src": "/Neriah/logo.jpg",
       "sizes": "192x192",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     },
     {
-      "src": "/Neriah/logo.png",
+      "src": "/Neriah/logo.jpg",
       "sizes": "512x512",
-      "type": "image/png",
-      "purpose": "any maskable"
+      "type": "image/jpeg",
+      "purpose": "any"
     }
   ]
 }
