@@ -10594,6 +10594,142 @@ function openMythologyView() {
     });
   })();
 </script>
+<style>#neriahDownloadBanner{display:none!important}</style>
+    <!-- NERİAH SABİT ÜST UYGULAMA İNDİR BARI -->
+<div id="neriahDownloadBanner" class="neriah-dl-banner" role="region" aria-label="Uygulamayı İndir">
+  <div class="neriah-dl-left">
+    <img src="./logo.jpg" alt="NERİAH" class="neriah-dl-icon" />
+    <div class="neriah-dl-text">
+      <strong>NERİAH Uygulama</strong>
+      <span>Ana ekrana kur · Hızlı açılış</span>
+    </div>
+  </div>
+  <div class="neriah-dl-actions">
+    <a id="neriahApkLink" href="#install" class="neriah-dl-btn">
+      Uygulamayı İndir
+    </a>
+    <button type="button" id="neriahCloseBanner" class="neriah-dl-close" aria-label="Kapat">✕</button>
+  </div>
+</div>
+
+<style>
+  .neriah-dl-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 14px;
+    background: linear-gradient(90deg, #24124d, #120a2c);
+    border-bottom: 2px solid #fde047;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    color: #fff;
+    font-family: system-ui, -apple-system, sans-serif;
+  }
+  body.neriah-has-banner {
+    padding-top: 68px;
+  }
+  .neriah-dl-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .neriah-dl-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    object-fit: cover;
+    flex-shrink: 0;
+    border: 1px solid rgba(253, 224, 71, 0.6);
+  }
+  .neriah-dl-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.25;
+    font-size: 13px;
+  }
+  .neriah-dl-text span {
+    font-size: 11px;
+    color: #e2e8f0;
+  }
+  .neriah-dl-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+  }
+  .neriah-dl-btn {
+    background: #fde047;
+    color: #120a2c;
+    font-weight: 800;
+    font-size: 12px;
+    text-decoration: none;
+    padding: 9px 13px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .neriah-dl-close {
+    background: rgba(255, 255, 255, 0.12);
+    border: none;
+    color: #fff;
+    border-radius: 999px;
+    font-size: 14px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 6px 9px;
+  }
+</style>
+
+<script>
+  (function () {
+    const STORAGE_KEY = "neriah_dl_dismissed_v1";
+    const banner = document.getElementById("neriahDownloadBanner");
+    const link = document.getElementById("neriahApkLink");
+    const closeBtn = document.getElementById("neriahCloseBanner");
+
+    if (!banner) return;
+
+    let deferredPrompt = null;
+
+    const isStandalone =
+      window.matchMedia("(display-mode: standalone)").matches ||
+      window.navigator.standalone === true;
+
+    if (isStandalone || localStorage.getItem(STORAGE_KEY) === "1") {
+      banner.style.display = "none";
+      return;
+    }
+
+    document.body.classList.add("neriah-has-banner");
+
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+    });
+
+    link.addEventListener("click", async (e) => {
+      e.preventDefault();
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        await deferredPrompt.userChoice;
+        deferredPrompt = null;
+        return;
+      }
+      alert("Tarayıcı sağ üst menüsünden 'Ana ekrana ekle' seçeneğine basarak NERİAH'ı kurabilirsin.");
+    });
+
+    closeBtn.addEventListener("click", () => {
+      localStorage.setItem(STORAGE_KEY, "1");
+      banner.style.display = "none";
+      document.body.classList.remove("neriah-has-banner");
+    });
+  })();
+</script>
 
 </body>
 </html>
