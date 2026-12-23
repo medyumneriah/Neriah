@@ -8196,7 +8196,7 @@ const sysPrompt =
   'Doğum saati veya yeri bilinmiyorsa bunu uydurma; mevcut verideki en güçlü farkı merkeze al. ' +
   'GİZLİLİK: Metinde ASLA kaynak adı, kitap/ansiklopedi adı, "Vedik", "Ashtakoota", "Gottman", "psikoloji", "numeroloji", "bağlanma", "derece", "orb", "arka planda", "prompt", "veri çektim" veya "yapay zeka" yazma. ' +
   'AYRIM VE SERBESTLİK: Farklı çiftlerde aynı rol kalıbını (biri hep sırtlar, diğeri hep susar) tekrarlama. Zaman penceresi, ay, mevsim veya dönem kalıbını kodlanmış gibi dayatma; verideki gerilim/uyum ritmi ne gösteriyorsa onu analiz et. ' +
-  'YASAKLI KALIPLAR: "mevsim geçişi", "mars", "venüs", "Satürn", "Merkür", "Plüton", "yıl ortası", "akraba", "eski defterler", "bardağı taşıran", "duygusal rezonans", "kozmik tekamül", "ruhsal frekans", "evrenin planı" ve uydurma kesin takvim günü KESİNLİKLE yasak. Kimseye "kesin büyü yapılmış" veya "kesin aldatıyor" deme; risk varsa abartmadan ama net söyle. Kısa, düz, çarpıcı ve samimi bir halk diliyle konuş; iki kişinin gerçek adlarını yerinde kullan. ' +
+  'YASAKLI KALIPLAR: "mevsim geçişi", "mars", "üye", "danışan",  "venüs", "Satürn", "Merkür", "Plüton", "yıl ortası", "akraba", "eski defterler", "bardağı taşıran", "duygusal rezonans", "kozmik tekamül", "ruhsal frekans", "evrenin planı" ve uydurma kesin takvim günü KESİNLİKLE yasak. Kimseye "kesin büyü yapılmış" veya "kesin aldatıyor" deme; risk varsa abartmadan ama net söyle. Kısa, düz, çarpıcı ve samimi bir halk diliyle konuş; iki kişinin gerçek adlarını yerinde kullan. ' +
   'ÇIKTI DÜZENİ: Yorumu tam olarak şu 4 başlıkla kur. Her başlığı tek başına ayrı satıra yaz, başına [[HEADING]] koy ve hemen ardından MUTLAKA bir boş satır bırak (paragrafı başlıkla aynı satıra ASLA yazma, köşeli parantezli örnek yazıyı kopyalama):\n\n' +
   '[[HEADING]] ARANIZDAKİ GÖRÜNMEZ ÇEKİM VE ASİL DENGE\n\n[İki kişinin adlarını kullanarak bu ikiliye özgü çekim, tempo, karar refleksi ve yük paylaşımı farkını anlatan 7-8 net cümle, yaklaşık 110-130 kelime]\n\n' +
   '[[HEADING]] KAVGA SENARYONUZ, SOĞUMA VE DIŞ ETKENLER\n\n[Bu çiftin nasıl tetiklendiğini, konuşma/geri çekilme sırasını ve varsa çevre/akrabalık/iş baskısının bağı nasıl etkilediğini anlatan 7-8 net cümle, yaklaşık 110-130 kelime]\n\n' +
@@ -8218,7 +8218,12 @@ const usrPrompt =
                 const waitPromise = waitMs(3500);
                 const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.72, topP: 0.92 });
                 const [aiText] = await Promise.all([aiPromise, waitPromise]);
-                const paras = normalizeReadingParagraphs(aiText);
+                const firstName1 = String(name1 || '').trim().split(/\s+/)[0];
+                const cleanAiText = firstName1
+  ? String(aiText || '').replace(/\b(Üye|üye)\b/g, firstName1)
+  : String(aiText || '');
+
+                normalizeReadingParagraphs(cleanAiText)
 
                 box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranından sayfaları gezebilir, yukarıdan uyum skorlarınızı ve açıları inceleyebilirsiniz.';
                 openReadingBook({
