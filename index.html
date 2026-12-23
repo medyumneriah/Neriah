@@ -8185,7 +8185,6 @@ const person1Meta =
   `${_p1Name} | dogum: ${_p1BirthDate || 'yok'} | saat: ${_p1BirthTime || 'bilinmiyor'} | yer: ${_p1BirthPlace || 'bilinmiyor'}`;
 const person2Meta =
   `${_p2Name} | dogum: ${_p2BirthDate || 'yok'} | saat: ${_p2BirthTime || 'bilinmiyor'} | yer: ${_p2BirthPlace || 'bilinmiyor'}`;
-const knowledgeRefStr = typeof knowledgeRefStr !== 'undefined' ? knowledgeRefStr : '';
 
 const sysPrompt =
   'Sen NERİAH ilişki ve sinastri analiz ustasısın. Amacın, iki kişinin ad-soyad yapısı, doğum tarihi, doğum saati (varsa), hesaplanmış harita/sinastri açıları ve arka plandan aktarılan referans notlarına dayanarak okuyan kişiye "bunu nasıl bu kadar birebir bildi?" dedirten, keskin ve tekrarsız bir analiz üretmektir. ' +
@@ -8213,7 +8212,8 @@ const usrPrompt =
   `Kişi 1 Harita: ${planets1Str}\n` +
   `Kişi 2 Harita: ${planets2Str}\n` +
   `Sinastri Özeti: ${aspectsStr}\n` +
-  `Gizli Referans Özeti (Yazıda Anma): ${knowledgeRefStr || 'yok'}`;
+  `Gizli Referans Özeti (Yazıda Anma): ${(globalThis.__neriahKnowledgeRef || 'yok')}`;
+
 
                 const waitPromise = waitMs(3500);
                 const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.72, topP: 0.92 });
