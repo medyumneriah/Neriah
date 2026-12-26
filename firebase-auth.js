@@ -44,11 +44,14 @@ function paintCreditElements(credits) {
   const text = formatCreditsTR(n);
 
   try {
-    const badge = document.getElementById("memberPageCreditText");
-    if (badge) {
-      badge.dataset.fbCredits = String(n);
-      if (text) badge.textContent = text;
-    }
+    const ids = ["dropdownMemberCredits", "memberPageCreditText"];
+    ids.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.dataset.fbCredits = String(n);
+        if (text) el.textContent = text;
+      }
+    });
   } catch (_) {}
 
   try {
@@ -86,8 +89,9 @@ function applyFirestoreCreditsToUI(credits) {
     }
   } catch (_) {}
 
-  setTimeout(() => paintCreditElements(n), 150);
-  setTimeout(() => paintCreditElements(n), 600);
+  paintCreditElements(n);
+  setTimeout(() => paintCreditElements(n), 200);
+  setTimeout(() => paintCreditElements(n), 800);
 }
 
 function syncLocalState(user, profile) {
