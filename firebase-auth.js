@@ -30,6 +30,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let unsubscribeUserDoc = null;
+let latestFirestoreCredits = null;
 
 function formatCreditsTR(val) {
   const n = Number(val);
@@ -37,32 +38,56 @@ function formatCreditsTR(val) {
   return `${n.toLocaleString("tr-TR")} Kredi`;
 }
 
-function applyFirestoreCreditsToUI(credits) {
+function paintCreditElements(credits) {
   const n = Number(credits);
   if (!Number.isFinite(n)) return;
+  const text = formatCreditsTR(n);
 
   try {
     const badge = document.getElementById("memberPageCreditText");
     if (badge) {
       badge.dataset.fbCredits = String(n);
-      badge.textContent = formatCreditsTR(n);
+      if (text) badge.textContent = text;
     }
   } catch (_) {}
 
   try {
-    const raw = localStorage.getItem("neriah_member_v1");
-    if (raw) {
-      const parsed = JSON.parse(raw);
-      parsed.credits = n;
-      localStorage.setItem("neriah_member_v1", JSON.stringify(parsed));
+    const candidates = document.querySelectorAll("[data-credit-display], .credit-balance, .member-credits");
+    candidates.forEach((el) => {
+      if (text) el.textContent = text;
+    });
+  } catch (_) {}
+}
+
+function applyFirestoreCreditsToUI(credits) {
+  const n = Number(credits);
+  if (!Number.isFinite(n)) return;
+  latestFirestoreCredits = n;
+
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i);
+      if (!k || !k.includes("neriah") || !k.includes("member")) continue;
+      try {
+        const parsed = JSON.parse(localStorage.getItem(k));
+        if (parsed && typeof parsed === "object" && "credits" in parsed) {
+          parsed.credits = n;
+          localStorage.setItem(k, JSON.stringify(parsed));
+        }
+      } catch (_) {}
     }
   } catch (_) {}
+
+  paintCreditElements(n);
 
   try {
     if (typeof window.updateMembershipUI === "function") {
       window.updateMembershipUI();
     }
   } catch (_) {}
+
+  setTimeout(() => paintCreditElements(n), 150);
+  setTimeout(() => paintCreditElements(n), 600);
 }
 
 function syncLocalState(user, profile) {
@@ -78,6 +103,7 @@ function syncLocalState(user, profile) {
       localStorage.setItem("neriah_fb_user", JSON.stringify(payload));
       applyFirestoreCreditsToUI(credits);
     } else {
+      latestFirestoreCredits = null;
       window.neriahFbProfile = null;
       localStorage.removeItem("neriah_fb_user");
     }
