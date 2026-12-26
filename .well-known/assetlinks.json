@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.medyumneriah.twa",
+        "sha256_cert_fingerprints": ["B1:E9:F6:6A:F6:35:87:6C:26:63:1D:47:48:9D:62:00:70:0C:0E:8B:E2:F6:6A:2C:BE:67:35:98:35:BE:5F:20"]
+      }
+    }]
