@@ -10990,6 +10990,80 @@ function openMythologyView() {
     });
   })();
 </script>
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-app.js";
+  import {
+    getAuth,
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged
+  } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-auth.js";
+  import {
+    getFirestore,
+    doc,
+    getDoc,
+    setDoc,
+    serverTimestamp
+  } from "https://www.gstatic.com/firebasejs/11.1.0/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyB6lRQnF4x_oxjN0C410DKpu8Xaue3dJQs",
+    authDomain: "neriah-9fd13.firebaseapp.com",
+    projectId: "neriah-9fd13",
+    storageBucket: "neriah-9fd13.firebasestorage.app",
+    messagingSenderId: "913715836915",
+    appId: "1:913715836915:web:79a633ee5e1fd53c13c486",
+    measurementId: "G-4WHPQWG0K8"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  // Kredi değişimini dinleyebilmek için basit bir olay (event) fırlatır
+  function notifyCredits(user, credits) {
+    window.dispatchEvent(new CustomEvent("neriah:auth", {
+      detail: { user, credits }
+    }));
+  }
+
+  // Kayıt ol (Firestore kurallarına uygun şekilde 0 krediyle açar)
+  window.neriahRegister = async (email, password) => {
+    const cred = await createUserWithEmailAndPassword(auth, email, password);
+    await setDoc(doc(db, "users", cred.user.uid), {
+      email: cred.user.email,
+      credits: 0,
+      createdAt: serverTimestamp()
+    });
+    notifyCredits(cred.user, 0);
+    return cred.user;
+  };
+
+  // Giriş yap
+  window.neriahLogin = async (email, password) => {
+    const cred = await signInWithEmailAndPassword(auth, email, password);
+    return cred.user;
+  };
+
+  // Çıkış yap
+  window.neriahLogout = async () => {
+    await signOut(auth);
+    notifyCredits(null, 0);
+  };
+
+  // Oturum değiştiğinde Firestore'dan güncel krediyi çek
+  onAuthStateChanged(auth, async (user) => {
+    if (!user) {
+      notifyCredits(null, 0);
+      return;
+    }
+    const snap = await getDoc(doc(db, "users", user.uid));
+    const credits = snap.exists() ? (snap.data().credits ?? 0) : 0;
+    window.neriahCurrentCredits = credits;
+    notifyCredits(user, credits);
+  });
+</script>
 
 </body>
 </html>
