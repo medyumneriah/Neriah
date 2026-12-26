@@ -6017,6 +6017,23 @@ openTab('home');
                 showRegFeedback('Lütfen Ad Soyad, E-posta, Doğum Tarihi, Şifre ve Şifre Tekrar alanlarının tamamını doldurun.');
                 return;
             }
+            if (typeof window.neriahRegister === 'function') {
+  if (password !== passwordConfirm) {
+    showRegFeedback('Şifreler eşleşmiyor.');
+    return;
+  }
+  isRegisteringMember = true;
+  window.neriahRegister(email, password)
+    .then(() => {
+      isRegisteringMember = false;
+      alert('Kayıt tamamlandı!');
+    })
+    .catch((err) => {
+      isRegisteringMember = false;
+      showRegFeedback('Kayıt hatası: ' + (err?.code || err?.message || err));
+    });
+  return;
+            }
 
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
                 showRegFeedback('Lütfen geçerli bir e-posta adresi girin (örnek: ad@mail.com).');
