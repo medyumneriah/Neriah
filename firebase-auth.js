@@ -11,6 +11,7 @@ import {
   doc,
   getDoc,
   setDoc,
+  updateDoc,
   onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -42,7 +43,6 @@ function paintCreditElements(credits) {
   const n = Number(credits);
   if (!Number.isFinite(n)) return;
   const text = formatCreditsTR(n);
-
   try {
     const ids = ["dropdownMemberCredits", "memberPageCreditText"];
     ids.forEach((id) => {
@@ -53,7 +53,6 @@ function paintCreditElements(credits) {
       }
     });
   } catch (_) {}
-
   try {
     const candidates = document.querySelectorAll("[data-credit-display], .credit-balance, .member-credits");
     candidates.forEach((el) => {
@@ -62,33 +61,57 @@ function paintCreditElements(credits) {
   } catch (_) {}
 }
 
+function wrapUpdateCreditUI() {
+  if (typeof window.updateCreditUI === "function" && !window.updateCreditUI._fbWrapped) {
+    const orig = window.updateCreditUI;
+    const wrapped = function (...args) {
+      const res = orig.apply(this, args);
+      if (latestFirestoreCredits !== null) {
+        paintCreditElements(latestFirestoreCredits);
+      }
+      return res;
+    };
+    wrapped._fbWrapped = true;
+    window.updateCreditUI = wrapped;
+  }
+}
+
 function applyFirestoreCreditsToUI(credits) {
-  const n = Number(credits);
+  const n = Math.max(0, Math.floor(Number(credits)));
   if (!Number.isFinite(n)) return;
   latestFirestoreCredits = n;
 
   try {
     for (let i = 0; i < localStorage.length; i++) {
       const k = localStorage.key(i);
-      if (!k || !k.includes("neriah") || !k.includes("member")) continue;
-      try {
-        const parsed = JSON.parse(localStorage.getItem(k));
-        if (parsed && typeof parsed === "object" && "credits" in parsed) {
-          parsed.credits = n;
-          localStorage.setItem(k, JSON.stringify(parsed));
-        }
-      } catch (_) {}
+      if (!k) continue;
+      const lower = k.toLowerCase();
+
+      // index.html CREDIT_KEY (duz sayi) senkronizasyonu
+      if (lower.includes("neriah") && lower.includes("credit")) {
+        localStorage.setItem(k, String(n));
+      }
+
+      // member JSON nesnesi icindeki credits alani senkronizasyonu
+      if (lower.includes("neriah") && lower.includes("member")) {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(k));
+          if (parsed && typeof parsed === "object" && "credits" in parsed) {
+            parsed.credits = n;
+            localStorage.setItem(k, JSON.stringify(parsed));
+          }
+        } catch (_) {}
+      }
     }
   } catch (_) {}
 
+  wrapUpdateCreditUI();
   paintCreditElements(n);
-
   try {
     if (typeof window.updateMembershipUI === "function") {
       window.updateMembershipUI();
     }
   } catch (_) {}
-
   paintCreditElements(n);
   setTimeout(() => paintCreditElements(n), 200);
   setTimeout(() => paintCreditElements(n), 800);
@@ -97,12 +120,8 @@ function applyFirestoreCreditsToUI(credits) {
 function syncLocalState(user, profile) {
   try {
     if (user) {
-      const credits = profile && typeof profile.credits === "number" ? profile.credits : 0;
-      const payload = {
-        uid: user.uid,
-        email: user.email || "",
-        credits
-      };
+      const credits = profile && typeof profile.credits === "number" ? profile.credits : Number(profile?.credits || 0);
+      const payload = { uid: user.uid, email: user.email || "", credits };
       window.neriahFbProfile = payload;
       localStorage.setItem("neriah_fb_user", JSON.stringify(payload));
       applyFirestoreCreditsToUI(credits);
@@ -137,14 +156,12 @@ function startUserListener(user) {
     unsubscribeUserDoc = null;
   }
   if (!user) return;
-
   const ref = doc(db, "users", user.uid);
   unsubscribeUserDoc = onSnapshot(
     ref,
     (snap) => {
       if (!snap.exists()) return;
-      const data = snap.data();
-      syncLocalState(user, data);
+      syncLocalState(user, snap.data());
     },
     () => {}
   );
@@ -184,9 +201,19 @@ window.neriahGetCredits = async function () {
   if (!auth.currentUser) return null;
   const ref = doc(db, "users", auth.currentUser.uid);
   const snap = await getDoc(ref);
-  const credits = snap.exists() ? (snap.data().credits ?? 0) : 0;
+  const credits = snap.exists() ? Number(snap.data().credits ?? 0) : 0;
   applyFirestoreCreditsToUI(credits);
   return credits;
+};
+
+window.neriahSetCredits = async function (newAmount) {
+  if (!auth.currentUser) return null;
+  const safeAmount = Math.max(0, Math.floor(Number(newAmount)));
+  if (!Number.isFinite(safeAmount)) return null;
+  const ref = doc(db, "users", auth.currentUser.uid);
+  await updateDoc(ref, { credits: safeAmount, updatedAt: serverTimestamp() });
+  applyFirestoreCreditsToUI(safeAmount);
+  return safeAmount;
 };
 
 onAuthStateChanged(auth, async (user) => {
@@ -211,14 +238,12 @@ function attachLoginBridge() {
   const btn = document.getElementById("btnLoginMember");
   if (!btn || btn.dataset.fbBound === "1") return;
   btn.dataset.fbBound = "1";
-
   btn.addEventListener("click", async () => {
     const emailEl = document.getElementById("loginEmail");
     const pwdEl = document.getElementById("loginPassword");
     const email = emailEl ? emailEl.value.trim().toLowerCase() : "";
     const password = pwdEl ? pwdEl.value : "";
     if (!email || !password) return;
-
     try {
       await window.neriahLogin(email, password);
     } catch (_) {}
@@ -232,15 +257,12 @@ function attachRegisterBridge() {
   const btn =
     document.getElementById("btnRegisterMember") ||
     (form ? form.querySelector('button[type="submit"], button:not([type="button"])') : null);
-
   if (!btn || btn.dataset.fbRegBound === "1") return;
   btn.dataset.fbRegBound = "1";
-
   btn.addEventListener("click", async () => {
     const email = emailEl ? emailEl.value.trim().toLowerCase() : "";
     const password = pwdEl ? pwdEl.value : "";
     if (!email || !password || password.length < 6) return;
-
     try {
       await window.neriahRegister(email, password);
     } catch (_) {}
@@ -259,7 +281,6 @@ function attachLogoutBridge() {
     wrapped._fbWrapped = true;
     window.logoutMember = wrapped;
   }
-
   document.addEventListener("click", (e) => {
     const target = e.target && e.target.closest ? e.target.closest("button, a") : null;
     if (!target) return;
@@ -271,6 +292,7 @@ function attachLogoutBridge() {
 }
 
 function attachAllBridges() {
+  wrapUpdateCreditUI();
   attachLoginBridge();
   attachRegisterBridge();
   attachLogoutBridge();
