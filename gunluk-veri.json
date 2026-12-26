@@ -1,143 +1,143 @@
 {
-  "tarih": "2026-12-25",
-  "gun": "Cuma",
-  "gununGezegeni": "Venüs",
-  "gununOdagi": "Aşk, uyum, güzellik ve kalp şifası",
+  "tarih": "2026-12-26",
+  "gun": "Cumartesi",
+  "gununGezegeni": "Satürn",
+  "gununOdagi": "Sabır, disiplin ve karmik sorumluluk",
   "gunes": {
     "burc": "Oğlak",
-    "derece": 3.3,
+    "derece": 4.3,
     "element": "Toprak",
     "nitelik": "Öncü"
   },
   "ay": {
-    "burc": "Yengeç",
-    "derece": 17.4,
-    "element": "Su",
-    "nitelik": "Öncü",
-    "faz": "Dolunay",
-    "aydinlanmaYuzdesi": 99
+    "burc": "Aslan",
+    "derece": 1.9,
+    "element": "Ateş",
+    "nitelik": "Sabit",
+    "faz": "Küçülen Ay",
+    "aydinlanmaYuzdesi": 94
   },
   "gunesAyAcisi": {
-    "aciDerecesi": 194.1,
-    "yorum": "Karşıt Açı – Tamamlanma, duygusal yüzleşme, aydınlanma ve yüksek sezgi."
+    "aciDerecesi": 207.6,
+    "yorum": "Çözülme – Yükleri bırakma, değerlendirme ve şükür zamanı."
   },
   "numeroloji": {
-    "evrenselGunSayisi": 2,
-    "tema": "Uyum, ilişkiler, empati ve yüksek sezgisellik"
+    "evrenselGunSayisi": 3,
+    "tema": "İletişim, ifade gücü, sosyalleşme ve yaratıcılık"
   },
   "uyumOnerileri": {
-    "renk": "Pembe / Yeşil",
-    "tas": "Pembe Kuvars",
-    "esma": "Ya Vedud / Ya Cemil"
+    "renk": "Siyah / Koyu Mavi",
+    "tas": "Obsidyen",
+    "esma": "Ya Sabur / Ya Metin"
   },
   "burclar": {
     "Koç": {
       "element": "Ateş",
       "nitelik": "Öncü",
-      "gununOdakEvi": "Ev ve Aile",
-      "enerjiDurumu": "Dikkat ve Denge",
-      "yorum": "Gökyüzü bugün Ev ve Aile alanında biraz hassasiyet ve farkındalık istiyor. Hane içi konular, duygusal güven ve geçmişe dair meseleler konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
-      "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
-      "sansliSayi": 3
+      "gununOdakEvi": "Aşk ve Yaratıcılık",
+      "enerjiDurumu": "Yüksek / Destekleyici",
+      "yorum": "Bugün Ay'ın Aslan burcundaki seyri senin Aşk ve Yaratıcılık alanını doğrudan besliyor. Romantik gelişmeler, keyif, hobiler ve kalpten gelen arzular konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
+      "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
+      "sansliSayi": 4
     },
     "Boğa": {
       "element": "Toprak",
       "nitelik": "Sabit",
-      "gununOdakEvi": "İletişim ve Yakın Çevre",
-      "enerjiDurumu": "Fırsat ve İletişim",
-      "yorum": "Ay'ın Yengeç enerjisi bugün senin İletişim ve Yakın Çevre alanında hoş fırsatlar yaratıyor. Haberler, kısa yolculuklar, kardeşler ve anlaşmalar başlıklarında sürpriz bir haber veya destek alabilirsin.",
-      "tavsiye": "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir.",
-      "sansliSayi": 4
+      "gununOdakEvi": "Ev ve Aile",
+      "enerjiDurumu": "Dikkat ve Denge",
+      "yorum": "Gökyüzü bugün Ev ve Aile alanında biraz hassasiyet ve farkındalık istiyor. Hane içi konular, duygusal güven ve geçmişe dair meseleler konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
+      "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
+      "sansliSayi": 5
     },
     "İkizler": {
       "element": "Hava",
       "nitelik": "Değişken",
-      "gununOdakEvi": "Para ve Özdeğer",
-      "enerjiDurumu": "Derinleşme ve Farkındalık",
-      "yorum": "Bugün Para ve Özdeğer alanında perde arkasındaki detayları fark etme günü. Maddi konular, kazançlar ve kendine verdiğin değer konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
-      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 5
+      "gununOdakEvi": "İletişim ve Yakın Çevre",
+      "enerjiDurumu": "Fırsat ve İletişim",
+      "yorum": "Ay'ın Aslan enerjisi bugün senin İletişim ve Yakın Çevre alanında hoş fırsatlar yaratıyor. Haberler, kısa yolculuklar, kardeşler ve anlaşmalar başlıklarında sürpriz bir haber veya destek alabilirsin.",
+      "tavsiye": "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir.",
+      "sansliSayi": 6
     },
     "Yengeç": {
       "element": "Su",
       "nitelik": "Öncü",
-      "gununOdakEvi": "Benlik ve Başlangıçlar",
-      "enerjiDurumu": "Yüksek / Destekleyici",
-      "yorum": "Bugün Ay'ın Yengeç burcundaki seyri senin Benlik ve Başlangıçlar alanını doğrudan besliyor. Kendini ön plana koyma, imaj ve kişisel kararlar konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
-      "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
-      "sansliSayi": 6
+      "gununOdakEvi": "Para ve Özdeğer",
+      "enerjiDurumu": "Derinleşme ve Farkındalık",
+      "yorum": "Bugün Para ve Özdeğer alanında perde arkasındaki detayları fark etme günü. Maddi konular, kazançlar ve kendine verdiğin değer konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
+      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
+      "sansliSayi": 7
     },
     "Aslan": {
       "element": "Ateş",
       "nitelik": "Sabit",
-      "gununOdakEvi": "Bilinçaltı ve Arınma",
-      "enerjiDurumu": "Derinleşme ve Farkındalık",
-      "yorum": "Bugün Bilinçaltı ve Arınma alanında perde arkasındaki detayları fark etme günü. Rüyalar, gizli kalan konular, dinlenme ve ruhsal şifa konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
-      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 7
+      "gununOdakEvi": "Benlik ve Başlangıçlar",
+      "enerjiDurumu": "Yüksek / Destekleyici",
+      "yorum": "Bugün Ay'ın Aslan burcundaki seyri senin Benlik ve Başlangıçlar alanını doğrudan besliyor. Kendini ön plana koyma, imaj ve kişisel kararlar konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
+      "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
+      "sansliSayi": 8
     },
     "Başak": {
       "element": "Toprak",
       "nitelik": "Değişken",
-      "gununOdakEvi": "Sosyal Çevre ve Hayaller",
-      "enerjiDurumu": "Fırsat ve İletişim",
-      "yorum": "Ay'ın Yengeç enerjisi bugün senin Sosyal Çevre ve Hayaller alanında hoş fırsatlar yaratıyor. Arkadaşlar, gelecek planları, gruplar ve dilekler başlıklarında sürpriz bir haber veya destek alabilirsin.",
-      "tavsiye": "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir.",
-      "sansliSayi": 8
+      "gununOdakEvi": "Bilinçaltı ve Arınma",
+      "enerjiDurumu": "Derinleşme ve Farkındalık",
+      "yorum": "Bugün Bilinçaltı ve Arınma alanında perde arkasındaki detayları fark etme günü. Rüyalar, gizli kalan konular, dinlenme ve ruhsal şifa konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
+      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
+      "sansliSayi": 9
     },
     "Terazi": {
       "element": "Hava",
       "nitelik": "Öncü",
-      "gununOdakEvi": "Kariyer ve Toplum Önü",
-      "enerjiDurumu": "Dikkat ve Denge",
-      "yorum": "Gökyüzü bugün Kariyer ve Toplum Önü alanında biraz hassasiyet ve farkındalık istiyor. Hedefler, iş hayatı, otorite figürleri ve görünürlük konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
-      "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
-      "sansliSayi": 9
+      "gununOdakEvi": "Sosyal Çevre ve Hayaller",
+      "enerjiDurumu": "Fırsat ve İletişim",
+      "yorum": "Ay'ın Aslan enerjisi bugün senin Sosyal Çevre ve Hayaller alanında hoş fırsatlar yaratıyor. Arkadaşlar, gelecek planları, gruplar ve dilekler başlıklarında sürpriz bir haber veya destek alabilirsin.",
+      "tavsiye": "Gelen teklif ve mesajlara açık ol; küçük bir konuşma büyük bir kapı aralayabilir.",
+      "sansliSayi": 1
     },
     "Akrep": {
       "element": "Su",
       "nitelik": "Sabit",
-      "gununOdakEvi": "Ufuklar ve İnançlar",
-      "enerjiDurumu": "Yüksek / Destekleyici",
-      "yorum": "Bugün Ay'ın Yengeç burcundaki seyri senin Ufuklar ve İnançlar alanını doğrudan besliyor. Uzak yolculuklar, eğitim, hukuk ve hayat felsefesi konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
-      "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
-      "sansliSayi": 1
+      "gununOdakEvi": "Kariyer ve Toplum Önü",
+      "enerjiDurumu": "Dikkat ve Denge",
+      "yorum": "Gökyüzü bugün Kariyer ve Toplum Önü alanında biraz hassasiyet ve farkındalık istiyor. Hedefler, iş hayatı, otorite figürleri ve görünürlük konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
+      "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
+      "sansliSayi": 2
     },
     "Yay": {
       "element": "Ateş",
       "nitelik": "Değişken",
-      "gununOdakEvi": "Dönüşüm ve Sezgi",
-      "enerjiDurumu": "Derinleşme ve Farkındalık",
-      "yorum": "Bugün Dönüşüm ve Sezgi alanında perde arkasındaki detayları fark etme günü. Ortak paralar, derin duygular, kriz yönetimi ve içsel güç konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
-      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 2
+      "gununOdakEvi": "Ufuklar ve İnançlar",
+      "enerjiDurumu": "Yüksek / Destekleyici",
+      "yorum": "Bugün Ay'ın Aslan burcundaki seyri senin Ufuklar ve İnançlar alanını doğrudan besliyor. Uzak yolculuklar, eğitim, hukuk ve hayat felsefesi konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
+      "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
+      "sansliSayi": 3
     },
     "Oğlak": {
       "element": "Toprak",
       "nitelik": "Öncü",
-      "gununOdakEvi": "İlişkiler ve Ortaklıklar",
-      "enerjiDurumu": "Dikkat ve Denge",
-      "yorum": "Gökyüzü bugün İlişkiler ve Ortaklıklar alanında biraz hassasiyet ve farkındalık istiyor. İkili ilişkiler, evlilik, anlaşmalar ve denge arayışı konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
-      "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
-      "sansliSayi": 3
+      "gununOdakEvi": "Dönüşüm ve Sezgi",
+      "enerjiDurumu": "Derinleşme ve Farkındalık",
+      "yorum": "Bugün Dönüşüm ve Sezgi alanında perde arkasındaki detayları fark etme günü. Ortak paralar, derin duygular, kriz yönetimi ve içsel güç konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
+      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
+      "sansliSayi": 4
     },
     "Kova": {
       "element": "Hava",
       "nitelik": "Sabit",
-      "gununOdakEvi": "İş, Düzen ve Sağlık",
-      "enerjiDurumu": "Derinleşme ve Farkındalık",
-      "yorum": "Bugün İş, Düzen ve Sağlık alanında perde arkasındaki detayları fark etme günü. Günlük rutinler, çalışma ortamı ve bedensel denge konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
-      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
-      "sansliSayi": 4
+      "gununOdakEvi": "İlişkiler ve Ortaklıklar",
+      "enerjiDurumu": "Dikkat ve Denge",
+      "yorum": "Gökyüzü bugün İlişkiler ve Ortaklıklar alanında biraz hassasiyet ve farkındalık istiyor. İkili ilişkiler, evlilik, anlaşmalar ve denge arayışı konusunda acele tepki vermek yerine sakin kalmak kazandırır.",
+      "tavsiye": "Duygusal kararları bir gün ertele, sınırlarını kırmadan ama net şekilde koru.",
+      "sansliSayi": 5
     },
     "Balık": {
       "element": "Su",
       "nitelik": "Değişken",
-      "gununOdakEvi": "Aşk ve Yaratıcılık",
-      "enerjiDurumu": "Yüksek / Destekleyici",
-      "yorum": "Bugün Ay'ın Yengeç burcundaki seyri senin Aşk ve Yaratıcılık alanını doğrudan besliyor. Romantik gelişmeler, keyif, hobiler ve kalpten gelen arzular konularında akış çok daha rahat, cesaretli ve şanslı ilerleyebilir.",
-      "tavsiye": "Sezgine güvenip ertelediğin bir konuşmayı veya adımı bugün başlatabilirsin.",
-      "sansliSayi": 5
+      "gununOdakEvi": "İş, Düzen ve Sağlık",
+      "enerjiDurumu": "Derinleşme ve Farkındalık",
+      "yorum": "Bugün İş, Düzen ve Sağlık alanında perde arkasındaki detayları fark etme günü. Günlük rutinler, çalışma ortamı ve bedensel denge konularında iç sesin sana doğru yönü net şekilde fısıldayacak.",
+      "tavsiye": "Gürültüden biraz uzaklaşıp kendi içine dönmek ve gözlem yapmak en doğru strateji.",
+      "sansliSayi": 6
     }
   },
   "guncelleme": "Otomatik 06:00"
