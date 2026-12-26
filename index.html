@@ -11092,6 +11092,23 @@ if (loginForm) {
     notifyCredits(user, credits);
   });
 </script>
-
+<script>
+document.addEventListener("click", async (e) => {
+  const btn = e.target.closest("#btnRegisterMember");
+  if (!btn) return;
+  e.preventDefault();
+  e.stopImmediatePropagation();
+  const email = document.getElementById("regEmail")?.value?.trim();
+  const pass = document.querySelector("#memberFormBox input[type='password']")?.value || "";
+  if (!email || !pass) return alert("E-posta ve şifre yaz.");
+  if (!window.neriahRegister) return alert("Firebase yüklenmedi.");
+  try {
+    await window.neriahRegister(email, pass);
+    alert("Tamam, kayıt oldu.");
+  } catch (err) {
+    alert("Hata: " + (err?.code || err?.message || err));
+  }
+}, true);
+</script>
 </body>
 </html>
