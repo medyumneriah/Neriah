@@ -130,7 +130,7 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// index.html'e dokunmadan btnLoginMember tıklamasını yakala
+// Giriş köprüsü (index.html'e dokunmadan btnLoginMember)
 function attachLoginBridge() {
   const btn = document.getElementById("btnLoginMember");
   if (!btn || btn.dataset.fbBound === "1") return;
@@ -146,13 +146,68 @@ function attachLoginBridge() {
     try {
       await window.neriahLogin(email, password);
     } catch (_) {
-      // Firebase'de yoksa veya şifre uyuşmazsa eski loginMember akışı bozulmadan çalışmaya devam eder
+      // Firebase'de yoksa eski loginMember akışı çalışmaya devam eder
     }
   }, true);
 }
 
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", attachLoginBridge);
-} else {
+// Kayıt köprüsü (regEmail + şifre doluysa Firebase Auth'a kaydı dener)
+function attachRegisterBridge() {
+  const emailEl = document.getElementById("regEmail");
+  const pwdEl = document.getElementById("regPassword");
+  const form = emailEl ? emailEl.closest("form") : null;
+  const btn =
+    document.getElementById("btnRegisterMember") ||
+    (form ? form.querySelector('button[type="submit"], button:not([type="button"])') : null);
+
+  if (!btn || btn.dataset.fbRegBound === "1") return;
+  btn.dataset.fbRegBound = "1";
+
+  btn.addEventListener("click", async () => {
+    const email = emailEl ? emailEl.value.trim().toLowerCase() : "";
+    const password = pwdEl ? pwdEl.value : "";
+    if (!email || !password || password.length < 6) return;
+
+    try {
+      await window.neriahRegister(email, password);
+    } catch (_) {
+      // Eski kayıt akışı bozulmadan devam eder
+    }
+  }, true);
+}
+
+// Çıkış köprüsü (window.logoutMember ve Çıkış Yap butonu)
+function attachLogoutBridge() {
+  if (typeof window.logoutMember === "function" && !window.logoutMember._fbWrapped) {
+    const origLogout = window.logoutMember;
+    const wrapped = async function (isAuto = false) {
+      try {
+        await window.neriahLogout();
+      } catch (_) {}
+      return origLogout.call(this, isAuto);
+    };
+    wrapped._fbWrapped = true;
+    window.logoutMember = wrapped;
+  }
+
+  document.addEventListener("click", (e) => {
+    const target = e.target && e.target.closest ? e.target.closest("button, a") : null;
+    if (!target) return;
+    const txt = (target.textContent || "").trim().toLowerCase();
+    if (txt === "çıkış yap" || target.id === "btnLogoutMember") {
+      window.neriahLogout().catch(() => {});
+    }
+  }, true);
+}
+
+function attachAllBridges() {
   attachLoginBridge();
+  attachRegisterBridge();
+  attachLogoutBridge();
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", attachAllBridges);
+} else {
+  attachAllBridges();
 }
