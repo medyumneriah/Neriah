@@ -105,3 +105,30 @@ onAuthStateChanged(auth, async (user) => {
     syncLocalState(user, null);
   }
 });
+
+// index.html'e dokunmadan btnLoginMember tıklamasını yakala
+function attachLoginBridge() {
+  const btn = document.getElementById("btnLoginMember");
+  if (!btn || btn.dataset.fbBound === "1") return;
+  btn.dataset.fbBound = "1";
+
+  btn.addEventListener("click", async () => {
+    const emailEl = document.getElementById("loginEmail");
+    const pwdEl = document.getElementById("loginPassword");
+    const email = emailEl ? emailEl.value.trim().toLowerCase() : "";
+    const password = pwdEl ? pwdEl.value : "";
+    if (!email || !password) return;
+
+    try {
+      await window.neriahLogin(email, password);
+    } catch (_) {
+      // Firebase'de yoksa veya şifre uyuşmazsa eski loginMember akışı bozulmadan çalışmaya devam eder
+    }
+  }, true);
+}
+
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", attachLoginBridge);
+} else {
+  attachLoginBridge();
+}
