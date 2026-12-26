@@ -28,15 +28,37 @@ const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
 
+function formatCreditsTR(val) {
+  const n = Number(val);
+  if (!Number.isFinite(n)) return null;
+  return `${n.toLocaleString("tr-TR")} Kredi`;
+}
+
+function syncCreditBadge(credits) {
+  try {
+    const formatted = formatCreditsTR(credits);
+    if (!formatted) return;
+    const el = document.getElementById("memberPageCreditText");
+    if (el) {
+      el.dataset.fbCredits = String(credits);
+    }
+  } catch (_) {}
+}
+
 function syncLocalState(user, profile) {
   try {
     if (user) {
-      localStorage.setItem("neriah_fb_user", JSON.stringify({
+      const credits = profile && typeof profile.credits === "number" ? profile.credits : null;
+      const payload = {
         uid: user.uid,
         email: user.email || "",
-        credits: profile && typeof profile.credits === "number" ? profile.credits : null
-      }));
+        credits
+      };
+      window.neriahFbProfile = payload;
+      localStorage.setItem("neriah_fb_user", JSON.stringify(payload));
+      syncCreditBadge(credits);
     } else {
+      window.neriahFbProfile = null;
       localStorage.removeItem("neriah_fb_user");
     }
     if (typeof window.updateMembershipUI === "function") {
@@ -90,7 +112,9 @@ window.neriahGetCredits = async function () {
   if (!auth.currentUser) return null;
   const ref = doc(db, "users", auth.currentUser.uid);
   const snap = await getDoc(ref);
-  return snap.exists() ? (snap.data().credits ?? 0) : 0;
+  const credits = snap.exists() ? (snap.data().credits ?? 0) : 0;
+  syncCreditBadge(credits);
+  return credits;
 };
 
 onAuthStateChanged(auth, async (user) => {
