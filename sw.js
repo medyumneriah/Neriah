@@ -1,4 +1,4 @@
-const CACHE_NAME = "neriah-v1";
+const CACHE_NAME = "neriah-v2";
 const ASSETS = [
   "/Neriah/",
   "/Neriah/index.html",
