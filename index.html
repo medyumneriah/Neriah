@@ -5939,18 +5939,7 @@ if (mythView && tabName !== 'mythology') {
     showLoginFeedback('Lütfen e-posta adresinizi ve şifrenizi girin.');
     return;
   }
-if (typeof window.neriahLogin === 'function') {
-  try {
-    await window.neriahLogin(email, password);
-    if (typeof closeAuthModal === 'function') closeAuthModal();
-    if (typeof updateMembershipUI === 'function') updateMembershipUI();
-    return;
-  } catch (err) {
-    showLoginFeedback('E-posta adresi veya şifre yanlış.');
-    return;
-  }
-}
-
+            
   // 1) Önce tarayıcı hafızasında ara
   const accounts = getSavedAccounts();
   let found = accounts.find(a => String(a.email || '').trim().toLowerCase() === email && String(a.password || '') === password);
