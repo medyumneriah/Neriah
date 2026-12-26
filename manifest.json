@@ -12,13 +12,13 @@
   "lang": "tr",
   "icons": [
     {
-      "src": "/Neriah/logo.jpg",
+      "src": "/Neriah/logo_converted.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/Neriah/logo.jpg",
+      "src": "/Neriah/logo_converted.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
