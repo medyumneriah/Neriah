@@ -11,6 +11,7 @@ import {
   doc,
   getDoc,
   setDoc,
+  onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -24,12 +25,11 @@ const firebaseConfig = {
   measurementId: "G-4WHPQWG0K8"
 };
 
-const GAS_WEB_APP_URL =
-  "https://script.google.com/macros/s/AKfycbwf5LbfbbEiFF3Nvg3Erf-SrmI86AdN-cj0MBfJDk7V6cM9Nc-5rGBdmJ0uZ2TKOtzRkg/exec";
-
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
+
+let unsubscribeUserDoc = null;
 
 function formatCreditsTR(val) {
   const n = Number(val);
@@ -37,13 +37,30 @@ function formatCreditsTR(val) {
   return `${n.toLocaleString("tr-TR")} Kredi`;
 }
 
-function syncCreditBadge(credits) {
+function applyFirestoreCreditsToUI(credits) {
+  const n = Number(credits);
+  if (!Number.isFinite(n)) return;
+
   try {
-    const formatted = formatCreditsTR(credits);
-    if (!formatted) return;
-    const el = document.getElementById("memberPageCreditText");
-    if (el) {
-      el.dataset.fbCredits = String(credits);
+    const badge = document.getElementById("memberPageCreditText");
+    if (badge) {
+      badge.dataset.fbCredits = String(n);
+      badge.textContent = formatCreditsTR(n);
+    }
+  } catch (_) {}
+
+  try {
+    const raw = localStorage.getItem("neriah_member_v1");
+    if (raw) {
+      const parsed = JSON.parse(raw);
+      parsed.credits = n;
+      localStorage.setItem("neriah_member_v1", JSON.stringify(parsed));
+    }
+  } catch (_) {}
+
+  try {
+    if (typeof window.updateMembershipUI === "function") {
+      window.updateMembershipUI();
     }
   } catch (_) {}
 }
@@ -51,7 +68,7 @@ function syncCreditBadge(credits) {
 function syncLocalState(user, profile) {
   try {
     if (user) {
-      const credits = profile && typeof profile.credits === "number" ? profile.credits : null;
+      const credits = profile && typeof profile.credits === "number" ? profile.credits : 0;
       const payload = {
         uid: user.uid,
         email: user.email || "",
@@ -59,13 +76,10 @@ function syncLocalState(user, profile) {
       };
       window.neriahFbProfile = payload;
       localStorage.setItem("neriah_fb_user", JSON.stringify(payload));
-      syncCreditBadge(credits);
+      applyFirestoreCreditsToUI(credits);
     } else {
       window.neriahFbProfile = null;
       localStorage.removeItem("neriah_fb_user");
-    }
-    if (typeof window.updateMembershipUI === "function") {
-      window.updateMembershipUI();
     }
   } catch (_) {}
 }
@@ -87,15 +101,34 @@ async function ensureUserDoc(user) {
   return snap.data();
 }
 
+function startUserListener(user) {
+  if (unsubscribeUserDoc) {
+    unsubscribeUserDoc();
+    unsubscribeUserDoc = null;
+  }
+  if (!user) return;
+
+  const ref = doc(db, "users", user.uid);
+  unsubscribeUserDoc = onSnapshot(
+    ref,
+    (snap) => {
+      if (!snap.exists()) return;
+      const data = snap.data();
+      syncLocalState(user, data);
+    },
+    () => {}
+  );
+}
+
 window.neriahAuth = auth;
 window.neriahDB = db;
-window.NERIAH_GAS_URL = GAS_WEB_APP_URL;
 
 window.neriahLogin = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
   const profile = await ensureUserDoc(cred.user);
   syncLocalState(cred.user, profile);
+  startUserListener(cred.user);
   return { user: cred.user, profile };
 };
 
@@ -104,10 +137,15 @@ window.neriahRegister = async function (email, password) {
   const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
   const profile = await ensureUserDoc(cred.user);
   syncLocalState(cred.user, profile);
+  startUserListener(cred.user);
   return { user: cred.user, profile };
 };
 
 window.neriahLogout = async function () {
+  if (unsubscribeUserDoc) {
+    unsubscribeUserDoc();
+    unsubscribeUserDoc = null;
+  }
   await signOut(auth);
   syncLocalState(null, null);
 };
@@ -117,37 +155,8 @@ window.neriahGetCredits = async function () {
   const ref = doc(db, "users", auth.currentUser.uid);
   const snap = await getDoc(ref);
   const credits = snap.exists() ? (snap.data().credits ?? 0) : 0;
-  syncCreditBadge(credits);
+  applyFirestoreCreditsToUI(credits);
   return credits;
-};
-
-window.neriahSpendCredits = async function (amount, reason = "usage") {
-  const n = Number(amount);
-  if (!Number.isFinite(n) || n <= 0) {
-    return { ok: false, error: "invalid_amount" };
-  }
-  const user = auth.currentUser;
-  if (!user || !user.email) {
-    return { ok: false, error: "not_authenticated" };
-  }
-
-  try {
-    await fetch(GAS_WEB_APP_URL, {
-      method: "POST",
-      mode: "no-cors",
-      headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify({
-        event: "HARCA_KREDI",
-        uid: user.uid,
-        email: user.email.trim().toLowerCase(),
-        amount: n,
-        reason: String(reason || "usage")
-      })
-    });
-    return { ok: true, sent: true };
-  } catch (err) {
-    return { ok: false, error: "network_error" };
-  }
 };
 
 onAuthStateChanged(auth, async (user) => {
@@ -155,7 +164,12 @@ onAuthStateChanged(auth, async (user) => {
     if (user) {
       const profile = await ensureUserDoc(user);
       syncLocalState(user, profile);
+      startUserListener(user);
     } else {
+      if (unsubscribeUserDoc) {
+        unsubscribeUserDoc();
+        unsubscribeUserDoc = null;
+      }
       syncLocalState(null, null);
     }
   } catch (_) {
