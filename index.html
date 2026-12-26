@@ -11051,6 +11051,34 @@ function openMythologyView() {
     await signOut(auth);
     notifyCredits(null, 0);
   };
+  const regBtn = document.getElementById("btnRegisterMember");
+if (regBtn) {
+  regBtn.addEventListener("click", async () => {
+    const email = document.getElementById("regEmail")?.value?.trim();
+    const pass = document.querySelector('#memberFormBox input[type="password"]')?.value || "";
+    try {
+      await window.neriahRegister(email, pass);
+      alert("Kayıt tamamlandı!");
+    } catch (err) {
+      alert(err.message);
+    }
+  });
+}
+
+const loginForm = document.getElementById("memberLoginBox");
+if (loginForm) {
+  loginForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("loginEmail")?.value?.trim();
+    const pass = document.getElementById("loginPassword")?.value || "";
+    try {
+      await window.neriahLogin(email, pass);
+      alert("Giriş başarılı!");
+    } catch (err) {
+      alert("E-posta veya şifre hatalı.");
+    }
+  });
+        }  
 
   // Oturum değiştiğinde Firestore'dan güncel krediyi çek
   onAuthStateChanged(auth, async (user) => {
