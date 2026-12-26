@@ -1,0 +1,27 @@
+{
+  "id": "/Neriah/",
+  "name": "NERİAH",
+  "short_name": "NERİAH",
+  "description": "NERİAH: Kahve Falı, El Falı, Tarot Destesi, Doğum Haritası ve Sihirli Değnek mobil deneyimi.",
+  "start_url": "/Neriah/",
+  "scope": "/Neriah/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#120a2c",
+  "theme_color": "#1a0f3c",
+  "lang": "tr",
+  "icons": [
+    {
+      "src": "/Neriah/logo.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg",
+      "purpose": "any"
+    },
+    {
+      "src": "/Neriah/logo.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}
