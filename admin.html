@@ -12,7 +12,6 @@
     --text: #f3f0fa;
     --muted: #9e93b8;
     --accent: #7c4dff;
-    --accent-hover: #6a3de8;
     --green: #10b981;
     --red: #ef4444;
     --orange: #f59e0b;
@@ -21,7 +20,7 @@
   body { background: var(--bg); color: var(--text); padding: 14px; padding-bottom: 40px; }
   .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; gap: 8px; flex-wrap: wrap; }
   .header h1 { font-size: 18px; font-weight: 700; color: #fff; }
-  .btn-group { display: flex; gap: 8px; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; }
   button {
     border: none; border-radius: 10px; padding: 9px 14px; font-size: 13px; font-weight: 600;
     cursor: pointer; color: #fff; background: var(--accent); transition: 0.15s;
@@ -44,9 +43,7 @@
   .name { font-size: 16px; font-weight: 700; color: #fff; }
   .email { font-size: 13px; color: var(--muted); word-break: break-all; margin-top: 2px; }
   .note { font-size: 12px; color: #c4b5fd; background: rgba(124,77,255,0.12); padding: 6px 10px; border-radius: 8px; }
-  .badge {
-    font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap;
-  }
+  .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
   .badge.aktif { background: rgba(16,185,129,0.2); color: #34d399; }
   .badge.engelli { background: rgba(239,68,68,0.2); color: #f87171; }
   .credit-row {
@@ -84,29 +81,33 @@
 <div id="loginScreen" class="login-screen">
   <div class="modal">
     <h2>🔒 NERIAH Yönetici Girişi</h2>
-    <input type="password" id="passInput" placeholder="Yönetici şifresi">
-    <button onclick="login()">Giriş Yap</button>
-    <p id="loginErr" style="color:#f87171;font-size:12px;display:none;">Şifre hatalı!</p>
+    <label>Yönetici E-posta</label>
+    <input type="email" id="adminEmail" value="dmrknsrhn777@gmail.com">
+    <label>Şifre</label>
+    <input type="password" id="adminPass" placeholder="Firebase şifren">
+    <button id="btnAdminLogin">Giriş Yap</button>
+    <p id="loginErr" style="color:#f87171;font-size:12px;display:none;"></p>
   </div>
 </div>
 
 <div class="header">
-  <h1>✨ NERIAH Üyeler</h1>
+  <h1>✨ NERIAH Üyeler (Firestore)</h1>
   <div class="btn-group">
-    <button class="btn-sec" onclick="syncFromSheet(true)">🔄 Yenile</button>
-    <button onclick="openMemberModal()">+ Yeni Üye</button>
-    <button class="btn-sec" onclick="openModal('settingsModal')">⚙️</button>
+    <button class="btn-sec" id="btnRefresh">🔄 Yenile</button>
+    <button id="btnNewMember">+ Yeni Üye</button>
+    <button class="btn-sec" id="btnExport">CSV</button>
+    <button class="btn-red" id="btnAdminLogout">Çıkış</button>
   </div>
 </div>
 
-<input type="text" id="searchInput" class="search-box" placeholder="Ad veya e-posta ara..." oninput="render()">
-<div id="syncStatus" style="font-size:12px;color:#9e93b8;margin-bottom:10px;text-align:center;display:none;"></div>
+<input type="text" id="searchInput" class="search-box" placeholder="Ad veya e-posta ara...">
+<div id="syncStatus" style="font-size:12px;color:#9e93b8;margin-bottom:10px;text-align:center;">Bağlantı bekleniyor...</div>
 <div id="memberList" class="list"></div>
 
 <div id="memberModal" class="modal-bg">
   <div class="modal">
     <h2 id="modalTitle">Yeni Üye</h2>
-    <input type="hidden" id="editIndex">
+    <input type="hidden" id="editUid">
     <label>Ad Soyad</label>
     <input type="text" id="mName" placeholder="Örn: Ayşe Yılmaz">
     <label>E-posta</label>
@@ -121,269 +122,228 @@
     <label>Not</label>
     <textarea id="mNote" rows="2" placeholder="Özel not..."></textarea>
     <div class="modal-btns">
-      <button class="btn-sec" onclick="closeModal('memberModal')">İptal</button>
-      <button onclick="saveMember()">Kaydet</button>
+      <button class="btn-sec" id="btnCancelModal">İptal</button>
+      <button id="btnSaveMember">Kaydet</button>
     </div>
   </div>
 </div>
 
-<div id="settingsModal" class="modal-bg">
-  <div class="modal">
-    <h2>⚙️ Panel Ayarları</h2>
-    <label>Google Apps Script Web URL</label>
-    <input type="text" id="apiUrlInput" placeholder="https://script.google.com/macros/s/.../exec">
-    <label>Yeni Yönetici Şifresi (boş bırakırsan değişmez)</label>
-    <input type="password" id="newPassInput" placeholder="Yeni şifre">
-    <div class="modal-btns">
-      <button class="btn-sec" onclick="exportCSV()">CSV İndir</button>
-      <button class="btn-sec" onclick="closeModal('settingsModal')">Kapat</button>
-      <button onclick="saveSettings()">Kaydet</button>
-    </div>
-  </div>
-</div>
+<script type="module">
+import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  setDoc,
+  updateDoc,
+  deleteDoc,
+  onSnapshot,
+  getDocs,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-<script>
-const MEMBERS_KEY = 'neriah_members_v1';
-const API_KEY = 'neriah_api_url';
-const PASS_KEY = 'neriah_admin_pass';
+const firebaseConfig = {
+  apiKey: "AIzaSyB6lRQnF4x_oxjN0C410DKpu8Xaue3dJQs",
+  authDomain: "neriah-9fd13.firebaseapp.com",
+  projectId: "neriah-9fd13",
+  storageBucket: "neriah-9fd13.firebasestorage.app",
+  messagingSenderId: "913715836915",
+  appId: "1:913715836915:web:79a633ee5e1fd53c13c486",
+  measurementId: "G-4WHPQWG0K8"
+};
 
-function getPass() { return localStorage.getItem(PASS_KEY) || '1234'; }
-const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbxeuOUdPgEjmLhaHfJraHQW4JOi6O2d06agb77O49nYy3bCBBIUDFSpTxSX9J189WOUlg/exec';
-function getApi() { return localStorage.getItem(API_KEY) || DEFAULT_API_URL; }
-function getMembers() {
-  try { return JSON.parse(localStorage.getItem(MEMBERS_KEY) || '[]'); } catch { return []; }
-}
-function setMembers(arr) { localStorage.setItem(MEMBERS_KEY, JSON.stringify(arr)); }
+const ADMIN_EMAIL = "dmrknsrhn777@gmail.com";
+const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-function login() {
-  if (document.getElementById('passInput').value === getPass()) {
-    document.getElementById('loginScreen').style.display = 'none';
-    render();
-    syncFromSheet(false);
-  } else {
-    document.getElementById('loginErr').style.display = 'block';
-  }
-}
+let members = [];
+let unsub = null;
 
-async function syncFromSheet(showAlert) {
-  const url = getApi();
-  const statusEl = document.getElementById('syncStatus');
-  if (!url) return;
-  if (statusEl) {
-    statusEl.style.display = 'block';
-    statusEl.style.color = '#c4b5fd';
-    statusEl.textContent = 'Google E-Tablo ile senkronize ediliyor...';
-  }
-  try {
-    const res = await fetch(url + '?t=' + Date.now());
-    const data = await res.json();
+const statusEl = document.getElementById("syncStatus");
+const listEl = document.getElementById("memberList");
+const loginScreen = document.getElementById("loginScreen");
+const loginErr = document.getElementById("loginErr");
 
-    let members = [];
-
-    if (data && Array.isArray(data.members)) {
-      members = data.members;
-    } else if (data && Array.isArray(data.rows) && data.rows.length > 1) {
-      const map = new Map();
-      for (let i = 1; i < data.rows.length; i++) {
-        const row = data.rows[i];
-        if (!Array.isArray(row)) continue;
-
-        let event = '', name = '', emailRaw = '', status = 'aktif', credits = 0, note = '';
-
-        // 2. sütun (row[1]) bir e-posta ise: Ana siteden otomatik kayıt formatı
-        if (String(row[1] || '').includes('@')) {
-          name = String(row[0] || '').trim();
-          emailRaw = String(row[1] || '').trim();
-          status = String(row[3] || 'aktif').trim().toLowerCase();
-          credits = Number(row[4]);
-          if (isNaN(credits)) credits = 0;
-          note = String(row[5] || '').trim();
-        } else {
-          // Normal log formatı: Tarih | Olay | Ad Soyad | E-posta | Durum | Kredi | Not
-          event = String(row[1] || '').trim().toUpperCase();
-          name = String(row[2] || '').trim();
-          emailRaw = String(row[3] || '').trim();
-          status = String(row[4] || 'aktif').trim().toLowerCase();
-          credits = Number(row[5]);
-          if (isNaN(credits)) credits = 0;
-          note = String(row[6] || '').trim();
-        }
-
-        if (!name || name.includes('GMT+') || /^\d{4}-\d{2}-\d{2}/.test(name)) continue;
-
-        const key = emailRaw ? emailRaw.toLowerCase() : name.toLowerCase();
-        if (!key) continue;
-
-        if (event === 'KALICI_SILINDI' || event === 'SİLİNDİ' || status === 'silindi') {
-          map.delete(key);
-        } else {
-          map.set(key, { name, email: emailRaw, status: status === 'engelli' ? 'engelli' : 'aktif', credits, note });
-        }
-      }
-      members = Array.from(map.values()).reverse();
-    }
-
-    setMembers(members);
-    render();
-    if (statusEl) {
-      statusEl.style.color = '#34d399';
-      statusEl.textContent = '✓ Güncel • ' + members.length + ' üye yüklendi (' + new Date().toLocaleTimeString('tr-TR') + ')';
-    }
-    if (showAlert) alert('Tablodan ' + members.length + ' üye başarıyla çekildi!');
-  } catch (err) {
-    if (statusEl) {
-      statusEl.style.color = '#f87171';
-      statusEl.textContent = 'Senkronizasyon hatası: İnternet bağlantısını veya Apps Script erişim ayarını (Herkes) kontrol et.';
-    }
-  }
+function esc(s) {
+  return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
-async function sendLog(payload) {
-  const url = getApi();
-  if (!url) return;
-  try {
-    await fetch(url, {
-      method: 'POST',
-      mode: 'no-cors',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload)
-    });
-  } catch (e) { console.log(e); }
+function setStatus(text, color = "#c4b5fd") {
+  statusEl.style.color = color;
+  statusEl.textContent = text;
 }
 
 function render() {
-  const q = (document.getElementById('searchInput').value || '').toLowerCase();
-  const list = document.getElementById('memberList');
-  const members = getMembers();
-  list.innerHTML = '';
-
-  const filtered = members.map((m, idx) => ({ ...m, idx }))
-    .filter(m => (m.name || '').toLowerCase().includes(q) || (m.email || '').toLowerCase().includes(q));
-
-  if (filtered.length === 0) {
-    list.innerHTML = '<div style="text-align:center;color:#9e93b8;padding:30px;">Kayıtlı üye yok.</div>';
+  const q = (document.getElementById("searchInput").value || "").toLowerCase();
+  const filtered = members.filter(m =>
+    (m.name || "").toLowerCase().includes(q) || (m.email || "").toLowerCase().includes(q)
+  );
+  listEl.innerHTML = "";
+  if (!filtered.length) {
+    listEl.innerHTML = '<div style="text-align:center;color:#9e93b8;padding:30px;">Kayıtlı üye yok.</div>';
     return;
   }
-
   filtered.forEach(m => {
-    const isBlocked = m.status === 'engelli';
-    const card = document.createElement('div');
-    card.className = 'card';
+    const isBlocked = m.status === "engelli";
+    const card = document.createElement("div");
+    card.className = "card";
     card.innerHTML = `
       <div class="card-top">
         <div>
-          <div class="name">${esc(m.name)}</div>
-          <div class="email">${esc(m.email)}</div>
+          <div class="name">${esc(m.name || "Üye")}</div>
+          <div class="email">${esc(m.email || "")}</div>
         </div>
-        <span class="badge ${isBlocked ? 'engelli' : 'aktif'}">${isBlocked ? 'Engelli' : 'Aktif'}</span>
+        <span class="badge ${isBlocked ? "engelli" : "aktif"}">${isBlocked ? "Engelli" : "Aktif"}</span>
       </div>
-      ${m.note ? `<div class="note">📝 ${esc(m.note)}</div>` : ''}
+      ${m.note ? `<div class="note">📝 ${esc(m.note)}</div>` : ""}
       <div class="credit-row">
         <span style="font-size:13px;color:#9e93b8;">Kredi Bakiyesi</span>
-        <span class="credit-val">${Number(m.credits || 0)} Kredi</span>
+        <span class="credit-val">${Number(m.credits || 0).toLocaleString("tr-TR")} Kredi</span>
       </div>
       <div class="actions">
-        <button class="btn-green" onclick="changeCredit(${m.idx}, 10)">+10</button>
-        <button class="btn-orange" onclick="changeCredit(${m.idx}, -10)">-10</button>
-        <button class="btn-sec" onclick="openMemberModal(${m.idx})">Düzenle</button>
-        <button class="btn-red" onclick="deleteMember(${m.idx})">🗑 Sil</button>
+        <button class="btn-green" data-act="add" data-uid="${esc(m.uid)}">+10</button>
+        <button class="btn-orange" data-act="sub" data-uid="${esc(m.uid)}">-10</button>
+        <button class="btn-sec" data-act="edit" data-uid="${esc(m.uid)}">Düzenle</button>
+        <button class="btn-red" data-act="del" data-uid="${esc(m.uid)}">🗑 Sil</button>
       </div>
     `;
-    list.appendChild(card);
+    listEl.appendChild(card);
   });
 }
 
-function openMemberModal(idx = null) {
-  const members = getMembers();
-  document.getElementById('editIndex').value = idx === null ? '' : idx;
-  if (idx === null) {
-    document.getElementById('modalTitle').innerText = 'Yeni Üye';
-    document.getElementById('mName').value = '';
-    document.getElementById('mEmail').value = '';
-    document.getElementById('mStatus').value = 'aktif';
-    document.getElementById('mCredits').value = '0';
-    document.getElementById('mNote').value = '';
-  } else {
-    const m = members[idx];
-    document.getElementById('modalTitle').innerText = 'Üyeyi Düzenle';
-    document.getElementById('mName').value = m.name || '';
-    document.getElementById('mEmail').value = m.email || '';
-    document.getElementById('mStatus').value = m.status || 'aktif';
-    document.getElementById('mCredits').value = m.credits || 0;
-    document.getElementById('mNote').value = m.note || '';
+function startListener() {
+  if (unsub) { unsub(); unsub = null; }
+  setStatus("Firestore dinleniyor...", "#c4b5fd");
+  unsub = onSnapshot(collection(db, "users"), (snap) => {
+    members = snap.docs.map(d => {
+      const data = d.data() || {};
+      return {
+        uid: d.id,
+        name: data.name || (data.email ? data.email.split("@")[0] : "Üye"),
+        email: data.email || "",
+        status: data.status === "engelli" ? "engelli" : "aktif",
+        credits: Number(data.credits || 0),
+        note: data.note || ""
+      };
+    });
+    render();
+    setStatus(`✓ Güncel • ${members.length} üye (${new Date().toLocaleTimeString("tr-TR")})`, "#34d399");
+  }, (err) => {
+    setStatus("Firestore okuma hatası: " + (err.message || "yetki yok"), "#f87171");
+  });
+}
+
+function openModal(m = null) {
+  document.getElementById("editUid").value = m ? m.uid : "";
+  document.getElementById("modalTitle").textContent = m ? "Üyeyi Düzenle" : "Yeni Üye";
+  document.getElementById("mName").value = m ? (m.name || "") : "";
+  document.getElementById("mEmail").value = m ? (m.email || "") : "";
+  document.getElementById("mStatus").value = m ? (m.status || "aktif") : "aktif";
+  document.getElementById("mCredits").value = m ? Number(m.credits || 0) : 0;
+  document.getElementById("mNote").value = m ? (m.note || "") : "";
+  document.getElementById("memberModal").style.display = "flex";
+}
+
+function closeModal() {
+  document.getElementById("memberModal").style.display = "none";
+}
+
+document.getElementById("btnAdminLogin").addEventListener("click", async () => {
+  loginErr.style.display = "none";
+  const email = (document.getElementById("adminEmail").value || "").trim().toLowerCase();
+  const pass = document.getElementById("adminPass").value || "";
+  if (email !== ADMIN_EMAIL) {
+    loginErr.textContent = "Sadece yönetici hesabı girebilir.";
+    loginErr.style.display = "block";
+    return;
   }
-  openModal('memberModal');
-}
-
-function saveMember() {
-  const idx = document.getElementById('editIndex').value;
-  const member = {
-    name: document.getElementById('mName').value.trim(),
-    email: document.getElementById('mEmail').value.trim(),
-    status: document.getElementById('mStatus').value,
-    credits: Number(document.getElementById('mCredits').value || 0),
-    note: document.getElementById('mNote').value.trim()
-  };
-  if (!member.name) { alert('Ad Soyad zorunlu!'); return; }
-
-  const members = getMembers();
-  const isNew = idx === '';
-  if (isNew) { members.unshift(member); } else { members[Number(idx)] = member; }
-  setMembers(members);
-  closeModal('memberModal');
-  render();
-
-  sendLog({ event: isNew ? 'YENI_UYE' : 'DUZENLEME', ...member });
-}
-
-function changeCredit(idx, delta) {
-  const members = getMembers();
-  const m = members[idx];
-  m.credits = Math.max(0, Number(m.credits || 0) + delta);
-  setMembers(members);
-  render();
-  sendLog({ event: delta > 0 ? 'KREDI_EKLE' : 'KREDI_DUS', ...m });
-}
-
-function deleteMember(idx) {
-  const members = getMembers();
-  const m = members[idx];
-  if (!confirm(m.name + ' adlı üyeyi ekrandan tamamen silmek istediğine emin misin?')) return;
-  members.splice(idx, 1);
-  setMembers(members);
-  render();
-  sendLog({ event: 'KALICI_SILINDI', ...m });
-}
-
-function openModal(id) {
-  if (id === 'settingsModal') {
-    document.getElementById('apiUrlInput').value = getApi();
+  try {
+    await signInWithEmailAndPassword(auth, email, pass);
+  } catch (e) {
+    loginErr.textContent = "Giriş başarısız: " + (e.message || "");
+    loginErr.style.display = "block";
   }
-  document.getElementById(id).style.display = 'flex';
-}
-function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+});
 
-function saveSettings() {
-  localStorage.setItem(API_KEY, document.getElementById('apiUrlInput').value.trim());
-  const np = document.getElementById('newPassInput').value.trim();
-  if (np) localStorage.setItem(PASS_KEY, np);
-  document.getElementById('newPassInput').value = '';
-  closeModal('settingsModal');
-  alert('Ayarlar kaydedildi!');
-}
+document.getElementById("btnAdminLogout").addEventListener("click", async () => {
+  if (unsub) { unsub(); unsub = null; }
+  await signOut(auth);
+});
 
-function exportCSV() {
-  const all = getMembers();
-  const header = 'Ad Soyad,E-posta,Durum,Kredi,Not\n';
-  const rows = all.map(m => `"${m.name}","${m.email}","${m.status}",${m.credits},"${m.note || ''}"`).join('\n');
-  const blob = new Blob([header + rows], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a');
+document.getElementById("btnNewMember").addEventListener("click", () => openModal(null));
+document.getElementById("btnCancelModal").addEventListener("click", closeModal);
+document.getElementById("searchInput").addEventListener("input", render);
+
+document.getElementById("btnRefresh").addEventListener("click", async () => {
+  setStatus("Yenileniyor...", "#c4b5fd");
+  const snap = await getDocs(collection(db, "users"));
+  members = snap.docs.map(d => ({ uid: d.id, ...(d.data() || {}) }));
+  render();
+  setStatus(`✓ Yenilendi • ${members.length} üye`, "#34d399");
+});
+
+document.getElementById("btnSaveMember").addEventListener("click", async () => {
+  const existingUid = document.getElementById("editUid").value;
+  const name = document.getElementById("mName").value.trim();
+  const email = document.getElementById("mEmail").value.trim().toLowerCase();
+  const status = document.getElementById("mStatus").value;
+  const credits = Math.max(0, Number(document.getElementById("mCredits").value || 0));
+  const note = document.getElementById("mNote").value.trim();
+  if (!email && !existingUid) { alert("E-posta zorunlu!"); return; }
+
+  const uid = existingUid || ("manual_" + email.replace(/[^a-z0-9]/g, "_"));
+  await setDoc(doc(db, "users", uid), {
+    name, email, status, credits, note, updatedAt: serverTimestamp()
+  }, { merge: true });
+  closeModal();
+});
+
+listEl.addEventListener("click", async (e) => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const uid = btn.dataset.uid;
+  const act = btn.dataset.act;
+  const m = members.find(x => x.uid === uid);
+  if (!m) return;
+
+  if (act === "add" || act === "sub") {
+    const delta = act === "add" ? 10 : -10;
+    const next = Math.max(0, Number(m.credits || 0) + delta);
+    await updateDoc(doc(db, "users", uid), { credits: next, updatedAt: serverTimestamp() });
+  } else if (act === "edit") {
+    openModal(m);
+  } else if (act === "del") {
+    if (!confirm((m.name || m.email || uid) + " silinsin mi?")) return;
+    await deleteDoc(doc(db, "users", uid));
+  }
+});
+
+document.getElementById("btnExport").addEventListener("click", () => {
+  const header = "UID,Ad Soyad,E-posta,Durum,Kredi,Not\n";
+  const rows = members.map(m => `"${m.uid}","${m.name || ""}","${m.email || ""}","${m.status || "aktif"}",${Number(m.credits || 0)},"${m.note || ""}"`).join("\n");
+  const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = 'neriah_uyeler.csv';
+  a.download = "neriah_uyeler_firestore.csv";
   a.click();
-}
+});
 
-function esc(s) { return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+onAuthStateChanged(auth, (user) => {
+  if (user && (user.email || "").toLowerCase() === ADMIN_EMAIL) {
+    loginScreen.style.display = "none";
+    startListener();
+  } else {
+    if (unsub) { unsub(); unsub = null; }
+    loginScreen.style.display = "flex";
+  }
+});
 </script>
 </body>
 </html>
