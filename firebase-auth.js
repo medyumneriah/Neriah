@@ -24,6 +24,9 @@ const firebaseConfig = {
   measurementId: "G-4WHPQWG0K8"
 };
 
+const GAS_WEB_APP_URL =
+  "https://script.google.com/macros/s/AKfycbwf5LbfbbEiFF3Nvg3Erf-SrmI86AdN-cj0MBfJDk7V6cM9Nc-5rGBdmJ0uZ2TKOtzRkg/exec";
+
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -86,6 +89,7 @@ async function ensureUserDoc(user) {
 
 window.neriahAuth = auth;
 window.neriahDB = db;
+window.NERIAH_GAS_URL = GAS_WEB_APP_URL;
 
 window.neriahLogin = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
@@ -117,6 +121,35 @@ window.neriahGetCredits = async function () {
   return credits;
 };
 
+window.neriahSpendCredits = async function (amount, reason = "usage") {
+  const n = Number(amount);
+  if (!Number.isFinite(n) || n <= 0) {
+    return { ok: false, error: "invalid_amount" };
+  }
+  const user = auth.currentUser;
+  if (!user || !user.email) {
+    return { ok: false, error: "not_authenticated" };
+  }
+
+  try {
+    await fetch(GAS_WEB_APP_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        event: "HARCA_KREDI",
+        uid: user.uid,
+        email: user.email.trim().toLowerCase(),
+        amount: n,
+        reason: String(reason || "usage")
+      })
+    });
+    return { ok: true, sent: true };
+  } catch (err) {
+    return { ok: false, error: "network_error" };
+  }
+};
+
 onAuthStateChanged(auth, async (user) => {
   try {
     if (user) {
@@ -130,7 +163,6 @@ onAuthStateChanged(auth, async (user) => {
   }
 });
 
-// Giriş köprüsü (index.html'e dokunmadan btnLoginMember)
 function attachLoginBridge() {
   const btn = document.getElementById("btnLoginMember");
   if (!btn || btn.dataset.fbBound === "1") return;
@@ -145,13 +177,10 @@ function attachLoginBridge() {
 
     try {
       await window.neriahLogin(email, password);
-    } catch (_) {
-      // Firebase'de yoksa eski loginMember akışı çalışmaya devam eder
-    }
+    } catch (_) {}
   }, true);
 }
 
-// Kayıt köprüsü (regEmail + şifre doluysa Firebase Auth'a kaydı dener)
 function attachRegisterBridge() {
   const emailEl = document.getElementById("regEmail");
   const pwdEl = document.getElementById("regPassword");
@@ -170,13 +199,10 @@ function attachRegisterBridge() {
 
     try {
       await window.neriahRegister(email, password);
-    } catch (_) {
-      // Eski kayıt akışı bozulmadan devam eder
-    }
+    } catch (_) {}
   }, true);
 }
 
-// Çıkış köprüsü (window.logoutMember ve Çıkış Yap butonu)
 function attachLogoutBridge() {
   if (typeof window.logoutMember === "function" && !window.logoutMember._fbWrapped) {
     const origLogout = window.logoutMember;
