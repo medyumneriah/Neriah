@@ -6,6 +6,13 @@ import {
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {
+  getFirestore,
+  doc,
+  getDoc,
+  setDoc,
+  serverTimestamp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyB6lRQnF4x_oxjN0C410DKpu8Xaue3dJQs",
@@ -19,13 +26,15 @@ const firebaseConfig = {
 
 const app = getApps().length ? getApps()[0] : initializeApp(firebaseConfig);
 const auth = getAuth(app);
+const db = getFirestore(app);
 
-function notifyLegacyUI(user) {
+function syncLocalState(user, profile) {
   try {
     if (user) {
       localStorage.setItem("neriah_fb_user", JSON.stringify({
         uid: user.uid,
-        email: user.email || ""
+        email: user.email || "",
+        credits: profile && typeof profile.credits === "number" ? profile.credits : null
       }));
     } else {
       localStorage.removeItem("neriah_fb_user");
@@ -36,27 +45,63 @@ function notifyLegacyUI(user) {
   } catch (_) {}
 }
 
+async function ensureUserDoc(user) {
+  if (!user) return null;
+  const ref = doc(db, "users", user.uid);
+  const snap = await getDoc(ref);
+  if (!snap.exists()) {
+    const newProfile = {
+      email: user.email || "",
+      credits: 0,
+      createdAt: serverTimestamp(),
+      updatedAt: serverTimestamp()
+    };
+    await setDoc(ref, newProfile, { merge: true });
+    return newProfile;
+  }
+  return snap.data();
+}
+
 window.neriahAuth = auth;
+window.neriahDB = db;
 
 window.neriahLogin = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
-  notifyLegacyUI(cred.user);
-  return cred.user;
+  const profile = await ensureUserDoc(cred.user);
+  syncLocalState(cred.user, profile);
+  return { user: cred.user, profile };
 };
 
 window.neriahRegister = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
-  notifyLegacyUI(cred.user);
-  return cred.user;
+  const profile = await ensureUserDoc(cred.user);
+  syncLocalState(cred.user, profile);
+  return { user: cred.user, profile };
 };
 
 window.neriahLogout = async function () {
   await signOut(auth);
-  notifyLegacyUI(null);
+  syncLocalState(null, null);
 };
 
-onAuthStateChanged(auth, (user) => {
-  notifyLegacyUI(user);
+window.neriahGetCredits = async function () {
+  if (!auth.currentUser) return null;
+  const ref = doc(db, "users", auth.currentUser.uid);
+  const snap = await getDoc(ref);
+  return snap.exists() ? (snap.data().credits ?? 0) : 0;
+};
+
+onAuthStateChanged(auth, async (user) => {
+  try {
+    if (user) {
+      const profile = await ensureUserDoc(user);
+      syncLocalState(user, profile);
+    } else {
+      syncLocalState(null, null);
+    }
+  } catch (_) {
+    syncLocalState(user, null);
+  }
 });
