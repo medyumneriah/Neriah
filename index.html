@@ -5947,7 +5947,7 @@ if (mythView && tabName !== 'mythology') {
       location.reload();
       return;
     } catch (err) {
-      showLoginFeedback('E-posta adresi veya şifre yanlış.');
+      showLoginFeedback('Giriş hatası: ' + (err && (err.code || err.message) ? (err.code || err.message) : 'bilinmeyen'));
       return;
     }
   }
