@@ -3,6 +3,7 @@ import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
+  updateProfile,
   signOut,
   onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
@@ -41,6 +42,25 @@ function setAuthError(scope, err) {
     message: err?.message || String(err || "")
   };
   console.error(`[NERIAH ${scope}]`, err);
+}
+
+function cleanName(val) {
+  return String(val || "").replace(/\s+/g, " ").trim();
+}
+
+function getRegisterNameInput(form) {
+  const ids = ["regName", "registerName", "regFullName", "fullName", "name", "adSoyad", "regAdSoyad"];
+  for (const id of ids) {
+    const el = document.getElementById(id);
+    if (el && cleanName(el.value)) return cleanName(el.value);
+  }
+  if (form) {
+    const el = form.querySelector(
+      'input[name*="name" i], input[name*="ad" i], input[id*="name" i], input[id*="ad" i], input[placeholder*="ad" i], input[placeholder*="isim" i]'
+    );
+    if (el && cleanName(el.value)) return cleanName(el.value);
+  }
+  return "";
 }
 
 function formatCreditsTR(val) {
@@ -138,7 +158,8 @@ function syncLocalState(user, profile, preserveCreditsOnMissing = false) {
       const hasProfileCredits = profile && typeof profile.credits !== "undefined" && profile.credits !== null;
       const fallbackCredits = latestFirestoreCredits !== null ? latestFirestoreCredits : 0;
       const credits = hasProfileCredits ? Number(profile.credits) : (preserveCreditsOnMissing ? fallbackCredits : 0);
-      const payload = { uid: user.uid, email: user.email || "", credits };
+      const name = cleanName(profile?.name || profile?.displayName || user.displayName || "");
+      const payload = { uid: user.uid, email: user.email || "", name, credits };
       window.neriahFbProfile = payload;
       localStorage.setItem("neriah_fb_user", JSON.stringify(payload));
       if (hasProfileCredits || latestFirestoreCredits !== null) {
@@ -154,21 +175,31 @@ function syncLocalState(user, profile, preserveCreditsOnMissing = false) {
   }
 }
 
-async function ensureUserDoc(user) {
+async function ensureUserDoc(user, explicitName = "") {
   if (!user) return null;
   const ref = doc(db, "users", user.uid);
   const snap = await getDoc(ref);
+  const resolvedName = cleanName(explicitName || user.displayName || "");
+
   if (!snap.exists()) {
     const newProfile = {
       email: user.email || "",
+      name: resolvedName,
       credits: 0,
+      status: "aktif",
       createdAt: serverTimestamp(),
       updatedAt: serverTimestamp()
     };
     await setDoc(ref, newProfile, { merge: true });
     return newProfile;
   }
-  return snap.data();
+
+  const data = snap.data() || {};
+  if (resolvedName && !cleanName(data.name)) {
+    await setDoc(ref, { name: resolvedName, updatedAt: serverTimestamp() }, { merge: true });
+    return { ...data, name: resolvedName };
+  }
+  return data;
 }
 
 function startUserListener(user) {
@@ -207,10 +238,18 @@ window.neriahLogin = async function (email, password) {
   return { user: cred.user, profile };
 };
 
-window.neriahRegister = async function (email, password) {
+window.neriahRegister = async function (email, password, fullName = "") {
   const cleanEmail = String(email || "").trim().toLowerCase();
+  const resolvedName = cleanName(fullName || getRegisterNameInput(null));
   const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
-  const profile = await ensureUserDoc(cred.user);
+  if (resolvedName && !cred.user.displayName) {
+    try {
+      await updateProfile(cred.user, { displayName: resolvedName });
+    } catch (err) {
+      setAuthError("neriahRegister:updateProfile", err);
+    }
+  }
+  const profile = await ensureUserDoc(cred.user, resolvedName);
   syncLocalState(cred.user, profile, false);
   startUserListener(cred.user);
   return { user: cred.user, profile };
@@ -293,9 +332,10 @@ function attachRegisterBridge() {
   btn.addEventListener("click", async () => {
     const email = emailEl ? emailEl.value.trim().toLowerCase() : "";
     const password = pwdEl ? pwdEl.value : "";
+    const fullName = getRegisterNameInput(form);
     if (!email || !password || password.length < 6) return;
     try {
-      await window.neriahRegister(email, password);
+      await window.neriahRegister(email, password, fullName);
     } catch (err) {
       setAuthError("registerBridge", err);
     }
