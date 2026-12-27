@@ -5753,6 +5753,8 @@ if (mythView && tabName !== 'mythology') {
                 if (ddName) ddName.textContent = m.fullName;
                 if (ddEmail) ddEmail.textContent = m.email || '';
                 if (ddCredits) ddCredits.textContent = `${bal} Kredi`;
+                if (ddCredits && window.neriahFbProfile && typeof window.neriahFbProfile.credits === "number") { ddCredits.textContent = `${window.neriahFbProfile.credits.toLocaleString("tr-TR")} Kredi`; }
+
                 if (badge) badge.style.display = 'inline-block';
                 if (title) title.textContent = `Hoş Geldin, ${m.fullName}`;
                 if (meta) {
