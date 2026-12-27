@@ -40,8 +40,10 @@
     padding: 14px; display: flex; flex-direction: column; gap: 10px;
   }
   .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .card-meta { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
   .name { font-size: 16px; font-weight: 700; color: #fff; }
   .email { font-size: 13px; color: var(--muted); word-break: break-all; margin-top: 2px; }
+  .joined-date { font-size: 11px; color: var(--muted); white-space: nowrap; }
   .note { font-size: 12px; color: #c4b5fd; background: rgba(124,77,255,0.12); padding: 6px 10px; border-radius: 8px; }
   .badge { font-size: 11px; font-weight: 700; padding: 4px 10px; border-radius: 99px; white-space: nowrap; }
   .badge.aktif { background: rgba(16,185,129,0.2); color: #34d399; }
@@ -82,7 +84,7 @@
   <div class="modal">
     <h2>🔒 NERIAH Yönetici Girişi</h2>
     <label>Yönetici E-posta</label>
-    <input type="email" id="adminEmail" value="admin-neriah@gmail.com">
+    <input type="email" id="adminEmail" value="dmrknsrhn777@gmail.com">
     <label>Şifre</label>
     <input type="password" id="adminPass" placeholder="Firebase şifren">
     <button id="btnAdminLogin">Giriş Yap</button>
@@ -188,15 +190,39 @@ function resolveName(data) {
   return String(raw || "").trim() || "Üye";
 }
 
+function toDateObj(val) {
+  if (!val) return null;
+  if (typeof val.toDate === "function") return val.toDate();
+  if (typeof val === "object" && typeof val.seconds === "number") {
+    return new Date(val.seconds * 1000);
+  }
+  const d = new Date(val);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+function formatDateTR(val) {
+  const d = toDateObj(val);
+  if (!d) return "Tarih yok";
+  return d.toLocaleString("tr-TR", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit"
+  });
+}
+
 function mapMemberDoc(d) {
   const data = d.data() || {};
+  const rawDate = data.createdAt || data.joinedAt || data.updatedAt || null;
   return {
     uid: d.id,
     name: resolveName(data),
     email: data.email || "",
     status: data.status === "engelli" ? "engelli" : "aktif",
     credits: Number(data.credits || 0),
-    note: data.note || ""
+    note: data.note || "",
+    createdAtText: formatDateTR(rawDate)
   };
 }
 
@@ -225,7 +251,10 @@ function render() {
           <div class="name">${esc(m.name || "Üye")}</div>
           <div class="email">${esc(m.email || "")}</div>
         </div>
-        <span class="badge ${isBlocked ? "engelli" : "aktif"}">${isBlocked ? "Engelli" : "Aktif"}</span>
+        <div class="card-meta">
+          <span class="badge ${isBlocked ? "engelli" : "aktif"}">${isBlocked ? "Engelli" : "Aktif"}</span>
+          <span class="joined-date">🗓 ${esc(m.createdAtText || "Tarih yok")}</span>
+        </div>
       </div>
       ${m.note ? `<div class="note">📝 ${esc(m.note)}</div>` : ""}
       <div class="credit-row">
@@ -314,9 +343,13 @@ document.getElementById("btnSaveMember").addEventListener("click", async () => {
   if (!email && !existingUid) { alert("E-posta zorunlu!"); return; }
 
   const uid = existingUid || ("manual_" + email.replace(/[^a-z0-9]/g, "_"));
-  await setDoc(doc(db, "users", uid), {
+  const payload = {
     name, email, status, credits, note, updatedAt: serverTimestamp()
-  }, { merge: true });
+  };
+  if (!existingUid) {
+    payload.createdAt = serverTimestamp();
+  }
+  await setDoc(doc(db, "users", uid), payload, { merge: true });
   closeModal();
 });
 
@@ -341,8 +374,8 @@ listEl.addEventListener("click", async (e) => {
 });
 
 document.getElementById("btnExport").addEventListener("click", () => {
-  const header = "UID,Ad Soyad,E-posta,Durum,Kredi,Not\n";
-  const rows = members.map(m => `"${m.uid}","${m.name || ""}","${m.email || ""}","${m.status || "aktif"}",${Number(m.credits || 0)},"${m.note || ""}"`).join("\n");
+  const header = "UID,Ad Soyad,E-posta,Durum,Kayıt Tarihi,Kredi,Not\n";
+  const rows = members.map(m => `"${m.uid}","${m.name || ""}","${m.email || ""}","${m.status || "aktif"}","${m.createdAtText || ""}",${Number(m.credits || 0)},"${m.note || ""}"`).join("\n");
   const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
   const a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
