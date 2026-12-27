@@ -82,7 +82,7 @@
   <div class="modal">
     <h2>🔒 NERIAH Yönetici Girişi</h2>
     <label>Yönetici E-posta</label>
-    <input type="email" id="adminEmail" value="dmrknsrhn777@gmail.com">
+    <input type="email" id="adminEmail" value="admin-neriah@gmail.com">
     <label>Şifre</label>
     <input type="password" id="adminPass" placeholder="Firebase şifren">
     <button id="btnAdminLogin">Giriş Yap</button>
@@ -175,6 +175,31 @@ function esc(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
 }
 
+function resolveName(data) {
+  const combined = [data.firstName, data.lastName].filter(Boolean).join(" ").trim();
+  const raw = (
+    data.name ||
+    data.fullName ||
+    data.displayName ||
+    data.adSoyad ||
+    data.ad ||
+    combined
+  );
+  return String(raw || "").trim() || "Üye";
+}
+
+function mapMemberDoc(d) {
+  const data = d.data() || {};
+  return {
+    uid: d.id,
+    name: resolveName(data),
+    email: data.email || "",
+    status: data.status === "engelli" ? "engelli" : "aktif",
+    credits: Number(data.credits || 0),
+    note: data.note || ""
+  };
+}
+
 function setStatus(text, color = "#c4b5fd") {
   statusEl.style.color = color;
   statusEl.textContent = text;
@@ -222,17 +247,7 @@ function startListener() {
   if (unsub) { unsub(); unsub = null; }
   setStatus("Firestore dinleniyor...", "#c4b5fd");
   unsub = onSnapshot(collection(db, "users"), (snap) => {
-    members = snap.docs.map(d => {
-      const data = d.data() || {};
-      return {
-        uid: d.id,
-        name: data.name || (data.email ? data.email.split("@")[0] : "Üye"),
-        email: data.email || "",
-        status: data.status === "engelli" ? "engelli" : "aktif",
-        credits: Number(data.credits || 0),
-        note: data.note || ""
-      };
-    });
+    members = snap.docs.map(mapMemberDoc);
     render();
     setStatus(`✓ Güncel • ${members.length} üye (${new Date().toLocaleTimeString("tr-TR")})`, "#34d399");
   }, (err) => {
@@ -284,7 +299,7 @@ document.getElementById("searchInput").addEventListener("input", render);
 document.getElementById("btnRefresh").addEventListener("click", async () => {
   setStatus("Yenileniyor...", "#c4b5fd");
   const snap = await getDocs(collection(db, "users"));
-  members = snap.docs.map(d => ({ uid: d.id, ...(d.data() || {}) }));
+  members = snap.docs.map(mapMemberDoc);
   render();
   setStatus(`✓ Yenilendi • ${members.length} üye`, "#34d399");
 });
