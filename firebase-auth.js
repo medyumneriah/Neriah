@@ -32,6 +32,16 @@ const db = getFirestore(app);
 
 let unsubscribeUserDoc = null;
 let latestFirestoreCredits = null;
+window.__neriahLastAuthError = null;
+
+function setAuthError(scope, err) {
+  window.__neriahLastAuthError = {
+    scope,
+    code: err?.code || "unknown",
+    message: err?.message || String(err || "")
+  };
+  console.error(`[NERIAH ${scope}]`, err);
+}
 
 function formatCreditsTR(val) {
   const n = Number(val);
@@ -52,13 +62,17 @@ function paintCreditElements(credits) {
         if (text) el.textContent = text;
       }
     });
-  } catch (_) {}
+  } catch (e) {
+    setAuthError("paintCreditElements:id", e);
+  }
   try {
     const candidates = document.querySelectorAll("[data-credit-display], .credit-balance, .member-credits");
     candidates.forEach((el) => {
       if (text) el.textContent = text;
     });
-  } catch (_) {}
+  } catch (e) {
+    setAuthError("paintCreditElements:query", e);
+  }
 }
 
 function wrapUpdateCreditUI() {
@@ -87,12 +101,10 @@ function applyFirestoreCreditsToUI(credits) {
       if (!k) continue;
       const lower = k.toLowerCase();
 
-      // index.html CREDIT_KEY (duz sayi) senkronizasyonu
       if (lower.includes("neriah") && lower.includes("credit")) {
         localStorage.setItem(k, String(n));
       }
 
-      // member JSON nesnesi icindeki credits alani senkronizasyonu
       if (lower.includes("neriah") && lower.includes("member")) {
         try {
           const parsed = JSON.parse(localStorage.getItem(k));
@@ -103,7 +115,9 @@ function applyFirestoreCreditsToUI(credits) {
         } catch (_) {}
       }
     }
-  } catch (_) {}
+  } catch (e) {
+    setAuthError("localStorageSync", e);
+  }
 
   wrapUpdateCreditUI();
   paintCreditElements(n);
@@ -111,26 +125,33 @@ function applyFirestoreCreditsToUI(credits) {
     if (typeof window.updateMembershipUI === "function") {
       window.updateMembershipUI();
     }
-  } catch (_) {}
+  } catch (e) {
+    setAuthError("updateMembershipUI", e);
+  }
   paintCreditElements(n);
-  setTimeout(() => paintCreditElements(n), 200);
-  setTimeout(() => paintCreditElements(n), 800);
+  [200, 800, 2000].forEach((ms) => setTimeout(() => paintCreditElements(n), ms));
 }
 
-function syncLocalState(user, profile) {
+function syncLocalState(user, profile, preserveCreditsOnMissing = false) {
   try {
     if (user) {
-      const credits = profile && typeof profile.credits === "number" ? profile.credits : Number(profile?.credits || 0);
+      const hasProfileCredits = profile && typeof profile.credits !== "undefined" && profile.credits !== null;
+      const fallbackCredits = latestFirestoreCredits !== null ? latestFirestoreCredits : 0;
+      const credits = hasProfileCredits ? Number(profile.credits) : (preserveCreditsOnMissing ? fallbackCredits : 0);
       const payload = { uid: user.uid, email: user.email || "", credits };
       window.neriahFbProfile = payload;
       localStorage.setItem("neriah_fb_user", JSON.stringify(payload));
-      applyFirestoreCreditsToUI(credits);
+      if (hasProfileCredits || latestFirestoreCredits !== null) {
+        applyFirestoreCreditsToUI(credits);
+      }
     } else {
       latestFirestoreCredits = null;
       window.neriahFbProfile = null;
       localStorage.removeItem("neriah_fb_user");
     }
-  } catch (_) {}
+  } catch (e) {
+    setAuthError("syncLocalState", e);
+  }
 }
 
 async function ensureUserDoc(user) {
@@ -161,9 +182,11 @@ function startUserListener(user) {
     ref,
     (snap) => {
       if (!snap.exists()) return;
-      syncLocalState(user, snap.data());
+      syncLocalState(user, snap.data(), true);
     },
-    () => {}
+    (err) => {
+      setAuthError("onSnapshot", err);
+    }
   );
 }
 
@@ -173,8 +196,13 @@ window.neriahDB = db;
 window.neriahLogin = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
-  const profile = await ensureUserDoc(cred.user);
-  syncLocalState(cred.user, profile);
+  let profile = null;
+  try {
+    profile = await ensureUserDoc(cred.user);
+  } catch (err) {
+    setAuthError("neriahLogin:ensureUserDoc", err);
+  }
+  syncLocalState(cred.user, profile, true);
   startUserListener(cred.user);
   return { user: cred.user, profile };
 };
@@ -183,7 +211,7 @@ window.neriahRegister = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const cred = await createUserWithEmailAndPassword(auth, cleanEmail, password);
   const profile = await ensureUserDoc(cred.user);
-  syncLocalState(cred.user, profile);
+  syncLocalState(cred.user, profile, false);
   startUserListener(cred.user);
   return { user: cred.user, profile };
 };
@@ -194,7 +222,7 @@ window.neriahLogout = async function () {
     unsubscribeUserDoc = null;
   }
   await signOut(auth);
-  syncLocalState(null, null);
+  syncLocalState(null, null, false);
 };
 
 window.neriahGetCredits = async function () {
@@ -220,17 +248,18 @@ onAuthStateChanged(auth, async (user) => {
   try {
     if (user) {
       const profile = await ensureUserDoc(user);
-      syncLocalState(user, profile);
+      syncLocalState(user, profile, true);
       startUserListener(user);
     } else {
       if (unsubscribeUserDoc) {
         unsubscribeUserDoc();
         unsubscribeUserDoc = null;
       }
-      syncLocalState(null, null);
+      syncLocalState(null, null, false);
     }
-  } catch (_) {
-    syncLocalState(user, null);
+  } catch (err) {
+    setAuthError("onAuthStateChanged", err);
+    syncLocalState(user, null, true);
   }
 });
 
@@ -246,7 +275,9 @@ function attachLoginBridge() {
     if (!email || !password) return;
     try {
       await window.neriahLogin(email, password);
-    } catch (_) {}
+    } catch (err) {
+      setAuthError("loginBridge", err);
+    }
   }, true);
 }
 
@@ -265,7 +296,9 @@ function attachRegisterBridge() {
     if (!email || !password || password.length < 6) return;
     try {
       await window.neriahRegister(email, password);
-    } catch (_) {}
+    } catch (err) {
+      setAuthError("registerBridge", err);
+    }
   }, true);
 }
 
@@ -275,7 +308,9 @@ function attachLogoutBridge() {
     const wrapped = async function (isAuto = false) {
       try {
         await window.neriahLogout();
-      } catch (_) {}
+      } catch (err) {
+        setAuthError("logoutBridge", err);
+      }
       return origLogout.call(this, isAuto);
     };
     wrapped._fbWrapped = true;
@@ -286,7 +321,10 @@ function attachLogoutBridge() {
     if (!target) return;
     const txt = (target.textContent || "").trim().toLowerCase();
     if (txt === "çıkış yap" || target.id === "btnLogoutMember") {
-      window.neriahLogout().catch(() => {});
+      window.neriahLogout().catch((err) => setAuthError("logoutClick", err));
+    }
+    if (latestFirestoreCredits !== null) {
+      setTimeout(() => paintCreditElements(latestFirestoreCredits), 50);
     }
   }, true);
 }
