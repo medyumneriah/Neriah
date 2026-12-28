@@ -64,6 +64,7 @@
     background: var(--card); border: 1px solid var(--card-border); border-radius: 16px;
     width: 100%; max-width: 400px; padding: 18px; display: flex; flex-direction: column; gap: 10px;
   }
+  .modal-lg { max-width: 640px; max-height: 85vh; overflow: hidden; }
   .modal h2 { font-size: 17px; margin-bottom: 4px; }
   label { font-size: 12px; color: var(--muted); }
   input, select, textarea {
@@ -76,6 +77,17 @@
     position: fixed; inset: 0; background: var(--bg); display: flex;
     align-items: center; justify-content: center; padding: 20px; z-index: 999;
   }
+  .log-list {
+    display: flex; flex-direction: column; gap: 8px; overflow-y: auto; max-height: 62vh; padding-right: 2px;
+  }
+  .log-item {
+    background: #120d20; border: 1px solid var(--card-border); border-radius: 10px;
+    padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; font-size: 13px;
+  }
+  .log-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+  .log-delta-minus { color: #f87171; font-weight: 700; }
+  .log-delta-plus { color: #34d399; font-weight: 700; }
+  .log-sub { font-size: 12px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -95,6 +107,7 @@
 <div class="header">
   <h1>✨ NERIAH Üyeler (Firestore)</h1>
   <div class="btn-group">
+    <button class="btn-sec" id="btnLogs">📜 Geçmiş</button>
     <button class="btn-sec" id="btnRefresh">🔄 Yenile</button>
     <button id="btnNewMember">+ Yeni Üye</button>
     <button class="btn-sec" id="btnExport">CSV</button>
@@ -130,6 +143,21 @@
   </div>
 </div>
 
+<div id="logsModal" class="modal-bg">
+  <div class="modal modal-lg">
+    <div class="log-top">
+      <h2>📜 Kredi Kullanım Geçmişi</h2>
+      <button class="btn-sec" id="btnRefreshLogs">Yenile</button>
+    </div>
+    <input type="text" id="logSearchInput" placeholder="Üye, e-posta veya sekme ara...">
+    <div id="logStatus" class="log-sub">Kayıtlar yükleniyor...</div>
+    <div id="logList" class="log-list"></div>
+    <div class="modal-btns">
+      <button class="btn-sec" id="btnCloseLogs">Kapat</button>
+    </div>
+  </div>
+</div>
+
 <script type="module">
 import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {
@@ -145,8 +173,12 @@ import {
   setDoc,
   updateDoc,
   deleteDoc,
+  addDoc,
   onSnapshot,
   getDocs,
+  query,
+  orderBy,
+  limit,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -166,12 +198,16 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 let members = [];
+let creditLogs = [];
 let unsub = null;
 
 const statusEl = document.getElementById("syncStatus");
 const listEl = document.getElementById("memberList");
 const loginScreen = document.getElementById("loginScreen");
 const loginErr = document.getElementById("loginErr");
+const logsModal = document.getElementById("logsModal");
+const logListEl = document.getElementById("logList");
+const logStatusEl = document.getElementById("logStatus");
 
 function esc(s) {
   return String(s || "").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
@@ -229,6 +265,85 @@ function mapMemberDoc(d) {
 function setStatus(text, color = "#c4b5fd") {
   statusEl.style.color = color;
   statusEl.textContent = text;
+}
+
+async function writeCreditLog({ uid, name, email, delta, tab, reason, balanceAfter }) {
+  try {
+    await addDoc(collection(db, "creditLogs"), {
+      uid: uid || "",
+      name: name || "Üye",
+      email: email || "",
+      delta: Number(delta || 0),
+      tab: tab || "Admin Panel",
+      reason: reason || "admin_update",
+      actor: "admin",
+      balanceAfter: balanceAfter === null || balanceAfter === undefined ? null : Number(balanceAfter),
+      createdAt: serverTimestamp()
+    });
+  } catch (e) {
+    console.error("[NERIAH admin log]", e);
+  }
+}
+
+function renderLogs() {
+  const q = (document.getElementById("logSearchInput").value || "").trim().toLowerCase();
+  const filtered = creditLogs.filter(x =>
+    (x.name || "").toLowerCase().includes(q) ||
+    (x.email || "").toLowerCase().includes(q) ||
+    (x.tab || "").toLowerCase().includes(q)
+  );
+  logListEl.innerHTML = "";
+  if (!filtered.length) {
+    logListEl.innerHTML = '<div class="log-sub" style="text-align:center;padding:24px;">Kayıtlı kredi hareketi bulunamadı.</div>';
+    return;
+  }
+  filtered.forEach(x => {
+    const delta = Number(x.delta || 0);
+    const isMinus = delta < 0;
+    const sign = delta > 0 ? "+" : "";
+    const balText = x.balanceAfter !== null && x.balanceAfter !== undefined
+      ? ` • Yeni Bakiye: ${Number(x.balanceAfter).toLocaleString("tr-TR")} Kredi`
+      : "";
+    const item = document.createElement("div");
+    item.className = "log-item";
+    item.innerHTML = `
+      <div class="log-top">
+        <div>
+          <strong>${esc(x.name || x.email || x.uid || "Üye")}</strong>
+          <span class="log-sub">(${esc(x.email || "-")})</span>
+        </div>
+        <span class="${isMinus ? "log-delta-minus" : "log-delta-plus"}">${sign}${delta.toLocaleString("tr-TR")} Kredi</span>
+      </div>
+      <div class="log-sub">
+        Sekme/İşlem: <strong>${esc(x.tab || "Genel")}</strong> • 🗓 ${esc(x.dateText)}${esc(balText)}
+      </div>
+    `;
+    logListEl.appendChild(item);
+  });
+}
+
+async function loadCreditLogs() {
+  logStatusEl.textContent = "Yükleniyor...";
+  try {
+    const snap = await getDocs(query(collection(db, "creditLogs"), orderBy("createdAt", "desc"), limit(150)));
+    creditLogs = snap.docs.map(d => {
+      const data = d.data() || {};
+      return {
+        id: d.id,
+        uid: data.uid || "",
+        name: data.name || "Üye",
+        email: data.email || "",
+        delta: Number(data.delta || 0),
+        tab: data.tab || data.reason || "Genel",
+        balanceAfter: data.balanceAfter,
+        dateText: formatDateTR(data.createdAt)
+      };
+    });
+    logStatusEl.textContent = `Son ${creditLogs.length} hareket`;
+    renderLogs();
+  } catch (e) {
+    logStatusEl.textContent = "Loglar okunamadı: " + (e.message || "yetki veya index kontrol edin");
+  }
 }
 
 function render() {
@@ -299,6 +414,16 @@ function closeModal() {
   document.getElementById("memberModal").style.display = "none";
 }
 
+document.getElementById("btnLogs").addEventListener("click", () => {
+  logsModal.style.display = "flex";
+  loadCreditLogs();
+});
+document.getElementById("btnCloseLogs").addEventListener("click", () => {
+  logsModal.style.display = "none";
+});
+document.getElementById("btnRefreshLogs").addEventListener("click", loadCreditLogs);
+document.getElementById("logSearchInput").addEventListener("input", renderLogs);
+
 document.getElementById("btnAdminLogin").addEventListener("click", async () => {
   loginErr.style.display = "none";
   const email = (document.getElementById("adminEmail").value || "").trim().toLowerCase();
@@ -335,6 +460,7 @@ document.getElementById("btnRefresh").addEventListener("click", async () => {
 
 document.getElementById("btnSaveMember").addEventListener("click", async () => {
   const existingUid = document.getElementById("editUid").value;
+  const existingMember = existingUid ? members.find(x => x.uid === existingUid) : null;
   const name = document.getElementById("mName").value.trim();
   const email = document.getElementById("mEmail").value.trim().toLowerCase();
   const status = document.getElementById("mStatus").value;
@@ -350,6 +476,20 @@ document.getElementById("btnSaveMember").addEventListener("click", async () => {
     payload.createdAt = serverTimestamp();
   }
   await setDoc(doc(db, "users", uid), payload, { merge: true });
+
+  const prevCredits = existingMember ? Number(existingMember.credits || 0) : 0;
+  const delta = existingUid ? (credits - prevCredits) : credits;
+  if (delta !== 0) {
+    await writeCreditLog({
+      uid,
+      name: name || email,
+      email,
+      delta,
+      tab: existingUid ? "Admin Düzenleme" : "Yeni Üye Kredisi",
+      reason: "admin_save",
+      balanceAfter: credits
+    });
+  }
   closeModal();
 });
 
@@ -363,8 +503,18 @@ listEl.addEventListener("click", async (e) => {
 
   if (act === "add" || act === "sub") {
     const delta = act === "add" ? 10 : -10;
-    const next = Math.max(0, Number(m.credits || 0) + delta);
+    const prev = Number(m.credits || 0);
+    const next = Math.max(0, prev + delta);
     await updateDoc(doc(db, "users", uid), { credits: next, updatedAt: serverTimestamp() });
+    await writeCreditLog({
+      uid,
+      name: m.name,
+      email: m.email,
+      delta: next - prev,
+      tab: act === "add" ? "Admin +10" : "Admin -10",
+      reason: "admin_quick",
+      balanceAfter: next
+    });
   } else if (act === "edit") {
     openModal(m);
   } else if (act === "del") {
