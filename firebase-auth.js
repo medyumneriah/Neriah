@@ -13,6 +13,8 @@ import {
   getDoc,
   setDoc,
   updateDoc,
+  addDoc,
+  collection,
   onSnapshot,
   serverTimestamp
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
@@ -46,6 +48,15 @@ function setAuthError(scope, err) {
 
 function cleanName(val) {
   return String(val || "").replace(/\s+/g, " ").trim();
+}
+
+function detectActiveTabName(explicitTab = "") {
+  if (explicitTab && String(explicitTab).trim()) return String(explicitTab).trim();
+  const activePanel = document.querySelector(".view-panel.active, .tab-pane.active, [data-tab].active");
+  if (activePanel?.dataset?.tab) return activePanel.dataset.tab;
+  if (activePanel?.id) return activePanel.id.replace(/^view-/, "");
+  const activeNav = document.querySelector("nav .active, .nav-item.active, .tab-btn.active");
+  return (activeNav?.textContent || document.title || "Genel").trim();
 }
 
 function getRegisterNameInput(form) {
@@ -224,6 +235,28 @@ function startUserListener(user) {
 window.neriahAuth = auth;
 window.neriahDB = db;
 
+window.neriahLogCreditUsage = async function ({ delta, tab = "", reason = "", balanceAfter = null, actor = "user" }) {
+  const user = auth.currentUser;
+  if (!user) return;
+  const profile = window.neriahFbProfile || {};
+  const payload = {
+    uid: user.uid,
+    name: cleanName(profile.name || user.displayName || "") || "Üye",
+    email: user.email || "",
+    delta: Number(delta || 0),
+    tab: detectActiveTabName(tab),
+    reason: String(reason || ""),
+    actor: String(actor || "user"),
+    balanceAfter: balanceAfter === null || balanceAfter === undefined ? null : Number(balanceAfter),
+    createdAt: serverTimestamp()
+  };
+  try {
+    await addDoc(collection(db, "creditLogs"), payload);
+  } catch (err) {
+    setAuthError("neriahLogCreditUsage", err);
+  }
+};
+
 window.neriahLogin = async function (email, password) {
   const cleanEmail = String(email || "").trim().toLowerCase();
   const cred = await signInWithEmailAndPassword(auth, cleanEmail, password);
@@ -273,13 +306,26 @@ window.neriahGetCredits = async function () {
   return credits;
 };
 
-window.neriahSetCredits = async function (newAmount) {
+window.neriahSetCredits = async function (newAmount, meta = {}) {
   if (!auth.currentUser) return null;
   const safeAmount = Math.max(0, Math.floor(Number(newAmount)));
   if (!Number.isFinite(safeAmount)) return null;
   const ref = doc(db, "users", auth.currentUser.uid);
+  const snap = await getDoc(ref);
+  const prevAmount = snap.exists() ? Number(snap.data().credits ?? 0) : (latestFirestoreCredits ?? safeAmount);
   await updateDoc(ref, { credits: safeAmount, updatedAt: serverTimestamp() });
   applyFirestoreCreditsToUI(safeAmount);
+
+  const delta = safeAmount - prevAmount;
+  if (delta !== 0 || meta.forceLog) {
+    await window.neriahLogCreditUsage({
+      delta,
+      tab: meta.tab || detectActiveTabName(meta.serviceName || ""),
+      reason: meta.reason || (delta < 0 ? "spend" : "update"),
+      balanceAfter: safeAmount,
+      actor: meta.actor || "user"
+    });
+  }
   return safeAmount;
 };
 
