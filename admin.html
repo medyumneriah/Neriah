@@ -53,8 +53,8 @@
     background: rgba(255,255,255,0.03); padding: 8px 12px; border-radius: 10px;
   }
   .credit-val { font-size: 15px; font-weight: 700; color: #fbbf24; }
-  .actions { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
-  .actions button { padding: 8px 4px; font-size: 12px; text-align: center; }
+  .actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; }
+  .actions button { padding: 8px 3px; font-size: 11px; text-align: center; white-space: nowrap; }
 
   .modal-bg {
     position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
@@ -146,7 +146,7 @@
 <div id="logsModal" class="modal-bg">
   <div class="modal modal-lg">
     <div class="log-top">
-      <h2>📜 Kredi Kullanım Geçmişi</h2>
+      <h2 id="logsModalTitle">📜 Kredi Kullanım Geçmişi</h2>
       <button class="btn-sec" id="btnRefreshLogs">Yenile</button>
     </div>
     <input type="text" id="logSearchInput" placeholder="Üye, e-posta veya sekme ara...">
@@ -200,12 +200,15 @@ const db = getFirestore(app);
 let members = [];
 let creditLogs = [];
 let unsub = null;
+let activeLogFilterUid = null;
+let activeLogFilterEmail = "";
 
 const statusEl = document.getElementById("syncStatus");
 const listEl = document.getElementById("memberList");
 const loginScreen = document.getElementById("loginScreen");
 const loginErr = document.getElementById("loginErr");
 const logsModal = document.getElementById("logsModal");
+const logsModalTitle = document.getElementById("logsModalTitle");
 const logListEl = document.getElementById("logList");
 const logStatusEl = document.getElementById("logStatus");
 
@@ -287,11 +290,18 @@ async function writeCreditLog({ uid, name, email, delta, tab, reason, balanceAft
 
 function renderLogs() {
   const q = (document.getElementById("logSearchInput").value || "").trim().toLowerCase();
-  const filtered = creditLogs.filter(x =>
-    (x.name || "").toLowerCase().includes(q) ||
-    (x.email || "").toLowerCase().includes(q) ||
-    (x.tab || "").toLowerCase().includes(q)
-  );
+  const filtered = creditLogs.filter(x => {
+    const matchMember =
+      !activeLogFilterUid ||
+      x.uid === activeLogFilterUid ||
+      (activeLogFilterEmail && (x.email || "").toLowerCase() === activeLogFilterEmail);
+    const matchQuery =
+      !q ||
+      (x.name || "").toLowerCase().includes(q) ||
+      (x.email || "").toLowerCase().includes(q) ||
+      (x.tab || "").toLowerCase().includes(q);
+    return matchMember && matchQuery;
+  });
   logListEl.innerHTML = "";
   if (!filtered.length) {
     logListEl.innerHTML = '<div class="log-sub" style="text-align:center;padding:24px;">Kayıtlı kredi hareketi bulunamadı.</div>';
@@ -339,11 +349,25 @@ async function loadCreditLogs() {
         dateText: formatDateTR(data.createdAt)
       };
     });
-    logStatusEl.textContent = `Son ${creditLogs.length} hareket`;
+    const visibleCount = activeLogFilterUid
+      ? creditLogs.filter(x => x.uid === activeLogFilterUid || (activeLogFilterEmail && (x.email || "").toLowerCase() === activeLogFilterEmail)).length
+      : creditLogs.length;
+    logStatusEl.textContent = activeLogFilterUid ? `${visibleCount} hareket` : `Son ${creditLogs.length} hareket`;
     renderLogs();
   } catch (e) {
     logStatusEl.textContent = "Loglar okunamadı: " + (e.message || "yetki veya index kontrol edin");
   }
+}
+
+function openLogsModal(member = null) {
+  activeLogFilterUid = member ? member.uid : null;
+  activeLogFilterEmail = member ? (member.email || "").toLowerCase() : "";
+  logsModalTitle.textContent = member
+    ? `📜 Geçmiş • ${member.name || member.email}`
+    : "📜 Kredi Kullanım Geçmişi";
+  document.getElementById("logSearchInput").value = "";
+  logsModal.style.display = "flex";
+  loadCreditLogs();
 }
 
 function render() {
@@ -380,7 +404,8 @@ function render() {
         <button class="btn-green" data-act="add" data-uid="${esc(m.uid)}">+10</button>
         <button class="btn-orange" data-act="sub" data-uid="${esc(m.uid)}">-10</button>
         <button class="btn-sec" data-act="edit" data-uid="${esc(m.uid)}">Düzenle</button>
-        <button class="btn-red" data-act="del" data-uid="${esc(m.uid)}">🗑 Sil</button>
+        <button class="btn-sec" data-act="logs" data-uid="${esc(m.uid)}">Geçmiş</button>
+        <button class="btn-red" data-act="del" data-uid="${esc(m.uid)}">Sil</button>
       </div>
     `;
     listEl.appendChild(card);
@@ -414,10 +439,7 @@ function closeModal() {
   document.getElementById("memberModal").style.display = "none";
 }
 
-document.getElementById("btnLogs").addEventListener("click", () => {
-  logsModal.style.display = "flex";
-  loadCreditLogs();
-});
+document.getElementById("btnLogs").addEventListener("click", () => openLogsModal(null));
 document.getElementById("btnCloseLogs").addEventListener("click", () => {
   logsModal.style.display = "none";
 });
@@ -517,6 +539,8 @@ listEl.addEventListener("click", async (e) => {
     });
   } else if (act === "edit") {
     openModal(m);
+  } else if (act === "logs") {
+    openLogsModal(m);
   } else if (act === "del") {
     if (!confirm((m.name || m.email || uid) + " silinsin mi?")) return;
     await deleteDoc(doc(db, "users", uid));
