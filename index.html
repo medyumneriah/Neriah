@@ -5319,12 +5319,14 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
 function getCreditBalance() {
   try {
     const fbCredits = Number(window.neriahFbProfile?.credits);
-    if (Number.isFinite(fbCredits)) return Math.max(0, Math.floor(fbCredits));
+    if (window.neriahAuth?.currentUser && Number.isFinite(fbCredits)) {
+      return Math.max(0, Math.floor(fbCredits));
+    }
 
     const el =
       document.getElementById("dropdownMemberCredits") ||
       document.getElementById("memberPageCreditText");
-    if (el?.dataset?.fbCredits !== undefined) {
+    if (window.neriahAuth?.currentUser && el?.dataset?.fbCredits !== undefined) {
       const parsed = Number(el.dataset.fbCredits);
       if (Number.isFinite(parsed)) return Math.max(0, Math.floor(parsed));
     }
