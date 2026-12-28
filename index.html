@@ -5023,6 +5023,13 @@
             }
             const newBal = bal - svc.cost;
             setCreditBalance(newBal);
+            window.neriahLogCreditUsage?.({
+  delta: -svc.cost,
+  tab: svc.name || serviceId || "Kilit Açma",
+  reason: "unlock",
+  balanceAfter: newBal
+});
+
             syncCreditsToSheet(newBal);
             setServiceUnlockedOnce(serviceId, true);
             updateServiceLockBadges();
