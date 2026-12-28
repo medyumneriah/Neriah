@@ -5309,27 +5309,43 @@ const finalSystemPrompt = systemPrompt + gokyuzuEk;
             return Boolean((m && m.fullName && m.email) || (window.__NERIAH_MEMBER_ACTIVE__ && memoryMemberFallback));
         }
 
-        function getCreditBalance() {
-            try {
-                const raw = safeStorageGet(CREDIT_KEY);
-                if (raw !== null) {
-                    const val = parseInt(raw, 10);
-                    return isNaN(val) || val < 0 ? 0 : val;
-                }
-            } catch (e) {}
-            return Math.max(0, Math.floor(Number(memoryCreditFallback) || 0));
-        }
+function getCreditBalance() {
+  try {
+    const fbCredits = Number(window.neriahFbProfile?.credits);
+    if (Number.isFinite(fbCredits)) return Math.max(0, Math.floor(fbCredits));
 
-        function setCreditBalance(amount) {
-            const safeAmount = Math.max(0, Math.floor(Number(amount) || 0));
-            memoryCreditFallback = safeAmount;
-            safeStorageSet(CREDIT_KEY, String(safeAmount));
-            updateCreditUI();
-            syncCreditsToSheet(safeAmount);
+    const el =
+      document.getElementById("dropdownMemberCredits") ||
+      document.getElementById("memberPageCreditText");
+    if (el?.dataset?.fbCredits !== undefined) {
+      const parsed = Number(el.dataset.fbCredits);
+      if (Number.isFinite(parsed)) return Math.max(0, Math.floor(parsed));
+    }
 
-        }
+    const raw = safeStorageGet(CREDIT_KEY);
+    if (raw !== null) {
+      const val = parseInt(raw, 10);
+      if (!Number.isNaN(val)) return Math.max(0, val);
+    }
+  } catch (e) {}
+  return Math.max(0, Math.floor(Number(memoryCreditFallback) || 0));
+}
 
+function setCreditBalance(amount) {
+  const safeAmount = Math.max(0, Math.floor(Number(amount) || 0));
+  memoryCreditFallback = safeAmount;
+  safeStorageSet(CREDIT_KEY, String(safeAmount));
+  if (window.neriahFbProfile && typeof window.neriahFbProfile === "object") {
+    window.neriahFbProfile.credits = safeAmount;
+  }
+  if (typeof window.neriahSetCredits === "function") {
+    window.neriahSetCredits(safeAmount).catch(() => {});
+  }
+  updateCreditUI();
+  syncCreditsToSheet(safeAmount);
+}
 
+        
         const DEFAULT_SHEET_API_URL = 'https://script.google.com/macros/s/AKfycbzI_lNpNgQ0B8oxW_JNm77WiJKQKhCCafQbBLOuGZBCvvmaBNJY6h2JNJCtsDrYIXBggg/exec';
 
         async function syncCreditsToSheet(newBalance) {
