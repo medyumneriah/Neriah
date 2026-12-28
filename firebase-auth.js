@@ -317,7 +317,7 @@ window.neriahSetCredits = async function (newAmount, meta = {}) {
   applyFirestoreCreditsToUI(safeAmount);
 
   const delta = safeAmount - prevAmount;
-  if (delta !== 0 || meta.forceLog) {
+  if (meta.autoLog === true && (delta !== 0 || meta.forceLog)) {
     await window.neriahLogCreditUsage({
       delta,
       tab: meta.tab || detectActiveTabName(meta.serviceName || ""),
