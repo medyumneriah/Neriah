@@ -122,8 +122,9 @@ function wrapUpdateCreditUI() {
 }
 
 function applyFirestoreCreditsToUI(credits) {
-  const n = Math.max(0, Math.floor(Number(credits)));
-  if (!Number.isFinite(n)) return;
+  const rawNum = Number(credits);
+  if (!Number.isFinite(rawNum)) return;
+  const n = Math.max(0, Math.floor(rawNum));
   latestFirestoreCredits = n;
 
   try {
@@ -166,9 +167,15 @@ function applyFirestoreCreditsToUI(credits) {
 function syncLocalState(user, profile, preserveCreditsOnMissing = false) {
   try {
     if (user) {
-      const hasProfileCredits = profile && typeof profile.credits !== "undefined" && profile.credits !== null;
+      const hasProfileCredits =
+        profile &&
+        typeof profile.credits !== "undefined" &&
+        profile.credits !== null &&
+        Number.isFinite(Number(profile.credits));
       const fallbackCredits = latestFirestoreCredits !== null ? latestFirestoreCredits : 0;
-      const credits = hasProfileCredits ? Number(profile.credits) : (preserveCreditsOnMissing ? fallbackCredits : 0);
+      const credits = hasProfileCredits
+        ? Math.max(0, Math.floor(Number(profile.credits)))
+        : (preserveCreditsOnMissing ? fallbackCredits : 0);
       const name = cleanName(profile?.name || profile?.displayName || user.displayName || "");
       const payload = { uid: user.uid, email: user.email || "", name, credits };
       window.neriahFbProfile = payload;
@@ -224,7 +231,16 @@ function startUserListener(user) {
     ref,
     (snap) => {
       if (!snap.exists()) return;
-      syncLocalState(user, snap.data(), true);
+      const data = snap.data() || {};
+      const hasCredits =
+        typeof data.credits !== "undefined" &&
+        data.credits !== null &&
+        Number.isFinite(Number(data.credits));
+      if (!hasCredits && latestFirestoreCredits !== null) {
+        syncLocalState(user, { ...data, credits: latestFirestoreCredits }, true);
+        return;
+      }
+      syncLocalState(user, data, true);
     },
     (err) => {
       setAuthError("onSnapshot", err);
@@ -301,7 +317,11 @@ window.neriahGetCredits = async function () {
   if (!auth.currentUser) return null;
   const ref = doc(db, "users", auth.currentUser.uid);
   const snap = await getDoc(ref);
-  const credits = snap.exists() ? Number(snap.data().credits ?? 0) : 0;
+  const raw = snap.exists() ? snap.data().credits : null;
+  if (raw === undefined || raw === null || !Number.isFinite(Number(raw))) {
+    return latestFirestoreCredits;
+  }
+  const credits = Math.max(0, Math.floor(Number(raw)));
   applyFirestoreCreditsToUI(credits);
   return credits;
 };
