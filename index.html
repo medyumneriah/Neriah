@@ -8247,14 +8247,14 @@ const usrPrompt =
                 const waitPromise = waitMs(3500);
                 const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.72, topP: 0.92 });
                 const [aiText] = await Promise.all([aiPromise, waitPromise]);
-                        const firstName1 = String(name1 || '').trim().split(/\s+/)[0] || '';
+                const firstName1 = String(name1 || '').trim().split(/\s+/)[0] || '';
         const firstName2 = String(name2 || '').trim().split(/\s+/)[0] || '';
         let cleanAiText = String(aiText || '');
-        if (firstName1) {
-          cleanAiText = cleanAiText.replace(/\b(Üye|üye)\b/g, firstName1);
+        if (firstName1 && firstName1.toLowerCase() !== 'üye') {
+          cleanAiText = cleanAiText.replace(/(^|[^a-zA-ZçğıöşüÇĞİÖŞÜ])(Üye|üye)(?=[^a-zA-ZçğıöşüÇĞİÖŞÜ]|$)/g, '$1' + firstName1);
         }
-        if (firstName2) {
-          cleanAiText = cleanAiText.replace(/\b(Partner|partner)\b/g, firstName2);
+        if (firstName2 && firstName2.toLowerCase() !== 'partner') {
+          cleanAiText = cleanAiText.replace(/(^|[^a-zA-ZçğıöşüÇĞİÖŞÜ])(Partner|partner)(?=[^a-zA-ZçğıöşüÇĞİÖŞÜ]|$)/g, '$1' + firstName2);
         }
 
                 const paras = normalizeReadingParagraphs(cleanAiText);
