@@ -254,6 +254,7 @@ function formatDateTR(val) {
 function mapMemberDoc(d) {
   const data = d.data() || {};
   const rawDate = data.createdAt || data.joinedAt || data.updatedAt || null;
+  const dateObj = toDateObj(rawDate);
   return {
     uid: d.id,
     name: resolveName(data),
@@ -261,7 +262,8 @@ function mapMemberDoc(d) {
     status: data.status === "engelli" ? "engelli" : "aktif",
     credits: Number(data.credits || 0),
     note: data.note || "",
-    createdAtText: formatDateTR(rawDate)
+    createdAtText: formatDateTR(rawDate),
+    createdAtMs: dateObj ? dateObj.getTime() : 0
   };
 }
 
@@ -372,9 +374,11 @@ function openLogsModal(member = null) {
 
 function render() {
   const q = (document.getElementById("searchInput").value || "").toLowerCase();
-  const filtered = members.filter(m =>
-    (m.name || "").toLowerCase().includes(q) || (m.email || "").toLowerCase().includes(q)
-  );
+  const filtered = members
+    .filter(m =>
+      (m.name || "").toLowerCase().includes(q) || (m.email || "").toLowerCase().includes(q)
+    )
+    .sort((a, b) => b.createdAtMs - a.createdAtMs);
   listEl.innerHTML = "";
   if (!filtered.length) {
     listEl.innerHTML = '<div style="text-align:center;color:#9e93b8;padding:30px;">Kayıtlı üye yok.</div>';
