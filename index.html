@@ -8250,8 +8250,7 @@ const usrPrompt =
   ? String(aiText || '').replace(/\b(Üye|üye)\b/g, firstName1)
   : String(aiText || '');
 
-                normalizeReadingParagraphs(cleanAiText)
-
+                const paras = normalizeReadingParagraphs(cleanAiText);
                 box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranından sayfaları gezebilir, yukarıdan uyum skorlarınızı ve açıları inceleyebilirsiniz.';
                 openReadingBook({
                     title: `SİNASTRİ ANALİZİ • ${name1.toUpperCase()} & ${name2.toUpperCase()}`,
