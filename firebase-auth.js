@@ -83,14 +83,20 @@ function formatCreditsTR(val) {
 function paintCreditElements(credits) {
   const n = Number(credits);
   if (!Number.isFinite(n)) return;
-  const text = formatCreditsTR(n);
+  const formatted = n.toLocaleString("tr-TR");
+  const text = `${formatted} Kredi`;
   try {
-    const ids = ["dropdownMemberCredits", "memberPageCreditText"];
-    ids.forEach((id) => {
+    ["dropdownMemberCredits", "memberPageCreditText"].forEach((id) => {
       const el = document.getElementById(id);
       if (el) {
         el.dataset.fbCredits = String(n);
-        if (text) el.textContent = text;
+        el.textContent = text;
+      }
+    });
+    ["creditsBalanceBadge", "privateCareBalanceBadge"].forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) {
+        el.textContent = `Mevcut Bakiye: ${formatted} Kredi`;
       }
     });
   } catch (e) {
@@ -99,7 +105,7 @@ function paintCreditElements(credits) {
   try {
     const candidates = document.querySelectorAll("[data-credit-display], .credit-balance, .member-credits");
     candidates.forEach((el) => {
-      if (text) el.textContent = text;
+      el.textContent = text;
     });
   } catch (e) {
     setAuthError("paintCreditElements:query", e);
