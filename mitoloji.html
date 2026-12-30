@@ -545,6 +545,22 @@
       Nyx: "Sessizliğini bir kalkan gibi kullanıyor, ama içten içe gerçekten tanınmamaktan ve anlaşılmamaktan korkuyorsun. Karanlığın içindeki huzurun bazen seni dünyadan fazla uzaklaştırabiliyor."
     };
 
+    const SHADOW_OPENERS = [
+      (n, c) => `${n}, dışarıya gösterdiğin güçlü duruşun ardında ${c} arketipinin sessiz sınavı saklı; en çok kaçtığın şey aslında en derinde anlaşılma ihtiyacın.`,
+      (n, c) => `${n}, insanların sende ilk gördüğü enerjiyle içeride taşıdığın gerçek aynı değil; ${c} titreşimi seni korumak için ördüğün görünmez duvarları işaret ediyor.`,
+      (n, c) => `${n}, zihnin susmadığında ortaya çıkan o ince yorgunluk tesadüf değil; ${c} arketipinin gölgesi, güçlü kalma zorunluluğunu her gün yeniden sınayar.`,
+      (n, c) => `${n}, kalabalıklar içinde bile zaman zaman hissettiğin o mesafe, ${c} doğanın kendini saklama biçiminden doğuyor.`,
+      (n, c) => `${n}, her şeyi önceden sezmenin getirdiği o sessiz yük, ${c} arketipinin en derin ve en az konuşulan yönünü açığa çıkarıyor.`
+    ];
+
+    const SHADOW_CLOSERS = [
+      "Kendi sınırlarını savunurken sertleşmek yerine neye gerçekten ihtiyaç duyduğunu dürüstçe söylemek, bu gölgeyi en büyük gücüne dönüştürecektir.",
+      "Kontrolü biraz bıraktığında eksilmeyeceğini fark ettiğin an, hem zihnin hem de kalbin derin bir nefes alacak.",
+      "Herkesin yükünü taşımaktan vazgeçip kendi merkezine döndüğünde, ilişkilerindeki denge kendiliğinden berraklaşacak.",
+      "Kırılganlığını saklamak yerine ona şefkatle yer açtığında, dışarıdaki hiçbir fırtına seni eskisi kadar sarsamayacak.",
+      "İç sesini susturmak yerine onu sakinlikle dinlediğinde, uzun süredir aradığın netlik tam olarak orada belirir."
+    ];
+
     const ELEMENT_SHADOW = {
       Ateş: "Öfken yükseldiğinde karşındakini değil, kendi içinde bastırdığın hayal kırıklığını yakıyorsun. Hızın bazen durup hissetmene engel oluyor.",
       Toprak: "Düzenin sarsıldığında kimseye belli etmeden kilitleniyor ve bırakman gereken yükleri elinde tutarak kendini tüketiyorsun.",
@@ -602,6 +618,48 @@
 
     const WORKER_URL = 'https://neriah-wand.dmrknsrhn777.workers.dev';
 
+    async function callWorkerAI(systemPrompt, userPrompt) {
+      const payload = {
+        system_instruction: { parts: [{ text: systemPrompt }] },
+        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
+        generationConfig: { temperature: 0.95, topP: 0.95 }
+      };
+      const res = await fetch(WORKER_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('API hatası: ' + res.status);
+      const data = await res.json();
+      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.text || data?.reply;
+      if (text && text.trim().length > 30) return text.trim();
+      throw new Error('Boş yanıt');
+    }
+
+    async function generateStoryWithAI(fullName, birthDate, zodiac, char, nameNum) {
+      const systemPrompt = `Sen NERİAH platformunun bilge ve edebi bir mitoloji/astroloji yorumcususun. Üyenin doğum tarihi, burcu, elementi, isim numerolojisi ve eşleşen mitolojik arketipi üzerinden tamamen kişiye özel, hesaplanmış ve özgün bir kart yorumu yazarsın.`;
+      const userPrompt = `Aşağıdaki kişi için "Kartın Arkasına Bak" ilk sayfasında görünecek tamamen kişiye özel mitolojik arketip yorumunu yaz.
+- İsim: ${fullName}
+- Doğum Tarihi: ${birthDate}
+- Burç: ${zodiac.name} (${zodiac.element} elementi, ${zodiac.modality} nitelik)
+- Eşleşen Mitolojik Karakter: ${char.name} (${char.origin} mitolojisi)
+- İsim Numerolojisi Sayısı: ${nameNum}
+- Karakterin Özü: ${char.story}
+
+Kurallar:
+- Doğrudan "${fullName}" diye hitap et.
+- Kişinin burcunu, elementini ve ${nameNum} isim numerolojisi sayısını karakterin hikâyesiyle gerçekten harmanla.
+- 3 belirgin paragraf halinde yaz, her paragrafın arasında bir boş satır bırak.
+- Toplam uzunluk yaklaşık 150-190 kelime olsun.
+- Başlık, madde işareti, yıldız (*), tırnak veya emoji kullanma.`;
+
+      try {
+        return await callWorkerAI(systemPrompt, userPrompt);
+      } catch (err) {
+        return buildStoryAnalysis(fullName, zodiac, char, nameNum);
+      }
+    }
+
     async function generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum) {
       const systemPrompt = `Sen NERİAH platformunun derin ve edebi bir mitoloji/astroloji yorumcususun. Her kullanıcıya tamamen özgün, klişeden uzak, sarsıcı ama şefkatli bir GÖLGE YÜZÜ analizi yazarsın.`;
 
@@ -614,42 +672,26 @@
 
 Kurallar:
 - Doğrudan "${fullName}" diye hitap ederek başla.
+- Önceki hiçbir metinde kullanılan kalıp cümleleri tekrar etme; tamamen bu kişiye özel yaz.
 - 3 veya 4 belirgin paragraf halinde yaz, her paragrafın arasında bir boş satır bırak.
 - Toplam uzunluk yaklaşık 170-210 kelime olsun; kartın sonuna kadar dolgun, akıcı ve dengeli görünsün.
 - Başlık, madde işareti, yıldız (*), tırnak veya emoji kullanma.`;
 
-      const payload = {
-        system_instruction: { parts: [{ text: systemPrompt }] },
-        contents: [{ role: 'user', parts: [{ text: userPrompt }] }],
-        generationConfig: { temperature: 0.95, topP: 0.95 }
-      };
-
       try {
-        const res = await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        if (!res.ok) throw new Error('API hatası');
-        const data = await res.json();
-        const text = data?.candidates?.[0]?.content?.parts?.[0]?.text || data?.text || data?.reply;
-        if (text && text.trim().length > 30) return text.trim();
-        throw new Error('Boş yanıt');
+        return await callWorkerAI(systemPrompt, userPrompt);
       } catch (err) {
         return buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum);
       }
     }
 
     function buildShadowAnalysis(fullName, birthDate, zodiac, char, nameNum) {
-      const year = Number((birthDate || "").split("-")[0]) || 1996;
-      const saturnCycle = year % 29;
+      const seed = hashString(`${fullName}|${birthDate}|${char.name}|${nameNum}`);
+      const opener = SHADOW_OPENERS[seed % SHADOW_OPENERS.length](fullName, char.name);
+      const closer = SHADOW_CLOSERS[(seed >> 2) % SHADOW_CLOSERS.length];
       const core = SHADOW_CORES[char.name] ||
         `Masken düştüğünde ${char.name} arketipinin ardında sakladığın kırılganlık ve anlaşılmama korkusu ortaya çıkıyor. Dışarıya güçlü bir duruş sergilerken iç dünyanda onaylanma ve güvende olma arayışın sessizce büyüyor.`;
       const numShadow = NUMEROLOGY_SHADOW[nameNum] || NUMEROLOGY_SHADOW[1];
-      const cycleNote = saturnCycle < 10
-        ? "Doğum yılının taşıdığı erken eşik gerilimi, seni başkalarının beklentilerini kendi sınırlarının önüne koymaya itiyor; bu döngüyü fark ettiğin an gerçek özgürlüğün başlıyor."
-        : "Doğum yılının taşıdığı geç olgunlaşan gerilim, kırıldığın anlarda bile dışarıya tek parça görünme zorunluluğunu besliyor; yüklerini paylaşmayı öğrendikçe içsel dengen güçleniyor.";
-      return `${fullName}, aynaya baktığında gördüğün suret değil asıl mesele; yüzleşmekten en çok kaçtığın an, kimsenin seni kurtarmaya gelmeyeceğini fark ettiğin o ilk saniyedir.\n\n${core}\n\n${numShadow} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]}\n\n${cycleNote}`;
+      return `${opener}\n\n${core}\n\n${numShadow} ${ELEMENT_SHADOW[zodiac.element]} ${MODALITY_SHADOW[zodiac.modality]}\n\n${closer}`;
     }
 
     const mythForm = document.getElementById("mythForm");
@@ -721,11 +763,17 @@ Kurallar:
       mythForm.style.display = "none";
       playMythReel(() => {
         currentCharacterName = char.name;
-        document.getElementById("cStory").textContent = buildStoryAnalysis(fullName, zodiac, char, nameNum);
+        const storyEl = document.getElementById("cStory");
         const shadowEl = document.getElementById("cShadow");
+        storyEl.textContent = "Haritan ve arketipin hesaplanıyor...";
         shadowEl.textContent = "Gölge yüzün okunuyor...";
-        generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum).then((aiText) => {
-          shadowEl.textContent = aiText;
+
+        Promise.all([
+          generateStoryWithAI(fullName, birthDate, zodiac, char, nameNum),
+          generateShadowWithAI(fullName, birthDate, zodiac, char, nameNum)
+        ]).then(([storyText, shadowText]) => {
+          storyEl.textContent = storyText;
+          shadowEl.textContent = shadowText;
         });
 
         const imgEl = document.getElementById("cImg");
