@@ -8230,6 +8230,8 @@ const sysPrompt =
   '[[HEADING]] BU İLİŞKİ NEREYE GİDER VE KRİTİK DÖNEMLER\n\n[Hesaplanan sinastri ve referans verisindeki baskın eğilime göre kırılma, olgunlaşma veya kopma riskini verinin gerektirdiği doğallıkta anlatan 7-8 net cümle, yaklaşık 110-130 kelime]\n\n' +
   '[[HEADING]] NET ADIMLAR VE ÇÖZÜM\n\n[Süslü lafsız, bugün uygulanabilecek, her iki taraf için ayrı ve somut 6-7 cümlelik aksiyon planı, yaklaşık 100-120 kelime]\n\n' +
   'Yıldız (*), madde işareti veya emoji kullanma. Türkçe yazım ve noktalama kurallarına kusursuz uy; hiçbir kelimenin veya ekin arasına fazladan boşluk koyma ve başlıkları tek bir harf bile değiştirmeden birebir yaz.';
+  'Metinde kesinlikle "Üye" veya "Partner" kelimelerini kullanma; doğrudan danışanın ve diğer kişinin girilen gerçek isimleriyle hitap et.';
+
 
 const usrPrompt =
   `İlişki Türü: ${relType}\n` +
@@ -8245,10 +8247,15 @@ const usrPrompt =
                 const waitPromise = waitMs(3500);
                 const aiPromise = callGeminiDirect(sysPrompt, usrPrompt, [], { temperature: 0.72, topP: 0.92 });
                 const [aiText] = await Promise.all([aiPromise, waitPromise]);
-                const firstName1 = String(name1 || '').trim().split(/\s+/)[0];
-                const cleanAiText = firstName1
-  ? String(aiText || '').replace(/\b(Üye|üye)\b/g, firstName1)
-  : String(aiText || '');
+                        const firstName1 = String(name1 || '').trim().split(/\s+/)[0] || '';
+        const firstName2 = String(name2 || '').trim().split(/\s+/)[0] || '';
+        let cleanAiText = String(aiText || '');
+        if (firstName1) {
+          cleanAiText = cleanAiText.replace(/\b(Üye|üye)\b/g, firstName1);
+        }
+        if (firstName2) {
+          cleanAiText = cleanAiText.replace(/\b(Partner|partner)\b/g, firstName2);
+        }
 
                 const paras = normalizeReadingParagraphs(cleanAiText);
                 box.innerHTML = 'İlişki / Sinastri analiziniz hazırlandı! Okuma ekranından sayfaları gezebilir, yukarıdan uyum skorlarınızı ve açıları inceleyebilirsiniz.';
